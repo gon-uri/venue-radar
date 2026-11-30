@@ -43,7 +43,7 @@ class NovemberReviewTests(unittest.TestCase):
         self.assertNotIn('gate_for', deadlines['abstract'])
 
     def test_industry_papers_are_independent_of_expired_arr_submissions(self):
-        for key, day in [('naacl-2027', '2026-11-13'), ('coling-2027', '2026-11-30')]:
+        for key, day in [('naacl-2027', '2026-11-13'), ('coling-2027', '2026-12-07')]:
             item = self.records[key]
             deadlines = {d['type']: d for d in item['deadlines']}
             industry = deadlines['regular_paper']

@@ -1095,12 +1095,11 @@ def build_site(
     gtag('js', new Date());
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try {{ const theme = localStorage.getItem('venue-radar:theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; }} catch (error) {{}}</script>
+  <script>document.documentElement.dataset.theme = 'light'; try {{ if (localStorage.getItem('venue-radar:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; }} catch (error) {{}}</script>
   <title>{escape(PAGE_TITLE)}</title>
   <meta name="description" content="{_attr(PAGE_DESCRIPTION)}">
   <link rel="canonical" href="{_attr(SITE_URL)}">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7fbfb">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101c1f">
+  <meta name="theme-color" content="#f7fbfb">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Venue Radar">
   <meta property="og:title" content="{_attr(PAGE_TITLE)}">
@@ -1156,7 +1155,7 @@ def build_site(
         <p class="subhead">Find where to submit next: conference deadlines for machine learning and AI, neuroscience, healthcare, complex systems, and control.</p>
       </div>
       <div class="header-actions">
-        <button class="header-button theme-button" id="theme-toggle" type="button" data-theme-choice="system" aria-label="Colour theme: follows your system. Switch to light" title="Colour theme: follows your system"><svg class="theme-icon theme-icon-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="header-label">Theme</span></button>
+        <button class="header-button theme-button" id="theme-toggle" type="button" data-theme-choice="light" aria-label="Colour theme: light. Switch to dark" title="Colour theme: light"><svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="header-label">Theme</span></button>
         <a class="header-button share-button" href="{_attr(share_url)}" target="_blank" rel="noopener noreferrer" title="Prepare a post about Venue Radar on X">{share_icon}<span class="header-label">Share on X</span></a>
         <a class="header-button star-button" href="https://github.com/gon-uri/venue-radar" target="_blank" rel="noopener noreferrer" title="Open Venue Radar on GitHub to star the repository">{star_icon}<span class="header-label">Star the repo</span></a>
         <div class="calendar-action">

@@ -196,7 +196,6 @@ function drawConferenceMap() {
         fillColor: tokens.getPropertyValue('--map-land').trim(), fillOpacity: 1};
     };
     const land = L.geoJSON(venueMapData.land, {interactive: false, style: landStyle}).addTo(conferenceMap);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => land.setStyle(landStyle()));
     document.addEventListener('venue-radar:themechange', () => land.setStyle(landStyle()));
     conferenceMap.attributionControl.addAttribution('Land: <a href="https://www.naturalearthdata.com/">Natural Earth</a>');
     cityMarkers = L.layerGroup().addTo(conferenceMap);
@@ -328,9 +327,7 @@ function drawConferenceMap() {
 // Comments follow the page theme (ADR-066): giscus's built-in themes, a light
 // one on the light page and a transparent dark one on the dark page.
 function giscusTheme() {
-  const choice = document.documentElement.dataset.theme;
-  const dark = choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  return dark ? 'transparent_dark' : 'light';
+  return document.documentElement.dataset.theme === 'dark' ? 'transparent_dark' : 'light';
 }
 
 function syncGiscusTheme() {
@@ -338,7 +335,6 @@ function syncGiscusTheme() {
   frame?.contentWindow?.postMessage({giscus: {setConfig: {theme: giscusTheme()}}}, 'https://giscus.app');
 }
 document.addEventListener('venue-radar:themechange', syncGiscusTheme);
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', syncGiscusTheme);
 
 function loadCommunityComments() {
   if (document.querySelector('.giscus script')) return;
@@ -437,28 +433,27 @@ function initializeTips() {
   rail.addEventListener('change', sync);
 })();
 
-// ADR-059: a three-way colour theme (system, light, dark), remembered per
-// browser. The head script applies a saved choice before the first paint.
+// ADR-067: a two-way colour theme, light by default, remembered per browser.
+// The head script applies a saved dark choice before the first paint.
 (() => {
   const button = document.querySelector('#theme-toggle');
   if (!button) return;
-  const order = ['system', 'light', 'dark'];
-  const describe = {system: 'follows your system', light: 'light', dark: 'dark'};
-  const current = () => document.documentElement.dataset.theme || 'system';
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const current = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   const show = (choice) => {
-    const next = order[(order.indexOf(choice) + 1) % order.length];
+    const next = choice === 'dark' ? 'light' : 'dark';
     button.dataset.themeChoice = choice;
-    button.title = `Colour theme: ${describe[choice]}`;
-    button.setAttribute('aria-label', `Colour theme: ${describe[choice]}. Switch to ${describe[next]}`);
+    button.title = `Colour theme: ${choice}`;
+    button.setAttribute('aria-label', `Colour theme: ${choice}. Switch to ${next}`);
+    themeColor?.setAttribute('content', choice === 'dark' ? '#101c1f' : '#f7fbfb');
   };
   show(current());
   button.addEventListener('click', () => {
-    const choice = order[(order.indexOf(current()) + 1) % order.length];
-    if (choice === 'system') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = choice;
+    const choice = current() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = choice;
     try {
-      if (choice === 'system') localStorage.removeItem('venue-radar:theme');
-      else localStorage.setItem('venue-radar:theme', choice);
+      if (choice === 'dark') localStorage.setItem('venue-radar:theme', 'dark');
+      else localStorage.removeItem('venue-radar:theme');
     } catch (error) { /* private mode: the choice lasts for this page only */ }
     show(choice);
     document.dispatchEvent(new Event('venue-radar:themechange'));

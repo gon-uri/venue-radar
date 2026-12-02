@@ -279,8 +279,9 @@ try {
     ['2026-10-13', 'naacl-2027', true],  // Independent industry routes do not use ARR.
     ['2026-10-13', 'coling-2027', true],
     ['2026-11-14', 'naacl-2027', false],
-    ['2026-11-30', 'coling-2027', true],
-    ['2026-12-01', 'coling-2027', false],
+    // Industry track moved from Nov 30 to Dec 7 AoE (deadline watch 2026-11-30).
+    ['2026-12-07', 'coling-2027', true],
+    ['2026-12-08', 'coling-2027', false],
     ['2026-10-20', 'ecir-2027', true],
     ['2026-11-03', 'ecir-2027', false],
     ['2026-12-05', 'rss-2027', false],
@@ -648,11 +649,14 @@ try {
   await checkPlanBAndShortlist(page, url);
   await checkReviewFixes(page, url);
   assert.deepEqual(fontRequests, [], 'Embedded fonts must not require a network request');
-  // ADR-057: the page follows the system colour scheme with designed dark tokens.
+  // ADR-067: light by default even on a dark OS; the designed dark tokens apply on request.
   await page.emulateMedia({colorScheme: 'dark'});
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(247, 251, 251)');
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
   assert.deepEqual(await page.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.body).color]),
     ['rgb(16, 28, 31)', 'rgb(231, 238, 239)']);
   assert.equal(await page.locator('.calendar-button').evaluate(button => getComputedStyle(button).color), 'rgb(0, 30, 32)');
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
   await page.emulateMedia({colorScheme: 'light'});
   assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(247, 251, 251)');
   assert.deepEqual(errors, []);

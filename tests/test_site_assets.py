@@ -281,8 +281,8 @@ class SiteAssetTests(unittest.TestCase):
 
     def test_theme_tokens_meet_contrast_in_light_and_dark(self) -> None:
         css = (ASSETS_DIR / "base.css").read_text(encoding="utf-8")
-        light = dict(re.findall(r"--([a-z0-9-]+): (#[0-9a-f]{6});", css.split("@media (prefers-color-scheme: dark)", 1)[0]))
-        dark = {**light, **dict(re.findall(r"--([a-z0-9-]+): (#[0-9a-f]{6});", css.split("@media (prefers-color-scheme: dark)", 1)[1].split("}", 1)[0]))}
+        light = dict(re.findall(r"--([a-z0-9-]+): (#[0-9a-f]{6});", css.split(':root[data-theme="dark"]', 1)[0]))
+        dark = {**light, **dict(re.findall(r"--([a-z0-9-]+): (#[0-9a-f]{6});", css.split(':root[data-theme="dark"]', 1)[1].split("}", 1)[0]))}
 
         def luminance(color: str) -> float:
             channels = [int(color[i:i + 2], 16) / 255 for i in (1, 3, 5)]

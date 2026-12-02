@@ -58,13 +58,13 @@ additions, not from an older session entry or a filtered website screenshot.
 - Venue Radar branding is identity v2 (ADR-057, 2026-11-21): the SVG Ping tile
   mark and matching favicon, a Sora wordmark, Inter interface text and Geist
   Mono countdowns (embedded OFL fonts), one petrol-teal token scale, a dark
-  theme that follows the system setting, shaped status pills, amber/coral
+  theme on request (light by default, ADR-067), shaped status pills, amber/coral
   countdown urgency, neutral rank badges and one chevron disclosure style.
   A token contrast test and light/dark browser checks guard it. From 1200 px
   the filters form a sticky left rail beside the tables (ADR-058; phones and
   narrower screens keep the ADR-049 bar). Phase 3 (ADR-059) adds horizon
-  bars under countdowns, a "/" search shortcut, a system/light/dark theme
-  toggle, a rail collapse button, a full-screen phone filter sheet and an
+  bars under countdowns, a "/" search shortcut, a light/dark theme
+  toggle (ADR-067), a rail collapse button, a full-screen phone filter sheet and an
   optional Agenda layout; "About this venue" now shows under a phone card's
   More info. Fixes (ADR-060): cutoff notes show once below the schedule when a
   row is opened, ICORE/CCF badges use a green-to-orange scale, and table

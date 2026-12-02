@@ -33,6 +33,7 @@ explicit refinements take precedence. Current rules live in
 | Traffic statistics (Google Tag Manager / GA4) | ADR-056 |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063 (advisory job) |
+| Colour theme: light by default, light/dark toggle | ADR-067 (replaces ADR-057's system-following dark mode and ADR-059's three-way toggle) |
 | Focus views: Plan B after a rejection, shared shortlist link | ADR-064, ADR-065 (refine ADR-040's shareable state) |
 | Decision dates and next-edition announcements | ADR-054 (refines ADR-039's rollover and ADR-048's queue) |
 | Past editions leave the combined feeds | ADR-053 (refines ADR-044/045's feed-size levers; identity check reads per-edition feeds) |
@@ -1716,3 +1717,30 @@ explicit refinements take precedence. Current rules live in
   and smoke tests follow the new phone schedule and topic chevron behaviour.
   Low-priority review items (13–26) and the subscribe-menu preselect (an
   ADR-039 behaviour, owner's call) remain open.
+
+## ADR-067: Light By Default, Two-Way Theme Toggle
+
+- Status: Accepted 2026-12-02 (owner request).
+- Date: 2026-12-02
+- Context: ADR-057 made the page follow the system colour scheme and ADR-059
+  added a system/light/dark toggle. The owner wants the light theme for every
+  first visit and a simple light/dark switch.
+- Decision:
+  1. The page is light unless the reader chooses dark; the operating system
+     setting is ignored. The head script sets `data-theme="light"` before the
+     first paint, or `dark` when `venue-radar:theme` holds `dark`.
+  2. The header toggle switches light <-> dark (no "system" option). Dark is
+     stored; choosing light removes the key. An old stored `light` reads as
+     light.
+  3. The dark tokens are unchanged and now live only under
+     `:root[data-theme="dark"]`; the duplicate `prefers-color-scheme` block is
+     gone. The map land colours and Giscus follow the toggle only. One
+     `theme-color` meta, updated by the toggle.
+  4. Without JavaScript the page is light.
+- Consequences: Supersedes the system-following parts of ADR-057 and ADR-059
+  item 4 (and ADR-066's "or system scheme" for Giscus). The favicon and README
+  banners still follow the OS/GitHub scheme, as they are outside the page.
+  Tests: `tests/phase3.mjs` (dark OS stays light, toggle, reload, two icons),
+  the smoke dark-token check and the token contrast test.
+- Alternatives considered: keeping "system" as a third state (owner declined);
+  light by default but still following the OS once toggled (confusing).

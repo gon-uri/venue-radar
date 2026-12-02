@@ -41,7 +41,7 @@ export async function checkReviewFixes(page, url) {
   assert.equal(await page.locator('.community-links .community-button.is-primary').count(), 1);
   assert.equal(await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; return giscusTheme(); }), 'transparent_dark');
   assert.equal(await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; return giscusTheme(); }), 'light');
-  await page.evaluate(() => { delete document.documentElement.dataset.theme; });
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'light'; });
 
   // 5. Phones: an open card shows the schedule once, without the inner toggle.
   await page.setViewportSize({width: 390, height: 844});

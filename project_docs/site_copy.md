@@ -154,8 +154,8 @@ Approved with ADR-040:
 
 ## Phase 3 Controls (ADR-059, approved 2026-11-21)
 
-- Theme button (icon only): accessible name "Colour theme: follows your
-  system. Switch to light" (then "light", "dark"); tooltip "Colour theme: ...".
+- Theme button (icon only, ADR-067): accessible name "Colour theme: light.
+  Switch to dark" (or "dark ... light"); tooltip "Colour theme: light"/"dark".
 - Rail toggle: "Hide filters" / "Show filters", plus "(N active)" in its name.
 - Phone sheet: title "More filters", close button "Close filters", action
   "Show N conferences" ("Show results" until a count is known).

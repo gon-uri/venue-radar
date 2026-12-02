@@ -26,24 +26,27 @@ export async function checkPhase3(page, url) {
   await page.locator('#search').fill('');
   await page.locator('#search').dispatchEvent('input');
 
-  // Theme toggle: system -> light -> dark -> system, remembered.
+  // Theme toggle (ADR-067): light by default whatever the OS says; light <-> dark, remembered.
   const toggle = page.locator('#theme-toggle');
   const body = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  await page.emulateMedia({colorScheme: 'light'});
-  await toggle.click();
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light');
-  await toggle.click();
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
-  assert.equal(await body(), 'rgb(16, 28, 31)');
-  await page.reload();
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', 'The choice survives a reload');
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   await page.emulateMedia({colorScheme: 'dark'});
+  assert.equal(await theme(), 'light');
+  assert.equal(await body(), 'rgb(247, 251, 251)', 'A dark OS setting does not change the default');
+  assert.equal(await toggle.getAttribute('aria-label'), 'Colour theme: light. Switch to dark');
+  assert.equal(await page.locator('#theme-toggle .theme-icon').count(), 2, 'No system option');
   await toggle.click();
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), undefined);
-  assert.equal(await body(), 'rgb(16, 28, 31)', 'System choice follows the dark OS setting');
-  await page.emulateMedia({colorScheme: 'light'});
+  assert.equal(await theme(), 'dark');
+  assert.equal(await body(), 'rgb(16, 28, 31)');
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#101c1f');
+  await page.reload();
+  assert.equal(await theme(), 'dark', 'The choice survives a reload');
+  assert.equal(await toggle.getAttribute('aria-label'), 'Colour theme: dark. Switch to light');
+  await toggle.click();
+  assert.equal(await theme(), 'light');
   assert.equal(await body(), 'rgb(247, 251, 251)');
-  assert.match(await toggle.getAttribute('aria-label'), /^Colour theme: follows your system\. Switch to light$/);
+  assert.equal(await page.evaluate(() => localStorage.getItem('venue-radar:theme')), null);
+  await page.emulateMedia({colorScheme: 'light'});
 
   // Rail collapse (1200px+): strip, count, remembered.
   await page.goto(`${base}?families=neuroscience`);

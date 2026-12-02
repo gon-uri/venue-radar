@@ -582,7 +582,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 /* ADR-059: theme toggle (system, light, dark); icon shows the current choice. */
 .theme-button svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-button .theme-icon { display: none; }
-.theme-button[data-theme-choice="system"] .theme-icon-system, .theme-button[data-theme-choice="light"] .theme-icon-light,
+.theme-button[data-theme-choice="light"] .theme-icon-light,
 .theme-button[data-theme-choice="dark"] .theme-icon-dark { display: block; }
 .header-actions .theme-button .header-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) { .header-actions .theme-button { min-width: 44px; min-height: 44px; padding: 0 10px; } }

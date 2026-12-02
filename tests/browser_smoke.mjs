@@ -18,6 +18,7 @@ import {checkPhase3} from './phase3.mjs';
 import {checkCityIndex} from './city_index.mjs';
 import {checkPlanBAndShortlist} from './plan_b_shortlist.mjs';
 import {checkReviewFixes} from './review_fixes.mjs';
+import {checkRowTimeline} from './row_timeline.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
 async function visibleCenter(locator) {
@@ -249,7 +250,7 @@ try {
   assert(await timeEstimate.isVisible());
   assert.equal(await timeEstimate.innerText(), '(time est.)');
   assert(!(await sysid.locator('[data-label="Next milestone"]').innerText()).includes('(time est.)'));
-  assert.match(await sysid.locator('[data-deadline-row]:visible time').getAttribute('title'), /exact hour\/timezone unannounced/);
+  assert.match(await sysid.locator('[data-deadline-row][data-summary] time').getAttribute('title'), /exact hour\/timezone unannounced/);
   await sysid.locator('.deadline-toggle').click();
   assert(!(await sysid.locator('[data-label="Next milestone"]').innerText()).includes('(time est.)'));
   assert(await timeEstimate.isVisible());
@@ -554,7 +555,8 @@ try {
       return text.left >= cell.left && text.right <= cell.right;
     }), `Time estimate must fit its cell at ${width}px`);
     if (width > 760) {
-      assert(await page.locator('th:visible').evaluateAll(headings => headings.every(heading => {
+      // The chevron column's heading is for screen readers only (ADR-068).
+      assert(await page.locator('th:visible:not(.toggle-col)').evaluateAll(headings => headings.every(heading => {
         const range = document.createRange();
         range.selectNodeContents(heading);
         const text = range.getBoundingClientRect();
@@ -648,6 +650,7 @@ try {
   await checkCityIndex(page, url);
   await checkPlanBAndShortlist(page, url);
   await checkReviewFixes(page, url);
+  await checkRowTimeline(page, url);
   assert.deepEqual(fontRequests, [], 'Embedded fonts must not require a network request');
   // ADR-067: light by default even on a dark OS; the designed dark tokens apply on request.
   await page.emulateMedia({colorScheme: 'dark'});

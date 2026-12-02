@@ -5,7 +5,7 @@ function initializeMobileCards() {
     const button = row.querySelector('.mobile-info-toggle');
     const view = row.hasAttribute('data-deadline-group') ? 'deadlines' : 'conferences';
     const detailIds = [...row.querySelectorAll('.mobile-detail')].map((cell, index) => {
-      cell.id = `${view}-${row.dataset.edition}-detail-${index}`;
+      cell.id = cell.id || `${view}-${row.dataset.edition}-detail-${index}`;
       return cell.id;
     });
     row.dataset.mobileExpanded = 'false';
@@ -573,7 +573,7 @@ document.addEventListener('keydown', (event) => {
     const rows = [...body.querySelectorAll('[data-deadline-group]')];
     const seen = new Set();
     rows.forEach((row) => {
-      const time = row.querySelector('[data-deadline-row]:not([hidden]) time');
+      const time = row.querySelector('[data-next-summary] .next-when') || row.querySelector('[data-deadline-row] time');
       const [month = '', day = ''] = (time?.textContent || '').replace(',', '').split(' ');
       row.dataset.agendaDay = day;
       row.dataset.agendaMonth = month.slice(0, 3);

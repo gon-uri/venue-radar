@@ -204,7 +204,7 @@ function renderNextStep(group, state, summaryDetail) {
   const when = summaryDetail.querySelector("time").textContent;
   const clock = summaryDetail.querySelector(".deadline-clock")?.textContent;
   const local = summaryDetail.querySelector("[data-local-time]");
-  const label = summaryDetail.querySelector(".deadline-milestone").textContent;
+  const label = shortLabel(summaryDetail);
   // The collapsed card keeps only the asterisk; the note shows when opened.
   const conflict = Boolean(summaryDetail.querySelector(".cutoff-note-mark"));
   const parts = [`${clock ? `${when}, ${clock}` : when}${conflict ? "*" : ""}`, state.action.estimated ? "(est.)" : "", label,
@@ -225,6 +225,51 @@ function renderNextStep(group, state, summaryDetail) {
     }
   }
   nextStep.hidden = false;
+}
+
+function shortLabel(detail) {
+  const label = detail.querySelector(".deadline-milestone");
+  return label.dataset.short || label.textContent;
+}
+
+// ADR-068: a collapsed desktop row shows one milestone with a short label;
+// the opened timeline keeps the full wording.
+function renderSummary(group, summaryDetail) {
+  const box = group.querySelector("[data-next-summary]");
+  if (!box || !summaryDetail) return;
+  const when = summaryDetail.querySelector("time").textContent;
+  const clock = summaryDetail.querySelector(".deadline-clock")?.textContent || "";
+  const mark = summaryDetail.querySelector(".cutoff-note-mark") ? "*" : "";
+  const estimate = summaryDetail.querySelector(".milestone-estimate") ? "(est.) " : "";
+  const local = summaryDetail.querySelector("[data-local-time]");
+  const yours = local && !local.hidden ? local.textContent : "";
+  const label = shortLabel(summaryDetail);
+  const key = [when, clock, mark, estimate, label, yours].join("|");
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const date = document.createElement("strong");
+  date.className = "next-when";
+  date.append(when);
+  if (clock) {
+    const time = document.createElement("span");
+    time.className = "deadline-clock";
+    time.textContent = clock;
+    date.append(" ", time);
+  }
+  if (mark) {
+    const star = summaryDetail.querySelector(".cutoff-note-mark").cloneNode(true);
+    date.append(star);
+  }
+  const what = document.createElement("span");
+  what.className = "next-what";
+  what.textContent = `${estimate}${label}`;
+  box.replaceChildren(date, what);
+  if (yours) {
+    const local = document.createElement("span");
+    local.className = "next-local";
+    local.textContent = yours;
+    box.append(local);
+  }
 }
 
 // A closed or unannounced edition points to the next tracked edition's call.
@@ -259,8 +304,7 @@ function renderDeadlineGroups(now) {
       detail.dataset.deadlineType === state.milestone?.type &&
       Date.parse(detail.querySelector("time").dateTime) === state.milestone.time
     ) || details[0];
-    const canExpand = details.length > 1;
-    const expanded = canExpand && group.dataset.expanded === "true";
+    const expanded = group.dataset.expanded === "true";
     group.hidden = !groupMatches || !state.milestone || state.kind === "past";
     group.classList.toggle("is-expanded", expanded);
     const timeLeft = group.querySelector("[data-time-left]");
@@ -287,13 +331,16 @@ function renderDeadlineGroups(now) {
     group.querySelector("[data-time-estimate]").hidden =
       !(state.action?.approximate_time && !state.action.estimated);
     details.forEach((detail) => {
-      detail.hidden = !(expanded || detail === summaryDetail);
       const passed = Date.parse(detail.querySelector("time").dateTime) <= now;
       detail.classList.toggle("is-past", passed);
+      // ADR-068: the timeline marks the milestone the row is counting toward.
+      detail.classList.toggle("is-next", detail === summaryDetail && !passed && Boolean(state.milestone));
+      detail.toggleAttribute("data-summary", detail === summaryDetail);
       const marker = detail.querySelector("[data-deadline-passed]");
       if (marker.textContent !== (passed ? "Passed" : "")) marker.textContent = passed ? "Passed" : "";
     });
     renderNextStep(group, state, summaryDetail);
+    renderSummary(group, summaryDetail);
     renderSuccessor(group, state);
     if (!group.hidden) {
       blocks.push({
@@ -506,9 +553,51 @@ deadlineGroups.forEach((group) => {
     button.setAttribute("aria-expanded", String(!expanded));
     button.setAttribute(
       "aria-label",
-      `${!expanded ? "Hide" : "Show"} milestones for ${group.querySelector("a").textContent.trim()}`,
+      `${!expanded ? "Hide" : "Show"} schedule and sources for ${group.querySelector("a").textContent.trim()}`,
     );
     renderDeadlineGroups(Date.now());
+    if (!expanded) revealNextStop(group);
+  });
+});
+
+// ADR-068: a long timeline scrolls sideways; it opens on the next milestone
+// and fades at an edge that has more stops behind it.
+function markTimelineEdges(grid) {
+  const more = grid.scrollWidth - grid.clientWidth;
+  grid.dataset.fadeEnd = String(more > 2 && grid.scrollLeft < more - 2);
+  grid.dataset.fadeStart = String(more > 2 && grid.scrollLeft > 2);
+}
+
+function revealNextStop(group) {
+  const grid = group.querySelector(".row-detail .deadline-grid");
+  if (!grid) return;
+  const next = grid.querySelector(".is-next");
+  if (next && grid.scrollWidth > grid.clientWidth) {
+    // Keep the stop before it in view as context.
+    const anchor = next.previousElementSibling || next;
+    grid.scrollLeft = Math.max(0, anchor.offsetLeft - grid.firstElementChild.offsetLeft);
+  }
+  markTimelineEdges(grid);
+}
+
+document.querySelectorAll(".row-detail .deadline-grid").forEach((grid) => {
+  grid.addEventListener("scroll", () => markTimelineEdges(grid), { passive: true });
+});
+addEventListener("resize", () => {
+  document.querySelectorAll(".deadline-group-row.is-expanded .row-detail .deadline-grid").forEach(markTimelineEdges);
+});
+
+// ADR-068: a click anywhere on a row's summary opens or closes it (the
+// chevron stays the keyboard control). Links, buttons, tips, the opened
+// panel and text selections keep their own behaviour.
+document.querySelectorAll("[data-filter-row]").forEach((row) => {
+  row.addEventListener("click", (event) => {
+    const own = event.target.closest("a, button, input, select, textarea, label, summary, [data-tip], [tabindex], .row-detail");
+    if (own && row.contains(own)) return;
+    if (String(window.getSelection?.() || "").trim()) return;
+    const card = row.querySelector(".mobile-info-toggle");
+    if (card && card.offsetParent !== null) card.click();
+    else row.querySelector(".deadline-toggle")?.click();
   });
 });
 

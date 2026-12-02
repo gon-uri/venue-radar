@@ -20,7 +20,7 @@ export async function checkArchivalOption(page, url) {
   assert.equal(await tag('cosyne-2027').textContent(), 'Non-archival');
   assert.equal(await page.locator('#conference-aaai-2027 td[data-label="Dates"] .archival-tag').textContent(), 'Archival option');
   assert.equal(await page.locator('[data-filter-row][data-archival=""] .archival-tag').count(), 0, 'No tag when not checked yet');
-  assert.equal(await page.locator('#panel-deadlines th').count(), 8, 'No new column');
+  assert.equal(await page.locator('#panel-deadlines th:not(.toggle-col)').count(), 8, 'No new data column (the ADR-068 chevron column holds no data)');
 
   // Instant tooltip on hover and keyboard focus, never a native title.
   assert.equal(await page.locator('.archival-tag[title]').count(), 0);

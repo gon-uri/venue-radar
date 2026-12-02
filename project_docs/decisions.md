@@ -34,6 +34,7 @@ explicit refinements take precedence. Current rules live in
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063 (advisory job) |
 | Colour theme: light by default, light/dark toggle | ADR-067 (replaces ADR-057's system-following dark mode and ADR-059's three-way toggle) |
+| Opening a deadline row (whole-row click, leading chevron, schedule timeline) | ADR-068 (refines ADR-040's expanded row, ADR-050's venue facts and ADR-066's phone schedule) |
 | Focus views: Plan B after a rejection, shared shortlist link | ADR-064, ADR-065 (refine ADR-040's shareable state) |
 | Decision dates and next-edition announcements | ADR-054 (refines ADR-039's rollover and ADR-048's queue) |
 | Past editions leave the combined feeds | ADR-053 (refines ADR-044/045's feed-size levers; identity check reads per-edition feeds) |
@@ -1744,3 +1745,58 @@ explicit refinements take precedence. Current rules live in
   the smoke dark-token check and the token contrast test.
 - Alternatives considered: keeping "system" as a third state (owner declined);
   light by default but still following the OS once toggled (confusing).
+
+## ADR-068: Rows Open Into A Schedule Timeline
+
+- Status: Accepted by the owner on 2026-12-02 (requested the restructure;
+  chose the leading chevron over the trailing one after a UX comparison).
+- Date: 2026-12-02
+- Context: An opened desktop row stacked every milestone, the venue facts and
+  the evidence line in the Next milestone column, leaving most of the row
+  empty and making the row very tall. The schedule toggle sat inside that
+  column, which also made the gap before it look larger than the gap between
+  status and countdown.
+- Decision:
+  1. A narrow leading column holds the chevron (screen-reader heading
+     "Details"). Data-table convention, and at wide screens the state stays
+     next to the name instead of ~1,400 px away. Every row has it, including
+     single-milestone rows, which used to show their facts inline.
+  2. A click anywhere on a row's summary opens or closes it; links, buttons,
+     tips, inputs, text selections and clicks inside the open panel keep their
+     own behaviour. Hover tints the row and the chevron. The chevron stays the
+     keyboard control ("Show/Hide schedule and sources for <name>"). On phones
+     a tap on the card works like More info.
+  3. The collapsed Next milestone cell shows one milestone: date, cutoff
+     clock, a short label and the reader's time. The short label drops long
+     parenthetical qualifiers (16+ characters); short ones such as
+     "(extended)" stay. Two lines at most; the full label is in the timeline.
+  4. The opened row adds a full-width panel below the unchanged summary: venue
+     facts (archival track, About this venue, sources, review date, copy and
+     correction links) on the left, aligned under Conference and Status, and
+     the schedule as a horizontal timeline on the right. 761–1099 px: the
+     timeline takes the full width and the facts sit below it.
+  5. Timeline: equal stops; the date above the line, the dot on it, then the
+     clock, label, reader's time, provenance and Plan B link below. Passed
+     stops are grey (dot, line and text, plus "Passed"); the next one is an
+     accent dot with a halo; later stops are dark rings; estimated stops have
+     dashed rings. Long schedules scroll sideways, open on the stop before the
+     next one, and fade at an edge with more stops behind it. Cutoff notes sit
+     below the timeline.
+  6. Phones keep the card and its next step; the open card shows the schedule
+     first, with a quiet vertical line of the same dots, then the facts, then
+     topics, rate, ranks and size.
+  7. Desktop deadline rows use one CSS grid template per row (header
+     included) so the panel can span every column; the gutters are even
+     (14 px, 8 px on tablets). The status pill keeps its own width.
+- Not changed: data, filters, sorting, feeds, URLs, UIDs, deep links (they
+  still open the row), Plan B, copy apart from the toggle's accessible name,
+  the Conferences tab on desktop, and the no-JS view (which shows every panel).
+- Consequences: `tests/row_timeline.mjs`. Tests that read "the visible
+  milestone" as the summary now read `[data-summary]` (set by core.js) or the
+  `[data-next-summary]` cell; single-milestone rows are no longer an
+  exception; the header-fit checks skip the chevron heading.
+- Alternatives considered: a trailing chevron (accordion convention, kept
+  names flush left; rejected for distance from the name on wide screens); a
+  separate detail `<tr>` (would split each edition across two rows for
+  filtering, sorting and deep links); a time-proportional timeline (labels
+  collide when milestones are close).

@@ -105,7 +105,9 @@ export async function checkMobileCards(page, url, output) {
     assert.equal(await first.locator('.mobile-detail:visible').count(), 5, 'Filtering preserves expansion');
     await page.setViewportSize({width: 1440, height: 1000});
     assert.equal(await first.locator('.mobile-detail:visible').count(), 5);
-    assert.equal(await other.locator('.mobile-detail:visible').count(), 5, 'Desktop always shows all metadata');
+    // ADR-068: desktop shows the four metadata cells always; the schedule
+    // panel (also a mobile detail) only in an opened row.
+    assert.equal(await other.locator('.mobile-detail:visible').count(), 4, 'Desktop always shows all metadata');
     assert.equal(await page.locator('.mobile-row-disclosure:visible').count(), 0);
     assert(await filters.evaluate(details => details.open), 'The 1200px+ rail shows the filters (ADR-058)');
     await page.setViewportSize({width, height: 844});

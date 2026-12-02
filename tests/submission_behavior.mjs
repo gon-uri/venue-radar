@@ -20,7 +20,7 @@ export async function checkSubmissionBehavior(page) {
   const mlsys = page.locator('[data-deadline-group][data-edition="mlsys-2027"]');
   const status = row => row.locator('[data-submission-status]');
   const timeLeft = row => row.locator('[data-time-left]');
-  const summary = row => row.locator('[data-deadline-row]:visible');
+  const summary = row => row.locator('[data-deadline-row][data-summary]');
   const setClock = async at => page.evaluate(at => {
     Date.now = () => Date.parse(at);
     applyFilters();
@@ -168,7 +168,7 @@ export async function checkSubmissionBehavior(page) {
   const renderErrors = await page.locator('[data-deadline-group]').evaluateAll(rows =>
     rows.filter(row => !row.hidden).flatMap(row => {
       const state = stateByRow.get(row);
-      const summary = [...row.querySelectorAll('[data-deadline-row]')].find(detail => !detail.hidden);
+      const summary = row.querySelector('[data-deadline-row][data-summary]');  // ADR-068
       const expectedTime = state.kind === 'closed' ? 'Closed' : state.action
         ? countdownText(state.action.time, Date.now(), state.action.estimated, state.action.approximate_time)
         : '\u2014';

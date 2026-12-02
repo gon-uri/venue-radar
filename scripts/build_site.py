@@ -656,7 +656,7 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
     rows = []
     for index, milestone in enumerate(milestones):
         deadline_utc = milestone.get("instant") or _deadline_iso_utc(milestone["datetime"])
-        row_hidden = "" if index == 0 else " hidden"
+        row_hidden = ""
         estimate = ' <span class="milestone-estimate" title="Estimated date">(est.)</span>' if milestone["estimated"] else ""
         time_title = ""
         if milestone.get("approximate_time") and not milestone["estimated"]:
@@ -696,13 +696,33 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
             f'<div class="deadline-grid-row" data-deadline-row data-entry-index="{index}" '
             f'data-deadline-type="{_attr(milestone["type"])}"{row_hidden}>'
             f"{when}{clock}{estimate}"
-            f'<span class="deadline-milestone">'
+            f'<span class="deadline-milestone" data-short="{_attr(_short_label(milestone["label"]))}">'
             f"{escape(milestone['label'])}</span>{basis}{local}"
             f'<span class="deadline-passed" data-deadline-passed="{_attr(deadline_utc)}"></span>'
             "</div>"
         )
     grid_attr = f' id="{_attr(grid_id)}"' if grid_id else ""
     return f'<div class="deadline-grid" data-deadline-grid{grid_attr}>{"".join(rows)}</div>'
+
+
+def _short_label(label: str) -> str:
+    """Collapsed-row label (ADR-068): long parenthetical qualifiers move to the
+    opened schedule; short ones such as "(extended)" stay."""
+    short = re.sub(r"\s*\([^()]{16,}\)", "", label).strip()
+    return short or label
+
+
+def _next_summary(milestones: list[dict[str, Any]]) -> str:
+    """The milestone cell of a collapsed row: one milestone, short label. The
+    first milestone is the static fallback; core.js shows the current one."""
+    if not milestones:
+        return ""
+    first = milestones[0]
+    when = escape(_display_deadline_datetime(first["datetime"]))
+    clock = f' <span class="deadline-clock">{escape(_clock_label(first["datetime"]))}</span>' if _shows_clock(first) else ""
+    estimate = ' <span class="milestone-estimate">(est.)</span>' if first["estimated"] else ""
+    return (f'<div class="next-summary" data-next-summary><strong class="next-when">{when}{clock}</strong>'
+            f'<span class="next-what">{estimate}{escape(_short_label(first["label"]))}</span></div>')
 
 
 def _cutoff_notes(milestones: list[dict[str, Any]]) -> str:
@@ -716,10 +736,10 @@ def _cutoff_notes(milestones: list[dict[str, Any]]) -> str:
     return f'<div class="cutoff-notes">{items}</div>'
 
 
-def _mobile_row_disclosure(title: str) -> str:
+def _mobile_row_disclosure(title: str, columns: int = 8) -> str:
     icon = _icon("chevron-down")
     return (
-        '<td class="mobile-row-disclosure" colspan="8">'
+        f'<td class="mobile-row-disclosure" colspan="{columns}">'
         f'<button class="mobile-info-toggle" type="button" aria-expanded="false" '
         f'aria-label="More info for {_attr(title)}">'
         '<span data-mobile-info-label>More info</span>'
@@ -751,15 +771,16 @@ def _deadline_group_rows(
         assert search_text.startswith(base_text), conference["id"]
         group_id = stable_slug(conference["id"])
         grid_id = f"milestones-{group_id}"
-        toggle_html = ""
-        if len(milestones) > 1:
-            toggle_html = (
-                f"<button class=\"deadline-toggle\" type=\"button\" aria-expanded=\"false\" "
-                f"aria-controls=\"{_attr(grid_id)}\" "
-                f"aria-label=\"Show milestones for {_attr(conference['short_title'])}\">"
-                "<span class=\"expand-icon\" aria-hidden=\"true\"></span>"
-                "</button>"
-            )
+        detail_id = f"detail-{group_id}"
+        # ADR-068: every row opens (whole-row click or this chevron) into a
+        # full-width panel: venue facts beside the schedule timeline.
+        toggle_html = (
+            f"<td class=\"row-toggle-cell\"><button class=\"deadline-toggle\" type=\"button\" aria-expanded=\"false\" "
+            f"aria-controls=\"{_attr(detail_id)}\" "
+            f"aria-label=\"Show schedule and sources for {_attr(conference['short_title'])}\">"
+            "<span class=\"expand-icon\" aria-hidden=\"true\"></span>"
+            "</button></td>"
+        )
         successor_html = ""
         following = successors.get(conference["id"])
         if following:
@@ -773,6 +794,7 @@ def _deadline_group_rows(
             f'{_filter_attributes(conference, search_text, icore, ccf, rates)} '
             f'data-search-base="{_utf16_length(base_text)}" '
             f'data-deadline-group="{_attr(group_id)}" data-expanded="false">'
+            f"{toggle_html}"
             f"<td data-label=\"Conference\"><a href=\"{_attr(conference['website'])}\">{escape(conference['short_title'])}</a>{_star_button(conference)}</td>"
             '<td data-label="Submission status"><div class="status-cell">'
             '<span class="submission-status" data-submission-status>Checking...</span>'
@@ -783,12 +805,16 @@ def _deadline_group_rows(
             '<span class="visually-hidden" data-time-left-sr></span>'
             f'<span class="time-estimate" data-time-estimate hidden title="{_attr(TIME_ESTIMATE_TOOLTIP)}">(time est.)</span>'
             '</div></td>'
-            f'<td class="deadline-combined-cell mobile-detail" data-label="Next milestone"><div class="deadline-cell-content">{toggle_html}<div class="milestone-stack">{_deadline_grid_rows(milestones, grid_id, conference["id"])}{_cutoff_notes(milestones)}{_about_venue(conference)}{_evidence_line(conference)}</div></div></td>'
+            f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones)}</td>'
             f"<td class=\"mobile-detail\" data-label=\"Topics\">{_topic_labels(conference.get('topics', []))}</td>"
             f'<td class="mobile-detail" data-label="Accept. rate">{_acceptance_cell(conference, rates)}</td>'
             f'<td class="mobile-detail" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
             f"<td class=\"mobile-detail\" data-label=\"Size\">{_metadata_label(conference.get('size', ''))}</td>"
-            f"{_mobile_row_disclosure(conference['short_title'])}"
+            f'<td class="row-detail mobile-detail" id="{_attr(detail_id)}" colspan="9" data-label="Schedule">'
+            f'<div class="row-detail-inner"><div class="detail-schedule">'
+            f'{_deadline_grid_rows(milestones, grid_id, conference["id"])}{_cutoff_notes(milestones)}</div>'
+            f'<div class="detail-facts">{_about_venue(conference)}{_evidence_line(conference)}</div></div></td>'
+            f"{_mobile_row_disclosure(conference['short_title'], 9)}"
             "</tr>"
         )
     return "\n".join(rows)
@@ -1129,15 +1155,17 @@ def build_site(
   <noscript><style>
     /* Without JavaScript, show every table, date and milestone (no live status). */
     #panel-conferences[hidden] {{ display: block !important; }}
-    .deadline-grid-row[hidden] {{ display: flex !important; }}
     .evidence-line {{ display: flex !important; }}
     .about-venue, .deadline-basis, .cutoff-notes {{ display: block !important; }}
     .status-guide-live {{ display: none !important; }}
     .table-tabs, .open-toggle, .horizon, .toolbar-actions, .filter-section, .map-section,
     .deadline-toggle, .calendar-menu > .calendar-panel .feed-picker, [data-copy-feed] {{ display: none !important; }}
-    #panel-deadlines col:nth-child(2), #panel-deadlines col:nth-child(3),
-    #panel-deadlines th:nth-child(2), #panel-deadlines th:nth-child(3),
+    #panel-deadlines th:nth-child(-n+4):not(:nth-child(2)), #panel-deadlines th:nth-child(5),
+    #panel-deadlines td.row-toggle-cell, #panel-deadlines td.deadline-combined-cell,
     #panel-deadlines td[data-label="Submission status"], #panel-deadlines td[data-label="Time left"] {{ display: none !important; }}
+    /* ADR-068: the opened panel (schedule and sources) shows under every row. */
+    #panel-deadlines .row-detail {{ display: block !important; }}
+    @media (min-width: 761px) {{ #panel-deadlines tr {{ grid-template-columns: minmax(0, 14fr) minmax(0, 18fr) minmax(0, 9fr) minmax(0, 8fr) minmax(0, 5fr) !important; }} }}
     .noscript-note {{ display: block !important; }}
     /* ADR-058: no rail without scripts, so the tables use the full width. */
     .app-body > .tab-shell {{ grid-column: 1 / -1 !important; }}
@@ -1239,9 +1267,10 @@ def build_site(
         <div class="table-wrap">
           <table>
             <caption class="visually-hidden">Upcoming submission deadlines, ordered by the next required action</caption>
-            {_colgroup(["12%", "14%", "7%", "30%", "15%", "9%", "9%", "4%"])}
+            {_colgroup(["3%", "12%", "14%", "7%", "27%", "15%", "9%", "9%", "4%"])}
             <thead>
               <tr>
+                <th scope="col" class="toggle-col"><span class="visually-hidden">Details</span></th>
                 <th scope="col">Conference</th>
                 <th scope="col">Submission status</th>
                 <th scope="col">Time left</th>

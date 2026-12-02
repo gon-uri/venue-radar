@@ -213,14 +213,6 @@ input[type="search"], select { border-color: var(--control-border); }
   .acceptance-cell a { white-space: normal; }
   .time-left { white-space: normal; }
   .rank-pair { flex-wrap: wrap; gap: 0 2px; }
-  #panel-deadlines col:nth-child(1) { width: 13% !important; }
-  #panel-deadlines col:nth-child(2) { width: 14% !important; }
-  #panel-deadlines col:nth-child(3) { width: 11% !important; }
-  #panel-deadlines col:nth-child(4) { width: 22% !important; }
-  #panel-deadlines col:nth-child(5) { width: 15% !important; }
-  #panel-deadlines col:nth-child(6) { width: 9% !important; }
-  #panel-deadlines col:nth-child(7) { width: 10% !important; }
-  #panel-deadlines col:nth-child(8) { width: 6% !important; }
   #panel-conferences col:nth-child(1) { width: 14% !important; }
   #panel-conferences col:nth-child(2) { width: 14% !important; }
   #panel-conferences col:nth-child(3) { width: 15% !important; }
@@ -730,26 +722,17 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
    name: long names need the whole column at tablet widths). */
 @media (min-width: 761px) {
   .rank-pair { flex-wrap: nowrap; }
-  #panel-deadlines col:nth-child(4) { width: 21% !important; }
-  #panel-deadlines col:nth-child(7) { width: 11% !important; }
 }
 /* 3. Small tablets: no mid-word breaks. Topics give width to the rate and the
    milestone and show two tags plus "+N" (the rest stay readable to screen
    readers); ranks stack without the slash below 900px. */
 @media (min-width: 761px) and (max-width: 1099px) {
-  #panel-deadlines col:nth-child(4) { width: 23% !important; }
-  #panel-deadlines col:nth-child(5) { width: 12% !important; }
-  #panel-deadlines col:nth-child(6) { width: 10% !important; }
   #panel-conferences col:nth-child(4) { width: 18% !important; }
   #panel-conferences col:nth-child(5) { width: 11% !important; }
   :not(.agenda-view) > .table-wrap .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   :not(.agenda-view) > .table-wrap .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
 }
 @media (min-width: 761px) and (max-width: 899px) {
-  #panel-deadlines col:nth-child(4) { width: 22% !important; }
-  #panel-deadlines col:nth-child(5) { width: 13% !important; }
-  #panel-deadlines col:nth-child(6) { width: 12% !important; }
-  #panel-deadlines col:nth-child(7) { width: 9% !important; }
   #panel-conferences col:nth-child(4) { width: 17% !important; }
   #panel-conferences col:nth-child(5) { width: 12% !important; }
   .rank-pair { flex-direction: column; align-items: flex-start; gap: 3px; }
@@ -823,3 +806,130 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .community-button.is-primary { flex: 1 1 100%; justify-content: center; }
 }
 @media (hover: hover) and (min-width: 1200px) { .controls .qb-search input::placeholder { font-size: .8125rem; } }
+
+/* ADR-068: rows open into a full-width panel. A leading chevron column shows
+   the state; the whole summary row is the click target. The milestone cell
+   keeps one short milestone; the panel puts the venue facts beside a
+   horizontal schedule timeline (vertical on phones). */
+.row-toggle-cell { display: none; }
+.next-summary { display: grid; gap: 1px; font-size: .8125rem; line-height: 1.35; }
+.next-summary .next-when { color: var(--text); font-weight: 650; }
+.next-summary .next-when .deadline-clock { font-weight: 500; white-space: nowrap; }
+.next-summary .next-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.next-summary .milestone-estimate { color: var(--warn); }
+.next-summary .next-local { color: var(--muted); font-size: .75rem; }
+.row-detail .about-venue, .row-detail .cutoff-notes, .row-detail .deadline-basis { display: block; }
+.row-detail .evidence-line { display: flex; }
+.row-detail .plan-b-line:not([hidden]) { display: block; }
+.row-detail .deadline-milestone { white-space: normal; overflow: visible; }
+.row-detail .about-venue { margin: 0; }
+.detail-facts { display: grid; align-content: start; gap: 10px; min-width: 0; font-size: .75rem; }
+.detail-facts .evidence-line { margin-top: 0; }
+.detail-facts .about-venue + .evidence-line { padding-top: 10px; border-top: 1px solid var(--line); }
+.detail-schedule { min-width: 0; }
+.row-detail .cutoff-notes { margin: 12px 0 0; }
+
+/* Timeline stops: dot (::before) and the segment to the next stop (::after). */
+.row-detail .deadline-grid { position: relative; }
+.row-detail .deadline-grid-row { position: relative; overflow: visible; --dot: var(--text); --dot-fill: var(--raised); --seg: var(--muted); }
+.row-detail .deadline-grid-row::before { content: ""; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--dot); border-radius: 50%; background: var(--dot-fill); position: relative; z-index: 1; flex: none; }
+.row-detail .deadline-grid-row:has(.milestone-estimate)::before { border-style: dashed; }
+.row-detail .deadline-grid-row:not(:last-child)::after { content: ""; position: absolute; background: var(--seg); }
+.row-detail .deadline-grid-row.is-past { --dot: var(--line-strong); --dot-fill: var(--line-strong); --seg: var(--line-strong); }
+.row-detail .deadline-grid-row.is-past :is(time, .deadline-milestone, .deadline-clock, .deadline-local) { color: var(--muted); font-weight: 500; }
+.row-detail .deadline-grid-row.is-next { --dot: var(--accent); --dot-fill: var(--accent); }
+.row-detail .deadline-grid-row.is-next::before { box-shadow: 0 0 0 4px var(--accent-tint); }
+.row-detail .deadline-grid-row.is-next time { color: var(--accent-dark); }
+.row-detail .deadline-passed { color: var(--muted); font-size: .6875rem; font-weight: 600; }
+.row-detail .deadline-passed:empty { display: none; }
+
+@media (min-width: 761px) {
+  /* The deadlines table becomes one grid per row so the panel can span every
+     column; header and rows share the same template. */
+  #panel-deadlines { --dl-cols: 36px minmax(0, 13fr) minmax(0, 15fr) minmax(0, 9fr) minmax(0, 20fr) minmax(0, 15fr) minmax(0, 9fr) minmax(0, 9fr) minmax(0, 5fr); --dl-gap: 14px; }
+  #panel-deadlines:not(.agenda-view) :is(table, thead, tbody) { display: block; }
+  #panel-deadlines:not(.agenda-view) colgroup { display: none; }
+  #panel-deadlines:not(.agenda-view) tr { display: grid; grid-template-columns: var(--dl-cols); column-gap: var(--dl-gap); padding-right: 12px; border-bottom: 1px solid var(--line); }
+  #panel-deadlines:not(.agenda-view) tbody tr:last-child { border-bottom: 0; }
+  #panel-deadlines:not(.agenda-view) :is(th, td) { padding: 12px 0; border-bottom: 0; }
+  #panel-deadlines:not(.agenda-view) thead { position: sticky; top: 0; z-index: 3; border-radius: 7px 7px 0 0; background: var(--surface-strong); box-shadow: inset 0 -1px 0 var(--line-strong); }
+  #panel-deadlines:not(.agenda-view) thead tr { border-bottom: 0; }
+  #panel-deadlines:not(.agenda-view) thead th { position: static; padding: 9px 0; background: transparent; box-shadow: none; }
+  #panel-deadlines .row-toggle-cell { display: block; padding: 9px 0 0 8px; }
+  #panel-deadlines .deadline-toggle { width: 28px; height: 28px; flex-basis: 28px; border-color: var(--line); background: var(--raised); color: var(--muted); }
+  #panel-deadlines .deadline-toggle .expand-icon { transform: none; }
+  #panel-deadlines .deadline-toggle[aria-expanded="true"] .expand-icon { transform: rotate(180deg); }
+  .submission-status { max-width: 100%; }
+
+  .row-detail { display: none; }
+  .deadline-group-row.is-expanded > .row-detail { display: block; }
+  #panel-deadlines:not(.agenda-view) .row-detail { grid-column: 1 / -1; margin-right: -12px; padding: 16px 20px 18px 50px; border-top: 1px dashed var(--line); background: var(--surface); cursor: auto; }
+  .row-detail::before { content: none; }
+  .row-detail-inner { display: grid; grid-template-columns: minmax(190px, 28fr) minmax(0, 72fr); grid-template-areas: "facts schedule"; column-gap: 28px; }
+  .detail-facts { grid-area: facts; padding-right: 24px; border-right: 1px solid var(--line); }
+  .detail-schedule { grid-area: schedule; }
+
+  /* Hover says "this row opens"; the open block carries an accent edge. */
+  .deadline-group-row { cursor: pointer; transition: background-color 120ms ease; }
+  @media (hover: hover) {
+    .deadline-group-row:not(:has(.row-detail:hover)):hover { background: var(--hover); }
+    .deadline-group-row:not(:has(.row-detail:hover)):hover .deadline-toggle { border-color: var(--accent); background: var(--accent-tint); color: var(--accent-dark); }
+  }
+  .deadline-group-row.is-expanded, .deadline-group-row.is-expanded > .row-detail { box-shadow: inset 3px 0 0 var(--accent); }
+  .deadline-group-row.is-expanded .deadline-toggle { border-color: var(--accent); color: var(--accent-dark); }
+
+  /* Horizontal timeline: equal stops, the date above the line, the rest below.
+     Long schedules scroll sideways inside the panel. */
+  .row-detail .deadline-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); row-gap: 0; overflow-x: auto; padding: 0 0 6px; scrollbar-width: thin; }
+  .row-detail .deadline-grid-row { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 2px; padding-right: 16px; }
+  .row-detail .deadline-grid[data-fade-end="true"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
+  .row-detail .deadline-grid[data-fade-start="true"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px); mask-image: linear-gradient(to right, transparent, #000 56px); }
+  .row-detail .deadline-grid[data-fade-start="true"][data-fade-end="true"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+  .row-detail .deadline-grid-row > :is(time, .is-date) { order: 0; font-size: .8125rem; line-height: 20px; }
+  .row-detail .deadline-grid-row::before { order: 1; margin: 4px 0 7px; }
+  .row-detail .deadline-grid-row > * { order: 2; }
+  .row-detail .deadline-grid-row > .deadline-milestone { order: 3; flex: none; font-size: .8125rem; line-height: 1.4; }
+  .row-detail .deadline-grid-row > .deadline-local { order: 4; flex: none; }
+  .row-detail .deadline-grid-row > :is(.deadline-basis, .plan-b-line) { order: 5; flex: none; }
+  .row-detail .deadline-grid-row > .plan-b-line { margin-top: 2px; }
+  .row-detail .deadline-grid-row > .deadline-passed { order: 6; }
+  .row-detail .deadline-grid-row:not(:last-child)::after { left: 6px; right: -6px; top: 29px; height: 2px; }
+  .row-detail .deadline-grid-row.is-past + .deadline-grid-row:not(.is-past)::before { margin-left: 0; }
+}
+
+/* Tablets: the timeline takes the panel's width; the facts sit below it. */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .row-detail-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "schedule schedule" "facts facts"; row-gap: 14px; }
+  .detail-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; padding: 12px 0 0; border-right: 0; border-top: 1px solid var(--line); }
+  .detail-facts .about-venue + .evidence-line { padding-top: 0; border-top: 0; }
+  #panel-deadlines:not(.agenda-view) .row-detail { padding-left: 24px; }
+  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 13fr) minmax(0, 14fr) minmax(0, 9fr) minmax(0, 20fr) minmax(0, 13fr) minmax(0, 11fr) minmax(0, 8fr) minmax(0, 5fr); }
+  #panel-deadlines .row-toggle-cell { padding-left: 4px; }
+  .row-detail .deadline-grid { grid-auto-columns: minmax(140px, 1fr); }
+}
+
+/* Phones: the card keeps its layout; the open card shows the schedule with a
+   quiet vertical line, then the venue facts, then topics and ranks. */
+@media (max-width: 760px) {
+  .deadline-combined-cell { display: none !important; }
+  .mobile-cards-ready tr.deadline-group-row[data-filter-row][data-mobile-expanded] > td.row-detail.mobile-detail { order: 1; grid-column: 1 / -1; display: block; min-height: 0; padding: 10px 12px 12px; }
+  .mobile-cards-ready tr.deadline-group-row[data-filter-row][data-mobile-expanded="false"] > td.row-detail.mobile-detail { display: none; }
+  .mobile-cards-ready tr.deadline-group-row > td:is([data-label="Topics"], [data-label="Accept. rate"], [data-label="ICORE / CCF"], [data-label="Size"]) { order: 2; grid-column: 1 / -1; }
+  .row-detail::before { display: block; margin-bottom: 8px; }
+  .row-detail-inner { display: grid; gap: 12px; }
+  .detail-facts { padding-top: 10px; border-top: 1px solid var(--line); }
+  .row-detail .deadline-grid { row-gap: 12px; }
+  .row-detail .deadline-grid-row { padding-left: 22px; }
+  .row-detail .deadline-grid-row::before { position: absolute; left: 0; top: 3px; width: 11px; height: 11px; }
+  .row-detail .deadline-grid-row:not(:last-child)::after { left: 4.5px; top: 16px; bottom: -14px; width: 2px; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="true"] > td[data-label="Size"] { min-height: 48px; padding-right: 50px; }
+  .mobile-cards-ready tr[data-filter-row] { cursor: pointer; }
+  .mobile-cards-ready tr[data-filter-row] > .row-detail { cursor: auto; }
+}
+
+/* Agenda: the chevron sits under the countdown; the panel spans the item. */
+@media (min-width: 761px) {
+  .agenda-view tr[data-deadline-group] > td.row-toggle-cell { grid-column: 4; grid-row: 3; justify-self: end; padding: 4px 0 0; }
+  .agenda-view tr[data-deadline-group]:not(.is-expanded) > td.row-detail { display: none; }
+  .agenda-view tr[data-deadline-group] > td.row-detail { grid-column: 1 / -1; grid-row: 5; margin-top: 10px; padding: 14px 16px; border-radius: 8px; background: var(--surface); }
+}

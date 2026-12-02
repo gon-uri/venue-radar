@@ -102,10 +102,17 @@ export async function checkMoreFeatures(page, url) {
   await row('uai-2027').locator('.deadline-toggle').click();
   assert.match(await row('uai-2027').locator('.evidence-line').innerText(), /Previous call.*Dates estimated/s);
   await row('uai-2027').locator('.deadline-toggle').click();
-  // A row without a schedule toggle shows its evidence line directly.
+  // ADR-068: every row opens, single-milestone ones included, and a click
+  // anywhere on the summary opens it (the evidence line lives in the panel).
   await page.locator('#open-only').uncheck();
-  assert.equal(await row('iccn-2026').locator('.deadline-toggle').count(), 0);
+  assert.equal(await row('iccn-2026').locator('.deadline-toggle').count(), 1);
+  assert(!(await row('iccn-2026').locator('.evidence-line').isVisible()));
+  await row('iccn-2026').locator('td[data-label="Topics"]').click();
   assert(await row('iccn-2026').locator('.evidence-line').isVisible(), 'Unannounced rows keep their correction link');
+  await row('iccn-2026').locator('.row-detail').click({position: {x: 10, y: 8}});
+  assert.equal(await row('iccn-2026').getAttribute('data-expanded'), 'true', 'Clicks inside the open panel keep it open');
+  await row('iccn-2026').locator('td[data-label="Topics"]').click();
+  assert.equal(await row('iccn-2026').getAttribute('data-expanded'), 'false');
   await page.locator('#open-only').check();
 
   // Starred series: per browser, keyed by series, with a filter and feed shortcuts.
@@ -143,7 +150,17 @@ export async function checkMoreFeatures(page, url) {
   assert.match(await bciTime.getAttribute('title'), /exact hour\/timezone unannounced.*23:59 Asia\/Seoul time/);
 
   // Desktop column labels stay visible while scrolling, without covering keyboard focus.
-  assert.equal(await page.locator('#panel-deadlines thead th').first().evaluate(th => getComputedStyle(th).position), 'sticky');
+  // ADR-068: the deadlines header is one sticky grid row (the thead itself).
+  assert.equal(await page.locator('#panel-deadlines thead').evaluate(head => getComputedStyle(head).position), 'sticky');
+  assert(await page.evaluate(async () => {
+    const head = document.querySelector('#panel-deadlines thead');
+    const body = document.querySelector('#deadlines-body');
+    window.scrollTo(0, body.getBoundingClientRect().top + scrollY + 600);
+    await new Promise(requestAnimationFrame);
+    const top = head.getBoundingClientRect().top;
+    window.scrollTo(0, 0);
+    return Math.abs(top) < 2;
+  }), 'The deadlines header stays on screen while scrolling');
   assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingTop), '56px');
 
   // Compact mobile cards: name and countdown share the first row.

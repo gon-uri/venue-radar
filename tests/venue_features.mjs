@@ -12,7 +12,7 @@ export async function checkVenueFeatures(page, url) {
   const row = id => page.locator(`[data-deadline-group][data-edition="${id}"]`);
 
   // Confirmed exact cutoffs show their recorded clock; estimates never do.
-  const mlsysSummary = row('mlsys-2027').locator('[data-deadline-row]:visible');
+  const mlsysSummary = row('mlsys-2027').locator('[data-next-summary]');  // ADR-068 collapsed summary
   // MLSys: CFP says 20:00 UTC, homepage 12:00 PDT; the earliest instant is stored with a note.
   assert.equal(await mlsysSummary.locator('.deadline-clock').innerText(), '12:00 UTC-7');
   assert.equal(await mlsysSummary.locator('.cutoff-note-mark').innerText(), '*');
@@ -35,9 +35,9 @@ export async function checkVenueFeatures(page, url) {
   assert(await ida.locator('.cutoff-note-mark').count() > 1, 'Each affected date keeps its asterisk');
   await ida.locator('.deadline-toggle').click();
   assert.equal(await row('uai-2027').locator('.deadline-clock').count(), 0, 'Estimated rows have no clock');
-  assert.equal(await row('ifac-sysid-2027').locator('[data-deadline-row]:visible .deadline-clock').count(), 0,
+  assert.equal(await row('ifac-sysid-2027').locator('[data-next-summary] .deadline-clock').count(), 0,
     'Date-only cutoffs have no clock');
-  assert.match(await row('aamas-2027').locator('[data-deadline-row]:visible .deadline-clock').innerText(), /^23:59 AoE$/);
+  assert.match(await row('aamas-2027').locator('[data-next-summary] .deadline-clock').innerText(), /^23:59 AoE$/);
 
   // Re-rendering never detaches the focused control.
   const toggle = row('aamas-2027').locator('.deadline-toggle');
@@ -152,7 +152,7 @@ export async function checkVenueFeatures(page, url) {
   for (const width of [768, 820, 900]) {
     await page.setViewportSize({width, height: 1024});
     const splits = await page.locator(
-      '#panel-deadlines th, #panel-deadlines .submission-status:visible, #panel-deadlines td[data-label="Conference"] a',
+      '#panel-deadlines th:not(.toggle-col), #panel-deadlines .submission-status:visible, #panel-deadlines td[data-label="Conference"] a',
     ).evaluateAll(elements => elements.filter(element => {
       const range = document.createRange();
       range.selectNodeContents(element);

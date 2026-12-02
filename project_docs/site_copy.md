@@ -196,3 +196,13 @@ Approved by the owner on 2026-11-25.
   "Follow @gonzauri on X".
 - Small tablets show two topics followed by "+N".
 - An open phone card labels the full schedule "Schedule".
+
+## Opening A Row (ADR-068, approved 2026-12-02)
+
+- Chevron accessible name: "Show schedule and sources for <name>" /
+  "Hide schedule and sources for <name>"; its column heading is "Details"
+  (screen readers only).
+- The collapsed Next milestone cell shows a short label: long parenthetical
+  qualifiers (16+ characters) move to the opened timeline.
+- The opened timeline marks passed stops "Passed"; a phone card's schedule is
+  headed "Schedule".

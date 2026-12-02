@@ -23,7 +23,7 @@ export async function checkDynamicsNeuroscience(page) {
   const lac = row('dynamics-days-lac-2026');
   assert(await lac.isVisible());
   assert.equal(await lac.locator('[data-submission-status]').innerText(),'Submission opportunity');
-  assert.equal(await lac.locator('[data-deadline-row]:visible').getAttribute('data-deadline-type'),'abstract');
+  assert.equal(await lac.locator('[data-deadline-row][data-summary]').getAttribute('data-deadline-type'),'abstract');
   assert.equal(await lac.locator('[data-submission-status]').evaluate(s=>getComputedStyle(s).color),await tokenColor(page, '--open'));
   assert.equal(await row('areadne-2028').locator('[data-submission-status]').innerText(),'Submission opportunity (estimated)');
   assert(!(await row('iccn-2026').isVisible()),'No invented ICCN submission opportunity');

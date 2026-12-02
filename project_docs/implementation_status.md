@@ -72,7 +72,11 @@ additions, not from an older session entry or a filtered website screenshot.
   region with a filter box (ADR-061). Design review fixes (ADR-066): the rail
   stops above the footer, rows are top-aligned, tablet columns no longer split
   words, phone cards open the whole schedule, the agenda is evenly spaced, and
-  Community links are buttons with comments that follow the theme. Phase 4 (pending approval): a quiet
+  Community links are buttons with comments that follow the theme. Deadline
+  rows (ADR-068) open from anywhere on the row or a leading chevron into a
+  full-width panel: venue facts beside a horizontal schedule timeline (a
+  vertical line of dots on phones); the collapsed cell keeps one short
+  milestone. Phase 4 (pending approval): a quiet
   90-day runway strip.
 - Header actions are Share on X, Star the repo and a Subscribe to calendar menu
   (Google/Apple/copy-link/download for submissions, all events, conference

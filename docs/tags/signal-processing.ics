@@ -420,7 +420,7 @@ DTEND:20261103T055900Z
 SUMMARY:ISBI 2027 · 4-page paper submission deadline (extended)
 DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
  27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
- ked 2026-10-29\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
  ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
  hub.io/venue-radar/#isbi-2027
 CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
@@ -765,6 +765,21 @@ URL:https://wacv.thecvf.com/Conferences/2027
 LOCATION:Lake Buena Vista\, Florida\, USA
 END:VEVENT
 BEGIN:VEVENT
+UID:isbi-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270113T045900Z
+DTEND:20270113T055900Z
+SUMMARY:ISBI 2027 · Four-page paper acceptance notification
+DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
+ 27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#isbi-2027
+CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
+ chine Learning
+URL:https://biomedicalimaging.org/2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:icassp-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270113
@@ -850,6 +865,37 @@ CATEGORIES:Healthcare & Clinical AI,Signal Processing,EEG/MEG & Neural Sign
 URL:https://embc.embs.org/2027/papers/
 END:VEVENT
 BEGIN:VEVENT
+UID:isbi-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270127T045900Z
+DTEND:20270127T055900Z
+SUMMARY:ISBI 2027 · Four-page final paper submission
+DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
+ 27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#isbi-2027
+CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
+ chine Learning
+URL:https://biomedicalimaging.org/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:isbi-2027-deadline-workshop-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270127T045900Z
+DTEND:20270127T055900Z
+SUMMARY:ISBI 2027 · Workshop paper submission deadline (check individual w
+ orkshop call)
+DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
+ 27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#isbi-2027
+CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
+ chine Learning
+URL:https://biomedicalimaging.org/2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:icassp-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270127
@@ -890,7 +936,7 @@ DTEND:20270202T055900Z
 SUMMARY:ISBI 2027 · 1-page abstract submission deadline
 DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
  27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
- ked 2026-10-29\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
  ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
  hub.io/venue-radar/#isbi-2027
 CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
@@ -1652,13 +1698,16 @@ DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270529
 SUMMARY:ISBI 2027 · Conference
 DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nStatus: con
- firmed\, checked 2026-10-29\nOfficial source: https://biomedicalimaging.o
+ firmed\, checked 2026-12-06\nOfficial source: https://biomedicalimaging.o
  rg/2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#isbi-2027\n
- Notes: Official ISBI 2027 page (rechecked 2026-10-29) lists Lausanne (Swi
- ssTech Convention Center)\, May 25-28\, and 'All deadlines are 11:59pm US
- A (ET)'. Four-page papers moved from Oct 26 to Mon Nov 2\, 2026 (EST afte
- r the Nov 1 clock change)\; one-page abstracts Feb 1\, 2027. The paper su
- bmission link was live on Oct 6.
+ Notes: Official ISBI 2027 homepage and workshop list reviewed 2026-12-06 
+ confirm Lausanne\, May 25-28. All listed cutoffs are 23:59 USA Eastern Ti
+ me: four-page papers closed Nov 2\, decisions Jan 12 and final papers Jan
+  26\; workshop papers Jan 26\; independent one-page abstracts Feb 1. Work
+ shops have their own scope and eligibility\; consult the individual call.
+  Workshop paper submissions are not organizer proposals or camera-ready u
+ ploads\, despite sharing the Jan 26 date with final main-track papers. Th
+ e Oct 6 open observation applies only to main papers.
 CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
  chine Learning
 URL:https://biomedicalimaging.org/2027/

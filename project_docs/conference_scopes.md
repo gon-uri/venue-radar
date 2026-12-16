@@ -103,13 +103,13 @@ coverage without blanket application-domain labels.
   metadata does not make an estimated meeting eligible for the map.
 - Topic ICS feeds use the same union. Since ADR-044, event descriptions no
   longer carry the scope summary, additional topics or scope evidence. The
-  site does not display profiles either: they live in this YAML file, where
-  they drive search and topic matching.
+  site displays the sourced summary under "About this venue" in expanded rows
+  (ADR-050/059); the YAML also drives search and topic matching.
   Existing feed names, event UIDs, dates, and deadline gates remain unchanged.
 - Without a reviewed profile, a conference falls back to its main topics and
   existing search data. Missing profiles are legal but visible in maintenance.
-- The table keeps the four display topics; profiles add search and filter
-  matches only.
+- The table keeps the four display topics; the detailed profile is disclosed
+  separately and adds search and filter matches.
 
 ## Regular Review
 

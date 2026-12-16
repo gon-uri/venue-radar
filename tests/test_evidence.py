@@ -55,8 +55,8 @@ class EvidenceTests(unittest.TestCase):
             self.assertEqual(acceptance_band(percent), expected)
         neurips = next(item for item in self.conferences if item["series"] == "NeurIPS")
         cell = _acceptance_cell(neurips, self.rates["rates"])
-        self.assertIn("24.52%", cell)
-        self.assertIn("2025", cell)
+        self.assertIn("25.7%", cell)
+        self.assertIn("2026", cell)
         self.assertIn("Low", cell)
 
     def test_rank_pair_keeps_sources_separate(self) -> None:

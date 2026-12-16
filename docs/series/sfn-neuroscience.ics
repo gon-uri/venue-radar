@@ -65,19 +65,40 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sfn-neuroscience-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270519T210000Z
-DTEND:20270519T220000Z
-SUMMARY:SfN Neuroscience 2027 (est.) · Regular research abstract submissio
- n deadline
+DTSTART:20270525T210000Z
+DTEND:20270525T220000Z
+SUMMARY:SfN Neuroscience 2027 · Regular research abstract submission deadl
+ ine
 DESCRIPTION:Society for Neuroscience Annual Meeting\nMeeting: 2027-10-23 to
-  2027-10-27\, Chicago\, Illinois\, USA\nStatus: estimated\, checked 2026-
- 11-14. Check the organizer's call before relying on it.\nFormat: Abstract
- -based\; Archival option: No (est.)\nOfficial source: https://www.sfn.org
- /cfa\nVenue Radar: https://gon-uri.github.io/venue-radar/#sfn-neuroscienc
- e-2027
+  2027-10-27\, Chicago\, Illinois\, USA\nStatus: confirmed\, checked 2026-
+ 12-06\nFormat: Abstract-based\; Archival option: No (est.)\nOfficial sour
+ ce: https://www.sfn.org/meetings/neuroscience-2027/general-information/da
+ tes-and-deadlines\nVenue Radar: https://gon-uri.github.io/venue-radar/#sf
+ n-neuroscience-2027
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
  ognitive Science & Computational Cognition,Neuroimaging & Brain Mapping
-URL:https://www.sfn.org/cfa
+URL:https://www.sfn.org/meetings/neuroscience-2027/general-information/date
+ s-and-deadlines
+END:VEVENT
+BEGIN:VEVENT
+UID:sfn-neuroscience-2027-deadline-late-abstract@scientific-conference-cale
+ ndar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:SfN Neuroscience 2027 · Late-breaking research abstract submission
+  deadline
+DESCRIPTION:Society for Neuroscience Annual Meeting\nMeeting: 2027-10-23 to
+  2027-10-27\, Chicago\, Illinois\, USA\nStatus: confirmed\, checked 2026-
+ 12-06\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based\; Archival option: N
+ o (est.)\nOfficial source: https://www.sfn.org/meetings/neuroscience-2027
+ /general-information/dates-and-deadlines\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#sfn-neuroscience-2027
+CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
+ ognitive Science & Computational Cognition,Neuroimaging & Brain Mapping
+URL:https://www.sfn.org/meetings/neuroscience-2027/general-information/date
+ s-and-deadlines
 END:VEVENT
 BEGIN:VEVENT
 UID:sfn-neuroscience-2027-conference@scientific-conference-calendar
@@ -86,15 +107,17 @@ DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271028
 SUMMARY:SfN Neuroscience 2027 · Conference
 DESCRIPTION:Society for Neuroscience Annual Meeting\nStatus: confirmed\, ch
- ecked 2026-11-14\nOfficial source: https://www.sfn.org/meetings/neuroscie
+ ecked 2026-12-06\nOfficial source: https://www.sfn.org/meetings/neuroscie
  nce-2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#sfn-neurosc
- ience-2027\nNotes: SfN's Neuroscience 2027 page confirms Chicago (McCormi
- ck Place)\, Oct 23-27\, 2027\; as of 2026-11-14 no 2027 call or dates-and
- -deadlines page is published (/cfa still shows the 2026 call). The abstra
- ct date is a meeting-relative proxy (extended abstract deadlines fell 149
- -163 days before the 2024-2026 meetings)\, not a published call. No openi
- ng\, late-breaking or proceedings route is assumed. Size is an editorial 
- estimate.
+ ience-2027\nNotes: Official 2027 meeting and dates pages reviewed 2026-12
+ -06 confirm Chicago (McCormick Place)\, Oct 23-27. Regular abstracts clos
+ e May 25 at 5 p.m. EDT\; late-breaking abstracts close Aug 12 with no pub
+ lished hour (date-only). Opening days are May 11 and Aug 5 respectively\,
+  but no exact opening instants or live 2027 portal openings are verified.
+  The generic /cfa still serves 2026\; the edition-specific schedule takes
+  precedence. Membership and presenter eligibility must be checked in the 
+ call. Abstract-only\; no full-paper proceedings claim. Size is an editori
+ al estimate.
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
  ognitive Science & Computational Cognition,Neuroimaging & Brain Mapping
 URL:https://www.sfn.org/meetings/neuroscience-2027

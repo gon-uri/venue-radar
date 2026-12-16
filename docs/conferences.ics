@@ -10,44 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:acml-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261205
-SUMMARY:ACML 2026 · Conference
-DESCRIPTION:Asian Conference on Machine Learning\nStatus: confirmed\, check
- ed 2026-10-28\nOfficial source: https://www.acml-conf.org/2026/\nVenue Ra
- dar: https://gon-uri.github.io/venue-radar/#acml-2026\nNotes: Official AC
- ML 2026 pages (checked 2026-10-28) list RMIT's Swanston Academic Building
- \, Melbourne\, Dec 1-4\, with all deadlines 23:59 AoE. The conference tra
- ck closed Jul 5 (revised) and the journal track Jun 20\, 2026\; the Encor
- e track for already-published work closed Oct 25 (extended). Conference-t
- rack camera-ready is due Nov 1\, 2026.
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
- inability & Interpretability,Robustness & Safety
-URL:https://www.acml-conf.org/2026/
-LOCATION:Melbourne\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:complex-networks-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261202
-DTEND;VALUE=DATE:20261205
-SUMMARY:COMPLEX NETWORKS 2026 · Conference
-DESCRIPTION:International Conference on Complex Networks and Their Applicat
- ions\nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://co
- mplexnetworks.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#c
- omplex-networks-2026\nNotes: Main conference December 2-4\; tutorials Dec
- ember 1. Full papers appear in Springer Studies in Computational Intellig
- ence\; extended abstracts in a separate abstract book. Abstracts are an i
- ndependent contribution\, not a prerequisite for full papers. Production 
- cutoff hours are unannounced. Size is an editorial estimate.
-CATEGORIES:Complex Systems & Network Science,Graphs & Graph Learning,Nonlin
- ear Dynamics & Chaos,Data Mining & Data Science
-URL:https://complexnetworks.org/
-LOCATION:Granada\, Spain
-END:VEVENT
-BEGIN:VEVENT
 UID:dynamics-days-lac-2026-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261206
@@ -590,14 +552,18 @@ DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270409
 SUMMARY:NICE 2027 · Conference
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nStatus: confi
- rmed\, checked 2026-10-30\nOfficial source: https://niceworkshop.org/nice
+ rmed\, checked 2026-12-06\nOfficial source: https://niceworkshop.org/nice
  -2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#nice-2027\nNo
- tes: Main conference April 6-8\; dedicated tutorials April 9. Accepted pr
- oceedings research papers are published through IEEE (authors may opt out
- )\; late-breaking abstracts are non-archival\, and some poster contributi
- ons may not enter the proceedings. Rechecked 2026-10-30 with no extension
- \; that day the EasyChair portal reported new-paper submission open\, whi
- ch is recorded for regular papers only. Size is an editorial estimate.
+ tes: Reviewed 2026-12-06: the organizer homepage extends papers from Nov 
+ 11 to Dec 1 and marks them closed\; the older EasyChair CFP still lists N
+ ov 11. The CFP supplies the AoE policy\, Feb 1 late-breaking deadline and
+  Mar 9 camera-ready date. The homepage replaces the old Dec 20 decision w
+ ith early January\, without a day\; Jan 9 is an estimated proxy shifting 
+ the original paper/decision pair by the 20-day extension\, not a publishe
+ d date. Main conference Apr 6-8\; tutorials Apr 9. Accepted research pape
+ rs may enter IEEE proceedings (authors may opt out)\; late-breaking abstr
+ acts are non-archival. The Oct 30 open observation applies only to regula
+ r papers\, not late-breaking abstracts. Size is an editorial estimate.
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
  ce,Machine Learning,BCI & Neurotechnology
 URL:https://niceworkshop.org/nice-2027/
@@ -1003,13 +969,16 @@ DTSTART;VALUE=DATE:20270525
 DTEND;VALUE=DATE:20270529
 SUMMARY:ISBI 2027 · Conference
 DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nStatus: con
- firmed\, checked 2026-10-29\nOfficial source: https://biomedicalimaging.o
+ firmed\, checked 2026-12-06\nOfficial source: https://biomedicalimaging.o
  rg/2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#isbi-2027\n
- Notes: Official ISBI 2027 page (rechecked 2026-10-29) lists Lausanne (Swi
- ssTech Convention Center)\, May 25-28\, and 'All deadlines are 11:59pm US
- A (ET)'. Four-page papers moved from Oct 26 to Mon Nov 2\, 2026 (EST afte
- r the Nov 1 clock change)\; one-page abstracts Feb 1\, 2027. The paper su
- bmission link was live on Oct 6.
+ Notes: Official ISBI 2027 homepage and workshop list reviewed 2026-12-06 
+ confirm Lausanne\, May 25-28. All listed cutoffs are 23:59 USA Eastern Ti
+ me: four-page papers closed Nov 2\, decisions Jan 12 and final papers Jan
+  26\; workshop papers Jan 26\; independent one-page abstracts Feb 1. Work
+ shops have their own scope and eligibility\; consult the individual call.
+  Workshop paper submissions are not organizer proposals or camera-ready u
+ ploads\, despite sharing the Jan 26 date with final main-track papers. Th
+ e Oct 6 open observation applies only to main papers.
 CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
  chine Learning
 URL:https://biomedicalimaging.org/2027/
@@ -1366,15 +1335,17 @@ UID:chil-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
-SUMMARY:CHIL 2027 (est.) · Conference
-DESCRIPTION:Conference on Health\, Inference\, and Learning\nStatus: estima
- ted\, checked 2026-11-14. Check the organizer's call before relying on it
- .\nOfficial source: https://chil.ahli.cc/\nVenue Radar: https://gon-uri.g
- ithub.io/venue-radar/#chil-2027\nNotes: The official CHIL 2027 call lists
-  Chicago\, IL (venue TBA)\, conference Jun 28-30\, 2027 marked tentative\
- , and submissions due Wed Feb 3\, 2027 via OpenReview (author accounts by
-  Jan 15)\; no cutoff hour\, so 23:59 AoE is a placeholder. The doctoral s
- ymposium call has no date yet\; Mar 13 is a 2026 proxy.
+SUMMARY:CHIL 2027 · Conference
+DESCRIPTION:Conference on Health\, Inference\, and Learning\nStatus: confir
+ med\, checked 2026-12-06\nOfficial source: https://chil.ahli.cc/\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#chil-2027\nNotes: Official h
+ omepage and call reviewed 2026-12-06 confirm Chicago\, IL (venue TBA)\, J
+ un 28-30\, 2027\, no longer marked tentative. Papers are due Feb 3 via Op
+ enReview (author accounts by Jan 15)\, with decisions Apr 12\; no cutoff 
+ hour is published\, so 23:59 AoE is storage only for date-only milestones
+ . The portal link alone does not establish that submissions are open. The
+  doctoral symposium still publishes no date\; Mar 13 remains a 2026 proxy
+ .
 CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
  ,Fairness & Responsible AI,Machine Learning
 URL:https://chil.ahli.cc/
@@ -2067,11 +2038,13 @@ DTSTART;VALUE=DATE:20270811
 DTEND;VALUE=DATE:20270814
 SUMMARY:MLHC 2027 · Conference
 DESCRIPTION:Machine Learning for Healthcare Conference\nStatus: confirmed\,
-  checked 2026-11-14\nOfficial source: https://mlhc.org/\nVenue Radar: htt
- ps://gon-uri.github.io/venue-radar/#mlhc-2027\nNotes: As of 2026-10-28 ml
- hc.org confirms Aug 11-13\, 2027 at ETH Zurich ("Details coming soon") bu
- t has not published a 2027 call. The April 17 submission date is a proxy 
- from the 2026 edition.
+  checked 2026-12-06\nOfficial source: https://mlhc.org/\nVenue Radar: htt
+ ps://gon-uri.github.io/venue-radar/#mlhc-2027\nNotes: Official homepage r
+ eviewed 2026-12-06 confirms ETH Zurich\, Aug 11-13\, submissions due Apr 
+ 16 and decisions Jul 2\, 2027. Cutoff hours are not published\; 23:59 AoE
+  is storage only for date-only milestones. Submissions open Mar 30\, but 
+ only the day is announced\, so no exact opens_at or verified-open claim i
+ s made.
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
  al Data,Explainability & Interpretability
 URL:https://mlhc.org/
@@ -2865,15 +2838,17 @@ DTSTART;VALUE=DATE:20271023
 DTEND;VALUE=DATE:20271028
 SUMMARY:SfN Neuroscience 2027 · Conference
 DESCRIPTION:Society for Neuroscience Annual Meeting\nStatus: confirmed\, ch
- ecked 2026-11-14\nOfficial source: https://www.sfn.org/meetings/neuroscie
+ ecked 2026-12-06\nOfficial source: https://www.sfn.org/meetings/neuroscie
  nce-2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#sfn-neurosc
- ience-2027\nNotes: SfN's Neuroscience 2027 page confirms Chicago (McCormi
- ck Place)\, Oct 23-27\, 2027\; as of 2026-11-14 no 2027 call or dates-and
- -deadlines page is published (/cfa still shows the 2026 call). The abstra
- ct date is a meeting-relative proxy (extended abstract deadlines fell 149
- -163 days before the 2024-2026 meetings)\, not a published call. No openi
- ng\, late-breaking or proceedings route is assumed. Size is an editorial 
- estimate.
+ ience-2027\nNotes: Official 2027 meeting and dates pages reviewed 2026-12
+ -06 confirm Chicago (McCormick Place)\, Oct 23-27. Regular abstracts clos
+ e May 25 at 5 p.m. EDT\; late-breaking abstracts close Aug 12 with no pub
+ lished hour (date-only). Opening days are May 11 and Aug 5 respectively\,
+  but no exact opening instants or live 2027 portal openings are verified.
+  The generic /cfa still serves 2026\; the edition-specific schedule takes
+  precedence. Membership and presenter eligibility must be checked in the 
+ call. Abstract-only\; no full-paper proceedings claim. Size is an editori
+ al estimate.
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
  ognitive Science & Computational Cognition,Neuroimaging & Brain Mapping
 URL:https://www.sfn.org/meetings/neuroscience-2027
@@ -3197,23 +3172,21 @@ UID:biosig-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20271124
 DTEND;VALUE=DATE:20271126
-SUMMARY:BIOSIG 2027 (est.) · Conference
+SUMMARY:BIOSIG 2027 · Conference
 DESCRIPTION:International Conference of the Biometrics Special Interest Gro
- up\nStatus: estimated\, checked 2026-11-14. Check the organizer's call be
- fore relying on it.\nOfficial source: https://biosig.de/\nVenue Radar: ht
- tps://gon-uri.github.io/venue-radar/#biosig-2027\nNotes: Not announced on
-  biosig.de or the GI BIOSIG pages as of 2026-10-31. BIOSIG is annual (CfP
- : 'its annual conference'\; the GI archive lists an edition every year si
- nce 2013). Meeting dates (Wed-Thu) and the paper deadline are one-year sa
- me-weekday proxies from BIOSIG 2026\, using its original July 30 deadline
-  rather than the Aug 16 extension. Editions 2018-2025 met in mid or late 
- September\, so 2027 timing may move earlier. Recent in-person editions me
- t in Darmstadt (2020 was virtual)\, but no 2027 host is published. Size S
-  follows the 2026 programme. Size is an editorial estimate.
+ up\nStatus: confirmed\, checked 2026-12-06\nOfficial source: https://bios
+ ig.de/\nVenue Radar: https://gon-uri.github.io/venue-radar/#biosig-2027\n
+ Notes: Official homepage and 2027 CFP reviewed 2026-12-06 confirm Darmsta
+ dt\, Nov 24-25\, papers Jul 15\, notification Sep 15 and final papers Oct
+  15. No cutoff hours are published\; 23:59 AoE is storage only for date-o
+ nly milestones. Workshops on Nov 23 are outside the main meeting window. 
+ Accepted papers are proposed for IEEE Xplore subject to its requirements 
+ and approval\, not guaranteed inclusion. Size S follows the 2026 programm
+ e and remains an editorial estimate.
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Robustness & Safety,Privacy-preserving ML
 URL:https://biosig.de/
-LOCATION:To be announced
+LOCATION:Darmstadt\, Germany
 END:VEVENT
 BEGIN:VEVENT
 UID:asli-2027-conference@scientific-conference-calendar

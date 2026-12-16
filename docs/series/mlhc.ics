@@ -42,14 +42,31 @@ END:VEVENT
 BEGIN:VEVENT
 UID:mlhc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270418T115900Z
-DTEND:20270418T125900Z
-SUMMARY:MLHC 2027 (est.) · Full submission deadline
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:MLHC 2027 · Full submission deadline
 DESCRIPTION:Machine Learning for Healthcare Conference\nMeeting: 2027-08-11
-  to 2027-08-13\, Zurich\, Switzerland\nStatus: estimated\, checked 2026-1
- 1-14. Check the organizer's call before relying on it.\nFormat: Paper-bas
- ed\; Archival option: Yes (est.)\nOfficial source: https://mlhc.org/\nVen
- ue Radar: https://gon-uri.github.io/venue-radar/#mlhc-2027
+  to 2027-08-13\, Zurich\, Switzerland\nStatus: confirmed\, checked 2026-1
+ 2-06\nCutoff time unannounced: official deadline day only. Verify the org
+ anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (
+ est.)\nOfficial source: https://mlhc.org/\nVenue Radar: https://gon-uri.g
+ ithub.io/venue-radar/#mlhc-2027
+CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
+ al Data,Explainability & Interpretability
+URL:https://mlhc.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:mlhc-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:MLHC 2027 · Author notification
+DESCRIPTION:Machine Learning for Healthcare Conference\nMeeting: 2027-08-11
+  to 2027-08-13\, Zurich\, Switzerland\nStatus: confirmed\, checked 2026-1
+ 2-06\nCutoff time unannounced: official deadline day only. Verify the org
+ anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (
+ est.)\nOfficial source: https://mlhc.org/\nVenue Radar: https://gon-uri.g
+ ithub.io/venue-radar/#mlhc-2027
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
  al Data,Explainability & Interpretability
 URL:https://mlhc.org/
@@ -61,11 +78,13 @@ DTSTART;VALUE=DATE:20270811
 DTEND;VALUE=DATE:20270814
 SUMMARY:MLHC 2027 · Conference
 DESCRIPTION:Machine Learning for Healthcare Conference\nStatus: confirmed\,
-  checked 2026-11-14\nOfficial source: https://mlhc.org/\nVenue Radar: htt
- ps://gon-uri.github.io/venue-radar/#mlhc-2027\nNotes: As of 2026-10-28 ml
- hc.org confirms Aug 11-13\, 2027 at ETH Zurich ("Details coming soon") bu
- t has not published a 2027 call. The April 17 submission date is a proxy 
- from the 2026 edition.
+  checked 2026-12-06\nOfficial source: https://mlhc.org/\nVenue Radar: htt
+ ps://gon-uri.github.io/venue-radar/#mlhc-2027\nNotes: Official homepage r
+ eviewed 2026-12-06 confirms ETH Zurich\, Aug 11-13\, submissions due Apr 
+ 16 and decisions Jul 2\, 2027. Cutoff hours are not published\; 23:59 AoE
+  is storage only for date-only milestones. Submissions open Mar 30\, but 
+ only the day is announced\, so no exact opens_at or verified-open claim i
+ s made.
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
  al Data,Explainability & Interpretability
 URL:https://mlhc.org/

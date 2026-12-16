@@ -777,6 +777,7 @@
   cfp_url: "https://biomedicalimaging.org/2027/"
   source_urls:
     - "https://biomedicalimaging.org/2027/"
+    - "https://biomedicalimaging.org/2027/workshops/"
   location: "Lausanne, Switzerland"
   mode: "in-person"
   conference_start: "2027-05-25"
@@ -800,9 +801,21 @@
       label: "1-page abstract submission deadline"
       datetime: "2027-02-01T23:59:00-05:00"
       source_url: "https://biomedicalimaging.org/2027/"
-  last_checked: "2026-10-29"
+    - type: "workshop_paper"
+      label: "Workshop paper submission deadline (check individual workshop call)"
+      datetime: "2027-01-26T23:59:00-05:00"
+      source_url: "https://biomedicalimaging.org/2027/"
+    - type: "notification"
+      label: "Four-page paper acceptance notification"
+      datetime: "2027-01-12T23:59:00-05:00"
+      source_url: "https://biomedicalimaging.org/2027/"
+    - type: "camera_ready"
+      label: "Four-page final paper submission"
+      datetime: "2027-01-26T23:59:00-05:00"
+      source_url: "https://biomedicalimaging.org/2027/"
+  last_checked: "2026-12-06"
   confidence: "confirmed"
-  notes: "Official ISBI 2027 page (rechecked 2026-10-29) lists Lausanne (SwissTech Convention Center), May 25-28, and 'All deadlines are 11:59pm USA (ET)'. Four-page papers moved from Oct 26 to Mon Nov 2, 2026 (EST after the Nov 1 clock change); one-page abstracts Feb 1, 2027. The paper submission link was live on Oct 6."
+  notes: "Official ISBI 2027 homepage and workshop list reviewed 2026-12-06 confirm Lausanne, May 25-28. All listed cutoffs are 23:59 USA Eastern Time: four-page papers closed Nov 2, decisions Jan 12 and final papers Jan 26; workshop papers Jan 26; independent one-page abstracts Feb 1. Workshops have their own scope and eligibility; consult the individual call. Workshop paper submissions are not organizer proposals or camera-ready uploads, despite sharing the Jan 26 date with final main-track papers. The Oct 6 open observation applies only to main papers."
 
 - id: "ieee-bhi-2026"
   series: "IEEE BHI"
@@ -3133,14 +3146,22 @@
   deadlines:
   - type: full_paper
     label: Full submission deadline
-    datetime: '2027-04-17T23:59:00-12:00'
+    datetime: '2027-04-16T23:59:00-12:00'
+    time_precision: date
     source_url: https://mlhc.org/
-    confidence: estimated
-  last_checked: '2026-11-14'
+    confidence: confirmed
+  - type: notification
+    label: Author notification
+    datetime: '2027-07-02T23:59:00-12:00'
+    time_precision: date
+    source_url: https://mlhc.org/
+    confidence: confirmed
+  last_checked: '2026-12-06'
   confidence: confirmed
-  notes: As of 2026-10-28 mlhc.org confirms Aug 11-13, 2027 at ETH Zurich ("Details
-    coming soon") but has not published a 2027 call. The April 17 submission date is
-    a proxy from the 2026 edition.
+  notes: Official homepage reviewed 2026-12-06 confirms ETH Zurich, Aug 11-13,
+    submissions due Apr 16 and decisions Jul 2, 2027. Cutoff hours are not published;
+    23:59 AoE is storage only for date-only milestones. Submissions open Mar 30,
+    but only the day is announced, so no exact opens_at or verified-open claim is made.
 - id: chil-2027
   series: CHIL
   year: 2027
@@ -3182,12 +3203,14 @@
     time_precision: date
     source_url: https://chil.ahli.cc/submit/call-for-papers/
     confidence: confirmed
-  last_checked: '2026-11-14'
-  confidence: estimated
-  notes: The official CHIL 2027 call lists Chicago, IL (venue TBA), conference Jun
-    28-30, 2027 marked tentative, and submissions due Wed Feb 3, 2027 via OpenReview
-    (author accounts by Jan 15); no cutoff hour, so 23:59 AoE is a placeholder. The
-    doctoral symposium call has no date yet; Mar 13 is a 2026 proxy.
+  last_checked: '2026-12-06'
+  confidence: confirmed
+  notes: Official homepage and call reviewed 2026-12-06 confirm Chicago, IL
+    (venue TBA), Jun 28-30, 2027, no longer marked tentative. Papers are due Feb 3
+    via OpenReview (author accounts by Jan 15), with decisions Apr 12; no cutoff
+    hour is published, so 23:59 AoE is storage only for date-only milestones.
+    The portal link alone does not establish that submissions are open. The
+    doctoral symposium still publishes no date; Mar 13 remains a 2026 proxy.
 - id: miccai-2027
   series: MICCAI
   year: 2027
@@ -6335,26 +6358,27 @@
   relevance: high
   deadlines:
   - type: regular_paper
-    label: Regular research paper submission deadline
-    datetime: '2026-11-11T23:59:00-12:00'
-    source_url: https://easychair.org/cfp/nice2027
+    label: Regular research paper submission deadline (extended)
+    datetime: '2026-12-01T23:59:00-12:00'
+    source_url: https://niceworkshop.org/nice-2027/
     open_observed_on: '2026-10-30'
   - type: late_abstract
     label: Late-breaking abstract submission deadline
     datetime: '2027-02-01T23:59:00-12:00'
     source_url: https://easychair.org/cfp/nice2027
   - type: notification
-    label: Regular paper acceptance notification
-    datetime: '2026-12-20T23:59:00-12:00'
-    source_url: https://easychair.org/cfp/nice2027
+    label: Estimated regular paper acceptance notification (early January)
+    datetime: '2027-01-09T23:59:00-12:00'
+    source_url: https://niceworkshop.org/nice-2027/
     time_precision: date
+    confidence: estimated
   - type: camera_ready
     label: Camera-ready research paper deadline
     datetime: '2027-03-09T23:59:00-12:00'
     source_url: https://easychair.org/cfp/nice2027
-  last_checked: '2026-10-30'
+  last_checked: '2026-12-06'
   confidence: confirmed
-  notes: 'Main conference April 6-8; dedicated tutorials April 9. Accepted proceedings research papers are published through IEEE (authors may opt out); late-breaking abstracts are non-archival, and some poster contributions may not enter the proceedings. Rechecked 2026-10-30 with no extension; that day the EasyChair portal reported new-paper submission open, which is recorded for regular papers only. Size is an editorial estimate.'
+  notes: 'Reviewed 2026-12-06: the organizer homepage extends papers from Nov 11 to Dec 1 and marks them closed; the older EasyChair CFP still lists Nov 11. The CFP supplies the AoE policy, Feb 1 late-breaking deadline and Mar 9 camera-ready date. The homepage replaces the old Dec 20 decision with early January, without a day; Jan 9 is an estimated proxy shifting the original paper/decision pair by the 20-day extension, not a published date. Main conference Apr 6-8; tutorials Apr 9. Accepted research papers may enter IEEE proceedings (authors may opt out); late-breaking abstracts are non-archival. The Oct 30 open observation applies only to regular papers, not late-breaking abstracts. Size is an editorial estimate.'
 - id: sab-2026
   series: SAB
   year: 2026
@@ -6735,11 +6759,12 @@
   title: Society for Neuroscience Annual Meeting
   short_title: SfN Neuroscience 2027
   website: https://www.sfn.org/meetings/neuroscience-2027
-  cfp_url: https://www.sfn.org/cfa
+  cfp_url: https://www.sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines
   source_urls:
   - https://www.sfn.org/meetings/neuroscience-2027
   - https://www.sfn.org/meetings/past-and-future-sfn-meetings
   - https://www.sfn.org/cfa
+  - https://www.sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines
   - https://www.sfn.org/meetings/neuroscience-2026/general-information/dates-and-deadlines
   - https://www.sfn.org/meetings/neuroscience-2025/general-information/dates-and-deadlines
   - https://www.sfn.org/meetings/neuroscience-2024/general-information/dates-and-deadlines
@@ -6758,18 +6783,26 @@
   relevance: high
   deadlines:
   - type: abstract
-    label: Estimated regular research abstract submission deadline
-    datetime: '2027-05-19T17:00:00-04:00'
-    source_url: https://www.sfn.org/cfa
-    confidence: estimated
-  last_checked: '2026-11-14'
+    label: Regular research abstract submission deadline
+    datetime: '2027-05-25T17:00:00-04:00'
+    source_url: https://www.sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines
+    confidence: confirmed
+  - type: late_abstract
+    label: Late-breaking research abstract submission deadline
+    datetime: '2027-08-12T23:59:00-12:00'
+    time_precision: date
+    source_url: https://www.sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines
+    confidence: confirmed
+  last_checked: '2026-12-06'
   confidence: confirmed
-  notes: SfN's Neuroscience 2027 page confirms Chicago (McCormick Place), Oct 23-27,
-    2027; as of 2026-11-14 no 2027 call or dates-and-deadlines page is published (/cfa
-    still shows the 2026 call). The abstract date is a meeting-relative proxy (extended
-    abstract deadlines fell 149-163 days before the 2024-2026 meetings), not a published
-    call. No opening, late-breaking or proceedings route is assumed. Size is an editorial
-    estimate.
+  notes: Official 2027 meeting and dates pages reviewed 2026-12-06 confirm Chicago
+    (McCormick Place), Oct 23-27. Regular abstracts close May 25 at 5 p.m. EDT;
+    late-breaking abstracts close Aug 12 with no published hour (date-only).
+    Opening days are May 11 and Aug 5 respectively, but no exact opening instants
+    or live 2027 portal openings are verified. The generic /cfa still serves 2026;
+    the edition-specific schedule takes precedence. Membership and presenter
+    eligibility must be checked in the call. Abstract-only; no full-paper
+    proceedings claim. Size is an editorial estimate.
 - id: dynamics-days-europe-2026
   series: Dynamics Days Europe
   year: 2026
@@ -8945,43 +8978,51 @@
   title: International Conference of the Biometrics Special Interest Group
   short_title: BIOSIG 2027
   website: https://biosig.de/
-  cfp_url: https://biosig.de/call-for-paper
+  cfp_url: https://biosig.de/call-for-paper/
   source_urls:
   - https://biosig.de/
-  - https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2026/BIOSIG-CfP.pdf
+  - https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
   - https://fg-biosig.gi.de/aktivitaeten/veranstaltungen/archiv
-  location: To be announced
+  location: Darmstadt, Germany
   mode: in-person
   conference_start: '2027-11-24'
   conference_end: '2027-11-25'
+  timezone: Europe/Berlin
   topics:
   - Biometrics & Human Sensing
   - Computer Vision & Pattern Recognition
   - Robustness & Safety
   - Privacy-preserving ML
   size: S
-  submission_type: Paper-based / GI LNI proceedings, submitted to IEEE Xplore (2026 format)
+  submission_type: Paper-based / possible IEEE Xplore inclusion (approval pending)
   deadlines:
   - type: full_paper
     label: Paper submission deadline
-    datetime: '2027-07-29T23:59:00-12:00'
+    datetime: '2027-07-15T23:59:00-12:00'
     time_precision: date
-    source_url: https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2026/BIOSIG-CfP.pdf
-    confidence: estimated
+    source_url: https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
+    confidence: confirmed
   - type: notification
     label: Notification of authors
-    datetime: '2027-09-14T23:59:00-12:00'
+    datetime: '2027-09-15T23:59:00-12:00'
     time_precision: date
-    source_url: https://web.archive.org/web/20260411180047/https://biosig.de/
-    confidence: estimated
-  last_checked: '2026-11-14'
-  confidence: estimated
-  notes: 'Not announced on biosig.de or the GI BIOSIG pages as of 2026-10-31. BIOSIG is annual (CfP: ''its annual
-    conference''; the GI archive lists an edition every year since 2013). Meeting dates (Wed-Thu) and the paper
-    deadline are one-year same-weekday proxies from BIOSIG 2026, using its original July 30 deadline rather than
-    the Aug 16 extension. Editions 2018-2025 met in mid or late September, so 2027 timing may move earlier. Recent
-    in-person editions met in Darmstadt (2020 was virtual), but no 2027 host is published. Size S follows the 2026
-    programme. Size is an editorial estimate.'
+    source_url: https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
+    confidence: confirmed
+  - type: camera_ready
+    label: Final camera-ready paper deadline
+    datetime: '2027-10-15T23:59:00-12:00'
+    time_precision: date
+    source_url: https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
+    confidence: confirmed
+  last_checked: '2026-12-06'
+  confidence: confirmed
+  notes: Official homepage and 2027 CFP reviewed 2026-12-06 confirm Darmstadt,
+    Nov 24-25, papers Jul 15, notification Sep 15 and final papers Oct 15.
+    No cutoff hours are published; 23:59 AoE is storage only for date-only
+    milestones. Workshops on Nov 23 are outside the main meeting window.
+    Accepted papers are proposed for IEEE Xplore subject to its requirements
+    and approval, not guaranteed inclusion. Size S follows the 2026 programme
+    and remains an editorial estimate.
 - id: chiir-2027
   series: CHIIR
   year: 2027

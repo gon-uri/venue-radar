@@ -43,21 +43,6 @@ CATEGORIES:Cognitive Science & Computational Cognition,Neuroimaging & Brain
 URL:https://www.cogneurosociety.org/submit-a-poster/
 END:VEVENT
 BEGIN:VEVENT
-UID:nice-2027-deadline-regular-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261112T115900Z
-DTEND:20261112T125900Z
-SUMMARY:NICE 2027 · Regular research paper submission deadline
-DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
- -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-10-30\nFormat: Research papers + late-breaking abstracts\; Arch
- ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
-CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
- ce,Machine Learning,BCI & Neurotechnology
-URL:https://easychair.org/cfp/nice2027
-END:VEVENT
-BEGIN:VEVENT
 UID:bci-winter-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261125
@@ -73,6 +58,21 @@ DESCRIPTION:International Winter Conference on Brain-Computer Interface\nMe
 CATEGORIES:BCI & Neurotechnology,EEG/MEG & Neural Signals,Signal Processing
  ,Machine Learning
 URL:https://brain.korea.ac.kr/bci2027/importantdate.php
+END:VEVENT
+BEGIN:VEVENT
+UID:nice-2027-deadline-regular-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20261202T115900Z
+DTEND:20261202T125900Z
+SUMMARY:NICE 2027 · Regular research paper submission deadline (extended)
+DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
+ -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
+ cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ ival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027/\nV
+ enue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
+CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
+ ce,Machine Learning,BCI & Neurotechnology
+URL:https://niceworkshop.org/nice-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:ncm-2027-deadline-abstract@scientific-conference-calendar
@@ -200,7 +200,7 @@ DTEND:20270202T125900Z
 SUMMARY:NICE 2027 · Late-breaking abstract submission deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-10-30\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -429,19 +429,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sfn-neuroscience-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270519T210000Z
-DTEND:20270519T220000Z
-SUMMARY:SfN Neuroscience 2027 (est.) · Regular research abstract submissio
- n deadline
+DTSTART:20270525T210000Z
+DTEND:20270525T220000Z
+SUMMARY:SfN Neuroscience 2027 · Regular research abstract submission deadl
+ ine
 DESCRIPTION:Society for Neuroscience Annual Meeting\nMeeting: 2027-10-23 to
-  2027-10-27\, Chicago\, Illinois\, USA\nStatus: estimated\, checked 2026-
- 11-14. Check the organizer's call before relying on it.\nFormat: Abstract
- -based\; Archival option: No (est.)\nOfficial source: https://www.sfn.org
- /cfa\nVenue Radar: https://gon-uri.github.io/venue-radar/#sfn-neuroscienc
- e-2027
+  2027-10-27\, Chicago\, Illinois\, USA\nStatus: confirmed\, checked 2026-
+ 12-06\nFormat: Abstract-based\; Archival option: No (est.)\nOfficial sour
+ ce: https://www.sfn.org/meetings/neuroscience-2027/general-information/da
+ tes-and-deadlines\nVenue Radar: https://gon-uri.github.io/venue-radar/#sf
+ n-neuroscience-2027
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
  ognitive Science & Computational Cognition,Neuroimaging & Brain Mapping
-URL:https://www.sfn.org/cfa
+URL:https://www.sfn.org/meetings/neuroscience-2027/general-information/date
+ s-and-deadlines
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-ner-2027-deadline-abstract@scientific-conference-calendar
@@ -531,6 +532,26 @@ DESCRIPTION:From Neuroscience to Artificially Intelligent Systems\nMeeting:
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
  ce,Machine Learning,Deep Representation Learning
 URL:https://meetings.cshl.edu/meetings.aspx?meet=NAISYS&year=27
+END:VEVENT
+BEGIN:VEVENT
+UID:sfn-neuroscience-2027-deadline-late-abstract@scientific-conference-cale
+ ndar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:SfN Neuroscience 2027 · Late-breaking research abstract submission
+  deadline
+DESCRIPTION:Society for Neuroscience Annual Meeting\nMeeting: 2027-10-23 to
+  2027-10-27\, Chicago\, Illinois\, USA\nStatus: confirmed\, checked 2026-
+ 12-06\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based\; Archival option: N
+ o (est.)\nOfficial source: https://www.sfn.org/meetings/neuroscience-2027
+ /general-information/dates-and-deadlines\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#sfn-neuroscience-2027
+CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
+ ognitive Science & Computational Cognition,Neuroimaging & Brain Mapping
+URL:https://www.sfn.org/meetings/neuroscience-2027/general-information/date
+ s-and-deadlines
 END:VEVENT
 BEGIN:VEVENT
 UID:cosyne-2028-deadline-abstract@scientific-conference-calendar

@@ -10,37 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:acml-2026-deadline-journal-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260621T115900Z
-DTEND:20260621T125900Z
-SUMMARY:ACML 2026 · Journal-track submission deadline (OpenReview and Spri
- nger)
-DESCRIPTION:Asian Conference on Machine Learning\nMeeting: 2026-12-01 to 20
- 26-12-04\, Melbourne\, Australia\nStatus: confirmed\, checked 2026-10-28\
- nFormat: Paper-based / OpenReview\; Archival option: Yes\nOfficial source
- : https://www.acml-conf.org/2026/calls/papers/\nVenue Radar: https://gon-
- uri.github.io/venue-radar/#acml-2026
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
- inability & Interpretability,Robustness & Safety
-URL:https://www.acml-conf.org/2026/calls/papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:acml-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260706T115900Z
-DTEND:20260706T125900Z
-SUMMARY:ACML 2026 · Conference-track paper submission deadline
-DESCRIPTION:Asian Conference on Machine Learning\nMeeting: 2026-12-01 to 20
- 26-12-04\, Melbourne\, Australia\nStatus: confirmed\, checked 2026-10-28\
- nFormat: Paper-based / OpenReview\; Archival option: Yes\nOfficial source
- : https://www.acml-conf.org/2026/calls/papers/\nVenue Radar: https://gon-
- uri.github.io/venue-radar/#acml-2026
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
- inability & Interpretability,Robustness & Safety
-URL:https://www.acml-conf.org/2026/calls/papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:iui-2027-deadline-workshop-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260707T115900Z
@@ -509,21 +478,6 @@ CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
 URL:https://fg2027.ieee-biometrics.org/dates/
 END:VEVENT
 BEGIN:VEVENT
-UID:acml-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261102T115900Z
-DTEND:20261102T125900Z
-SUMMARY:ACML 2026 · Conference-track camera-ready deadline (OpenReview)
-DESCRIPTION:Asian Conference on Machine Learning\nMeeting: 2026-12-01 to 20
- 26-12-04\, Melbourne\, Australia\nStatus: confirmed\, checked 2026-10-28\
- nFormat: Paper-based / OpenReview\; Archival option: Yes\nOfficial source
- : https://www.acml-conf.org/2026/calls/papers/\nVenue Radar: https://gon-
- uri.github.io/venue-radar/#acml-2026
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
- inability & Interpretability,Robustness & Safety
-URL:https://www.acml-conf.org/2026/calls/papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:ecir-2027-deadline-resource-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261102
@@ -827,25 +781,6 @@ DESCRIPTION:Conference of the European Chapter of the Association for Compu
 CATEGORIES:Natural Language Processing & LLMs,Machine Learning,Deep Represe
  ntation Learning,Human-AI Interaction & Deployment
 URL:https://2027.eacl.org/calls/papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:acml-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261205
-SUMMARY:ACML 2026 · Conference
-DESCRIPTION:Asian Conference on Machine Learning\nStatus: confirmed\, check
- ed 2026-10-28\nOfficial source: https://www.acml-conf.org/2026/\nVenue Ra
- dar: https://gon-uri.github.io/venue-radar/#acml-2026\nNotes: Official AC
- ML 2026 pages (checked 2026-10-28) list RMIT's Swanston Academic Building
- \, Melbourne\, Dec 1-4\, with all deadlines 23:59 AoE. The conference tra
- ck closed Jul 5 (revised) and the journal track Jun 20\, 2026\; the Encor
- e track for already-published work closed Oct 25 (extended). Conference-t
- rack camera-ready is due Nov 1\, 2026.
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
- inability & Interpretability,Robustness & Safety
-URL:https://www.acml-conf.org/2026/
-LOCATION:Melbourne\, Australia
 END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2027-deadline-notification@scientific-conference-calendar
@@ -1377,11 +1312,11 @@ DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:CHIL 2027 · Submissions due
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
- 06-28 to 2027-06-30 (est.)\, Chicago\, Illinois\, USA\nStatus: confirmed\
- , checked 2026-11-14\nCutoff time unannounced: official deadline day only
- . Verify the organizer's submission portal.\nFormat: Paper-based\; Archiv
- al option: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-pap
- ers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
+ 06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: confirmed\, check
+ ed 2026-12-06\nCutoff time unannounced: official deadline day only. Verif
+ y the organizer's submission portal.\nFormat: Paper-based\; Archival opti
+ on: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-papers/\nV
+ enue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
 CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
  ,Fairness & Responsible AI,Machine Learning
 URL:https://chil.ahli.cc/submit/call-for-papers/
@@ -1655,11 +1590,11 @@ DTSTART:20270314T115900Z
 DTEND:20270314T125900Z
 SUMMARY:CHIL 2027 (est.) · Doctoral symposium application
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
- 06-28 to 2027-06-30 (est.)\, Chicago\, Illinois\, USA\nStatus: estimated\
- , checked 2026-11-14. Check the organizer's call before relying on it.\nF
- ormat: Paper-based\; Archival option: Yes\nOfficial source: https://chil.
- ahli.cc/submit/doctoral-symposium/\nVenue Radar: https://gon-uri.github.i
- o/venue-radar/#chil-2027
+ 06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: estimated\, check
+ ed 2026-12-06. Check the organizer's call before relying on it.\nFormat: 
+ Paper-based\; Archival option: Yes\nOfficial source: https://chil.ahli.cc
+ /submit/doctoral-symposium/\nVenue Radar: https://gon-uri.github.io/venue
+ -radar/#chil-2027
 CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
  ,Fairness & Responsible AI,Machine Learning
 URL:https://chil.ahli.cc/submit/doctoral-symposium/
@@ -1973,11 +1908,11 @@ DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:CHIL 2027 · Author notification
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
- 06-28 to 2027-06-30 (est.)\, Chicago\, Illinois\, USA\nStatus: confirmed\
- , checked 2026-11-14\nCutoff time unannounced: official deadline day only
- . Verify the organizer's submission portal.\nFormat: Paper-based\; Archiv
- al option: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-pap
- ers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
+ 06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: confirmed\, check
+ ed 2026-12-06\nCutoff time unannounced: official deadline day only. Verif
+ y the organizer's submission portal.\nFormat: Paper-based\; Archival opti
+ on: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-papers/\nV
+ enue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
 CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
  ,Fairness & Responsible AI,Machine Learning
 URL:https://chil.ahli.cc/submit/call-for-papers/
@@ -2485,15 +2420,17 @@ UID:chil-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
-SUMMARY:CHIL 2027 (est.) · Conference
-DESCRIPTION:Conference on Health\, Inference\, and Learning\nStatus: estima
- ted\, checked 2026-11-14. Check the organizer's call before relying on it
- .\nOfficial source: https://chil.ahli.cc/\nVenue Radar: https://gon-uri.g
- ithub.io/venue-radar/#chil-2027\nNotes: The official CHIL 2027 call lists
-  Chicago\, IL (venue TBA)\, conference Jun 28-30\, 2027 marked tentative\
- , and submissions due Wed Feb 3\, 2027 via OpenReview (author accounts by
-  Jan 15)\; no cutoff hour\, so 23:59 AoE is a placeholder. The doctoral s
- ymposium call has no date yet\; Mar 13 is a 2026 proxy.
+SUMMARY:CHIL 2027 · Conference
+DESCRIPTION:Conference on Health\, Inference\, and Learning\nStatus: confir
+ med\, checked 2026-12-06\nOfficial source: https://chil.ahli.cc/\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#chil-2027\nNotes: Official h
+ omepage and call reviewed 2026-12-06 confirm Chicago\, IL (venue TBA)\, J
+ un 28-30\, 2027\, no longer marked tentative. Papers are due Feb 3 via Op
+ enReview (author accounts by Jan 15)\, with decisions Apr 12\; no cutoff 
+ hour is published\, so 23:59 AoE is storage only for date-only milestones
+ . The portal link alone does not establish that submissions are open. The
+  doctoral symposium still publishes no date\; Mar 13 remains a 2026 proxy
+ .
 CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
  ,Fairness & Responsible AI,Machine Learning
 URL:https://chil.ahli.cc/

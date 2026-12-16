@@ -147,7 +147,7 @@ DTEND:20261103T055900Z
 SUMMARY:ISBI 2027 · 4-page paper submission deadline (extended)
 DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
  27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
- ked 2026-10-29\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
  ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
  hub.io/venue-radar/#isbi-2027
 CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
@@ -268,6 +268,22 @@ CATEGORIES:Healthcare & Clinical AI,Signal Processing,EEG/MEG & Neural Sign
 URL:https://embc.embs.org/2027/papers/
 END:VEVENT
 BEGIN:VEVENT
+UID:isbi-2027-deadline-workshop-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270127T045900Z
+DTEND:20270127T055900Z
+SUMMARY:ISBI 2027 · Workshop paper submission deadline (check individual w
+ orkshop call)
+DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
+ 27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#isbi-2027
+CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
+ chine Learning
+URL:https://biomedicalimaging.org/2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:aime-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270201T115900Z
@@ -290,7 +306,7 @@ DTEND:20270202T055900Z
 SUMMARY:ISBI 2027 · 1-page abstract submission deadline
 DESCRIPTION:IEEE International Symposium on Biomedical Imaging\nMeeting: 20
  27-05-25 to 2027-05-28\, Lausanne\, Switzerland\nStatus: confirmed\, chec
- ked 2026-10-29\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
+ ked 2026-12-06\nFormat: Paper-based\; Archival option: Yes\nOfficial sour
  ce: https://biomedicalimaging.org/2027/\nVenue Radar: https://gon-uri.git
  hub.io/venue-radar/#isbi-2027
 CATEGORIES:Biomedical Imaging,Signal Processing,Healthcare & Clinical AI,Ma
@@ -304,11 +320,11 @@ DTSTART;VALUE=DATE:20270203
 DTEND;VALUE=DATE:20270204
 SUMMARY:CHIL 2027 · Submissions due
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
- 06-28 to 2027-06-30 (est.)\, Chicago\, Illinois\, USA\nStatus: confirmed\
- , checked 2026-11-14\nCutoff time unannounced: official deadline day only
- . Verify the organizer's submission portal.\nFormat: Paper-based\; Archiv
- al option: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-pap
- ers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
+ 06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: confirmed\, check
+ ed 2026-12-06\nCutoff time unannounced: official deadline day only. Verif
+ y the organizer's submission portal.\nFormat: Paper-based\; Archival opti
+ on: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-papers/\nV
+ enue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
 CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
  ,Fairness & Responsible AI,Machine Learning
 URL:https://chil.ahli.cc/submit/call-for-papers/
@@ -493,14 +509,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:mlhc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270418T115900Z
-DTEND:20270418T125900Z
-SUMMARY:MLHC 2027 (est.) · Full submission deadline
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:MLHC 2027 · Full submission deadline
 DESCRIPTION:Machine Learning for Healthcare Conference\nMeeting: 2027-08-11
-  to 2027-08-13\, Zurich\, Switzerland\nStatus: estimated\, checked 2026-1
- 1-14. Check the organizer's call before relying on it.\nFormat: Paper-bas
- ed\; Archival option: Yes (est.)\nOfficial source: https://mlhc.org/\nVen
- ue Radar: https://gon-uri.github.io/venue-radar/#mlhc-2027
+  to 2027-08-13\, Zurich\, Switzerland\nStatus: confirmed\, checked 2026-1
+ 2-06\nCutoff time unannounced: official deadline day only. Verify the org
+ anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (
+ est.)\nOfficial source: https://mlhc.org/\nVenue Radar: https://gon-uri.g
+ ithub.io/venue-radar/#mlhc-2027
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
  al Data,Explainability & Interpretability
 URL:https://mlhc.org/
@@ -575,21 +592,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:biosig-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270729
-DTEND;VALUE=DATE:20270730
-SUMMARY:BIOSIG 2027 (est.) · Paper submission deadline
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:BIOSIG 2027 · Paper submission deadline
 DESCRIPTION:International Conference of the Biometrics Special Interest Gro
- up\nMeeting: 2027-11-24 to 2027-11-25 (est.)\, To be announced\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nEstimated day only\; no cutoff hour stored. Check the organizer's
-  call for the real date and time.\nFormat: Paper-based / GI LNI proceedin
- gs\, submitted to IEEE Xplore (2026 format)\; Archival option: Yes (est.)
- \nPrevious edition's page: https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG20
- 26/BIOSIG-CfP.pdf\nVenue Radar: https://gon-uri.github.io/venue-radar/#bi
- osig-2027
+ up\nMeeting: 2027-11-24 to 2027-11-25\, Darmstadt\, Germany\nStatus: conf
+ irmed\, checked 2026-12-06\nCutoff time unannounced: official deadline da
+ y only. Verify the organizer's submission portal.\nFormat: Paper-based / 
+ possible IEEE Xplore inclusion (approval pending)\; Archival option: Yes 
+ (est.)\nOfficial source: https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027
+ /BIOSIG-2027-CfP.pdf\nVenue Radar: https://gon-uri.github.io/venue-radar/
+ #biosig-2027
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Robustness & Safety,Privacy-preserving ML
-URL:https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2026/BIOSIG-CfP.pdf
+URL:https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:ml4h-2027-deadline-full-paper@scientific-conference-calendar

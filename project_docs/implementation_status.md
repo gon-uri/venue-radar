@@ -148,7 +148,7 @@ gzipped page (raised from 480 KB for the embedded fonts, ADR-057).
 
 [Adding conferences](adding_conferences.md) covers identity/approval, all owning
 files, taxonomy, dates, publication caveats and verification. [Development](development.md)
-covers Python setup, standalone validation, tests, builds, XLSX synchronization,
+covers Python setup, standalone validation, tests, builds,
 browser checks and publication. Optional Node tools are not website/build dependencies.
 
 The onboarding audit added a task index, field/addition guides and six automated
@@ -222,6 +222,18 @@ and [roadmap](roadmap.md). Further venue additions and UI/taxonomy changes still
 follow the user's approved scope.
 
 ## Verification Baseline
+
+The 2026-12-06 official-source review (published 2026-12-16) updated seven
+editions: ISBI 2027 (decision, final and workshop-paper dates), MLHC 2027 and
+BIOSIG 2027 (published calls replace proxies; BIOSIG is in Darmstadt), CHIL
+2027 (meeting no longer tentative), NICE 2027 (papers extended to Dec 1; the
+"early January" decision stays estimated) and SfN Neuroscience 2027 (regular
+and late-breaking abstract deadlines). ICML and NeurIPS acceptance rates moved
+to 2026, and BIOSIG archival status became estimated pending IEEE Xplore
+approval. It passes standalone validation (263 editions), all 227 Python and
+36 Node tests, the release check and the identity check (263 editions kept;
+1,117 to 1,123 events, none removed). Limitations: only the SfN dates page was
+re-read on the publication day; the browser suite was not rerun.
 
 The 2026-11-14 [mid-month review](monthly_review_2026-11-14.md) passes
 standalone validation (260 editions), all 198 Python and 33 Node tests (after

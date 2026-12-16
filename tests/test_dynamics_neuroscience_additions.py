@@ -57,7 +57,9 @@ class DynamicsNeuroscienceAdditionTests(unittest.TestCase):
         self.assertEqual(leaves['Neuromorphic & Brain-inspired Computing'], 'neuroscience')
 
     def test_abstract_contributions_use_existing_submission_types(self):
-        for key in ['areadne-2028', 'sfn-neuroscience-2027', 'dynamics-days-europe-2027',
+        # sfn-neuroscience-2027 left this list on 2026-12-06: its published call adds a
+        # late-breaking route (see test_december_review).
+        for key in ['areadne-2028', 'dynamics-days-europe-2027',
                     'dynamics-days-us-2027', 'dynamics-days-lac-2026', 'dynamics-days-cac-2026']:
             submissions = [d for d in self.records[key]['deadlines'] if d['type'] in SUBMISSION_TYPES]
             self.assertEqual(len(submissions), 1)
@@ -76,7 +78,8 @@ class DynamicsNeuroscienceAdditionTests(unittest.TestCase):
         self.assertEqual(bio['datetime'][:10], '2027-05-07')
 
     def test_confirmed_meetings_do_not_confirm_proxy_deadlines(self):
-        for key in ['alife-2027', 'areadne-2028', 'sfn-neuroscience-2027']:
+        # sfn-neuroscience-2027 now has a published, confirmed call (2026-12-06).
+        for key in ['alife-2027', 'areadne-2028']:
             c = self.records[key]
             self.assertEqual(c['confidence'], 'confirmed')
             self.assertTrue(all(d['confidence'] == 'estimated' for d in c['deadlines']))

@@ -10,6 +10,23 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
+UID:ecml-pkdd-2027-deadline-journal-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270201T115900Z
+DTEND:20270201T125900Z
+SUMMARY:ECML PKDD 2027 · Journal Track last submission (MLJ / DAMI\; cappe
+ d intake\, may close earlier)
+DESCRIPTION:European Conference on Machine Learning and Principles and Prac
+ tice of Knowledge Discovery in Databases\nMeeting: 2027-08-30 to 2027-09-
+ 03\, Eindhoven\, Netherlands\nStatus: confirmed\, checked 2026-12-22\nFor
+ mat: Paper-based / mixed tracks\; Archival option: Yes (est.)\nOfficial s
+ ource: https://ecmlpkdd.org/2027/submissions-journal-track/\nVenue Radar:
+  https://gon-uri.github.io/venue-radar/#ecml-pkdd-2027
+CATEGORIES:Machine Learning,Data Mining & Data Science,Time Series & Sequen
+ tial Data,Explainability & Interpretability
+URL:https://ecmlpkdd.org/2027/submissions-journal-track/
+END:VEVENT
+BEGIN:VEVENT
 UID:ecml-pkdd-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270306T115900Z
@@ -88,8 +105,11 @@ DESCRIPTION:European Conference on Machine Learning and Principles and Prac
  e confirms Eindhoven and Aug 30-Sep 3. The 2027 research-track call (read
   2026-12-22) gives abstract Mar 5\, paper Mar 12 and camera-ready Jun 17 
  (23:59 AoE)\, author notification May 26\; OpenReview opens Feb 1\, 2027 
- (day only). A 2027 Journal Track call (MLJ/DAMI\, last submission Jan 31\
- , 2027\, capped intake) is published but not tracked here yet.
+ (day only). The Journal Track (MLJ/DAMI) takes continuous submissions fro
+ m Nov 30\, 2026 to Jan 31\, 2027\, 23:59 AoE\, through Springer SNAPP and
+  then OpenReview within 48 hours\; intake is capped per journal\, first c
+ ome first served\, so a journal can close before Jan 31. Its OpenReview i
+ nvitation was live and open to all signed-in users on 2026-12-22.
 CATEGORIES:Machine Learning,Data Mining & Data Science,Time Series & Sequen
  tial Data,Explainability & Interpretability
 URL:https://ecmlpkdd.org/2027/

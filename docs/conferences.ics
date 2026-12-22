@@ -1264,29 +1264,6 @@ URL:https://pakdd2027.org/
 LOCATION:Wellington\, New Zealand
 END:VEVENT
 BEGIN:VEVENT
-UID:conll-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270703
-DTEND;VALUE=DATE:20270705
-SUMMARY:CoNLL 2027 (est.) · Conference
-DESCRIPTION:Conference on Computational Natural Language Learning\nStatus: 
- estimated\, checked 2026-12-22. Check the organizer's call before relying
-  on it.\nOfficial source: https://www.conll.org/\nVenue Radar: https://go
- n-uri.github.io/venue-radar/#conll-2027\nNotes: The first call on conll.o
- rg/2027 (read 2026-12-22) gives direct submissions only\, via OpenReview\
- , with archival and non-archival papers both due Mar 18\, 2027\, notifica
- tion May 20 and camera-ready Jun 12 (deadlines 11:59pm AoE)\; a second ca
- ll is to follow. The call places CoNLL 2027 in Kyoto\, Japan\, Aug 18-19\
- , 2027\, co-located with ACL (one timeline line misprints 2026)\; the sto
- red meeting dates and location are still the earlier one-year proxy from 
- 2026 and await review. Size is an editorial estimate.
-CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
- onal Cognition,Computational Neuroscience,Explainability & Interpretabili
- ty
-URL:https://www.conll.org/
-LOCATION:To be announced
-END:VEVENT
-BEGIN:VEVENT
 UID:aime-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270705
@@ -1427,8 +1404,8 @@ DESCRIPTION:Computational Neuroscience Annual Meeting\nStatus: confirmed\,
  027 dates page calls all dates tentative and subject to change\, so the d
  eadline stays estimated (2026 was extended to Mar 18). The call and regis
  tration open Jan 16\, 2027 (day only). The dates page also lists late-bre
- aking poster abstracts for Jun 4\, 2027\, not tracked here yet. The corre
- sponding author must register before submitting.
+ aking poster abstracts for Jun 4\, 2027 (no hour\; estimated for the same
+  reason). The corresponding author must register before submitting.
 CATEGORIES:Computational Neuroscience,Time Series & Sequential Data,Machine
   Learning
 URL:https://www.cnsorg.org/
@@ -1786,29 +1763,6 @@ URL:https://iccp2027.iccp-conference.org/
 LOCATION:College Park\, Maryland\, USA
 END:VEVENT
 BEGIN:VEVENT
-UID:rlc-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270802
-DTEND;VALUE=DATE:20270826
-SUMMARY:RLC 2027 · Conference
-DESCRIPTION:Reinforcement Learning Conference\nStatus: confirmed\, checked 
- 2026-12-22\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#rlc-2027\nNotes: The of
- ficial RLC 2027 page (fourth RLC) confirms two sites: Brown University\, 
- Providence\, RI\, Aug 2-6\, and Nyborg\, Denmark (joint with EWRL)\, Aug 
- 22-25\, 2027\; Aug 2-25 spans both. All presented work is published in RL
- J (rlj.org)\, which takes rolling submissions with quarterly volumes. The
-  2027 page gives an RLJ acceptance deadline of May 1 (no hour or time zon
- e) and no conference call\, abstract gate or submission deadline (as of 2
- 026-11-14 the 2027 callforpapers.html returns 404). The paper date is an 
- estimate from the 2026 Mar 5 AoE cutoff. Size is an editorial estimate. T
- he 2024-2026 abstract step was removed on the owner's decision (2026-11-1
- 4): the 2027 page publishes none\, and RLJ takes rolling submissions.
-CATEGORIES:Reinforcement Learning,Machine Learning
-URL:https://rl-conference.cc/2027/index.html
-LOCATION:Providence\, USA (Brown University) and Nyborg\, Denmark
-END:VEVENT
-BEGIN:VEVENT
 UID:icons-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270804
@@ -1870,6 +1824,30 @@ URL:https://s2027.siggraph.org/
 LOCATION:Anaheim\, California\, USA
 END:VEVENT
 BEGIN:VEVENT
+UID:rlc-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270826
+SUMMARY:RLC 2027 · Conference
+DESCRIPTION:Reinforcement Learning Conference\nStatus: confirmed\, checked 
+ 2026-12-22\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
+ nue Radar: https://gon-uri.github.io/venue-radar/#rlc-2027\nNotes: The of
+ ficial RLC 2027 page (fourth RLC) confirms two sites: Brown University\, 
+ Providence\, RI\, Aug 9-13 (Aug 2-6 until the page changed\, seen 2026-12
+ -22)\, and Nyborg\, Denmark (joint with EWRL)\, Aug 22-25\, 2027\; Aug 9-
+ 25 spans both. All presented work is published in RLJ (rlj.org)\, which t
+ akes rolling submissions with quarterly volumes. The 2027 page gives an R
+ LJ acceptance deadline of May 1 (no hour or time zone) and no conference 
+ call\, abstract gate or submission deadline (as of 2026-11-14 the 2027 ca
+ llforpapers.html returns 404). The paper date is an estimate from the 202
+ 6 Mar 5 AoE cutoff. Size is an editorial estimate. The 2024-2026 abstract
+  step was removed on the owner's decision (2026-11-14): the 2027 page pub
+ lishes none\, and RLJ takes rolling submissions.
+CATEGORIES:Reinforcement Learning,Machine Learning
+URL:https://rl-conference.cc/2027/index.html
+LOCATION:Providence\, USA (Brown University) and Nyborg\, Denmark
+END:VEVENT
+BEGIN:VEVENT
 UID:mlhc-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270811
@@ -1887,6 +1865,27 @@ CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
  al Data,Explainability & Interpretability
 URL:https://mlhc.org/
 LOCATION:Zurich\, Switzerland
+END:VEVENT
+BEGIN:VEVENT
+UID:uai-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270821
+SUMMARY:UAI 2027 · Conference
+DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: c
+ onfirmed\, checked 2026-12-22\nOfficial source: https://www.auai.org/uai2
+ 027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#uai-2027\nNotes
+ : The official UAI 2027 site (read 2026-12-22) publishes the call - OpenR
+ eview submission opens Jan 25 and closes Feb 26\, 2027\, author notificat
+ ion Jun 1 and camera-ready Jul 8\, each at 23:59 AoE. The site places the
+  43rd edition at The Carlu\, Toronto\, Canada (tutorials Aug 16\, main co
+ nference Aug 17-19\, workshops Aug 20\, 2027)\, so Aug 16-20 spans the fu
+ ll event. The call describes an in-person conference with virtual element
+ s.
+CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
+ g Theory & Statistical Foundations
+URL:https://www.auai.org/uai2027/
+LOCATION:Toronto\, Canada
 END:VEVENT
 BEGIN:VEVENT
 UID:acl-2027-conference@scientific-conference-calendar
@@ -1907,25 +1906,27 @@ URL:https://2027.aclweb.org/
 LOCATION:Kyoto\, Japan
 END:VEVENT
 BEGIN:VEVENT
-UID:uai-2027-conference@scientific-conference-calendar
+UID:conll-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270817
-DTEND;VALUE=DATE:20270822
-SUMMARY:UAI 2027 (est.) · Conference
-DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: e
- stimated\, checked 2026-12-22. Check the organizer's call before relying 
- on it.\nOfficial source: https://www.auai.org/uai2027/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#uai-2027\nNotes: The official UAI 2027
-  site (read 2026-12-22) publishes the call - OpenReview submission opens 
- Jan 25 and closes Feb 26\, 2027\, author notification Jun 1 and camera-re
- ady Jul 8\, each at 23:59 AoE. The site places the 43rd edition at The Ca
- rlu\, Toronto\, Canada (tutorials Aug 16\, main conference Aug 17-19\, wo
- rkshops Aug 20\, 2027)\; the stored meeting dates and location are still 
- the earlier one-year projection from UAI 2026 and await review.
-CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
- g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2027/
-LOCATION:To be announced
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270820
+SUMMARY:CoNLL 2027 · Conference
+DESCRIPTION:Conference on Computational Natural Language Learning\nStatus: 
+ confirmed\, checked 2026-12-22\nOfficial source: https://www.conll.org/\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#conll-2027\nNotes: Th
+ e first call on conll.org/2027 (read 2026-12-22) gives direct submissions
+  only\, via OpenReview\, with archival and non-archival papers both due M
+ ar 18\, 2027\, notification May 20 and camera-ready Jun 12 (deadlines 11:
+ 59pm AoE)\; a second call is to follow. The call places CoNLL 2027 in Kyo
+ to\, Japan\, Aug 18-19\, 2027\, co-located with ACL (one timeline line mi
+ sprints 2026)\; the ACL 2027 site lists co-located events on the same two
+  days. No venue or attendance mode is stated\, so in-person is assumed. S
+ ize is an editorial estimate.
+CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
+ onal Cognition,Computational Neuroscience,Explainability & Interpretabili
+ ty
+URL:https://www.conll.org/
+LOCATION:Kyoto\, Japan
 END:VEVENT
 BEGIN:VEVENT
 UID:recsys-2027-conference@scientific-conference-calendar
@@ -2048,8 +2049,11 @@ DESCRIPTION:European Conference on Machine Learning and Principles and Prac
  e confirms Eindhoven and Aug 30-Sep 3. The 2027 research-track call (read
   2026-12-22) gives abstract Mar 5\, paper Mar 12 and camera-ready Jun 17 
  (23:59 AoE)\, author notification May 26\; OpenReview opens Feb 1\, 2027 
- (day only). A 2027 Journal Track call (MLJ/DAMI\, last submission Jan 31\
- , 2027\, capped intake) is published but not tracked here yet.
+ (day only). The Journal Track (MLJ/DAMI) takes continuous submissions fro
+ m Nov 30\, 2026 to Jan 31\, 2027\, 23:59 AoE\, through Springer SNAPP and
+  then OpenReview within 48 hours\; intake is capped per journal\, first c
+ ome first served\, so a journal can close before Jan 31. Its OpenReview i
+ nvitation was live and open to all signed-in users on 2026-12-22.
 CATEGORIES:Machine Learning,Data Mining & Data Science,Time Series & Sequen
  tial Data,Explainability & Interpretability
 URL:https://ecmlpkdd.org/2027/

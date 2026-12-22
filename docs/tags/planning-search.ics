@@ -233,7 +233,7 @@ DTSTART:20270306T115900Z
 DTEND:20270306T125900Z
 SUMMARY:RLC 2027 (est.) · RLJ submission cutoff for RLC 2027 (rolling subm
  issions\; must be accepted by May 1)
-DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-02 to 2027-
+DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-09 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
   estimated\, checked 2026-12-22. Check the organizer's call before relyin
  g on it.\nFormat: Paper-based / rolling RLJ submissions\; papers accepted
@@ -327,7 +327,7 @@ DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:RLC 2027 · RLJ acceptance deadline for presenting at RLC 2027
-DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-02 to 2027-
+DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-09 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
   confirmed\, checked 2026-12-22\nCutoff time unannounced: official deadli
  ne day only. Verify the organizer's submission portal.\nFormat: Paper-bas
@@ -511,22 +511,23 @@ END:VEVENT
 BEGIN:VEVENT
 UID:rlc-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270802
+DTSTART;VALUE=DATE:20270809
 DTEND;VALUE=DATE:20270826
 SUMMARY:RLC 2027 · Conference
 DESCRIPTION:Reinforcement Learning Conference\nStatus: confirmed\, checked 
  2026-12-22\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#rlc-2027\nNotes: The of
  ficial RLC 2027 page (fourth RLC) confirms two sites: Brown University\, 
- Providence\, RI\, Aug 2-6\, and Nyborg\, Denmark (joint with EWRL)\, Aug 
- 22-25\, 2027\; Aug 2-25 spans both. All presented work is published in RL
- J (rlj.org)\, which takes rolling submissions with quarterly volumes. The
-  2027 page gives an RLJ acceptance deadline of May 1 (no hour or time zon
- e) and no conference call\, abstract gate or submission deadline (as of 2
- 026-11-14 the 2027 callforpapers.html returns 404). The paper date is an 
- estimate from the 2026 Mar 5 AoE cutoff. Size is an editorial estimate. T
- he 2024-2026 abstract step was removed on the owner's decision (2026-11-1
- 4): the 2027 page publishes none\, and RLJ takes rolling submissions.
+ Providence\, RI\, Aug 9-13 (Aug 2-6 until the page changed\, seen 2026-12
+ -22)\, and Nyborg\, Denmark (joint with EWRL)\, Aug 22-25\, 2027\; Aug 9-
+ 25 spans both. All presented work is published in RLJ (rlj.org)\, which t
+ akes rolling submissions with quarterly volumes. The 2027 page gives an R
+ LJ acceptance deadline of May 1 (no hour or time zone) and no conference 
+ call\, abstract gate or submission deadline (as of 2026-11-14 the 2027 ca
+ llforpapers.html returns 404). The paper date is an estimate from the 202
+ 6 Mar 5 AoE cutoff. Size is an editorial estimate. The 2024-2026 abstract
+  step was removed on the owner's decision (2026-11-14): the 2027 page pub
+ lishes none\, and RLJ takes rolling submissions.
 CATEGORIES:Reinforcement Learning,Machine Learning
 URL:https://rl-conference.cc/2027/index.html
 LOCATION:Providence\, USA (Brown University) and Nyborg\, Denmark

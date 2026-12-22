@@ -59,7 +59,8 @@ class LanguageRoboticsAdditionTests(unittest.TestCase):
 
     def test_proposed_and_proxy_dates_are_not_confirmed(self):
         # SIGIR finalized its call on the November review; unrelated proxies remain estimates.
-        for key in ['colm-2027', 'conll-2027', 'lrec-2028', 'smc-2027']:
+        # CoNLL 2027 left this list on 2026-12-22: its call confirms Kyoto, Aug 18-19.
+        for key in ['colm-2027', 'lrec-2028', 'smc-2027']:
             self.assertEqual(self.records[key]['confidence'], 'estimated')
         # ISWC 2027's save-the-date confirms the meeting, not its submission proxies.
         iswc = self.records['iswc-2027']

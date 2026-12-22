@@ -11,22 +11,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:ieee-cdc-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260331
-DTEND;VALUE=DATE:20260401
-SUMMARY:IEEE CDC 2026 · Regular paper submission
-DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2026-12-15 to
-  2026-12-18\, Honolulu\, Hawaii\, USA\nStatus: confirmed\, checked 2026-1
- 1-14\nCutoff time unannounced: official deadline day only. Verify the org
- anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes\n
- Official source: https://cdc2026.ieeecss.org/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#ieee-cdc-2026
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:acc-2027-deadline-journal-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20260911
@@ -41,22 +25,6 @@ DESCRIPTION:American Control Conference\nMeeting: 2027-07-07 to 2027-07-09\
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Reinforcement Learning
 URL:https://acc2027.a2c2.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:fmts-neurips-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260916T115900Z
-DTEND:20260916T125900Z
-SUMMARY:FMTS @ NeurIPS 2026 · Workshop paper submission deadline
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nMeeting: 2026-12-11 to 2026-12-11\, Sydney\, Australia\nStat
- us: confirmed\, checked 2026-10-28\nFormat: Workshop / non-archival short
-  paper\; Archival option: No\nOfficial source: https://fmts-workshop.gith
- ub.io/cfp.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#fmts-
- neurips-2026
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://fmts-workshop.github.io/cfp.html
 END:VEVENT
 BEGIN:VEVENT
 UID:icra-2027-deadline-full-paper@scientific-conference-calendar
@@ -74,22 +42,6 @@ CATEGORIES:Control & Robotics,Reinforcement Learning,Computer Vision & Patt
  ern Recognition,System Identification & Data-driven Dynamics
 URL:https://2027.ieee-icra.org/announcements/call-for-papers-submission-dea
  dline-extended/
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-cdc-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260918
-DTEND;VALUE=DATE:20260919
-SUMMARY:IEEE CDC 2026 · Final manuscript submission
-DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2026-12-15 to
-  2026-12-18\, Honolulu\, Hawaii\, USA\nStatus: confirmed\, checked 2026-1
- 1-14\nCutoff time unannounced: official deadline day only. Verify the org
- anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes\n
- Official source: https://cdc2026.ieeecss.org/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#ieee-cdc-2026
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:acc-2027-deadline-full-paper@scientific-conference-calendar
@@ -114,7 +66,7 @@ DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
 SUMMARY:IFAC SYSID 2027 · Joint journal/conference submission
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -228,7 +180,7 @@ DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
 SUMMARY:IFAC SYSID 2027 · Conference paper submission (extended)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -304,42 +256,6 @@ CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Sys
 URL:https://www.ddays.org/2027/registration/
 END:VEVENT
 BEGIN:VEVENT
-UID:fmts-neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:FMTS @ NeurIPS 2026 · Conference
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nStatus: confirmed\, checked 2026-10-28\nOfficial source: htt
- ps://neurips.cc/virtual/2026/workshop/137514\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#fmts-neurips-2026\nNotes: NeurIPS's official wor
- kshop page lists FMTS on Dec 11\, 2026\, 8:00 AM-5:00 PM AEDT in room MR 
- C4.5\; the workshop site still says day TBA. The Sep 16 11:59 UTC (Sep 15
-  AoE) paper deadline has passed. The Nov 6 camera-ready date is still mar
- ked tentative and is not listed as a deadline.
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://neurips.cc/virtual/2026/workshop/137514
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-cdc-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261219
-SUMMARY:IEEE CDC 2026 · Conference
-DESCRIPTION:IEEE Conference on Decision and Control\nStatus: confirmed\, ch
- ecked 2026-11-14\nOfficial source: https://cdc2026.ieeecss.org/\nVenue Ra
- dar: https://gon-uri.github.io/venue-radar/#ieee-cdc-2026\nNotes: Annual 
- IEEE CSS conference. Main meeting excludes December 14 workshops. No curr
- ent ICORE rank is inferred from the removed CORE2018 listing. Deadline cu
- toff hours use estimated end-of-day AoE. Size is an editorial category.
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
-LOCATION:Honolulu\, Hawaii\, USA
-END:VEVENT
-BEGIN:VEVENT
 UID:dynamics-days-us-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270104
@@ -361,24 +277,6 @@ URL:https://www.ddays.org/2027/
 LOCATION:La Jolla\, California\, USA
 END:VEVENT
 BEGIN:VEVENT
-UID:enoc-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:ENOC 2027 (est.) · Two-page extended abstract submission deadline
-DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
- 2027-07-23\, Aberdeen\, United Kingdom\nStatus: estimated\, checked 2026-
- 11-25. Check the organizer's call before relying on it.\nEstimated day on
- ly\; no cutoff hour stored. Check the organizer's call for the real date 
- and time.\nFormat: Abstract-based / 2-page extended abstracts in a digita
- l book of abstracts\; no full-paper submission\; Archival option: No\nOff
- icial source: https://enoc2027.com/author/submission-guidance\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#enoc-2027
-CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
- ynamics,Control & Robotics
-URL:https://enoc2027.com/author/submission-guidance
-END:VEVENT
-BEGIN:VEVENT
 UID:ifac-sysid-2027-deadline-discussion-paper@scientific-conference-calenda
  r
 DTSTAMP:19700101T000000Z
@@ -386,7 +284,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Discussion papers (non-archival)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -402,7 +300,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Published IFAC journal presentations
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -527,13 +425,30 @@ CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
 URL:https://ecc27.euca-ecc.org/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
+UID:enoc-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:ENOC 2027 · Two-page extended abstract submission deadline
+DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
+ 2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
+ stracts in a digital book of abstracts\; no full-paper submission\; Archi
+ val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#enoc-2027
+CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
+ ynamics,Control & Robotics
+URL:https://enoc2027.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:ifac-sysid-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:IFAC SYSID 2027 · Acceptance notification
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -589,6 +504,23 @@ DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2027-12-14 to
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Nonlinear Dynamics & Chaos,Reinforcement Learning
 URL:https://cdc2027.ieeecss.org/authors/call-for-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:enoc-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:ENOC 2027 · Notification of abstract acceptance
+DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
+ 2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
+ stracts in a digital book of abstracts\; no full-paper submission\; Archi
+ val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#enoc-2027
+CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
+ ynamics,Control & Robotics
+URL:https://enoc2027.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cdc-2027-deadline-full-paper@scientific-conference-calendar
@@ -896,7 +828,7 @@ DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270710
 SUMMARY:IFAC SYSID 2027 · Conference
 DESCRIPTION:IFAC Symposium on System Identification\nStatus: confirmed\, ch
- ecked 2026-11-20\nOfficial source: https://conferences.ifac-control.org/s
+ ecked 2026-12-22\nOfficial source: https://conferences.ifac-control.org/s
  ysid2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ifac-sysid
  -2027\nNotes: Triennial TC 1.1 symposium. On 2026-10-29 the participate p
  age strikes out Nov 2 and gives Nov 15\, 2026 for conference papers (Oct 
@@ -975,19 +907,18 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ENOC 2027 · Conference
 DESCRIPTION:European Nonlinear Dynamics Conference\nStatus: confirmed\, che
- cked 2026-11-25\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
+ cked 2026-12-22\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#enoc-2027\nNotes: 12th ENOC (EUROMECH
   ENOCC series\, triennial per ENOC 2024)\, July 19-23\, 2027\, P&J Live\,
   Aberdeen\, per enoc2027.com and EUROMECH. Only 2-page extended abstracts
   in 21 mini-symposia\; no full papers\; at most two presentations per aut
  hor. The official templates say accepted abstracts appear in a digital bo
- ok of abstracts. The site gives only "January 2027"\; Jan 15 is a proxy f
- rom ENOC 2024's original Jan 15 deadline (extended to Feb 12) and ENOC 20
- 22's Jan 15 extended deadline. No hour is published. Key dates give abstr
- act acceptance only as March 2027 (month only\, not stored). Submission o
- pened July 2026 per key dates (templates say June)\; the portal shows onl
- y a sign-in page. Size basis - ENOC 2024 had over 350 talks. Size is an e
- ditorial estimate.
+ ok of abstracts. The home page key dates (read 2026-12-22) give abstract 
+ submission 31 January 2027 and acceptance notification 31 March 2027\; th
+ e submission-guidance page still shows only the months. No hour is publis
+ hed. Submission opened July 2026 per key dates (templates say June)\; the
+  portal shows only a sign-in page. Size basis - ENOC 2024 had over 350 ta
+ lks. Size is an editorial estimate.
 CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
  ynamics,Control & Robotics
 URL:https://enoc2027.com/

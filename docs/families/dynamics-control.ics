@@ -11,57 +11,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:slt-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260625T115900Z
-DTEND:20260625T125900Z
-SUMMARY:SLT 2026 · Regular and special-session paper submission (extended 
- from June 17)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/call-for-papers/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260709T115900Z
-DTEND:20260709T125900Z
-SUMMARY:SLT 2026 · Demo\, system\, data and challenge paper submission (3 
- + 1 pages\, single-blind)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nC
- utoff note: OpenReview demo and challenge portals list Jul 10 11:59 UTC (
- Jul 9 AoE)\, as did a now-hidden homepage notice\; the CFP and demo call 
- say Jul 8 AoE.\nFormat: Paper-based / IEEE Xplore proceedings\; Archival 
- option: Yes\nOfficial source: https://attend.ieee.org/slt-2026/call-for-d
- emo-system-and-data-papers/\nVenue Radar: https://gon-uri.github.io/venue
- -radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-demo-system-and-data-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:fmts-neurips-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260916T115900Z
-DTEND:20260916T125900Z
-SUMMARY:FMTS @ NeurIPS 2026 · Workshop paper submission deadline
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nMeeting: 2026-12-11 to 2026-12-11\, Sydney\, Australia\nStat
- us: confirmed\, checked 2026-10-28\nFormat: Workshop / non-archival short
-  paper\; Archival option: No\nOfficial source: https://fmts-workshop.gith
- ub.io/cfp.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#fmts-
- neurips-2026
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://fmts-workshop.github.io/cfp.html
-END:VEVENT
-BEGIN:VEVENT
 UID:icwsm-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260916T115900Z
@@ -69,7 +18,7 @@ DTEND:20260916T125900Z
 SUMMARY:ICWSM 2027 · Round 2: new full papers (also R&Rs from May 2026)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -93,30 +42,13 @@ CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
 URL:https://cmsworkshops.com/ICASSP2027/papers.php
 END:VEVENT
 BEGIN:VEVENT
-UID:dynamics-days-lac-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261010
-DTEND;VALUE=DATE:20261011
-SUMMARY:Dynamics Days LAC 2026 · Extended contributed abstract submission 
- deadline
-DESCRIPTION:Dynamics Days Latin America and the Caribbean\nMeeting: 2026-12
- -06 to 2026-12-11\, Curitiba\, Brazil\nStatus: confirmed\, checked 2026-1
- 1-14\nCutoff time unannounced: official deadline day only. Verify the org
- anizer's submission portal.\nFormat: Abstract-based\; Archival option: No
- \nOfficial source: https://fisica.ufpr.br/DDaysLAC2026/index.html\nVenue 
- Radar: https://gon-uri.github.io/venue-radar/#dynamics-days-lac-2026
-CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Tim
- e Series & Sequential Data,Computational Neuroscience
-URL:https://fisica.ufpr.br/DDaysLAC2026/index.html
-END:VEVENT
-BEGIN:VEVENT
 UID:ifac-sysid-2027-deadline-journal-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
 SUMMARY:IFAC SYSID 2027 · Joint journal/conference submission
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -229,7 +161,7 @@ DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
 SUMMARY:IFAC SYSID 2027 · Conference paper submission (extended)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -297,13 +229,13 @@ SUMMARY:ICME 2027 · Regular paper submission deadline (including special-s
  ession papers)
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://confcats-siteplex.s3.amazonaws.com/ic
- me/files/icme27-cfp_web-05.pdf\nVenue Radar: https://gon-uri.github.io/ve
+ me/files/icme27-cfp_web-06.pdf\nVenue Radar: https://gon-uri.github.io/ve
  nue-radar/#icme-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Signal Processing
-URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-05
+URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06
  .pdf
 END:VEVENT
 BEGIN:VEVENT
@@ -314,7 +246,7 @@ DTEND;VALUE=DATE:20270116
 SUMMARY:ITISE 2027 · Paper or abstract submission deadline
 DESCRIPTION:International Conference on Time Series and Forecasting\nMeetin
  g: 2027-07-14 to 2027-07-16\, Gran Canaria\, Spain\nStatus: confirmed\, c
- hecked 2026-10-28\nCutoff time unannounced: official deadline day only. V
+ hecked 2026-12-22\nCutoff time unannounced: official deadline day only. V
  erify the organizer's submission portal.\nFormat: Paper-based / forecasti
  ng-focused\; Archival option: Yes\nOfficial source: https://itise.ugr.es/
  index.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#itise-202
@@ -324,24 +256,6 @@ CATEGORIES:Time Series & Sequential Data,Machine Learning,Data Mining & Dat
 URL:https://itise.ugr.es/index.html
 END:VEVENT
 BEGIN:VEVENT
-UID:enoc-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:ENOC 2027 (est.) · Two-page extended abstract submission deadline
-DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
- 2027-07-23\, Aberdeen\, United Kingdom\nStatus: estimated\, checked 2026-
- 11-25. Check the organizer's call before relying on it.\nEstimated day on
- ly\; no cutoff hour stored. Check the organizer's call for the real date 
- and time.\nFormat: Abstract-based / 2-page extended abstracts in a digita
- l book of abstracts\; no full-paper submission\; Archival option: No\nOff
- icial source: https://enoc2027.com/author/submission-guidance\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#enoc-2027
-CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
- ynamics,Control & Robotics
-URL:https://enoc2027.com/author/submission-guidance
-END:VEVENT
-BEGIN:VEVENT
 UID:icwsm-2027-deadline-poster@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270116T115900Z
@@ -349,7 +263,7 @@ DTEND:20270116T125900Z
 SUMMARY:ICWSM 2027 · Poster papers (January round only)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -366,7 +280,7 @@ SUMMARY:ICWSM 2027 · Round 3 (final for 2027): new full papers (also R&Rs
  from September 2026)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -383,7 +297,7 @@ SUMMARY:ICWSM 2027 · Dataset papers (January round only\; dataset DOI requ
  ired)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -399,7 +313,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Discussion papers (non-archival)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -407,6 +321,39 @@ DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
 CATEGORIES:System Identification & Data-driven Dynamics,Control & Robotics,
  Time Series & Sequential Data,Machine Learning
 URL:https://conferences.ifac-control.org/sysid2027/participate/
+END:VEVENT
+BEGIN:VEVENT
+UID:icmns-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:ICMNS 2027 · Abstract deadline for contributed talks and posters
+DESCRIPTION:International Conference on Mathematical Neuroscience\nMeeting:
+  2027-06-01 to 2027-06-04\, Montpellier\, France\nStatus: confirmed\, che
+ cked 2026-12-22\nCutoff time unannounced: official deadline day only. Ver
+ ify the organizer's submission portal.\nFormat: Abstract-based / non-arch
+ ival\; Archival option: No (est.)\nPrevious edition's page: https://lists
+ erver.vu.nl/pipermail/icmns-beta/2026-December/000080.html\nVenue Radar: 
+ https://gon-uri.github.io/venue-radar/#icmns-2027
+CATEGORIES:Computational Neuroscience,Nonlinear Dynamics & Chaos
+URL:https://listserver.vu.nl/pipermail/icmns-beta/2026-December/000080.html
+END:VEVENT
+BEGIN:VEVENT
+UID:enoc-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:ENOC 2027 · Two-page extended abstract submission deadline
+DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
+ 2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
+ stracts in a digital book of abstracts\; no full-paper submission\; Archi
+ val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#enoc-2027
+CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
+ ynamics,Control & Robotics
+URL:https://enoc2027.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:eusipco-2027-deadline-full-paper@scientific-conference-calendar
@@ -455,24 +402,6 @@ DESCRIPTION:Annual Conference of the International Speech Communication Ass
 CATEGORIES:Signal Processing,Machine Learning,Deep Representation Learning,
  Natural Language Processing & LLMs
 URL:https://interspeech2027.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:icmns-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:ICMNS 2027 (est.) · Abstract deadline for contributed talks and po
- sters
-DESCRIPTION:International Conference on Mathematical Neuroscience\nMeeting:
-  2027-06-01 to 2027-06-04\, Montpellier\, France\nStatus: estimated\, che
- cked 2026-11-14. Check the organizer's call before relying on it.\nEstima
- ted day only\; no cutoff hour stored. Check the organizer's call for the 
- real date and time.\nFormat: Abstract-based / non-archival\; Archival opt
- ion: No (est.)\nPrevious edition's page: https://listserver.vu.nl/piperma
- il/icmns-beta/2026-January/000070.html\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icmns-2027
-CATEGORIES:Computational Neuroscience,Nonlinear Dynamics & Chaos
-URL:https://listserver.vu.nl/pipermail/icmns-beta/2026-January/000070.html
 END:VEVENT
 BEGIN:VEVENT
 UID:isf-2027-deadline-abstract@scientific-conference-calendar
@@ -567,7 +496,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:ICME 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r

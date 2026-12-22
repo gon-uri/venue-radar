@@ -10,68 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:slt-2026-deadline-special-session-proposal@scientific-conference-calend
- ar
-DTSTAMP:19700101T000000Z
-DTSTART:20260312T115900Z
-DTEND:20260312T125900Z
-SUMMARY:SLT 2026 · Challenge and special-session proposals (organizers\, b
- y email)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/call-for-special-sessions/\
- nVenue Radar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-special-sessions/
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260505T115900Z
-DTEND:20260505T125900Z
-SUMMARY:NeurIPS 2026 · Abstract submission deadline
-DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
- 026-12-06 to 2026-12-12\, Sydney\, Australia\nStatus: confirmed\, checked
-  2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial source:
-  https://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#neurips-2026
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260507T115900Z
-DTEND:20260507T125900Z
-SUMMARY:NeurIPS 2026 · Full paper submission deadline
-DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
- 026-12-06 to 2026-12-12\, Sydney\, Australia\nStatus: confirmed\, checked
-  2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial source:
-  https://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#neurips-2026
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-deadline-workshop@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260607T115900Z
-DTEND:20260607T125900Z
-SUMMARY:NeurIPS 2026 · Workshop application deadline
-DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
- 026-12-06 to 2026-12-12\, Sydney\, Australia\nStatus: confirmed\, checked
-  2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial source:
-  https://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#neurips-2026
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:wacv-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260620T115900Z
@@ -88,22 +26,6 @@ CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
-UID:slt-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260625T115900Z
-DTEND:20260625T125900Z
-SUMMARY:SLT 2026 · Regular and special-session paper submission (extended 
- from June 17)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/call-for-papers/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:wacv-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260627T115900Z
@@ -118,104 +40,6 @@ DESCRIPTION:IEEE/CVF Winter Conference on Applications of Computer Vision\n
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-workshop-proposal@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260628T235900Z
-DTEND:20260629T005900Z
-SUMMARY:ACCV 2026 · Workshop and tutorial proposal deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nCutoff n
- ote: The dates and tutorial pages give 23:59 GMT\; the workshop-proposal 
- call says 23:59 AoE. The earlier GMT cutoff is stored.\nFormat: Paper-bas
- ed / Springer LNCS proceedings\; Archival option: Yes\nOfficial source: h
- ttps://accv2026.org/submissions/call-for-workshops/\nVenue Radar: https:/
- /gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/call-for-workshops/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-paper-update@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260702T115900Z
-DTEND:20260702T125900Z
-SUMMARY:SLT 2026 · Revision deadline for already-submitted regular and spe
- cial-session papers
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/call-for-papers/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260703T235900Z
-DTEND:20260704T005900Z
-SUMMARY:ACCV 2026 · Mandatory OpenReview paper registration (title\, abstr
- act\, authors)
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/author-guidelines/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260705T235900Z
-DTEND:20260706T005900Z
-SUMMARY:ACCV 2026 · Main-conference paper submission deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/\nVenue Radar: https://gon-uri.g
- ithub.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-supplementary@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260708T235900Z
-DTEND:20260709T005900Z
-SUMMARY:ACCV 2026 · Supplementary material deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/author-guidelines/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260709T115900Z
-DTEND:20260709T125900Z
-SUMMARY:SLT 2026 · Demo\, system\, data and challenge paper submission (3 
- + 1 pages\, single-blind)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nC
- utoff note: OpenReview demo and challenge portals list Jul 10 11:59 UTC (
- Jul 9 AoE)\, as did a now-hidden homepage notice\; the CFP and demo call 
- say Jul 8 AoE.\nFormat: Paper-based / IEEE Xplore proceedings\; Archival 
- option: Yes\nOfficial source: https://attend.ieee.org/slt-2026/call-for-d
- emo-system-and-data-papers/\nVenue Radar: https://gon-uri.github.io/venue
- -radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-demo-system-and-data-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2027-deadline-abstract@scientific-conference-calendar
@@ -279,22 +103,6 @@ CATEGORIES:Natural Language Processing & LLMs,Machine Learning,Deep Represe
 URL:https://2027.eacl.org/calls/papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:accv-2026-deadline-demo-application@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260806T235900Z
-DTEND:20260807T005900Z
-SUMMARY:ACCV 2026 · Demo abstract submission via application form (live de
- mos\; previously published work allowed)
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/call-for-demos/\nVenue Radar: ht
- tps://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/call-for-demos/
-END:VEVENT
-BEGIN:VEVENT
 UID:wacv-2027-deadline-late-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260822T115900Z
@@ -327,55 +135,6 @@ CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
-UID:slt-2026-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260908
-DTEND;VALUE=DATE:20260909
-SUMMARY:SLT 2026 · Acceptance notification for all paper tracks (moved fro
- m September 1)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nC
- utoff time unannounced: official deadline day only. Verify the organizer'
- s submission portal.\nFormat: Paper-based / IEEE Xplore proceedings\; Arc
- hival option: Yes\nOfficial source: https://attend.ieee.org/slt-2026/call
- -for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#slt-202
- 6
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:ml4h-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260911T115900Z
-DTEND:20260911T125900Z
-SUMMARY:ML4H 2026 · Paper submission deadline
-DESCRIPTION:Machine Learning for Health Symposium\nMeeting: 2026-12-06 to 2
- 026-12-07\, Sydney\, Australia\nStatus: confirmed\, checked 2026-11-14\nF
- ormat: Proceedings + findings tracks\; Archival option: Yes\nOfficial sou
- rce: https://ml4h.ahli.cc/submit/call-for-papers/\nVenue Radar: https://g
- on-uri.github.io/venue-radar/#ml4h-2026
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/submit/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-sps-journal-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260912T115900Z
-DTEND:20260912T125900Z
-SUMMARY:SLT 2026 · SPS journal paper submission (no call text on the site\
- ; acceptance September 20)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/call-for-papers/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:ieee-ssci-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260914T115900Z
@@ -393,37 +152,6 @@ CATEGORIES:Machine Learning,Deep Representation Learning,Reinforcement Lear
  ning,Control & Robotics
 URL:https://ssl.linklings.net/conferences/SSCI/?args=tUbb0XfQbGCfffzztC9M9a
  TAprcnt3DxGzQArsf0IQ3THQP0Aprcnt3DxfGzb0sprcnt3Dyprcnt3DUI0HQP0Aprcnt3Dxf
-END:VEVENT
-BEGIN:VEVENT
-UID:ml4h-2026-deadline-demo-submission@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260915T115900Z
-DTEND:20260915T125900Z
-SUMMARY:ML4H 2026 · Demo track submission (non-archival)
-DESCRIPTION:Machine Learning for Health Symposium\nMeeting: 2026-12-06 to 2
- 026-12-07\, Sydney\, Australia\nStatus: confirmed\, checked 2026-11-14\nF
- ormat: Proceedings + findings tracks\; Archival option: Yes\nOfficial sou
- rce: https://ml4h.ahli.cc/submit/call-for-demonstrations/\nVenue Radar: h
- ttps://gon-uri.github.io/venue-radar/#ml4h-2026
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/submit/call-for-demonstrations/
-END:VEVENT
-BEGIN:VEVENT
-UID:fmts-neurips-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260916T115900Z
-DTEND:20260916T125900Z
-SUMMARY:FMTS @ NeurIPS 2026 · Workshop paper submission deadline
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nMeeting: 2026-12-11 to 2026-12-11\, Sydney\, Australia\nStat
- us: confirmed\, checked 2026-10-28\nFormat: Workshop / non-archival short
-  paper\; Archival option: No\nOfficial source: https://fmts-workshop.gith
- ub.io/cfp.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#fmts-
- neurips-2026
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://fmts-workshop.github.io/cfp.html
 END:VEVENT
 BEGIN:VEVENT
 UID:icra-2027-deadline-full-paper@scientific-conference-calendar
@@ -458,37 +186,6 @@ CATEGORIES:Deep Representation Learning,Machine Learning,Explainability & I
 URL:https://iclr.cc/Conferences/2027
 END:VEVENT
 BEGIN:VEVENT
-UID:accv-2026-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260920
-DTEND;VALUE=DATE:20260921
-SUMMARY:ACCV 2026 · Paper decision notification
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nCutoff t
- ime unannounced: official deadline day only. Verify the organizer's submi
- ssion portal.\nFormat: Paper-based / Springer LNCS proceedings\; Archival
-  option: Yes\nOfficial source: https://accv2026.org/submissions/author-gu
- idelines/\nVenue Radar: https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260921T115900Z
-DTEND:20260921T125900Z
-SUMMARY:SLT 2026 · Camera-ready paper deadline
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/camera-ready-instructions/\
- nVenue Radar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/camera-ready-instructions/
-END:VEVENT
-BEGIN:VEVENT
 UID:iclr-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260926T115900Z
@@ -518,36 +215,6 @@ DESCRIPTION:International Conference on Autonomous Agents and Multiagent Sy
 CATEGORIES:Machine Learning,Reinforcement Learning,Autonomous Agents & Mult
  iagent Systems,Human-AI Interaction & Deployment
 URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261004T235900Z
-DTEND:20261005T005900Z
-SUMMARY:ACCV 2026 · Camera-ready deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/author-guidelines/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-registration@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261005T115900Z
-DTEND:20261005T125900Z
-SUMMARY:SLT 2026 · Author and early registration deadline
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/camera-ready-instructions/\
- nVenue Radar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/camera-ready-instructions/
 END:VEVENT
 BEGIN:VEVENT
 UID:aamas-2027-deadline-full-paper@scientific-conference-calendar
@@ -650,7 +317,7 @@ DTEND:20261024T125900Z
 SUMMARY:FG 2027 · Extended main and special-session abstract deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -666,7 +333,7 @@ DTEND:20261031T125900Z
 SUMMARY:FG 2027 · Extended main and special-session paper deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -809,22 +476,6 @@ CATEGORIES:Natural Language Processing & LLMs,Machine Learning,Deep Represe
 URL:https://2027.eacl.org/calls/papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:ml4h-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261113
-DTEND;VALUE=DATE:20261114
-SUMMARY:ML4H 2026 · Camera-ready deadline
-DESCRIPTION:Machine Learning for Health Symposium\nMeeting: 2026-12-06 to 2
- 026-12-07\, Sydney\, Australia\nStatus: confirmed\, checked 2026-11-14\nC
- utoff time unannounced: official deadline day only. Verify the organizer'
- s submission portal.\nFormat: Proceedings + findings tracks\; Archival op
- tion: Yes\nOfficial source: https://ml4h.ahli.cc/submit/call-for-papers/\
- nVenue Radar: https://gon-uri.github.io/venue-radar/#ml4h-2026
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/submit/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:naacl-2027-deadline-regular-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261114T115900Z
@@ -849,7 +500,7 @@ DTEND:20261115T125900Z
 SUMMARY:FG 2027 · Extended workshop and tutorial proposal deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -964,7 +615,7 @@ DTEND:20261125T125900Z
 SUMMARY:GECCO 2027 · Tutorial proposal deadline
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nFormat: Paper-based / poster papers\; Archival option: Yes\nOfficia
+ 2-22\nFormat: Paper-based / poster papers\; Archival option: Yes\nOfficia
  l source: https://gecco-2027.sigevo.org/Tutorial+Proposals\nVenue Radar: 
  https://gon-uri.github.io/venue-radar/#gecco-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Complex
@@ -1120,42 +771,6 @@ CATEGORIES:Control & Robotics,Reinforcement Learning,System Identification
 URL:https://roboticsconference.org/information/cfp/
 END:VEVENT
 BEGIN:VEVENT
-UID:ml4h-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261208
-SUMMARY:ML4H 2026 · Conference
-DESCRIPTION:Machine Learning for Health Symposium\nStatus: confirmed\, chec
- ked 2026-11-14\nOfficial source: https://ml4h.ahli.cc/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#ml4h-2026\nNotes: Official ML4H 2026 p
- ages (all times AoE) confirm Dec 6-7 at the SMC Conference & Function Cen
- tre\, Sydney\, the Sep 10 paper and Sep 14 demo deadlines\, and decisions
-  released Oct 26. The CFP later moved the camera-ready deadline to Nov 13
-  (no longer tentative) with no hour\; 23:59 AoE is a placeholder.
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261213
-SUMMARY:NeurIPS 2026 · Conference
-DESCRIPTION:Conference on Neural Information Processing Systems\nStatus: co
- nfirmed\, checked 2026-10-28\nOfficial source: https://neurips.cc/Confere
- nces/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#neur
- ips-2026\nNotes: Official NeurIPS 2026 pages (checked 2026-10-28) list Sy
- dney as the main site\, Dec 6-12\, with Atlanta and Paris satellite sites
-  Dec 9-13\, and the May 4 abstract/May 6 paper deadlines (AoE). Paper sub
- missions are closed\; no extension was published.
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
 UID:alt-2027-deadline-author-feedback@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261206
@@ -1205,25 +820,6 @@ CATEGORIES:Biomedical Imaging,Computer Vision & Pattern Recognition,Machine
 URL:https://2027.ipmi-conf.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:fmts-neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:FMTS @ NeurIPS 2026 · Conference
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nStatus: confirmed\, checked 2026-10-28\nOfficial source: htt
- ps://neurips.cc/virtual/2026/workshop/137514\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#fmts-neurips-2026\nNotes: NeurIPS's official wor
- kshop page lists FMTS on Dec 11\, 2026\, 8:00 AM-5:00 PM AEDT in room MR 
- C4.5\; the workshop site still says day TBA. The Sep 16 11:59 UTC (Sep 15
-  AoE) paper deadline has passed. The Nov 6 camera-ready date is still mar
- ked tentative and is not listed as a deadline.
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://neurips.cc/virtual/2026/workshop/137514
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
 UID:midl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261212T115900Z
@@ -1237,53 +833,6 @@ DESCRIPTION:Medical Imaging with Deep Learning\nMeeting: 2027-07-14 to 2027
 CATEGORIES:Biomedical Imaging,Deep Representation Learning,Healthcare & Cli
  nical AI
 URL:https://2027.midl.io/important-dates
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261217
-SUMMARY:SLT 2026 · Conference
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nStatus: confirmed\, c
- hecked 2026-10-31\nOfficial source: https://attend.ieee.org/slt-2026/\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#slt-2026\nNotes: Organi
- zer and SPS pages confirm Dec 13-16\, 2026 at Hotel Saracen Sands\, Isola
-  delle Femmine\, 15 km from Palermo\; accepted papers must be presented i
- n person. Deadlines are 23:59 AoE. Regular and special-session papers (6 
- + 2 pages\, double-blind) moved from Jun 17 to Jun 24\; OpenReview calls 
- Jun 24 abstract registration and Jul 1 the full submission. Demo/system/d
- ata and challenge papers (3 + 1 pages) are also in IEEE Xplore. The SPS j
- ournal-paper date has no call text and is schedule-only. SPS reports abou
- t 750 submissions\; the program lists 323 papers. SPS calls this the fina
- l standalone SLT before its new ASLI conference (2027)\, so no SLT 2028 i
- s projected. Size is an editorial estimate.
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/
-LOCATION:Palermo\, Italy
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261219
-SUMMARY:ACCV 2026 · Conference
-DESCRIPTION:Asian Conference on Computer Vision\nStatus: confirmed\, checke
- d 2026-10-31\nOfficial source: https://accv2026.org/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#accv-2026\nNotes: Official site of the 1
- 8th ACCV\, sponsored by the Asian Federation of Computer Vision\, confirm
- s Grand Cube Osaka\, Dec 14-18 (workshops/tutorials Dec 14-15\, main conf
- erence Dec 16-18)\, with in-person presentation required. Deadlines are 2
- 3:59 GMT\, matching the OpenReview venue configuration\; the July 3 regis
- tration was mandatory\, so every main-paper route is closed. The demo for
- m is schedule-only because demos may show published work. Co-located work
- shops run their own calls\, which are not tracked. Papers are 14-page LNC
- S\, double-blind\; award papers are invited to an IJCV special issue. L r
- eflects 378 accepted papers. Size is an editorial estimate.
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/
-LOCATION:Osaka\, Japan
 END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2027-deadline-camera-ready@scientific-conference-calendar
@@ -1350,6 +899,23 @@ CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
 URL:https://www.icmr2027.org/date
 END:VEVENT
 BEGIN:VEVENT
+UID:fg-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:FG 2027 · Main and special-session paper notification
+DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
+ ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
+ : confirmed\, checked 2026-12-22\nCutoff time unannounced: official deadl
+ ine day only. Verify the organizer's submission portal.\nFormat: Long and
+  short papers / face\, gesture\, and body recognition\; Archival option: 
+ Yes\nOfficial source: https://fg2027.ieee-biometrics.org/dates/\nVenue Ra
+ dar: https://gon-uri.github.io/venue-radar/#fg-2027
+CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
+ ,Deep Representation Learning,Machine Learning
+URL:https://fg2027.ieee-biometrics.org/dates/
+END:VEVENT
+BEGIN:VEVENT
 UID:coling-2027-deadline-commitment@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261224T115900Z
@@ -1388,7 +954,7 @@ DTEND:20270105T125900Z
 SUMMARY:ACL 2027 · ARR paper submission deadline
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
  \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
- checked 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
  source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
  .github.io/venue-radar/#acl-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
@@ -1403,7 +969,7 @@ DTEND:20270105T125900Z
 SUMMARY:IJCAI 2027 · Abstract submission deadline
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nMeet
  ing: 2027-08-07 to 2027-08-13\, Kyoto\, Japan\nStatus: confirmed\, checke
- d 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source
+ d 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source
  : https://2027.ijcai.org/\nVenue Radar: https://gon-uri.github.io/venue-r
  adar/#ijcai-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
@@ -1487,7 +1053,7 @@ DTEND:20270112T125900Z
 SUMMARY:FG 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -1503,7 +1069,7 @@ DTEND:20270112T125900Z
 SUMMARY:IJCAI 2027 · Full paper submission deadline
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nMeet
  ing: 2027-08-07 to 2027-08-13\, Kyoto\, Japan\nStatus: confirmed\, checke
- d 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source
+ d 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source
  : https://2027.ijcai.org/\nVenue Radar: https://gon-uri.github.io/venue-r
  adar/#ijcai-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
@@ -1533,7 +1099,7 @@ DTEND:20270115T125900Z
 SUMMARY:ICML 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -1548,13 +1114,29 @@ DTEND;VALUE=DATE:20270119
 SUMMARY:GECCO 2027 · Mandatory abstract registration for full papers
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Complex
   Systems & Network Science
 URL:https://gecco-2027.sigevo.org/Call+for+Papers
+END:VEVENT
+BEGIN:VEVENT
+UID:kdd-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270119T115900Z
+DTEND:20270119T125900Z
+SUMMARY:KDD 2027 · Abstract submission deadline
+DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
+CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
+ tial Data,Federated & Distributed Learning
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:acm-siggraph-2027-deadline-abstract@scientific-conference-calendar
@@ -1564,7 +1146,7 @@ DTEND:20270121T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper submission form and conflicts 
  deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -1598,7 +1180,7 @@ DTEND:20270123T125900Z
 SUMMARY:ICML 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -1645,7 +1227,7 @@ DTEND;VALUE=DATE:20270126
 SUMMARY:GECCO 2027 · Full paper submission deadline (non-extensible)
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -1662,13 +1244,29 @@ SUMMARY:GECCO 2027 · Poster-only paper submission deadline (non-extensible
  )
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Complex
   Systems & Network Science
 URL:https://gecco-2027.sigevo.org/Call+for+Papers
+END:VEVENT
+BEGIN:VEVENT
+UID:kdd-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270126T115900Z
+DTEND:20270126T125900Z
+SUMMARY:KDD 2027 · Paper submission deadline
+DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
+CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
+ tial Data,Federated & Distributed Learning
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:isbi-2027-deadline-camera-ready@scientific-conference-calendar
@@ -1709,7 +1307,7 @@ DTEND:20270127T125900Z
 SUMMARY:FG 2027 · Main conference camera-ready deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -1724,7 +1322,7 @@ DTSTART:20270128T220000Z
 DTEND:20270128T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -1740,7 +1338,7 @@ DTSTART:20270129T220000Z
 DTEND:20270129T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper upload deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -1843,22 +1441,6 @@ CATEGORIES:Computational Neuroscience,Deep Representation Learning,Neuroima
 URL:https://2027.ccneuro.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:kdd-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270202T115900Z
-DTEND:20270202T125900Z
-SUMMARY:KDD 2027 (est.) · Abstract submission deadline
-DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nFormat: Paper-based / mixed tracks\; Archival option: Yes\nPrevio
- us edition's page: https://kdd2026.kdd.org/research-track-call-for-papers
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027
-CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
- tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:nice-2027-deadline-late-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270202T115900Z
@@ -1887,22 +1469,6 @@ DESCRIPTION:Conference on Cognitive Computational Neuroscience\nMeeting: 20
 CATEGORIES:Computational Neuroscience,Deep Representation Learning,Neuroima
  ging & Brain Mapping,Machine Learning
 URL:https://2027.ccneuro.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:kdd-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270209T115900Z
-DTEND:20270209T125900Z
-SUMMARY:KDD 2027 (est.) · Paper submission deadline
-DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nFormat: Paper-based / mixed tracks\; Archival option: Yes\nPrevio
- us edition's page: https://kdd2026.kdd.org/research-track-call-for-papers
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027
-CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
- tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:interspeech-2027-deadline-full-paper@scientific-conference-calendar
@@ -2015,7 +1581,7 @@ DTEND:20270214T125900Z
 SUMMARY:ICML 2027 (est.) · Workshop application deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: estimated\, checked 2
- 026-11-14. Check the organizer's call before relying on it.\nFormat: Pape
+ 026-12-22. Check the organizer's call before relying on it.\nFormat: Pape
  r-based\; Archival option: Yes\nPrevious edition's page: https://icml.cc/
  Conferences/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-rada
  r/#icml-2027
@@ -2075,23 +1641,6 @@ DESCRIPTION:Annual Conference of the International Speech Communication Ass
 CATEGORIES:Signal Processing,Machine Learning,Deep Representation Learning,
  Natural Language Processing & LLMs
 URL:https://interspeech2027.org/
-END:VEVENT
-BEGIN:VEVENT
-UID:conll-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270220T115900Z
-DTEND:20270220T125900Z
-SUMMARY:CoNLL 2027 (est.) · Direct paper submission deadline
-DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
-  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: estimated\, c
- hecked 2026-11-25. Check the organizer's call before relying on it.\nForm
- at: Paper-based\; Archival option: Yes (est.)\nOfficial source: https://w
- eb.archive.org/web/20260201152714/https://conll.org/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#conll-2027
-CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
- onal Cognition,Computational Neuroscience,Explainability & Interpretabili
- ty
-URL:https://web.archive.org/web/20260201152714/https://conll.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:isf-2027-deadline-special-session-proposal@scientific-conference-calend
@@ -2183,18 +1732,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:uai-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270226T115900Z
-DTEND:20270226T125900Z
-SUMMARY:UAI 2027 (est.) · Paper submission deadline
+DTSTART:20270227T115900Z
+DTEND:20270227T125900Z
+SUMMARY:UAI 2027 · Paper submission deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nForma
- t: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: ht
- tps://www.auai.org/uai2026/important_dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/call_for_papers\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/call_for_papers
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-full-paper@scientific-conference-calendar
@@ -2223,7 +1771,7 @@ SUMMARY:IROS 2027 (est.) · Paper submission deadline (IEEE RAS calendar\;
  call not yet published)
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-11-14. Check the organizer's call before relying on i
+ ated\, checked 2026-12-22. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nOfficial source: https://www.ieee-ras.
@@ -2235,22 +1783,6 @@ CATEGORIES:Control & Robotics,Reinforcement Learning,Computer Vision & Patt
 URL:https://www.ieee-ras.org/event/call-for-papers-paper-submission-deadlin
  e-iros-2027-ieee-rsj-international-conference-on-intelligent-robots-and-s
  ystems-iros-27403-0/
-END:VEVENT
-BEGIN:VEVENT
-UID:iccv-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270304T095900Z
-DTEND:20270304T105900Z
-SUMMARY:ICCV 2027 (est.) · Paper registration deadline
-DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/CallForPapers\nVenue Radar
- : https://gon-uri.github.io/venue-radar/#iccv-2027
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
 UID:naacl-2027-deadline-camera-ready@scientific-conference-calendar
@@ -2269,6 +1801,21 @@ CATEGORIES:Natural Language Processing & LLMs,LLM Agents & Tool Use,Informa
 URL:https://2027.naacl.org/calls/main_conference_papers/
 END:VEVENT
 BEGIN:VEVENT
+UID:iccv-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270305T115900Z
+DTEND:20270305T125900Z
+SUMMARY:ICCV 2027 · Paper enrollment deadline
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:rlc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270306T115900Z
@@ -2277,29 +1824,13 @@ SUMMARY:RLC 2027 (est.) · RLJ submission cutoff for RLC 2027 (rolling subm
  issions\; must be accepted by May 1)
 DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-02 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
-  estimated\, checked 2026-11-14. Check the organizer's call before relyin
+  estimated\, checked 2026-12-22. Check the organizer's call before relyin
  g on it.\nFormat: Paper-based / rolling RLJ submissions\; papers accepted
   by RLJ by May 1 are presented at RLC 2027\; Archival option: Yes\nOffici
  al source: https://rl-conference.cc/2027/index.html\nVenue Radar: https:/
  /gon-uri.github.io/venue-radar/#rlc-2027
 CATEGORIES:Reinforcement Learning,Machine Learning
 URL:https://rl-conference.cc/2027/index.html
-END:VEVENT
-BEGIN:VEVENT
-UID:iccv-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270308T095900Z
-DTEND:20270308T105900Z
-SUMMARY:ICCV 2027 (est.) · Paper submission deadline
-DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/CallForPapers\nVenue Radar
- : https://gon-uri.github.io/venue-radar/#iccv-2027
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
 UID:isf-2027-deadline-abstract@scientific-conference-calendar
@@ -2409,6 +1940,21 @@ URL:https://www.cosyne.org/
 LOCATION:Montreal\, Canada
 END:VEVENT
 BEGIN:VEVENT
+UID:iccv-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270312T115900Z
+DTEND:20270312T125900Z
+SUMMARY:ICCV 2027 · Paper submission deadline
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:midl-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270313T115900Z
@@ -2422,6 +1968,21 @@ DESCRIPTION:Medical Imaging with Deep Learning\nMeeting: 2027-07-14 to 2027
 CATEGORIES:Biomedical Imaging,Deep Representation Learning,Healthcare & Cli
  nical AI
 URL:https://2027.midl.io/important-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:acl-2027-deadline-commitment@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270316T115900Z
+DTEND:20270316T125900Z
+SUMMARY:ACL 2027 · Commitment of ARR-reviewed papers
+DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
+ \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
+ .github.io/venue-radar/#acl-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://2027.aclweb.org/calls/main/
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-graduate-student-symposium@scientific-conference
@@ -2515,16 +2076,31 @@ UID:icann-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270317T115900Z
 DTEND:20270317T125900Z
-SUMMARY:ICANN 2027 (est.) · Full paper and abstract submission deadline
+SUMMARY:ICANN 2027 · Full paper and abstract submission deadline
 DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
- : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: estimated\, che
- cked 2026-11-18. Check the organizer's call before relying on it.\nFormat
- : Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: htt
- ps://e-nns.org/icann2026/\nVenue Radar: https://gon-uri.github.io/venue-r
- adar/#icann-2027
+ : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: confirmed\, che
+ cked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffic
+ ial source: https://e-nns.org/icann2027/call-for-papers/\nVenue Radar: ht
+ tps://gon-uri.github.io/venue-radar/#icann-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
  oscience,Signal Processing
-URL:https://e-nns.org/icann2026/
+URL:https://e-nns.org/icann2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:conll-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270319T115900Z
+DTEND:20270319T125900Z
+SUMMARY:CoNLL 2027 · Direct paper submission deadline
+DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
+  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: confirmed\, c
+ hecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOff
+ icial source: https://www.conll.org/2027\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#conll-2027
+CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
+ onal Cognition,Computational Neuroscience,Explainability & Interpretabili
+ ty
+URL:https://www.conll.org/2027
 END:VEVENT
 BEGIN:VEVENT
 UID:gecco-2027-deadline-notification@scientific-conference-calendar
@@ -2534,7 +2110,7 @@ DTEND;VALUE=DATE:20270320
 SUMMARY:GECCO 2027 · Paper and poster acceptance notification
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Important+
  Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -2550,7 +2126,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Non-archival workshop submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-22. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -2566,7 +2142,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Proceedings paper submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-22. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -2747,39 +2323,21 @@ CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
 URL:https://www.icmr2027.org/date
 END:VEVENT
 BEGIN:VEVENT
-UID:acl-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
-SUMMARY:ACL 2027 (est.) · Paper acceptance notification
-DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: estimated\, 
- checked 2026-11-14. Check the organizer's call before relying on it.\nEst
- imated day only\; no cutoff hour stored. Check the organizer's call for t
- he real date and time.\nFormat: Paper-based\; Archival option: Yes\nPrevi
- ous edition's page: https://2026.aclweb.org/calls/main_conference_papers/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027
-CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
- LLM Agents & Tool Use,Information Retrieval & Search
-URL:https://2026.aclweb.org/calls/main_conference_papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:acm-siggraph-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:ACM SIGGRAPH 2027 (est.) · Technical-paper decisions announced
+SUMMARY:ACM SIGGRAPH 2027 · Technical-paper decisions announced
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: estimated\, checked 2026-10-28. 
- Check the organizer's call before relying on it.\nEstimated day only\; no
-  cutoff hour stored. Check the organizer's call for the real date and tim
- e.\nFormat: Technical papers / conference and ACM TOG tracks\; Archival o
- ption: Yes (est.)\nPrevious edition's page: https://s2026.siggraph.org/pr
- ogram/technical-papers/\nVenue Radar: https://gon-uri.github.io/venue-rad
- ar/#acm-siggraph-2027
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
+ Cutoff time unannounced: official deadline day only. Verify the organizer
+ 's submission portal.\nFormat: Technical papers / conference and ACM TOG 
+ tracks\; Archival option: Yes (est.)\nOfficial source: https://s2027.sigg
+ raph.org/program/technical-papers/\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#acm-siggraph-2027
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
-URL:https://s2026.siggraph.org/program/technical-papers/
+URL:https://s2027.siggraph.org/program/technical-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:nice-2027-conference@scientific-conference-calendar
@@ -2846,7 +2404,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:GECCO 2027 · Camera-ready deadline
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Important+
  Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -3058,24 +2616,6 @@ CATEGORIES:Signal Processing,Natural Language Processing & LLMs,Machine Lea
 URL:https://2027.ieeeasli.org/important-dates/
 END:VEVENT
 BEGIN:VEVENT
-UID:conll-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270421
-DTEND;VALUE=DATE:20270422
-SUMMARY:CoNLL 2027 (est.) · Notification of acceptance
-DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
-  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: estimated\, c
- hecked 2026-11-25. Check the organizer's call before relying on it.\nEsti
- mated day only\; no cutoff hour stored. Check the organizer's call for th
- e real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\
- nOfficial source: https://web.archive.org/web/20260201152714/https://conl
- l.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#conll-2027
-CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
- onal Cognition,Computational Neuroscience,Explainability & Interpretabili
- ty
-URL:https://web.archive.org/web/20260201152714/https://conll.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ijcai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270421
@@ -3083,7 +2623,7 @@ DTEND;VALUE=DATE:20270422
 SUMMARY:IJCAI 2027 · Paper notification
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nMeet
  ing: 2027-08-07 to 2027-08-13\, Kyoto\, Japan\nStatus: confirmed\, checke
- d 2026-11-14\nCutoff time unannounced: official deadline day only. Verify
+ d 2026-12-22\nCutoff time unannounced: official deadline day only. Verify
   the organizer's submission portal.\nFormat: Paper-based\; Archival optio
  n: Yes\nOfficial source: https://2027.ijcai.org/\nVenue Radar: https://go
  n-uri.github.io/venue-radar/#ijcai-2027
@@ -3116,7 +2656,7 @@ DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:FG 2027 · Conference
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
- ognition\nStatus: confirmed\, checked 2026-10-30\nOfficial source: https:
+ ognition\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https:
  //fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.github.
  io/venue-radar/#fg-2027\nNotes: Official CFP and dates pages\, rechecked 
  2026-10-30\, keep the abstract and paper deadlines extended to October 23
@@ -3242,7 +2782,7 @@ DTEND;VALUE=DATE:20270502
 SUMMARY:RLC 2027 · RLJ acceptance deadline for presenting at RLC 2027
 DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-02 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
-  confirmed\, checked 2026-11-14\nCutoff time unannounced: official deadli
+  confirmed\, checked 2026-12-22\nCutoff time unannounced: official deadli
  ne day only. Verify the organizer's submission portal.\nFormat: Paper-bas
  ed / rolling RLJ submissions\; papers accepted by RLJ by May 1 are presen
  ted at RLC 2027\; Archival option: Yes\nOfficial source: https://rl-confe
@@ -3322,13 +2862,30 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:ICML 2027 · Author notification (final decisions)
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-22\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based\; Archival option: 
  Yes\nOfficial source: https://icml.cc/Conferences/2027/Dates\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027/Dates
+END:VEVENT
+BEGIN:VEVENT
+UID:kdd-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:KDD 2027 · Cycle 2 paper notification
+DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nCutoff time unannounced: official deadline
+  day only. Verify the organizer's submission portal.\nFormat: Paper-based
+  / mixed tracks\; Archival option: Yes\nOfficial source: https://kdd2027.
+ kdd.org/research-track-call-for-papers/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#kdd-2027
+CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
+ tial Data,Federated & Distributed Learning
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-deadline-abstract@scientific-conference-calendar
@@ -3378,6 +2935,22 @@ CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
 URL:https://neurips.cc/Conferences/2026/Dates
 END:VEVENT
 BEGIN:VEVENT
+UID:acl-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:ACL 2027 · Paper acceptance notification
+DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
+ \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
+ checked 2026-12-22\nCutoff time unannounced: official deadline day only. 
+ Verify the organizer's submission portal.\nFormat: Paper-based\; Archival
+  option: Yes\nOfficial source: https://2027.aclweb.org/calls/main/\nVenue
+  Radar: https://gon-uri.github.io/venue-radar/#acl-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
 UID:coling-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270509
@@ -3407,7 +2980,7 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:ProbML 2027 (est.) · Proceedings acceptance notification
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nEstimated day 
+ 6-12-22. Check the organizer's call before relying on it.\nEstimated day 
  only\; no cutoff hour stored. Check the organizer's call for the real dat
  e and time.\nFormat: Paper-based / non-archival extended abstracts\; Arch
  ival option: Yes (est.)\nOfficial source: https://probml.cc/call/\nVenue 
@@ -3482,22 +3055,37 @@ CATEGORIES:Machine Learning,Deep Representation Learning,Data Mining & Data
 URL:https://www.icmla-conference.org/icmla27/keydates.html
 END:VEVENT
 BEGIN:VEVENT
-UID:kdd-2027-deadline-notification@scientific-conference-calendar
+UID:kdd-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:KDD 2027 (est.) · Cycle 2 paper notification
+DTSTART:20270518T115900Z
+DTEND:20270518T125900Z
+SUMMARY:KDD 2027 · Camera-ready deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nEstimated day only\; no cutoff hour stored. Check the organizer's
-  call for the real date and time.\nFormat: Paper-based / mixed tracks\; A
- rchival option: Yes\nPrevious edition's page: https://kdd2026.kdd.org/res
- earch-track-call-for-papers/\nVenue Radar: https://gon-uri.github.io/venu
- e-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:conll-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:CoNLL 2027 · Notification of acceptance
+DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
+  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: confirmed\, c
+ hecked 2026-12-22\nCutoff time unannounced: official deadline day only. V
+ erify the organizer's submission portal.\nFormat: Paper-based\; Archival 
+ option: Yes (est.)\nOfficial source: https://www.conll.org/2027\nVenue Ra
+ dar: https://gon-uri.github.io/venue-radar/#conll-2027
+CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
+ onal Cognition,Computational Neuroscience,Explainability & Interpretabili
+ ty
+URL:https://www.conll.org/2027
 END:VEVENT
 BEGIN:VEVENT
 UID:bmvc-2027-deadline-abstract@scientific-conference-calendar
@@ -3637,23 +3225,6 @@ CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
 END:VEVENT
 BEGIN:VEVENT
-UID:icann-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270529
-DTEND;VALUE=DATE:20270530
-SUMMARY:ICANN 2027 (est.) · Notification of acceptance or rejection
-DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
- : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: estimated\, che
- cked 2026-11-18. Check the organizer's call before relying on it.\nEstima
- ted day only\; no cutoff hour stored. Check the organizer's call for the 
- real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nP
- revious edition's page: https://e-nns.org/icann2026/important-dates/\nVen
- ue Radar: https://gon-uri.github.io/venue-radar/#icann-2027
-CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
- oscience,Signal Processing
-URL:https://e-nns.org/icann2026/important-dates/
-END:VEVENT
-BEGIN:VEVENT
 UID:naacl-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270601
@@ -3728,19 +3299,33 @@ END:VEVENT
 BEGIN:VEVENT
 UID:uai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270601
-DTEND;VALUE=DATE:20270602
-SUMMARY:UAI 2027 (est.) · Author notification
+DTSTART:20270602T115900Z
+DTEND:20270602T125900Z
+SUMMARY:UAI 2027 · Author notification
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\n
- Previous edition's page: https://www.auai.org/uai2026/important_dates\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/important_dates\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/important_dates
+END:VEVENT
+BEGIN:VEVENT
+UID:icann-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:ICANN 2027 · Notification of acceptance or rejection
+DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
+ : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: confirmed\, che
+ cked 2026-12-22\nCutoff time unannounced: official deadline day only. Ver
+ ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
+ tion: Yes (est.)\nOfficial source: https://e-nns.org/icann2027/call-for-p
+ apers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icann-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
+ oscience,Signal Processing
+URL:https://e-nns.org/icann2027/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:interspeech-2027-deadline-notification@scientific-conference-calendar
@@ -3810,6 +3395,23 @@ CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
 URL:http://acpr2027.com/
 END:VEVENT
 BEGIN:VEVENT
+UID:iccv-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:ICCV 2027 · Main conference paper decisions
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nCutoff time unannounced: official deadline day only. Verify 
+ the organizer's submission portal.\nFormat: Paper-based / OpenReview\; Ar
+ chival option: Yes (est.)\nOfficial source: https://iccv.thecvf.com/Confe
+ rences/2027/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#ic
+ cv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:interspeech-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270609
@@ -3860,6 +3462,22 @@ DESCRIPTION:International Conference on Medical Image Computing and Compute
 CATEGORIES:Biomedical Imaging,Healthcare & Clinical AI,Deep Representation 
  Learning,Neuroimaging & Brain Mapping
 URL:https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html
+END:VEVENT
+BEGIN:VEVENT
+UID:conll-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270613T115900Z
+DTEND:20270613T125900Z
+SUMMARY:CoNLL 2027 · Camera-ready deadline
+DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
+  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: confirmed\, c
+ hecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOff
+ icial source: https://www.conll.org/2027\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#conll-2027
+CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
+ onal Cognition,Computational Neuroscience,Explainability & Interpretabili
+ ty
+URL:https://www.conll.org/2027
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcnn-2027-conference@scientific-conference-calendar
@@ -3921,7 +3539,7 @@ DTEND;VALUE=DATE:20270616
 SUMMARY:IROS 2027 (est.) · Notification of paper acceptance
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-11-14. Check the organizer's call before relying on i
+ ated\, checked 2026-12-22. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nPrevious edition's page: https://2026.
@@ -4046,20 +3664,19 @@ CATEGORIES:Computer Vision & Pattern Recognition,Computer Graphics & Visual
 URL:https://iccp2027.iccp-conference.org/#callforpapers
 END:VEVENT
 BEGIN:VEVENT
-UID:iccv-2027-deadline-notification@scientific-conference-calendar
+UID:icann-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270626T095900Z
-DTEND:20270626T105900Z
-SUMMARY:ICCV 2027 (est.) · Main conference paper decisions
-DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/Dates\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#iccv-2027
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/Dates
+DTSTART:20270624T115900Z
+DTEND:20270624T125900Z
+SUMMARY:ICANN 2027 · Camera-ready paper upload and author registration
+DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
+ : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: confirmed\, che
+ cked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffic
+ ial source: https://e-nns.org/icann2027/call-for-papers/\nVenue Radar: ht
+ tps://gon-uri.github.io/venue-radar/#icann-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
+ oscience,Signal Processing
+URL:https://e-nns.org/icann2027/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:ipmi-2027-conference@scientific-conference-calendar
@@ -4196,14 +3813,16 @@ DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270705
 SUMMARY:CoNLL 2027 (est.) · Conference
 DESCRIPTION:Conference on Computational Natural Language Learning\nStatus: 
- estimated\, checked 2026-11-25. Check the organizer's call before relying
+ estimated\, checked 2026-12-22. Check the organizer's call before relying
   on it.\nOfficial source: https://www.conll.org/\nVenue Radar: https://go
- n-uri.github.io/venue-radar/#conll-2027\nNotes: As of 2026-10-28 conll.or
- g publishes no 2027 dates\, host\, co-location or call. Meeting is a one-
- year proxy from 2026 (co-located with ACL)\; ACL 2027 is Aug 17-22\, so i
- t may shift. Paper timing is a two-year proxy from the 2025 direct-submis
- sion CFP\, since 2026 pages no longer show deadlines. Size is an editoria
- l estimate.
+ n-uri.github.io/venue-radar/#conll-2027\nNotes: The first call on conll.o
+ rg/2027 (read 2026-12-22) gives direct submissions only\, via OpenReview\
+ , with archival and non-archival papers both due Mar 18\, 2027\, notifica
+ tion May 20 and camera-ready Jun 12 (deadlines 11:59pm AoE)\; a second ca
+ ll is to follow. The call places CoNLL 2027 in Kyoto\, Japan\, Aug 18-19\
+ , 2027\, co-located with ACL (one timeline line misprints 2026)\; the sto
+ red meeting dates and location are still the earlier one-year proxy from 
+ 2026 and await review. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
  onal Cognition,Computational Neuroscience,Explainability & Interpretabili
  ty
@@ -4235,7 +3854,7 @@ DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:ProbML 2027 (est.) · Conference
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nStatus: estimated\
- , checked 2026-10-28. Check the organizer's call before relying on it.\nO
+ , checked 2026-12-22. Check the organizer's call before relying on it.\nO
  fficial source: https://probml.cc/\nVenue Radar: https://gon-uri.github.i
  o/venue-radar/#probml-2027\nNotes: Formerly AABI. As of 2026-10-28 probml
  .cc still shows ProbML 2026 and no 2027 schedule is published. Meeting an
@@ -4308,16 +3927,15 @@ UID:uai-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270709T115900Z
 DTEND:20270709T125900Z
-SUMMARY:UAI 2027 (est.) · Camera-ready deadline
+SUMMARY:UAI 2027 · Camera-ready deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nForma
- t: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: ht
- tps://www.auai.org/uai2026/important_dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/important_dates\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/important_dates
 END:VEVENT
 BEGIN:VEVENT
 UID:acm-mm-2027-deadline-notification@scientific-conference-calendar
@@ -4335,6 +3953,21 @@ DESCRIPTION:ACM International Conference on Multimedia\nMeeting: 2027-11-08
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Deep Representation Learning,Signal Processing
 URL:https://2026.acmmm.org/site/important-dates.html
+END:VEVENT
+BEGIN:VEVENT
+UID:iccv-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270710T115900Z
+DTEND:20270710T125900Z
+SUMMARY:ICCV 2027 · Camera-ready deadline
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:naisys-2027-deadline-abstract@scientific-conference-calendar
@@ -4362,7 +3995,7 @@ DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270717
 SUMMARY:GECCO 2027 · Conference
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nStatus: confir
- med\, checked 2026-10-28\nOfficial source: https://gecco-2027.sigevo.org/
+ med\, checked 2026-12-22\nOfficial source: https://gecco-2027.sigevo.org/
  HomePage\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027\
  nNotes: Official 2027 CFP confirms Krakow\, Jul 12-16\, in person only\, 
  with a mandatory full-paper abstract by Jan 18 and non-extensible Jan 25 
@@ -4595,7 +4228,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-11-14\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-22\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -4604,10 +4237,12 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
  E\; a mandatory gate\, since the author list freezes then) and the full-p
  aper deadline (Jan 22\, 2027\, AoE)\, with no extensions. OpenReview subm
  ission opens Jan 8\, 2027 (day only). First-stage rejections come Feb 23 
- and final decisions May 3. Position papers have a separate call (coming s
- oon)\, and submission-process updates are promised by late November. The 
- Call for Workshops still says it will be posted soon\, so the Feb 13 work
- shop date remains an estimated ICML 2026 proxy.
+ and final decisions May 3. Position papers are submitted through the main
+  track by selecting the 'Position Paper' contribution type. A USD 20 fee 
+ per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
+  is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
+ ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
+ op date remains an estimated ICML 2026 proxy.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -4652,13 +4287,15 @@ DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270806
 SUMMARY:KDD 2027 · Conference
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nS
- tatus: confirmed\, checked 2026-11-25\nOfficial source: https://kdd2027.k
+ tatus: confirmed\, checked 2026-12-22\nOfficial source: https://kdd2027.k
  dd.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027\nNo
  tes: Official site confirms San Jose McEnery Convention Center\, Aug 1-5.
-  Cycle 1 closed July 2026 (notification Nov 14\, 2026). As of 2026-10-28 
- the CFP/FAQ still give no Feb 2027 Cycle 2 dates\; the FAQ says it accept
- s new submissions. The abstract/paper dates here are AoE proxies from 202
- 6 Cycle 2.
+  Cycle 1 closed July 2026 (notification Nov 14\, 2026). The official Cycl
+ e 2 call (checked 2026-12-22) gives abstract Jan 18\, paper Jan 25 and no
+ tification May 3\, 2027 (AoE)\; strict\, no extensions. Camera-ready May 
+ 17. Opening evidence - the OpenReview Cycle 2 submission invitation was l
+ ive and open to all signed-in users on 2026-12-22. The FAQ still shows pl
+ aceholder Cycle 2 dates.
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
 URL:https://kdd2027.kdd.org/
@@ -4711,7 +4348,7 @@ DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270826
 SUMMARY:RLC 2027 · Conference
 DESCRIPTION:Reinforcement Learning Conference\nStatus: confirmed\, checked 
- 2026-11-14\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
+ 2026-12-22\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#rlc-2027\nNotes: The of
  ficial RLC 2027 page (fourth RLC) confirms two sites: Brown University\, 
  Providence\, RI\, Aug 2-6\, and Nyborg\, Denmark (joint with EWRL)\, Aug 
@@ -4750,7 +4387,7 @@ DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270814
 SUMMARY:IJCAI 2027 · Conference
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nStat
- us: confirmed\, checked 2026-11-14\nOfficial source: https://2027.ijcai.o
+ us: confirmed\, checked 2026-12-22\nOfficial source: https://2027.ijcai.o
  rg/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcai-2027\nNote
  s: Official IJCAI 2027 site confirms the Kyoto main meeting Aug 7-13 and 
  Jan 4 abstract/Jan 11 paper deadlines\, all 23:59 AoE. A separate Hengqin
@@ -4800,13 +4437,14 @@ DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270813
 SUMMARY:ACM SIGGRAPH 2027 · Conference
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nStatus: confirmed\, checked 202
- 6-10-28\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
+ 6-12-22\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
  ://gon-uri.github.io/venue-radar/#acm-siggraph-2027\nNotes: The 2027 site
   confirms the Anaheim Convention Center\, Aug 8-12\, 2027. Its Technical 
- Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC\;
-  the older Submit page still says TBA and no exact opening is published. 
- The upload step is not a new paper route. Not SIGGRAPH Asia\; ranks refer
-  to the conference\, not TOG. XXL is an editorial estimate.
+ Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC a
+ nd\, as of 2026-12-22\, decisions announced Apr 5\, 2027\; the older Subm
+ it page still says TBA and no exact opening is published. The upload step
+  is not a new paper route. Not SIGGRAPH Asia\; ranks refer to the confere
+ nce\, not TOG. XXL is an editorial estimate.
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
 URL:https://s2027.siggraph.org/
@@ -4884,11 +4522,12 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270823
 SUMMARY:ACL 2027 · Conference
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://2027.a
+ \nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://2027.a
  clweb.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027\
  nNotes: Official site confirms Kyoto\, August 17-22 and January 4 ARR cut
  off at 23:59 AoE. Main sessions August 20-22\; tutorials/workshops earlie
- r. Commitment dates are unannounced. Size is an editorial estimate.
+ r. Commitment of ARR-reviewed papers closes March 15\, 2027 AoE\; notific
+ ation May 7\, 2027. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://2027.aclweb.org/
@@ -4901,16 +4540,18 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270822
 SUMMARY:UAI 2027 (est.) · Conference
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://www.auai.org/uai2026/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#uai-2027\nNotes: Provisional 1
- -year cadence projection from UAI 2026. Meeting dates\, location\, and de
- adlines require organizer confirmation\; website and source links refer t
- o the prior edition. In the 2026-11-14 review auai.org still announced no
-  UAI 2027 and /uai2027/ returned 404\; dates unchanged.
+ stimated\, checked 2026-12-22. Check the organizer's call before relying 
+ on it.\nOfficial source: https://www.auai.org/uai2027/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#uai-2027\nNotes: The official UAI 2027
+  site (read 2026-12-22) publishes the call - OpenReview submission opens 
+ Jan 25 and closes Feb 26\, 2027\, author notification Jun 1 and camera-re
+ ady Jul 8\, each at 23:59 AoE. The site places the 43rd edition at The Ca
+ rlu\, Toronto\, Canada (tutorials Aug 16\, main conference Aug 17-19\, wo
+ rkshops Aug 20\, 2027)\; the stored meeting dates and location are still 
+ the earlier one-year projection from UAI 2026 and await review.
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/
+URL:https://www.auai.org/uai2027/
 LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
@@ -4955,14 +4596,14 @@ DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270828
 SUMMARY:ICANN 2027 · Conference
 DESCRIPTION:International Conference on Artificial Neural Networks\nStatus:
-  confirmed\, checked 2026-11-18\nOfficial source: https://e-nns.org/icann
+  confirmed\, checked 2026-12-22\nOfficial source: https://e-nns.org/icann
  2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icann-2027\nNo
  tes: The official ICANN 2027 page (2026-11-18) announces August 24-27\, 2
- 027\, at Collegium\, Linköping Science Park\, Sweden\; it publishes no c
- all or dates yet. Deadlines remain projections from ICANN 2026 (paper dea
- dline first announced as March 16\, 2026\, later shown as March 9 and ext
- ended to March 30\; notification May 29)\, so the call page and source li
- nks still refer to the 2026 edition.
+ 027\, at Collegium\, Linköping Science Park\, Sweden. The official 2027 
+ call (read 2026-12-22) gives full paper and abstract submission March 16\
+ , 2027\, notification June 2 and camera-ready upload with author registra
+ tion June 23\; deadlines are AoE. ICANN 2026 extended its paper deadline 
+ from March 9 to March 30.
 CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
  oscience,Signal Processing
 URL:https://e-nns.org/icann2027/
@@ -5265,7 +4906,7 @@ DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20271002
 SUMMARY:IROS 2027 · Conference
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
- tems\nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://20
+ tems\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://20
  27.ieee-iros.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ir
  os-2027\nNotes: The official 2027 site and IEEE RAS venues page confirm F
  ortezza da Basso\, Florence\, Sep 27-Oct 1\, 2027 (annual since 1988). As
@@ -5400,14 +5041,17 @@ DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271008
 SUMMARY:ICCV 2027 · Conference
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nStatus: c
- onfirmed\, checked 2026-11-14\nOfficial source: https://iccv.thecvf.com/C
+ onfirmed\, checked 2026-12-22\nOfficial source: https://iccv.thecvf.com/C
  onferences/2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#iccv
  -2027\nNotes: As of 2026-10-28 the 2027 homepage header and Dates page gi
  ve Sun Oct 3 to Thu Oct 7 (workshops/tutorials Oct 3-4\, main conference 
  Oct 5-7) at the Hong Kong Convention and Expo Center (HKCEC)\; the homepa
- ge venue paragraph conflicts\, still saying Oct 2-8. No 2027 call is publ
- ished\; paper dates are biennial proxies from 2025's 23:59 Hawaii time. X
- XL is an editorial estimate.
+ ge venue paragraph conflicts\, still saying Oct 2-8. The 2027 Dates page 
+ (read 2026-12-22) gives paper enrollment Mar 4\, submission Mar 11\, fina
+ l decisions Jun 9 and camera-ready Jul 9\, 2027\, each marked Anywhere on
+  Earth\; the page's countdowns end at 23:59:59 AoE. No 2027 Call for Pape
+ rs page exists yet\, so treating enrollment as the mandatory gate follows
+  the ICCV 2025 registration rule. XXL is an editorial estimate.
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://iccv.thecvf.com/Conferences/2027

@@ -58,52 +58,67 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270202T115900Z
-DTEND:20270202T125900Z
-SUMMARY:KDD 2027 (est.) · Abstract submission deadline
+DTSTART:20270119T115900Z
+DTEND:20270119T125900Z
+SUMMARY:KDD 2027 · Abstract submission deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nFormat: Paper-based / mixed tracks\; Archival option: Yes\nPrevio
- us edition's page: https://kdd2026.kdd.org/research-track-call-for-papers
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270209T115900Z
-DTEND:20270209T125900Z
-SUMMARY:KDD 2027 (est.) · Paper submission deadline
+DTSTART:20270126T115900Z
+DTEND:20270126T125900Z
+SUMMARY:KDD 2027 · Paper submission deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nFormat: Paper-based / mixed tracks\; Archival option: Yes\nPrevio
- us edition's page: https://kdd2026.kdd.org/research-track-call-for-papers
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:KDD 2027 (est.) · Cycle 2 paper notification
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:KDD 2027 · Cycle 2 paper notification
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nEstimated day only\; no cutoff hour stored. Check the organizer's
-  call for the real date and time.\nFormat: Paper-based / mixed tracks\; A
- rchival option: Yes\nPrevious edition's page: https://kdd2026.kdd.org/res
- earch-track-call-for-papers/\nVenue Radar: https://gon-uri.github.io/venu
- e-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nCutoff time unannounced: official deadline
+  day only. Verify the organizer's submission portal.\nFormat: Paper-based
+  / mixed tracks\; Archival option: Yes\nOfficial source: https://kdd2027.
+ kdd.org/research-track-call-for-papers/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#kdd-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:kdd-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270518T115900Z
+DTEND:20270518T125900Z
+SUMMARY:KDD 2027 · Camera-ready deadline
+DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
+CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
+ tial Data,Federated & Distributed Learning
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-conference@scientific-conference-calendar
@@ -112,13 +127,15 @@ DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270806
 SUMMARY:KDD 2027 · Conference
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nS
- tatus: confirmed\, checked 2026-11-25\nOfficial source: https://kdd2027.k
+ tatus: confirmed\, checked 2026-12-22\nOfficial source: https://kdd2027.k
  dd.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027\nNo
  tes: Official site confirms San Jose McEnery Convention Center\, Aug 1-5.
-  Cycle 1 closed July 2026 (notification Nov 14\, 2026). As of 2026-10-28 
- the CFP/FAQ still give no Feb 2027 Cycle 2 dates\; the FAQ says it accept
- s new submissions. The abstract/paper dates here are AoE proxies from 202
- 6 Cycle 2.
+  Cycle 1 closed July 2026 (notification Nov 14\, 2026). The official Cycl
+ e 2 call (checked 2026-12-22) gives abstract Jan 18\, paper Jan 25 and no
+ tification May 3\, 2027 (AoE)\; strict\, no extensions. Camera-ready May 
+ 17. Opening evidence - the OpenReview Cycle 2 submission invitation was l
+ ive and open to all signed-in users on 2026-12-22. The FAQ still shows pl
+ aceholder Cycle 2 dates.
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
 URL:https://kdd2027.kdd.org/

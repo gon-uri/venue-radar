@@ -81,7 +81,8 @@ class VisionAIAdditionTests(unittest.TestCase):
         for key in ['iccv-2027']:
             item = self.records[key]
             self.assertEqual(item['confidence'], 'confirmed')
-            self.assertTrue(all(d['confidence'] == 'estimated' for d in item['deadlines']))
+            # The 2027 Dates page published the paper dates on 2026-12-22.
+            self.assertFalse(any(d.get('confidence') == 'estimated' for d in item['deadlines']))
         self.assertIn('conflicts', self.records['iccv-2027']['notes'])
 
     def test_wacv_routes_have_independent_gates_and_post_acceptance_steps(self):

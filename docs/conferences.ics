@@ -10,182 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:dynamics-days-lac-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261212
-SUMMARY:Dynamics Days LAC 2026 · Conference
-DESCRIPTION:Dynamics Days Latin America and the Caribbean\nStatus: confirme
- d\, checked 2026-11-14\nOfficial source: https://fisica.ufpr.br/DDaysLAC2
- 026/index.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#dynam
- ics-days-lac-2026\nNotes: Latest organizer cutoff is October 10. Biennial
-  meeting resumed in 2024 after the pandemic gap. Contributions are talk/p
- oster abstracts\; no current full-paper proceedings commitment verified. 
- Exact cutoff hour is unannounced. Size is an editorial estimate.
-CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Tim
- e Series & Sequential Data,Computational Neuroscience
-URL:https://fisica.ufpr.br/DDaysLAC2026/index.html
-LOCATION:Curitiba\, Brazil
-END:VEVENT
-BEGIN:VEVENT
-UID:ml4h-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261208
-SUMMARY:ML4H 2026 · Conference
-DESCRIPTION:Machine Learning for Health Symposium\nStatus: confirmed\, chec
- ked 2026-11-14\nOfficial source: https://ml4h.ahli.cc/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#ml4h-2026\nNotes: Official ML4H 2026 p
- ages (all times AoE) confirm Dec 6-7 at the SMC Conference & Function Cen
- tre\, Sydney\, the Sep 10 paper and Sep 14 demo deadlines\, and decisions
-  released Oct 26. The CFP later moved the camera-ready deadline to Nov 13
-  (no longer tentative) with no hour\; 23:59 AoE is a placeholder.
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261213
-SUMMARY:NeurIPS 2026 · Conference
-DESCRIPTION:Conference on Neural Information Processing Systems\nStatus: co
- nfirmed\, checked 2026-10-28\nOfficial source: https://neurips.cc/Confere
- nces/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#neur
- ips-2026\nNotes: Official NeurIPS 2026 pages (checked 2026-10-28) list Sy
- dney as the main site\, Dec 6-12\, with Atlanta and Paris satellite sites
-  Dec 9-13\, and the May 4 abstract/May 6 paper deadlines (AoE). Paper sub
- missions are closed\; no extension was published.
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:fmts-neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:FMTS @ NeurIPS 2026 · Conference
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nStatus: confirmed\, checked 2026-10-28\nOfficial source: htt
- ps://neurips.cc/virtual/2026/workshop/137514\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#fmts-neurips-2026\nNotes: NeurIPS's official wor
- kshop page lists FMTS on Dec 11\, 2026\, 8:00 AM-5:00 PM AEDT in room MR 
- C4.5\; the workshop site still says day TBA. The Sep 16 11:59 UTC (Sep 15
-  AoE) paper deadline has passed. The Nov 6 camera-ready date is still mar
- ked tentative and is not listed as a deadline.
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://neurips.cc/virtual/2026/workshop/137514
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-bhi-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261216
-SUMMARY:IEEE BHI 2026 · Conference
-DESCRIPTION:IEEE EMBS International Conference on Biomedical and Health Inf
- ormatics\nStatus: confirmed\, checked 2026-10-29\nOfficial source: https:
- //bhi.embs.org/2026/\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #ieee-bhi-2026\nNotes: Official BHI 2026 pages confirm Dec 12-15 at CUHK\
- , Hong Kong. 1-page abstracts were extended to Aug 31 and late abstracts 
- to Oct 31. The site says all deadlines are 11:59pm USA (PST)\, although P
- acific clocks are on PDT (-07:00) on those dates\; the abstract OpenRevie
- w group lists Nov 1 23:59 UTC. The closed rows keep -08:00\; the open lat
- e-abstract row stores the earliest (PDT) instant per its cutoff note.
-CATEGORIES:Healthcare & Clinical AI,Data Mining & Data Science,Machine Lear
- ning,Human-AI Interaction & Deployment
-URL:https://bhi.embs.org/2026/
-LOCATION:Hong Kong\, China
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261213
-DTEND;VALUE=DATE:20261217
-SUMMARY:SLT 2026 · Conference
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nStatus: confirmed\, c
- hecked 2026-10-31\nOfficial source: https://attend.ieee.org/slt-2026/\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#slt-2026\nNotes: Organi
- zer and SPS pages confirm Dec 13-16\, 2026 at Hotel Saracen Sands\, Isola
-  delle Femmine\, 15 km from Palermo\; accepted papers must be presented i
- n person. Deadlines are 23:59 AoE. Regular and special-session papers (6 
- + 2 pages\, double-blind) moved from Jun 17 to Jun 24\; OpenReview calls 
- Jun 24 abstract registration and Jul 1 the full submission. Demo/system/d
- ata and challenge papers (3 + 1 pages) are also in IEEE Xplore. The SPS j
- ournal-paper date has no call text and is schedule-only. SPS reports abou
- t 750 submissions\; the program lists 323 papers. SPS calls this the fina
- l standalone SLT before its new ASLI conference (2027)\, so no SLT 2028 i
- s projected. Size is an editorial estimate.
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/
-LOCATION:Palermo\, Italy
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261219
-SUMMARY:ACCV 2026 · Conference
-DESCRIPTION:Asian Conference on Computer Vision\nStatus: confirmed\, checke
- d 2026-10-31\nOfficial source: https://accv2026.org/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#accv-2026\nNotes: Official site of the 1
- 8th ACCV\, sponsored by the Asian Federation of Computer Vision\, confirm
- s Grand Cube Osaka\, Dec 14-18 (workshops/tutorials Dec 14-15\, main conf
- erence Dec 16-18)\, with in-person presentation required. Deadlines are 2
- 3:59 GMT\, matching the OpenReview venue configuration\; the July 3 regis
- tration was mandatory\, so every main-paper route is closed. The demo for
- m is schedule-only because demos may show published work. Co-located work
- shops run their own calls\, which are not tracked. Papers are 14-page LNC
- S\, double-blind\; award papers are invited to an IJCV special issue. L r
- eflects 378 accepted papers. Size is an editorial estimate.
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/
-LOCATION:Osaka\, Japan
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-bigdata-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261218
-SUMMARY:IEEE BigData 2026 · Conference
-DESCRIPTION:IEEE International Conference on Big Data\nStatus: confirmed\, 
- checked 2026-10-28\nOfficial source: https://bigdataieee.org/BigData2026/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#ieee-bigdata-2026\n
- Notes: Official IEEE BigData 2026 pages confirm Phoenix (Sheraton Phoenix
-  Downtown)\, Dec 14-17\, the Aug 21 full-paper and Nov 14 camera-ready de
- adlines. No cutoff hour or timezone is published\, so times are provision
- al end-of-day AoE. Special-session calls set their own deadlines (Aug 29-
- Oct 15\, 2026 in the calls reviewed).
-CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
- tial Data,Federated & Distributed Learning
-URL:https://bigdataieee.org/BigData2026/
-LOCATION:Phoenix\, Arizona\, USA
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-cdc-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261219
-SUMMARY:IEEE CDC 2026 · Conference
-DESCRIPTION:IEEE Conference on Decision and Control\nStatus: confirmed\, ch
- ecked 2026-11-14\nOfficial source: https://cdc2026.ieeecss.org/\nVenue Ra
- dar: https://gon-uri.github.io/venue-radar/#ieee-cdc-2026\nNotes: Annual 
- IEEE CSS conference. Main meeting excludes December 14 workshops. No curr
- ent ICORE rank is inferred from the removed CORE2018 listing. Deadline cu
- toff hours use estimated end-of-day AoE. Size is an editorial category.
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
-LOCATION:Honolulu\, Hawaii\, USA
-END:VEVENT
-BEGIN:VEVENT
 UID:dynamics-days-us-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270104
@@ -463,7 +287,7 @@ DTSTART;VALUE=DATE:20270320
 DTEND;VALUE=DATE:20270324
 SUMMARY:CNS CogNeuro 2027 · Conference
 DESCRIPTION:Cognitive Neuroscience Society Annual Meeting\nStatus: confirme
- d\, checked 2026-11-14\nOfficial source: https://www.cogneurosociety.org/
+ d\, checked 2026-12-22\nOfficial source: https://www.cogneurosociety.org/
  annual-meeting/\nVenue Radar: https://gon-uri.github.io/venue-radar/#cns-
  cogneuro-2027\nNotes: 34th annual meeting of the Cognitive Neuroscience S
  ociety (not the OCNS CNS* meeting)\, in person at the Boston Marriott Cop
@@ -619,7 +443,7 @@ DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:FG 2027 · Conference
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
- ognition\nStatus: confirmed\, checked 2026-10-30\nOfficial source: https:
+ ognition\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https:
  //fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.github.
  io/venue-radar/#fg-2027\nNotes: Official CFP and dates pages\, rechecked 
  2026-10-30\, keep the abstract and paper deadlines extended to October 23
@@ -793,7 +617,7 @@ DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270515
 SUMMARY:CHI 2027 · Conference
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nStatu
- s: confirmed\, checked 2026-10-28\nOfficial source: https://chi2027.acm.o
+ s: confirmed\, checked 2026-12-22\nOfficial source: https://chi2027.acm.o
  rg/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027\nNotes:
   Official CHI 2027 pages (all deadlines AoE) confirm Pittsburgh\, May 10-
  14 at the David L. Lawrence Convention Center. Papers closed Sep 10 with 
@@ -991,18 +815,21 @@ DTSTART;VALUE=DATE:20270526
 DTEND;VALUE=DATE:20270530
 SUMMARY:ICWSM 2027 (est.) · Conference
 DESCRIPTION:International AAAI Conference on Web and Social Media\nStatus: 
- estimated\, checked 2026-11-14. Check the organizer's call before relying
+ estimated\, checked 2026-12-22. Check the organizer's call before relying
   on it.\nOfficial source: https://www.icwsm.org/2027/\nVenue Radar: https
  ://gon-uri.github.io/venue-radar/#icwsm-2027\nNotes: 21st ICWSM (AAAI). O
  n 2026-10-31 the official site and AAAI page confirm Edinburgh but give n
  o dates or format\; May 26-29\, 2027 and in-person are one-year proxies f
- rom ICWSM 2026. Deadlines are official\, 23:59 AoE. Round 1 (May 15\, 202
- 6) is not stored because only two paper-round types exist. January is the
-  last round for 2027 (a January R&R moves to 2028) and the only one for p
- osters\, demos (not tracked) and dataset papers. Social Science and Socio
- physics track papers share full-paper deadlines but publish abstracts onl
- y. PCS portal not checked (login). Size M follows 186 papers in the 2026 
- program. Size is an editorial estimate.
+ rom ICWSM 2026. On 2026-12-22 the submit page lists a tentative workshop/
+ tutorial day of June 15\, 2027\, which the proxy dates do not match\, and
+  workshop/tutorial proposals due Jan 22 (previously Jan 15). Deadlines ar
+ e official\, 23:59 AoE. Round 1 (May 15\, 2026) is not stored because onl
+ y two paper-round types exist. January is the last round for 2027 (a Janu
+ ary R&R moves to 2028) and the only one for posters\, demos (not tracked)
+  and dataset papers. Social Science and Sociophysics track papers share f
+ ull-paper deadlines but publish abstracts only. PCS portal not checked (l
+ ogin). Size M follows 186 papers in the 2026 program. Size is an editoria
+ l estimate.
 CATEGORIES:Complex Systems & Network Science,Natural Language Processing & 
  LLMs,Data Mining & Data Science
 URL:https://www.icwsm.org/2027/
@@ -1015,20 +842,20 @@ DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270605
 SUMMARY:ICMNS 2027 · Conference
 DESCRIPTION:International Conference on Mathematical Neuroscience\nStatus: 
- confirmed\, checked 2026-11-14\nOfficial source: https://icmns.org/2027/\
+ confirmed\, checked 2026-12-22\nOfficial source: https://icmns.org/2027/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icmns-2027\nNotes: i
  cmns.org\, the ICMNS'27 site and the organisers' Sep 17\, 2026 announceme
  nt confirm the 12th edition in Montpellier\, June 1-4\, 2027 (venue unnam
- ed). As of 2026-11-14 icmns.org/2027 still lists abstract opening and dea
- dline as TBA. The abstract date is a one-year proxy from 2026 (posters/mi
- nisymposia due Feb 28\, later extended to an unverified date)\; 2024 and 
- 2025 closed Jan 16 and Jan 19 after extensions\, so 2027 may close earlie
- r. Past editions chose talks and posters from abstracts\, without proceed
- ings\; some work later appeared in J. Math. Neurosci. special issues. ICM
- NS 2028 is set for Shanghai (SJTU)\, dates TBA\; the steering committee's
-  Nov 12\, 2026 mailing-list message says ICMNS will be biennial after Sha
- nghai (call for 2030 hosts). Size from 150+ participants\, 44 talks and 8
- 0+ posters in 2025. Size is an editorial estimate.
+ ed). The organisers' Dec 9\, 2026 call sets Jan 22\, 2027 (no hour) for a
+ bstracts and mini-symposium proposals\, submitted by Google form (live on
+  2026-12-22)\; icmns.org/2027 still said TBA that day. At most one talk a
+ nd one poster per participant. Past editions chose talks and posters from
+  abstracts\, without proceedings\; some work later appeared in J. Math. N
+ eurosci. special issues. ICMNS 2028 is set for Shanghai (SJTU)\, dates TB
+ A\; the steering committee's Nov 12\, 2026 mailing-list message says ICMN
+ S will be biennial after Shanghai (call for 2030 hosts). Size from 150+ p
+ articipants\, 44 talks and 80+ posters in 2025. Size is an editorial esti
+ mate.
 CATEGORIES:Computational Neuroscience,Nonlinear Dynamics & Chaos
 URL:https://icmns.org/2027/
 LOCATION:Montpellier\, France
@@ -1106,13 +933,14 @@ DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270611
 SUMMARY:International BCI Meeting 2027 · Conference
 DESCRIPTION:International Brain-Computer Interface Meeting\nStatus: confirm
- ed\, checked 2026-10-28\nOfficial source: https://bcisociety.org/bci-meet
+ ed\, checked 2026-12-22\nOfficial source: https://bcisociety.org/bci-meet
  ing/\nVenue Radar: https://gon-uri.github.io/venue-radar/#international-b
  ci-meeting-2027\nNotes: Official BCI Society pages confirm the 12th Inter
  national BCI Meeting\, June 7-10\, 2027\, Convention Centre Sibenik. One-
  page poster/oral abstracts (public abstract book) are due Jan 15\, 2027\;
-  the call opens Nov 9\, 2026. No cutoff hour/zone is stated\, so T23:59 A
- oE is provisional\; the society says exact dates are subject to change.
+  the abstract call opened Nov 16\, 2026. No cutoff hour is stated\; the m
+ eeting page says dates are venue local time unless specified\, so T23:59 
+ AoE is provisional\; the society says exact dates are subject to change.
 CATEGORIES:BCI & Neurotechnology,EEG/MEG & Neural Signals,Computational Neu
  roscience,Human-AI Interaction & Deployment
 URL:https://bcisociety.org/bci-meeting/
@@ -1396,7 +1224,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
 SUMMARY:IPCAI 2027 · Conference
 DESCRIPTION:International Conference on Information Processing in Computer-
- Assisted Interventions\nStatus: confirmed\, checked 2026-11-14\nOfficial 
+ Assisted Interventions\nStatus: confirmed\, checked 2026-12-22\nOfficial 
  source: https://sites.google.com/view/ipcai2027\nVenue Radar: https://gon
  -uri.github.io/venue-radar/#ipcai-2027\nNotes: 18th annual IPCAI (since 2
  010)\, held with CARS 2027 (Jun 28-Jul 1) at Langenbeck-Virchow-Haus\, Be
@@ -1442,14 +1270,16 @@ DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270705
 SUMMARY:CoNLL 2027 (est.) · Conference
 DESCRIPTION:Conference on Computational Natural Language Learning\nStatus: 
- estimated\, checked 2026-11-25. Check the organizer's call before relying
+ estimated\, checked 2026-12-22. Check the organizer's call before relying
   on it.\nOfficial source: https://www.conll.org/\nVenue Radar: https://go
- n-uri.github.io/venue-radar/#conll-2027\nNotes: As of 2026-10-28 conll.or
- g publishes no 2027 dates\, host\, co-location or call. Meeting is a one-
- year proxy from 2026 (co-located with ACL)\; ACL 2027 is Aug 17-22\, so i
- t may shift. Paper timing is a two-year proxy from the 2025 direct-submis
- sion CFP\, since 2026 pages no longer show deadlines. Size is an editoria
- l estimate.
+ n-uri.github.io/venue-radar/#conll-2027\nNotes: The first call on conll.o
+ rg/2027 (read 2026-12-22) gives direct submissions only\, via OpenReview\
+ , with archival and non-archival papers both due Mar 18\, 2027\, notifica
+ tion May 20 and camera-ready Jun 12 (deadlines 11:59pm AoE)\; a second ca
+ ll is to follow. The call places CoNLL 2027 in Kyoto\, Japan\, Aug 18-19\
+ , 2027\, co-located with ACL (one timeline line misprints 2026)\; the sto
+ red meeting dates and location are still the earlier one-year proxy from 
+ 2026 and await review. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
  onal Cognition,Computational Neuroscience,Explainability & Interpretabili
  ty
@@ -1483,7 +1313,7 @@ DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:ProbML 2027 (est.) · Conference
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nStatus: estimated\
- , checked 2026-10-28. Check the organizer's call before relying on it.\nO
+ , checked 2026-12-22. Check the organizer's call before relying on it.\nO
  fficial source: https://probml.cc/\nVenue Radar: https://gon-uri.github.i
  o/venue-radar/#probml-2027\nNotes: Formerly AABI. As of 2026-10-28 probml
  .cc still shows ProbML 2026 and no 2027 schedule is published. Meeting an
@@ -1503,20 +1333,21 @@ DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270710
 SUMMARY:RLDM 2027 · Conference
 DESCRIPTION:Multi-disciplinary Conference on Reinforcement Learning and Dec
- ision Making\nStatus: confirmed\, checked 2026-11-14\nOfficial source: ht
+ ision Making\nStatus: confirmed\, checked 2026-12-22\nOfficial source: ht
  tps://rldm.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#rldm
  -2027\nNotes: Official rldm.org pages give July 6-9\, 2027 at Maison de l
- a Chimie\, Paris (seventh meeting after 2013-2025)\, with submissions due
-  January 20\, 2027 AoE and decisions February 26 AoE. A submission is a s
- ummary (max 2\,000 characters) plus a 1-4 page extended abstract\, single
- -blind\, for posters or oral talks. Non-archival\, no proceedings\; autho
- rs choose whether the extended abstract enters the electronic booklet\, a
- nd work submitted elsewhere is welcome. On 2026-11-14 the abstract portal
-  link still read 'coming soon'. A half-day workshop call (about five work
- shops) is due January 8\, 2027\, 23:59 UTC\, with decisions by February 1
- 4\; no tutorial call is published. Irregular cadence (2013-2019 biennial\
- , then 2022\, 2025). No attendance counts\; 2025 was single-track with th
- ree poster sessions. Size is an editorial estimate.
+ a Chimie\, Paris (seventh meeting after 2013-2025). As of 2026-12-22 subm
+ issions are due January 27\, 2027 AoE (previously January 20) and decisio
+ ns March 5 AoE (the page also lists a nonexistent 29 February). A submiss
+ ion is a summary (max 2\,000 characters) plus a 1-4 page extended abstrac
+ t\, single-blind\, for posters or oral talks. Non-archival\, no proceedin
+ gs\; authors choose whether the extended abstract enters the electronic b
+ ooklet\, and work submitted elsewhere is welcome. The call page now links
+  the CMT portal\; portal not checked behind login. A half-day workshop ca
+ ll (about five workshops) is due January 8\, 2027\, 23:59 UTC\, with deci
+ sions by February 14\; no tutorial call is published. Irregular cadence (
+ 2013-2019 biennial\, then 2022\, 2025). No attendance counts\; 2025 was s
+ ingle-track with three poster sessions. Size is an editorial estimate.
 CATEGORIES:Reinforcement Learning,Computational Neuroscience,Cognitive Scie
  nce & Computational Cognition
 URL:https://rldm.org/
@@ -1570,7 +1401,7 @@ DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270710
 SUMMARY:IFAC SYSID 2027 · Conference
 DESCRIPTION:IFAC Symposium on System Identification\nStatus: confirmed\, ch
- ecked 2026-11-20\nOfficial source: https://conferences.ifac-control.org/s
+ ecked 2026-12-22\nOfficial source: https://conferences.ifac-control.org/s
  ysid2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ifac-sysid
  -2027\nNotes: Triennial TC 1.1 symposium. On 2026-10-29 the participate p
  age strikes out Nov 2 and gives Nov 15\, 2026 for conference papers (Oct 
@@ -1589,12 +1420,15 @@ DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270715
 SUMMARY:CNS* 2027 · Conference
 DESCRIPTION:Computational Neuroscience Annual Meeting\nStatus: confirmed\, 
- checked 2026-11-14\nOfficial source: https://www.cnsorg.org/\nVenue Radar
+ checked 2026-12-22\nOfficial source: https://www.cnsorg.org/\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#cns-2027\nNotes: OCNS confirms C
- NS*2027 in Gran Canaria\, Jul 10-14 (no venue or city named). As of 2026-
- 10-28 no 2027 call is published\; the abstract proxy repeats the 2026 ext
- ended deadline (Mar 18\, 11 PM Pacific). In 2026 the corresponding author
-  had to register before submitting an abstract.
+ NS*2027 in Gran Canaria\, Jul 10-14 (no venue or city named). The 2027 ab
+ stract page (read 2026-12-22) gives Mar 11\, 2027\, 11 PM Pacific\; the 2
+ 027 dates page calls all dates tentative and subject to change\, so the d
+ eadline stays estimated (2026 was extended to Mar 18). The call and regis
+ tration open Jan 16\, 2027 (day only). The dates page also lists late-bre
+ aking poster abstracts for Jun 4\, 2027\, not tracked here yet. The corre
+ sponding author must register before submitting.
 CATEGORIES:Computational Neuroscience,Time Series & Sequential Data,Machine
   Learning
 URL:https://www.cnsorg.org/
@@ -1626,7 +1460,7 @@ DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270717
 SUMMARY:GECCO 2027 · Conference
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nStatus: confir
- med\, checked 2026-10-28\nOfficial source: https://gecco-2027.sigevo.org/
+ med\, checked 2026-12-22\nOfficial source: https://gecco-2027.sigevo.org/
  HomePage\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027\
  nNotes: Official 2027 CFP confirms Krakow\, Jul 12-16\, in person only\, 
  with a mandatory full-paper abstract by Jan 18 and non-extensible Jan 25 
@@ -1670,7 +1504,7 @@ DTSTART;VALUE=DATE:20270713
 DTEND;VALUE=DATE:20270718
 SUMMARY:ICME 2027 · Conference
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nStatus: c
- onfirmed\, checked 2026-10-31\nOfficial source: https://2027.ieeeicme.org
+ onfirmed\, checked 2026-12-22\nOfficial source: https://2027.ieeeicme.org
  /\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027\nNotes: 
  Official 2027 pages confirm Xiamen International Conference & Exhibition 
  Center\, July 13-17\, 2027. Regular and special-session papers share one 
@@ -1694,7 +1528,7 @@ DTSTART;VALUE=DATE:20270714
 DTEND;VALUE=DATE:20270717
 SUMMARY:ITISE 2027 · Conference
 DESCRIPTION:International Conference on Time Series and Forecasting\nStatus
- : confirmed\, checked 2026-10-28\nOfficial source: https://itise.ugr.es/i
+ : confirmed\, checked 2026-12-22\nOfficial source: https://itise.ugr.es/i
  ndex.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#itise-2027
  \nNotes: Official ITISE 2027 page lists the 13th edition at Hotel Lopesan
   Villa del Conde\, Meloneras\, Gran Canaria\, Jul 14-16\, with Jan 15 pap
@@ -1774,19 +1608,18 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ENOC 2027 · Conference
 DESCRIPTION:European Nonlinear Dynamics Conference\nStatus: confirmed\, che
- cked 2026-11-25\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
+ cked 2026-12-22\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#enoc-2027\nNotes: 12th ENOC (EUROMECH
   ENOCC series\, triennial per ENOC 2024)\, July 19-23\, 2027\, P&J Live\,
   Aberdeen\, per enoc2027.com and EUROMECH. Only 2-page extended abstracts
   in 21 mini-symposia\; no full papers\; at most two presentations per aut
  hor. The official templates say accepted abstracts appear in a digital bo
- ok of abstracts. The site gives only "January 2027"\; Jan 15 is a proxy f
- rom ENOC 2024's original Jan 15 deadline (extended to Feb 12) and ENOC 20
- 22's Jan 15 extended deadline. No hour is published. Key dates give abstr
- act acceptance only as March 2027 (month only\, not stored). Submission o
- pened July 2026 per key dates (templates say June)\; the portal shows onl
- y a sign-in page. Size basis - ENOC 2024 had over 350 talks. Size is an e
- ditorial estimate.
+ ok of abstracts. The home page key dates (read 2026-12-22) give abstract 
+ submission 31 January 2027 and acceptance notification 31 March 2027\; th
+ e submission-guidance page still shows only the months. No hour is publis
+ hed. Submission opened July 2026 per key dates (templates say June)\; the
+  portal shows only a sign-in page. Size basis - ENOC 2024 had over 350 ta
+ lks. Size is an editorial estimate.
 CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
  ynamics,Control & Robotics
 URL:https://enoc2027.com/
@@ -1799,7 +1632,7 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270725
 SUMMARY:SIGIR 2027 · Conference
 DESCRIPTION:ACM International Conference on Research and Development in Inf
- ormation Retrieval\nStatus: confirmed\, checked 2026-11-07\nOfficial sour
+ ormation Retrieval\nStatus: confirmed\, checked 2026-12-22\nOfficial sour
  ce: https://sigir2027.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#sigir-2027\nNotes: Official site now consistently gives July 19-24
   (main conference Jul 20-22\, ICTIR Jul 24) at Signia by Hilton San Jose\
@@ -1887,7 +1720,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-11-14\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-22\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -1896,10 +1729,12 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
  E\; a mandatory gate\, since the author list freezes then) and the full-p
  aper deadline (Jan 22\, 2027\, AoE)\, with no extensions. OpenReview subm
  ission opens Jan 8\, 2027 (day only). First-stage rejections come Feb 23 
- and final decisions May 3. Position papers have a separate call (coming s
- oon)\, and submission-process updates are promised by late November. The 
- Call for Workshops still says it will be posted soon\, so the Feb 13 work
- shop date remains an estimated ICML 2026 proxy.
+ and final decisions May 3. Position papers are submitted through the main
+  track by selecting the 'Position Paper' contribution type. A USD 20 fee 
+ per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
+  is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
+ ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
+ op date remains an estimated ICML 2026 proxy.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -1912,13 +1747,15 @@ DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270806
 SUMMARY:KDD 2027 · Conference
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nS
- tatus: confirmed\, checked 2026-11-25\nOfficial source: https://kdd2027.k
+ tatus: confirmed\, checked 2026-12-22\nOfficial source: https://kdd2027.k
  dd.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027\nNo
  tes: Official site confirms San Jose McEnery Convention Center\, Aug 1-5.
-  Cycle 1 closed July 2026 (notification Nov 14\, 2026). As of 2026-10-28 
- the CFP/FAQ still give no Feb 2027 Cycle 2 dates\; the FAQ says it accept
- s new submissions. The abstract/paper dates here are AoE proxies from 202
- 6 Cycle 2.
+  Cycle 1 closed July 2026 (notification Nov 14\, 2026). The official Cycl
+ e 2 call (checked 2026-12-22) gives abstract Jan 18\, paper Jan 25 and no
+ tification May 3\, 2027 (AoE)\; strict\, no extensions. Camera-ready May 
+ 17. Opening evidence - the OpenReview Cycle 2 submission invitation was l
+ ive and open to all signed-in users on 2026-12-22. The FAQ still shows pl
+ aceholder Cycle 2 dates.
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
 URL:https://kdd2027.kdd.org/
@@ -1955,7 +1792,7 @@ DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270826
 SUMMARY:RLC 2027 · Conference
 DESCRIPTION:Reinforcement Learning Conference\nStatus: confirmed\, checked 
- 2026-11-14\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
+ 2026-12-22\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#rlc-2027\nNotes: The of
  ficial RLC 2027 page (fourth RLC) confirms two sites: Brown University\, 
  Providence\, RI\, Aug 2-6\, and Nyborg\, Denmark (joint with EWRL)\, Aug 
@@ -2002,7 +1839,7 @@ DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270814
 SUMMARY:IJCAI 2027 · Conference
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nStat
- us: confirmed\, checked 2026-11-14\nOfficial source: https://2027.ijcai.o
+ us: confirmed\, checked 2026-12-22\nOfficial source: https://2027.ijcai.o
  rg/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcai-2027\nNote
  s: Official IJCAI 2027 site confirms the Kyoto main meeting Aug 7-13 and 
  Jan 4 abstract/Jan 11 paper deadlines\, all 23:59 AoE. A separate Hengqin
@@ -2019,13 +1856,14 @@ DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270813
 SUMMARY:ACM SIGGRAPH 2027 · Conference
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nStatus: confirmed\, checked 202
- 6-10-28\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
+ 6-12-22\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
  ://gon-uri.github.io/venue-radar/#acm-siggraph-2027\nNotes: The 2027 site
   confirms the Anaheim Convention Center\, Aug 8-12\, 2027. Its Technical 
- Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC\;
-  the older Submit page still says TBA and no exact opening is published. 
- The upload step is not a new paper route. Not SIGGRAPH Asia\; ranks refer
-  to the conference\, not TOG. XXL is an editorial estimate.
+ Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC a
+ nd\, as of 2026-12-22\, decisions announced Apr 5\, 2027\; the older Subm
+ it page still says TBA and no exact opening is published. The upload step
+  is not a new paper route. Not SIGGRAPH Asia\; ranks refer to the confere
+ nce\, not TOG. XXL is an editorial estimate.
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
 URL:https://s2027.siggraph.org/
@@ -2057,11 +1895,12 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270823
 SUMMARY:ACL 2027 · Conference
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://2027.a
+ \nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://2027.a
  clweb.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027\
  nNotes: Official site confirms Kyoto\, August 17-22 and January 4 ARR cut
  off at 23:59 AoE. Main sessions August 20-22\; tutorials/workshops earlie
- r. Commitment dates are unannounced. Size is an editorial estimate.
+ r. Commitment of ARR-reviewed papers closes March 15\, 2027 AoE\; notific
+ ation May 7\, 2027. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://2027.aclweb.org/
@@ -2074,16 +1913,18 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270822
 SUMMARY:UAI 2027 (est.) · Conference
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://www.auai.org/uai2026/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#uai-2027\nNotes: Provisional 1
- -year cadence projection from UAI 2026. Meeting dates\, location\, and de
- adlines require organizer confirmation\; website and source links refer t
- o the prior edition. In the 2026-11-14 review auai.org still announced no
-  UAI 2027 and /uai2027/ returned 404\; dates unchanged.
+ stimated\, checked 2026-12-22. Check the organizer's call before relying 
+ on it.\nOfficial source: https://www.auai.org/uai2027/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#uai-2027\nNotes: The official UAI 2027
+  site (read 2026-12-22) publishes the call - OpenReview submission opens 
+ Jan 25 and closes Feb 26\, 2027\, author notification Jun 1 and camera-re
+ ady Jul 8\, each at 23:59 AoE. The site places the 43rd edition at The Ca
+ rlu\, Toronto\, Canada (tutorials Aug 16\, main conference Aug 17-19\, wo
+ rkshops Aug 20\, 2027)\; the stored meeting dates and location are still 
+ the earlier one-year projection from UAI 2026 and await review.
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/
+URL:https://www.auai.org/uai2027/
 LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
@@ -2133,14 +1974,14 @@ DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270828
 SUMMARY:ICANN 2027 · Conference
 DESCRIPTION:International Conference on Artificial Neural Networks\nStatus:
-  confirmed\, checked 2026-11-18\nOfficial source: https://e-nns.org/icann
+  confirmed\, checked 2026-12-22\nOfficial source: https://e-nns.org/icann
  2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icann-2027\nNo
  tes: The official ICANN 2027 page (2026-11-18) announces August 24-27\, 2
- 027\, at Collegium\, Linköping Science Park\, Sweden\; it publishes no c
- all or dates yet. Deadlines remain projections from ICANN 2026 (paper dea
- dline first announced as March 16\, 2026\, later shown as March 9 and ext
- ended to March 30\; notification May 29)\, so the call page and source li
- nks still refer to the 2026 edition.
+ 027\, at Collegium\, Linköping Science Park\, Sweden. The official 2027 
+ call (read 2026-12-22) gives full paper and abstract submission March 16\
+ , 2027\, notification June 2 and camera-ready upload with author registra
+ tion June 23\; deadlines are AoE. ICANN 2026 extended its paper deadline 
+ from March 9 to March 30.
 CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
  oscience,Signal Processing
 URL:https://e-nns.org/icann2027/
@@ -2202,12 +2043,13 @@ DTEND;VALUE=DATE:20270904
 SUMMARY:ECML PKDD 2027 · Conference
 DESCRIPTION:European Conference on Machine Learning and Principles and Prac
  tice of Knowledge Discovery in Databases\nStatus: confirmed\, checked 202
- 6-11-14\nOfficial source: https://ecmlpkdd.org/2027/\nVenue Radar: https:
+ 6-12-22\nOfficial source: https://ecmlpkdd.org/2027/\nVenue Radar: https:
  //gon-uri.github.io/venue-radar/#ecml-pkdd-2027\nNotes: Official 2027 pag
- e confirms Eindhoven and Aug 30-Sep 3. As of 2026-10-28 it publishes no s
- ubmission pages or deadlines (no 2027 journal-track call found)\; researc
- h-track dates are proxies from 2026 (Mar 5 abstract\, Mar 12 paper\, AoE)
- .
+ e confirms Eindhoven and Aug 30-Sep 3. The 2027 research-track call (read
+  2026-12-22) gives abstract Mar 5\, paper Mar 12 and camera-ready Jun 17 
+ (23:59 AoE)\, author notification May 26\; OpenReview opens Feb 1\, 2027 
+ (day only). A 2027 Journal Track call (MLJ/DAMI\, last submission Jan 31\
+ , 2027\, capped intake) is published but not tracked here yet.
 CATEGORIES:Machine Learning,Data Mining & Data Science,Time Series & Sequen
  tial Data,Explainability & Interpretability
 URL:https://ecmlpkdd.org/2027/
@@ -2474,21 +2316,21 @@ DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270925
 SUMMARY:ICDL 2027 · Conference
 DESCRIPTION:IEEE International Conference on Development and Learning\nStat
- us: confirmed\, checked 2026-10-31\nPrevious edition's page: https://atte
- nd.ieee.org/icdl-2026/\nVenue Radar: https://gon-uri.github.io/venue-rada
- r/#icdl-2027\nNotes: The official ICDL 2026 site (checked 2026-10-31) ann
- ounces ICDL 2027 in Campinas\, Brazil\, Sep 21-24\, 2027\; no 2027 site o
- r call exists yet\, so in-person mode is assumed. Annual (Prague 2025\, K
- yoto 2026). Both deadlines are proxies from identical 2025 and 2026 lead 
- times (papers 186\, late-breaking results 95 days before the meeting\; 20
- 26 cutoffs 23:59 AoE)\; papers were extended to Apr 3 both years. Journal
-  presentations of already published articles (Apr 1) are not a fresh rout
- e. icdl2027.org is the unrelated Dielectric Liquids ICDL. Size M from the
-  2026 program (about 104 full papers\, 35 late-breaking posters). Size is
-  an editorial estimate.
+ us: confirmed\, checked 2026-12-22\nOfficial source: https://attend.ieee.
+ org/icdl-2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icdl-
+ 2027\nNotes: The official ICDL 2027 site and call (read 2026-12-22) give 
+ Unicamp\, Campinas\, Brazil\, Sep 21-24\, 2027\; full papers Mar 1 (notif
+ ication May 21) and late-breaking results Jun 11 (notification Jun 25)\, 
+ cutoffs 23:59 AoE\; attendance mode is not stated\, so in-person is assum
+ ed. Annual (Prague 2025\, Kyoto 2026)\; papers were extended to Apr 3 in 
+ 2025 and 2026. Full papers go through OpenReview (portal not seen open). 
+ Journal presentations of already published articles (Apr 2) are not a fre
+ sh route. icdl2027.org is the unrelated Dielectric Liquids ICDL. Size M f
+ rom the 2026 program (about 104 full papers\, 35 late-breaking posters). 
+ Size is an editorial estimate.
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
-URL:https://attend.ieee.org/icdl-2026/
+URL:https://attend.ieee.org/icdl-2027/
 LOCATION:Campinas\, Brazil
 END:VEVENT
 BEGIN:VEVENT
@@ -2542,7 +2384,7 @@ DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20271002
 SUMMARY:IROS 2027 · Conference
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
- tems\nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://20
+ tems\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://20
  27.ieee-iros.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ir
  os-2027\nNotes: The official 2027 site and IEEE RAS venues page confirm F
  ortezza da Basso\, Florence\, Sep 27-Oct 1\, 2027 (annual since 1988). As
@@ -2677,14 +2519,17 @@ DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271008
 SUMMARY:ICCV 2027 · Conference
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nStatus: c
- onfirmed\, checked 2026-11-14\nOfficial source: https://iccv.thecvf.com/C
+ onfirmed\, checked 2026-12-22\nOfficial source: https://iccv.thecvf.com/C
  onferences/2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#iccv
  -2027\nNotes: As of 2026-10-28 the 2027 homepage header and Dates page gi
  ve Sun Oct 3 to Thu Oct 7 (workshops/tutorials Oct 3-4\, main conference 
  Oct 5-7) at the Hong Kong Convention and Expo Center (HKCEC)\; the homepa
- ge venue paragraph conflicts\, still saying Oct 2-8. No 2027 call is publ
- ished\; paper dates are biennial proxies from 2025's 23:59 Hawaii time. X
- XL is an editorial estimate.
+ ge venue paragraph conflicts\, still saying Oct 2-8. The 2027 Dates page 
+ (read 2026-12-22) gives paper enrollment Mar 4\, submission Mar 11\, fina
+ l decisions Jun 9 and camera-ready Jul 9\, 2027\, each marked Anywhere on
+  Earth\; the page's countdowns end at 23:59:59 AoE. No 2027 Call for Pape
+ rs page exists yet\, so treating enrollment as the mandatory gate follows
+  the ICCV 2025 registration rule. XXL is an editorial estimate.
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://iccv.thecvf.com/Conferences/2027

@@ -11,51 +11,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:neurips-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260505T115900Z
-DTEND:20260505T125900Z
-SUMMARY:NeurIPS 2026 · Abstract submission deadline
-DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
- 026-12-06 to 2026-12-12\, Sydney\, Australia\nStatus: confirmed\, checked
-  2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial source:
-  https://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#neurips-2026
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260507T115900Z
-DTEND:20260507T125900Z
-SUMMARY:NeurIPS 2026 · Full paper submission deadline
-DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
- 026-12-06 to 2026-12-12\, Sydney\, Australia\nStatus: confirmed\, checked
-  2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial source:
-  https://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#neurips-2026
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:neurips-2026-deadline-workshop@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260607T115900Z
-DTEND:20260607T125900Z
-SUMMARY:NeurIPS 2026 · Workshop application deadline
-DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
- 026-12-06 to 2026-12-12\, Sydney\, Australia\nStatus: confirmed\, checked
-  2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial source:
-  https://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#neurips-2026
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:iclr-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260919T115900Z
@@ -220,7 +175,7 @@ DTEND:20261125T125900Z
 SUMMARY:GECCO 2027 · Tutorial proposal deadline
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nFormat: Paper-based / poster papers\; Archival option: Yes\nOfficia
+ 2-22\nFormat: Paper-based / poster papers\; Archival option: Yes\nOfficia
  l source: https://gecco-2027.sigevo.org/Tutorial+Proposals\nVenue Radar: 
  https://gon-uri.github.io/venue-radar/#gecco-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Complex
@@ -292,24 +247,6 @@ CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
 URL:https://pakdd2027.org/pages/dates
 END:VEVENT
 BEGIN:VEVENT
-UID:neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261213
-SUMMARY:NeurIPS 2026 · Conference
-DESCRIPTION:Conference on Neural Information Processing Systems\nStatus: co
- nfirmed\, checked 2026-10-28\nOfficial source: https://neurips.cc/Confere
- nces/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#neur
- ips-2026\nNotes: Official NeurIPS 2026 pages (checked 2026-10-28) list Sy
- dney as the main site\, Dec 6-12\, with Atlanta and Paris satellite sites
-  Dec 9-13\, and the May 4 abstract/May 6 paper deadlines (AoE). Paper sub
- missions are closed\; no extension was published.
-CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
- ential Data,Explainability & Interpretability
-URL:https://neurips.cc/Conferences/2026/Dates
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
 UID:alt-2027-deadline-author-feedback@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261206
@@ -369,7 +306,7 @@ DTEND:20270105T125900Z
 SUMMARY:IJCAI 2027 · Abstract submission deadline
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nMeet
  ing: 2027-08-07 to 2027-08-13\, Kyoto\, Japan\nStatus: confirmed\, checke
- d 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source
+ d 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source
  : https://2027.ijcai.org/\nVenue Radar: https://gon-uri.github.io/venue-r
  adar/#ijcai-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
@@ -401,7 +338,7 @@ DTEND;VALUE=DATE:20270111
 SUMMARY:ITISE 2027 · Special session proposal deadline
 DESCRIPTION:International Conference on Time Series and Forecasting\nMeetin
  g: 2027-07-14 to 2027-07-16\, Gran Canaria\, Spain\nStatus: confirmed\, c
- hecked 2026-10-28\nCutoff time unannounced: official deadline day only. V
+ hecked 2026-12-22\nCutoff time unannounced: official deadline day only. V
  erify the organizer's submission portal.\nFormat: Paper-based / forecasti
  ng-focused\; Archival option: Yes\nOfficial source: https://itise.ugr.es/
  index.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#itise-202
@@ -434,7 +371,7 @@ DTEND:20270112T125900Z
 SUMMARY:IJCAI 2027 · Full paper submission deadline
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nMeet
  ing: 2027-08-07 to 2027-08-13\, Kyoto\, Japan\nStatus: confirmed\, checke
- d 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source
+ d 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source
  : https://2027.ijcai.org/\nVenue Radar: https://gon-uri.github.io/venue-r
  adar/#ijcai-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
@@ -449,7 +386,7 @@ DTEND:20270115T125900Z
 SUMMARY:ICML 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -464,7 +401,7 @@ DTEND;VALUE=DATE:20270116
 SUMMARY:ITISE 2027 · Paper or abstract submission deadline
 DESCRIPTION:International Conference on Time Series and Forecasting\nMeetin
  g: 2027-07-14 to 2027-07-16\, Gran Canaria\, Spain\nStatus: confirmed\, c
- hecked 2026-10-28\nCutoff time unannounced: official deadline day only. V
+ hecked 2026-12-22\nCutoff time unannounced: official deadline day only. V
  erify the organizer's submission portal.\nFormat: Paper-based / forecasti
  ng-focused\; Archival option: Yes\nOfficial source: https://itise.ugr.es/
  index.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#itise-202
@@ -481,7 +418,7 @@ DTEND;VALUE=DATE:20270119
 SUMMARY:GECCO 2027 · Mandatory abstract registration for full papers
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -514,7 +451,7 @@ DTEND:20270123T125900Z
 SUMMARY:ICML 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -545,7 +482,7 @@ DTEND;VALUE=DATE:20270126
 SUMMARY:GECCO 2027 · Full paper submission deadline (non-extensible)
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -562,7 +499,7 @@ SUMMARY:GECCO 2027 · Poster-only paper submission deadline (non-extensible
  )
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -639,7 +576,7 @@ DTEND;VALUE=DATE:20270210
 SUMMARY:ITISE 2027 · Notification of provisional acceptance
 DESCRIPTION:International Conference on Time Series and Forecasting\nMeetin
  g: 2027-07-14 to 2027-07-16\, Gran Canaria\, Spain\nStatus: confirmed\, c
- hecked 2026-10-28\nCutoff time unannounced: official deadline day only. V
+ hecked 2026-12-22\nCutoff time unannounced: official deadline day only. V
  erify the organizer's submission portal.\nFormat: Paper-based / forecasti
  ng-focused\; Archival option: Yes\nOfficial source: https://itise.ugr.es/
  index.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#itise-202
@@ -656,7 +593,7 @@ DTEND:20270214T125900Z
 SUMMARY:ICML 2027 (est.) · Workshop application deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: estimated\, checked 2
- 026-11-14. Check the organizer's call before relying on it.\nFormat: Pape
+ 026-12-22. Check the organizer's call before relying on it.\nFormat: Pape
  r-based\; Archival option: Yes\nPrevious edition's page: https://icml.cc/
  Conferences/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-rada
  r/#icml-2027
@@ -717,22 +654,6 @@ CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
 URL:https://www.cclear.cc/2027/ImportantDates
 END:VEVENT
 BEGIN:VEVENT
-UID:uai-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270226T115900Z
-DTEND:20270226T125900Z
-SUMMARY:UAI 2027 (est.) · Paper submission deadline
-DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nForma
- t: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: ht
- tps://www.auai.org/uai2026/important_dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#uai-2027
-CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
- g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
-END:VEVENT
-BEGIN:VEVENT
 UID:pakdd-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270226
@@ -749,6 +670,21 @@ CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
 URL:https://pakdd2027.org/pages/dates
 END:VEVENT
 BEGIN:VEVENT
+UID:uai-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270227T115900Z
+DTEND:20270227T125900Z
+SUMMARY:UAI 2027 · Paper submission deadline
+DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/call_for_papers\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
+CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
+ g Theory & Statistical Foundations
+URL:https://www.auai.org/uai2027/call_for_papers
+END:VEVENT
+BEGIN:VEVENT
 UID:rlc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270306T115900Z
@@ -757,7 +693,7 @@ SUMMARY:RLC 2027 (est.) · RLJ submission cutoff for RLC 2027 (rolling subm
  issions\; must be accepted by May 1)
 DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-02 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
-  estimated\, checked 2026-11-14. Check the organizer's call before relyin
+  estimated\, checked 2026-12-22. Check the organizer's call before relyin
  g on it.\nFormat: Paper-based / rolling RLJ submissions\; papers accepted
   by RLJ by May 1 are presented at RLC 2027\; Archival option: Yes\nOffici
  al source: https://rl-conference.cc/2027/index.html\nVenue Radar: https:/
@@ -811,7 +747,7 @@ DTEND;VALUE=DATE:20270320
 SUMMARY:GECCO 2027 · Paper and poster acceptance notification
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Important+
  Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -842,7 +778,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Non-archival workshop submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-22. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -858,7 +794,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Proceedings paper submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-22. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -980,7 +916,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:GECCO 2027 · Camera-ready deadline
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 0-28\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-22\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Important+
  Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -1116,7 +1052,7 @@ DTEND;VALUE=DATE:20270422
 SUMMARY:IJCAI 2027 · Paper notification
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nMeet
  ing: 2027-08-07 to 2027-08-13\, Kyoto\, Japan\nStatus: confirmed\, checke
- d 2026-11-14\nCutoff time unannounced: official deadline day only. Verify
+ d 2026-12-22\nCutoff time unannounced: official deadline day only. Verify
   the organizer's submission portal.\nFormat: Paper-based\; Archival optio
  n: Yes\nOfficial source: https://2027.ijcai.org/\nVenue Radar: https://go
  n-uri.github.io/venue-radar/#ijcai-2027
@@ -1215,7 +1151,7 @@ DTEND;VALUE=DATE:20270502
 SUMMARY:RLC 2027 · RLJ acceptance deadline for presenting at RLC 2027
 DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-02 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
-  confirmed\, checked 2026-11-14\nCutoff time unannounced: official deadli
+  confirmed\, checked 2026-12-22\nCutoff time unannounced: official deadli
  ne day only. Verify the organizer's submission portal.\nFormat: Paper-bas
  ed / rolling RLJ submissions\; papers accepted by RLJ by May 1 are presen
  ted at RLC 2027\; Archival option: Yes\nOfficial source: https://rl-confe
@@ -1291,7 +1227,7 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:ICML 2027 · Author notification (final decisions)
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-22\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based\; Archival option: 
  Yes\nOfficial source: https://icml.cc/Conferences/2027/Dates\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#icml-2027
@@ -1354,7 +1290,7 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:ProbML 2027 (est.) · Proceedings acceptance notification
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nEstimated day 
+ 6-12-22. Check the organizer's call before relying on it.\nEstimated day 
  only\; no cutoff hour stored. Check the organizer's call for the real dat
  e and time.\nFormat: Paper-based / non-archival extended abstracts\; Arch
  ival option: Yes (est.)\nOfficial source: https://probml.cc/call/\nVenue 
@@ -1475,19 +1411,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:uai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270601
-DTEND;VALUE=DATE:20270602
-SUMMARY:UAI 2027 (est.) · Author notification
+DTSTART:20270602T115900Z
+DTEND:20270602T125900Z
+SUMMARY:UAI 2027 · Author notification
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\n
- Previous edition's page: https://www.auai.org/uai2026/important_dates\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/important_dates\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/important_dates
 END:VEVENT
 BEGIN:VEVENT
 UID:discovery-science-2027-deadline-full-paper@scientific-conference-calend
@@ -1719,7 +1653,7 @@ DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:ProbML 2027 (est.) · Conference
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nStatus: estimated\
- , checked 2026-10-28. Check the organizer's call before relying on it.\nO
+ , checked 2026-12-22. Check the organizer's call before relying on it.\nO
  fficial source: https://probml.cc/\nVenue Radar: https://gon-uri.github.i
  o/venue-radar/#probml-2027\nNotes: Formerly AABI. As of 2026-10-28 probml
  .cc still shows ProbML 2026 and no 2027 schedule is published. Meeting an
@@ -1754,16 +1688,15 @@ UID:uai-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270709T115900Z
 DTEND:20270709T125900Z
-SUMMARY:UAI 2027 (est.) · Camera-ready deadline
+SUMMARY:UAI 2027 · Camera-ready deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nForma
- t: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: ht
- tps://www.auai.org/uai2026/important_dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/important_dates\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/important_dates
 END:VEVENT
 BEGIN:VEVENT
 UID:gecco-2027-conference@scientific-conference-calendar
@@ -1772,7 +1705,7 @@ DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270717
 SUMMARY:GECCO 2027 · Conference
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nStatus: confir
- med\, checked 2026-10-28\nOfficial source: https://gecco-2027.sigevo.org/
+ med\, checked 2026-12-22\nOfficial source: https://gecco-2027.sigevo.org/
  HomePage\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027\
  nNotes: Official 2027 CFP confirms Krakow\, Jul 12-16\, in person only\, 
  with a mandatory full-paper abstract by Jan 18 and non-extensible Jan 25 
@@ -1791,7 +1724,7 @@ DTSTART;VALUE=DATE:20270714
 DTEND;VALUE=DATE:20270717
 SUMMARY:ITISE 2027 · Conference
 DESCRIPTION:International Conference on Time Series and Forecasting\nStatus
- : confirmed\, checked 2026-10-28\nOfficial source: https://itise.ugr.es/i
+ : confirmed\, checked 2026-12-22\nOfficial source: https://itise.ugr.es/i
  ndex.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#itise-2027
  \nNotes: Official ITISE 2027 page lists the 13th edition at Hotel Lopesan
   Villa del Conde\, Meloneras\, Gran Canaria\, Jul 14-16\, with Jan 15 pap
@@ -1898,7 +1831,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-11-14\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-22\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -1907,10 +1840,12 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
  E\; a mandatory gate\, since the author list freezes then) and the full-p
  aper deadline (Jan 22\, 2027\, AoE)\, with no extensions. OpenReview subm
  ission opens Jan 8\, 2027 (day only). First-stage rejections come Feb 23 
- and final decisions May 3. Position papers have a separate call (coming s
- oon)\, and submission-process updates are promised by late November. The 
- Call for Workshops still says it will be posted soon\, so the Feb 13 work
- shop date remains an estimated ICML 2026 proxy.
+ and final decisions May 3. Position papers are submitted through the main
+  track by selecting the 'Position Paper' contribution type. A USD 20 fee 
+ per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
+  is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
+ ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
+ op date remains an estimated ICML 2026 proxy.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -1955,7 +1890,7 @@ DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270826
 SUMMARY:RLC 2027 · Conference
 DESCRIPTION:Reinforcement Learning Conference\nStatus: confirmed\, checked 
- 2026-11-14\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
+ 2026-12-22\nOfficial source: https://rl-conference.cc/2027/index.html\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#rlc-2027\nNotes: The of
  ficial RLC 2027 page (fourth RLC) confirms two sites: Brown University\, 
  Providence\, RI\, Aug 2-6\, and Nyborg\, Denmark (joint with EWRL)\, Aug 
@@ -1978,7 +1913,7 @@ DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270814
 SUMMARY:IJCAI 2027 · Conference
 DESCRIPTION:International Joint Conference on Artificial Intelligence\nStat
- us: confirmed\, checked 2026-11-14\nOfficial source: https://2027.ijcai.o
+ us: confirmed\, checked 2026-12-22\nOfficial source: https://2027.ijcai.o
  rg/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcai-2027\nNote
  s: Official IJCAI 2027 site confirms the Kyoto main meeting Aug 7-13 and 
  Jan 4 abstract/Jan 11 paper deadlines\, all 23:59 AoE. A separate Hengqin
@@ -1995,16 +1930,18 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270822
 SUMMARY:UAI 2027 (est.) · Conference
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://www.auai.org/uai2026/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#uai-2027\nNotes: Provisional 1
- -year cadence projection from UAI 2026. Meeting dates\, location\, and de
- adlines require organizer confirmation\; website and source links refer t
- o the prior edition. In the 2026-11-14 review auai.org still announced no
-  UAI 2027 and /uai2027/ returned 404\; dates unchanged.
+ stimated\, checked 2026-12-22. Check the organizer's call before relying 
+ on it.\nOfficial source: https://www.auai.org/uai2027/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#uai-2027\nNotes: The official UAI 2027
+  site (read 2026-12-22) publishes the call - OpenReview submission opens 
+ Jan 25 and closes Feb 26\, 2027\, author notification Jun 1 and camera-re
+ ady Jul 8\, each at 23:59 AoE. The site places the 43rd edition at The Ca
+ rlu\, Toronto\, Canada (tutorials Aug 16\, main conference Aug 17-19\, wo
+ rkshops Aug 20\, 2027)\; the stored meeting dates and location are still 
+ the earlier one-year projection from UAI 2026 and await review.
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/
+URL:https://www.auai.org/uai2027/
 LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT

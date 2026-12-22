@@ -10,22 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:fmts-neurips-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260916T115900Z
-DTEND:20260916T125900Z
-SUMMARY:FMTS @ NeurIPS 2026 · Workshop paper submission deadline
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nMeeting: 2026-12-11 to 2026-12-11\, Sydney\, Australia\nStat
- us: confirmed\, checked 2026-10-28\nFormat: Workshop / non-archival short
-  paper\; Archival option: No\nOfficial source: https://fmts-workshop.gith
- ub.io/cfp.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#fmts-
- neurips-2026
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://fmts-workshop.github.io/cfp.html
-END:VEVENT
-BEGIN:VEVENT
 UID:icra-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260917T075900Z
@@ -143,7 +127,7 @@ DTEND:20261024T125900Z
 SUMMARY:FG 2027 · Extended main and special-session abstract deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -174,7 +158,7 @@ DTEND:20261031T125900Z
 SUMMARY:FG 2027 · Extended main and special-session paper deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -255,7 +239,7 @@ DTEND:20261115T125900Z
 SUMMARY:FG 2027 · Extended workshop and tutorial proposal deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -343,25 +327,6 @@ CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://algorithmiclearningtheory.org/alt2027/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:fmts-neurips-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:FMTS @ NeurIPS 2026 · Conference
-DESCRIPTION:Foundation Models for Temporal Systems: From Forecasting to Wor
- ld Modeling\nStatus: confirmed\, checked 2026-10-28\nOfficial source: htt
- ps://neurips.cc/virtual/2026/workshop/137514\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#fmts-neurips-2026\nNotes: NeurIPS's official wor
- kshop page lists FMTS on Dec 11\, 2026\, 8:00 AM-5:00 PM AEDT in room MR 
- C4.5\; the workshop site still says day TBA. The Sep 16 11:59 UTC (Sep 15
-  AoE) paper deadline has passed. The Nov 6 camera-ready date is still mar
- ked tentative and is not listed as a deadline.
-CATEGORIES:Time Series & Sequential Data,Machine Learning,Deep Representati
- on Learning,Probabilistic\, Causal & Uncertainty ML
-URL:https://neurips.cc/virtual/2026/workshop/137514
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
 UID:midl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261212T115900Z
@@ -391,6 +356,23 @@ DESCRIPTION:IEEE Conference on Secure and Trustworthy Machine Learning\nMee
 CATEGORIES:Robustness & Safety,Privacy-preserving ML,Fairness & Responsible
   AI,Explainability & Interpretability
 URL:https://satml.org/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:fg-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:FG 2027 · Main and special-session paper notification
+DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
+ ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
+ : confirmed\, checked 2026-12-22\nCutoff time unannounced: official deadl
+ ine day only. Verify the organizer's submission portal.\nFormat: Long and
+  short papers / face\, gesture\, and body recognition\; Archival option: 
+ Yes\nOfficial source: https://fg2027.ieee-biometrics.org/dates/\nVenue Ra
+ dar: https://gon-uri.github.io/venue-radar/#fg-2027
+CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
+ ,Deep Representation Learning,Machine Learning
+URL:https://fg2027.ieee-biometrics.org/dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:forc-2027-deadline-notification@scientific-conference-calendar
@@ -450,7 +432,7 @@ DTEND:20270112T125900Z
 SUMMARY:FG 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -466,7 +448,7 @@ DTEND:20270115T125900Z
 SUMMARY:ICML 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -497,7 +479,7 @@ DTEND:20270123T125900Z
 SUMMARY:ICML 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -512,7 +494,7 @@ DTEND:20270127T125900Z
 SUMMARY:FG 2027 · Main conference camera-ready deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -594,7 +576,7 @@ DTEND:20270214T125900Z
 SUMMARY:ICML 2027 (est.) · Workshop application deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: estimated\, checked 2
- 026-11-14. Check the organizer's call before relying on it.\nFormat: Pape
+ 026-12-22. Check the organizer's call before relying on it.\nFormat: Pape
  r-based\; Archival option: Yes\nPrevious edition's page: https://icml.cc/
  Conferences/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-rada
  r/#icml-2027
@@ -657,34 +639,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:uai-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270226T115900Z
-DTEND:20270226T125900Z
-SUMMARY:UAI 2027 (est.) · Paper submission deadline
+DTSTART:20270227T115900Z
+DTEND:20270227T125900Z
+SUMMARY:UAI 2027 · Paper submission deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nForma
- t: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: ht
- tps://www.auai.org/uai2026/important_dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/call_for_papers\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
-END:VEVENT
-BEGIN:VEVENT
-UID:iccv-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270304T095900Z
-DTEND:20270304T105900Z
-SUMMARY:ICCV 2027 (est.) · Paper registration deadline
-DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/CallForPapers\nVenue Radar
- : https://gon-uri.github.io/venue-radar/#iccv-2027
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/CallForPapers
+URL:https://www.auai.org/uai2027/call_for_papers
 END:VEVENT
 BEGIN:VEVENT
 UID:naacl-2027-deadline-camera-ready@scientific-conference-calendar
@@ -703,20 +668,19 @@ CATEGORIES:Natural Language Processing & LLMs,LLM Agents & Tool Use,Informa
 URL:https://2027.naacl.org/calls/main_conference_papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:iccv-2027-deadline-full-paper@scientific-conference-calendar
+UID:iccv-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270308T095900Z
-DTEND:20270308T105900Z
-SUMMARY:ICCV 2027 (est.) · Paper submission deadline
+DTSTART:20270305T115900Z
+DTEND:20270305T125900Z
+SUMMARY:ICCV 2027 · Paper enrollment deadline
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/CallForPapers\nVenue Radar
- : https://gon-uri.github.io/venue-radar/#iccv-2027
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/CallForPapers
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:alt-2027-conference@scientific-conference-calendar
@@ -739,6 +703,21 @@ DESCRIPTION:International Conference on Algorithmic Learning Theory\nStatus
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://algorithmiclearningtheory.org/alt2027/
 LOCATION:Leiden\, Netherlands
+END:VEVENT
+BEGIN:VEVENT
+UID:iccv-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270312T115900Z
+DTEND:20270312T125900Z
+SUMMARY:ICCV 2027 · Paper submission deadline
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:midl-2027-deadline-camera-ready@scientific-conference-calendar
@@ -779,7 +758,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Non-archival workshop submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-22. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -795,7 +774,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Proceedings paper submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-22. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -941,7 +920,7 @@ DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:FG 2027 · Conference
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
- ognition\nStatus: confirmed\, checked 2026-10-30\nOfficial source: https:
+ ognition\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https:
  //fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.github.
  io/venue-radar/#fg-2027\nNotes: Official CFP and dates pages\, rechecked 
  2026-10-30\, keep the abstract and paper deadlines extended to October 23
@@ -1018,7 +997,7 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:ICML 2027 · Author notification (final decisions)
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-22\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based\; Archival option: 
  Yes\nOfficial source: https://icml.cc/Conferences/2027/Dates\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#icml-2027
@@ -1034,7 +1013,7 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:ProbML 2027 (est.) · Proceedings acceptance notification
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-10-28. Check the organizer's call before relying on it.\nEstimated day 
+ 6-12-22. Check the organizer's call before relying on it.\nEstimated day 
  only\; no cutoff hour stored. Check the organizer's call for the real dat
  e and time.\nFormat: Paper-based / non-archival extended abstracts\; Arch
  ival option: Yes (est.)\nOfficial source: https://probml.cc/call/\nVenue 
@@ -1222,19 +1201,34 @@ END:VEVENT
 BEGIN:VEVENT
 UID:uai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270601
-DTEND;VALUE=DATE:20270602
-SUMMARY:UAI 2027 (est.) · Author notification
+DTSTART:20270602T115900Z
+DTEND:20270602T125900Z
+SUMMARY:UAI 2027 · Author notification
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\n
- Previous edition's page: https://www.auai.org/uai2026/important_dates\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/important_dates\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/important_dates
+END:VEVENT
+BEGIN:VEVENT
+UID:iccv-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:ICCV 2027 · Main conference paper decisions
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nCutoff time unannounced: official deadline day only. Verify 
+ the organizer's submission portal.\nFormat: Paper-based / OpenReview\; Ar
+ chival option: Yes (est.)\nOfficial source: https://iccv.thecvf.com/Confe
+ rences/2027/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#ic
+ cv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
@@ -1311,22 +1305,6 @@ CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
 URL:https://www.acml-conf.org/2026/calls/papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:iccv-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270626T095900Z
-DTEND:20270626T105900Z
-SUMMARY:ICCV 2027 (est.) · Main conference paper decisions
-DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/Dates\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#iccv-2027
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:acml-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270627T115900Z
@@ -1387,7 +1365,7 @@ DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:ProbML 2027 (est.) · Conference
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nStatus: estimated\
- , checked 2026-10-28. Check the organizer's call before relying on it.\nO
+ , checked 2026-12-22. Check the organizer's call before relying on it.\nO
  fficial source: https://probml.cc/\nVenue Radar: https://gon-uri.github.i
  o/venue-radar/#probml-2027\nNotes: Formerly AABI. As of 2026-10-28 probml
  .cc still shows ProbML 2026 and no 2027 schedule is published. Meeting an
@@ -1441,16 +1419,30 @@ UID:uai-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270709T115900Z
 DTEND:20270709T125900Z
-SUMMARY:UAI 2027 (est.) · Camera-ready deadline
+SUMMARY:UAI 2027 · Camera-ready deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
- 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nForma
- t: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: ht
- tps://www.auai.org/uai2026/important_dates\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#uai-2027
+ 2027-08-17 to 2027-08-21 (est.)\, To be announced\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffi
+ cial source: https://www.auai.org/uai2027/important_dates\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/important_dates
+URL:https://www.auai.org/uai2027/important_dates
+END:VEVENT
+BEGIN:VEVENT
+UID:iccv-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270710T115900Z
+DTEND:20270710T125900Z
+SUMMARY:ICCV 2027 · Camera-ready deadline
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcb-2027-deadline-notification@scientific-conference-calendar
@@ -1568,7 +1560,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-11-14\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-22\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -1577,10 +1569,12 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
  E\; a mandatory gate\, since the author list freezes then) and the full-p
  aper deadline (Jan 22\, 2027\, AoE)\, with no extensions. OpenReview subm
  ission opens Jan 8\, 2027 (day only). First-stage rejections come Feb 23 
- and final decisions May 3. Position papers have a separate call (coming s
- oon)\, and submission-process updates are promised by late November. The 
- Call for Workshops still says it will be posted soon\, so the Feb 13 work
- shop date remains an estimated ICML 2026 proxy.
+ and final decisions May 3. Position papers are submitted through the main
+  track by selecting the 'Position Paper' contribution type. A USD 20 fee 
+ per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
+  is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
+ ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
+ op date remains an estimated ICML 2026 proxy.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -1641,16 +1635,18 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270822
 SUMMARY:UAI 2027 (est.) · Conference
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://www.auai.org/uai2026/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#uai-2027\nNotes: Provisional 1
- -year cadence projection from UAI 2026. Meeting dates\, location\, and de
- adlines require organizer confirmation\; website and source links refer t
- o the prior edition. In the 2026-11-14 review auai.org still announced no
-  UAI 2027 and /uai2027/ returned 404\; dates unchanged.
+ stimated\, checked 2026-12-22. Check the organizer's call before relying 
+ on it.\nOfficial source: https://www.auai.org/uai2027/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#uai-2027\nNotes: The official UAI 2027
+  site (read 2026-12-22) publishes the call - OpenReview submission opens 
+ Jan 25 and closes Feb 26\, 2027\, author notification Jun 1 and camera-re
+ ady Jul 8\, each at 23:59 AoE. The site places the 43rd edition at The Ca
+ rlu\, Toronto\, Canada (tutorials Aug 16\, main conference Aug 17-19\, wo
+ rkshops Aug 20\, 2027)\; the stored meeting dates and location are still 
+ the earlier one-year projection from UAI 2026 and await review.
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
  g Theory & Statistical Foundations
-URL:https://www.auai.org/uai2026/
+URL:https://www.auai.org/uai2027/
 LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
@@ -1886,14 +1882,17 @@ DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271008
 SUMMARY:ICCV 2027 · Conference
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nStatus: c
- onfirmed\, checked 2026-11-14\nOfficial source: https://iccv.thecvf.com/C
+ onfirmed\, checked 2026-12-22\nOfficial source: https://iccv.thecvf.com/C
  onferences/2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#iccv
  -2027\nNotes: As of 2026-10-28 the 2027 homepage header and Dates page gi
  ve Sun Oct 3 to Thu Oct 7 (workshops/tutorials Oct 3-4\, main conference 
  Oct 5-7) at the Hong Kong Convention and Expo Center (HKCEC)\; the homepa
- ge venue paragraph conflicts\, still saying Oct 2-8. No 2027 call is publ
- ished\; paper dates are biennial proxies from 2025's 23:59 Hawaii time. X
- XL is an editorial estimate.
+ ge venue paragraph conflicts\, still saying Oct 2-8. The 2027 Dates page 
+ (read 2026-12-22) gives paper enrollment Mar 4\, submission Mar 11\, fina
+ l decisions Jun 9 and camera-ready Jul 9\, 2027\, each marked Anywhere on
+  Earth\; the page's countdowns end at 23:59:59 AoE. No 2027 Call for Pape
+ rs page exists yet\, so treating enrollment as the mandatory gate follows
+  the ICCV 2025 registration rule. XXL is an editorial estimate.
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://iccv.thecvf.com/Conferences/2027

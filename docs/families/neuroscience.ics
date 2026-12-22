@@ -34,7 +34,7 @@ SUMMARY:CNS CogNeuro 2027 · Poster abstract submission\, incl. Sketchpad S
  eries (current CNS members only)
 DESCRIPTION:Cognitive Neuroscience Society Annual Meeting\nMeeting: 2027-03
  -20 to 2027-03-23\, Boston\, Massachusetts\, USA\nStatus: confirmed\, che
- cked 2026-11-14\nFormat: Abstract-based / members-only poster abstracts i
+ cked 2026-12-22\nFormat: Abstract-based / members-only poster abstracts i
  n online meeting proceedings\; no full papers\; Archival option: No\nOffi
  cial source: https://www.cogneurosociety.org/submit-a-poster/\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#cns-cogneuro-2027
@@ -116,7 +116,7 @@ SUMMARY:International BCI Meeting 2027 · Abstract submission deadline (pos
  ter/oral)
 DESCRIPTION:International Brain-Computer Interface Meeting\nMeeting: 2027-0
  6-07 to 2027-06-10\, Sibenik\, Croatia\nStatus: confirmed\, checked 2026-
- 10-28\nCutoff time unannounced: official deadline day only. Verify the or
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
  ganizer's submission portal.\nFormat: Abstract/community-based\; Archival
   option: No\nOfficial source: https://bcisociety.org/bci-meeting/abstract
  -submission/\nVenue Radar: https://gon-uri.github.io/venue-radar/#interna
@@ -134,7 +134,7 @@ SUMMARY:CNS CogNeuro 2027 · Late-breaking poster abstract submission (curr
  ent CNS members only)
 DESCRIPTION:Cognitive Neuroscience Society Annual Meeting\nMeeting: 2027-03
  -20 to 2027-03-23\, Boston\, Massachusetts\, USA\nStatus: confirmed\, che
- cked 2026-11-14\nFormat: Abstract-based / members-only poster abstracts i
+ cked 2026-12-22\nFormat: Abstract-based / members-only poster abstracts i
  n online meeting proceedings\; no full papers\; Archival option: No\nOffi
  cial source: https://www.cogneurosociety.org/submit-a-poster/\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#cns-cogneuro-2027
@@ -143,15 +143,31 @@ CATEGORIES:Cognitive Science & Computational Cognition,Neuroimaging & Brain
 URL:https://www.cogneurosociety.org/submit-a-poster/
 END:VEVENT
 BEGIN:VEVENT
+UID:icmns-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:ICMNS 2027 · Abstract deadline for contributed talks and posters
+DESCRIPTION:International Conference on Mathematical Neuroscience\nMeeting:
+  2027-06-01 to 2027-06-04\, Montpellier\, France\nStatus: confirmed\, che
+ cked 2026-12-22\nCutoff time unannounced: official deadline day only. Ver
+ ify the organizer's submission portal.\nFormat: Abstract-based / non-arch
+ ival\; Archival option: No (est.)\nPrevious edition's page: https://lists
+ erver.vu.nl/pipermail/icmns-beta/2026-December/000080.html\nVenue Radar: 
+ https://gon-uri.github.io/venue-radar/#icmns-2027
+CATEGORIES:Computational Neuroscience,Nonlinear Dynamics & Chaos
+URL:https://listserver.vu.nl/pipermail/icmns-beta/2026-December/000080.html
+END:VEVENT
+BEGIN:VEVENT
 UID:rldm-2027-deadline-extended-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270121T115900Z
-DTEND:20270121T125900Z
+DTSTART:20270128T115900Z
+DTEND:20270128T125900Z
 SUMMARY:RLDM 2027 · Extended abstract submission (summary plus 1-4 page ex
  tended abstract\; posters and oral talks)
 DESCRIPTION:Multi-disciplinary Conference on Reinforcement Learning and Dec
  ision Making\nMeeting: 2027-07-06 to 2027-07-09\, Paris\, France\nStatus:
-  confirmed\, checked 2026-11-14\nFormat: Extended-abstract-based / non-ar
+  confirmed\, checked 2026-12-22\nFormat: Extended-abstract-based / non-ar
  chival (no proceedings)\; Archival option: No\nOfficial source: https://r
  ldm.org/call-for-abstracts-2027/\nVenue Radar: https://gon-uri.github.io/
  venue-radar/#rldm-2027
@@ -242,23 +258,6 @@ CATEGORIES:BCI & Neurotechnology,Healthcare & Clinical AI,EEG/MEG & Neural
 URL:https://www.nans.org/neural-interfaces/
 END:VEVENT
 BEGIN:VEVENT
-UID:conll-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270220T115900Z
-DTEND:20270220T125900Z
-SUMMARY:CoNLL 2027 (est.) · Direct paper submission deadline
-DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
-  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: estimated\, c
- hecked 2026-11-25. Check the organizer's call before relying on it.\nForm
- at: Paper-based\; Archival option: Yes (est.)\nOfficial source: https://w
- eb.archive.org/web/20260201152714/https://conll.org/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#conll-2027
-CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
- onal Cognition,Computational Neuroscience,Explainability & Interpretabili
- ty
-URL:https://web.archive.org/web/20260201152714/https://conll.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ncm-2027-deadline-poster@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270223T075900Z
@@ -273,22 +272,36 @@ CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience
 URL:https://ncm-society.org/submission/
 END:VEVENT
 BEGIN:VEVENT
-UID:icmns-2027-deadline-abstract@scientific-conference-calendar
+UID:icdl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270228
-DTEND;VALUE=DATE:20270301
-SUMMARY:ICMNS 2027 (est.) · Abstract deadline for contributed talks and po
- sters
-DESCRIPTION:International Conference on Mathematical Neuroscience\nMeeting:
-  2027-06-01 to 2027-06-04\, Montpellier\, France\nStatus: estimated\, che
- cked 2026-11-14. Check the organizer's call before relying on it.\nEstima
- ted day only\; no cutoff hour stored. Check the organizer's call for the 
- real date and time.\nFormat: Abstract-based / non-archival\; Archival opt
- ion: No (est.)\nPrevious edition's page: https://listserver.vu.nl/piperma
- il/icmns-beta/2026-January/000070.html\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icmns-2027
-CATEGORIES:Computational Neuroscience,Nonlinear Dynamics & Chaos
-URL:https://listserver.vu.nl/pipermail/icmns-beta/2026-January/000070.html
+DTSTART:20270302T115900Z
+DTEND:20270302T125900Z
+SUMMARY:ICDL 2027 · Full-paper submission deadline (6 pages\, IEEE Xplore)
+DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ breaking results\; Archival option: Yes (est.)\nOfficial source: https://
+ attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#icdl-2027
+CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
+ achine Learning
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:cns-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270312T070000Z
+DTEND:20270312T080000Z
+SUMMARY:CNS* 2027 (est.) · Abstract submission deadline
+DESCRIPTION:Computational Neuroscience Annual Meeting\nMeeting: 2027-07-10 
+ to 2027-07-14\, Gran Canaria\, Spain\nStatus: estimated\, checked 2026-12
+ -22. Check the organizer's call before relying on it.\nFormat: Abstract-b
+ ased\; Archival option: No (est.)\nOfficial source: https://www.cnsorg.or
+ g/cns-2027-abstract-submission\nVenue Radar: https://gon-uri.github.io/ve
+ nue-radar/#cns-2027
+CATEGORIES:Computational Neuroscience,Time Series & Sequential Data,Machine
+  Learning
+URL:https://www.cnsorg.org/cns-2027-abstract-submission
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-ner-2027-deadline-full-paper@scientific-conference-calendar
@@ -308,38 +321,20 @@ CATEGORIES:BCI & Neurotechnology,EEG/MEG & Neural Signals,Signal Processing
 URL:https://neuro.embs.org/2027/
 END:VEVENT
 BEGIN:VEVENT
-UID:cns-2027-deadline-abstract@scientific-conference-calendar
+UID:conll-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270319T060000Z
-DTEND:20270319T070000Z
-SUMMARY:CNS* 2027 (est.) · Abstract submission deadline
-DESCRIPTION:Computational Neuroscience Annual Meeting\nMeeting: 2027-07-10 
- to 2027-07-14\, Gran Canaria\, Spain\nStatus: estimated\, checked 2026-11
- -14. Check the organizer's call before relying on it.\nFormat: Abstract-b
- ased\; Archival option: No (est.)\nPrevious edition's page: https://www.c
- nsorg.org/cns-2026-abstract-submission\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#cns-2027
-CATEGORIES:Computational Neuroscience,Time Series & Sequential Data,Machine
-  Learning
-URL:https://www.cnsorg.org/cns-2026-abstract-submission
-END:VEVENT
-BEGIN:VEVENT
-UID:icdl-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270320T115900Z
-DTEND:20270320T125900Z
-SUMMARY:ICDL 2027 (est.) · Full-paper submission deadline (6 pages\, IEEE 
- Xplore)
-DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nForma
- t: Full papers in IEEE Xplore + non-archival late-breaking results\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://attend.ieee.org
- /icdl-2026/contribute/call-for-papers/\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icdl-2027
-CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
- achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
+DTSTART:20270319T115900Z
+DTEND:20270319T125900Z
+SUMMARY:CoNLL 2027 · Direct paper submission deadline
+DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
+  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: confirmed\, c
+ hecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOff
+ icial source: https://www.conll.org/2027\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#conll-2027
+CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
+ onal Cognition,Computational Neuroscience,Explainability & Interpretabili
+ ty
+URL:https://www.conll.org/2027
 END:VEVENT
 BEGIN:VEVENT
 UID:ccn-2027-deadline-extended-abstract@scientific-conference-calendar
@@ -480,20 +475,19 @@ END:VEVENT
 BEGIN:VEVENT
 UID:icdl-2027-deadline-late-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270619T115900Z
-DTEND:20270619T125900Z
-SUMMARY:ICDL 2027 (est.) · Late-breaking result submission (1-2 pages\, po
- ster\; not in IEEE Xplore)
+DTSTART:20270612T115900Z
+DTEND:20270612T125900Z
+SUMMARY:ICDL 2027 · Late-breaking result submission (1-2 pages\, poster\; 
+ not in IEEE Xplore)
 DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nForma
- t: Full papers in IEEE Xplore + non-archival late-breaking results\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://attend.ieee.org
- /icdl-2026/contribute/call-for-papers/\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icdl-2027
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ breaking results\; Archival option: Yes (est.)\nOfficial source: https://
+ attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#icdl-2027
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:bernstein-conference-2027-deadline-abstract@scientific-conference-calen

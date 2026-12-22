@@ -10,41 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:slt-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260625T115900Z
-DTEND:20260625T125900Z
-SUMMARY:SLT 2026 · Regular and special-session paper submission (extended 
- from June 17)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nF
- ormat: Paper-based / IEEE Xplore proceedings\; Archival option: Yes\nOffi
- cial source: https://attend.ieee.org/slt-2026/call-for-papers/\nVenue Rad
- ar: https://gon-uri.github.io/venue-radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:slt-2026-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260709T115900Z
-DTEND:20260709T125900Z
-SUMMARY:SLT 2026 · Demo\, system\, data and challenge paper submission (3 
- + 1 pages\, single-blind)
-DESCRIPTION:IEEE Spoken Language Technology Workshop\nMeeting: 2026-12-13 t
- o 2026-12-16\, Palermo\, Italy\nStatus: confirmed\, checked 2026-10-31\nC
- utoff note: OpenReview demo and challenge portals list Jul 10 11:59 UTC (
- Jul 9 AoE)\, as did a now-hidden homepage notice\; the CFP and demo call 
- say Jul 8 AoE.\nFormat: Paper-based / IEEE Xplore proceedings\; Archival 
- option: Yes\nOfficial source: https://attend.ieee.org/slt-2026/call-for-d
- emo-system-and-data-papers/\nVenue Radar: https://gon-uri.github.io/venue
- -radar/#slt-2026
-CATEGORIES:Natural Language Processing & LLMs,Signal Processing,Deep Repres
- entation Learning
-URL:https://attend.ieee.org/slt-2026/call-for-demo-system-and-data-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:eacl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260804T115900Z
@@ -131,7 +96,7 @@ DTEND:20260916T125900Z
 SUMMARY:ICWSM 2027 · Round 2: new full papers (also R&Rs from May 2026)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -623,7 +588,7 @@ DTEND:20270105T125900Z
 SUMMARY:ACL 2027 · ARR paper submission deadline
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
  \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
- checked 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
  source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
  .github.io/venue-radar/#acl-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
@@ -638,7 +603,7 @@ DTEND;VALUE=DATE:20270115
 SUMMARY:SIGIR 2027 · Full-paper abstract deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-11-07\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -655,7 +620,7 @@ DTEND:20270116T125900Z
 SUMMARY:ICWSM 2027 · Poster papers (January round only)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -672,7 +637,7 @@ SUMMARY:ICWSM 2027 · Round 3 (final for 2027): new full papers (also R&Rs
  from September 2026)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -689,7 +654,7 @@ SUMMARY:ICWSM 2027 · Dataset papers (January round only\; dataset DOI requ
  ired)
 DESCRIPTION:International AAAI Conference on Web and Social Media\nMeeting:
   2027-05-26 to 2027-05-29 (est.)\, Edinburgh\, United Kingdom\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / AAAI ICWSM proceeding
+ nfirmed\, checked 2026-12-22\nFormat: Paper-based / AAAI ICWSM proceeding
  s\; non-archival Social Science and Sociophysics track (abstract only)\; 
  Archival option: Yes\nOfficial source: https://www.icwsm.org/2027/submit/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#icwsm-2027
@@ -705,7 +670,7 @@ DTEND;VALUE=DATE:20270122
 SUMMARY:SIGIR 2027 · Full paper submission deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-11-07\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -781,23 +746,6 @@ CATEGORIES:Signal Processing,Machine Learning,Deep Representation Learning,
 URL:https://interspeech2027.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:conll-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270220T115900Z
-DTEND:20270220T125900Z
-SUMMARY:CoNLL 2027 (est.) · Direct paper submission deadline
-DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
-  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: estimated\, c
- hecked 2026-11-25. Check the organizer's call before relying on it.\nForm
- at: Paper-based\; Archival option: Yes (est.)\nOfficial source: https://w
- eb.archive.org/web/20260201152714/https://conll.org/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#conll-2027
-CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
- onal Cognition,Computational Neuroscience,Explainability & Interpretabili
- ty
-URL:https://web.archive.org/web/20260201152714/https://conll.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:interspeech-2027-deadline-short-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270310T115900Z
@@ -812,6 +760,22 @@ DESCRIPTION:Annual Conference of the International Speech Communication Ass
 CATEGORIES:Signal Processing,Machine Learning,Deep Representation Learning,
  Natural Language Processing & LLMs
 URL:https://interspeech2027.org/calls/call_show_and_tell/
+END:VEVENT
+BEGIN:VEVENT
+UID:conll-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270319T115900Z
+DTEND:20270319T125900Z
+SUMMARY:CoNLL 2027 · Direct paper submission deadline
+DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
+  2027-07-03 to 2027-07-04 (est.)\, To be announced\nStatus: confirmed\, c
+ hecked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOff
+ icial source: https://www.conll.org/2027\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#conll-2027
+CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
+ onal Cognition,Computational Neuroscience,Explainability & Interpretabili
+ ty
+URL:https://www.conll.org/2027
 END:VEVENT
 BEGIN:VEVENT
 UID:eswc-2027-deadline-extended-abstract@scientific-conference-calendar

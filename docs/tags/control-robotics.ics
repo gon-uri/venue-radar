@@ -10,22 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:ieee-cdc-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260331
-DTEND;VALUE=DATE:20260401
-SUMMARY:IEEE CDC 2026 · Regular paper submission
-DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2026-12-15 to
-  2026-12-18\, Honolulu\, Hawaii\, USA\nStatus: confirmed\, checked 2026-1
- 1-14\nCutoff time unannounced: official deadline day only. Verify the org
- anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes\n
- Official source: https://cdc2026.ieeecss.org/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#ieee-cdc-2026
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:acc-2027-deadline-journal-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20260911
@@ -78,22 +62,6 @@ URL:https://2027.ieee-icra.org/announcements/call-for-papers-submission-dea
  dline-extended/
 END:VEVENT
 BEGIN:VEVENT
-UID:ieee-cdc-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260918
-DTEND;VALUE=DATE:20260919
-SUMMARY:IEEE CDC 2026 · Final manuscript submission
-DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2026-12-15 to
-  2026-12-18\, Honolulu\, Hawaii\, USA\nStatus: confirmed\, checked 2026-1
- 1-14\nCutoff time unannounced: official deadline day only. Verify the org
- anizer's submission portal.\nFormat: Paper-based\; Archival option: Yes\n
- Official source: https://cdc2026.ieeecss.org/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#ieee-cdc-2026
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:aamas-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261002T115900Z
@@ -142,30 +110,13 @@ CATEGORIES:Machine Learning,Reinforcement Learning,Autonomous Agents & Mult
 URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/
 END:VEVENT
 BEGIN:VEVENT
-UID:dynamics-days-lac-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261010
-DTEND;VALUE=DATE:20261011
-SUMMARY:Dynamics Days LAC 2026 · Extended contributed abstract submission 
- deadline
-DESCRIPTION:Dynamics Days Latin America and the Caribbean\nMeeting: 2026-12
- -06 to 2026-12-11\, Curitiba\, Brazil\nStatus: confirmed\, checked 2026-1
- 1-14\nCutoff time unannounced: official deadline day only. Verify the org
- anizer's submission portal.\nFormat: Abstract-based\; Archival option: No
- \nOfficial source: https://fisica.ufpr.br/DDaysLAC2026/index.html\nVenue 
- Radar: https://gon-uri.github.io/venue-radar/#dynamics-days-lac-2026
-CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Tim
- e Series & Sequential Data,Computational Neuroscience
-URL:https://fisica.ufpr.br/DDaysLAC2026/index.html
-END:VEVENT
-BEGIN:VEVENT
 UID:ifac-sysid-2027-deadline-journal-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
 SUMMARY:IFAC SYSID 2027 · Joint journal/conference submission
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -199,7 +150,7 @@ SUMMARY:IPCAI 2027 · Regular-paper intention to submit (mandatory CMT regi
  stration of title\, structured abstract and authors\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -233,7 +184,7 @@ SUMMARY:IPCAI 2027 · Regular paper submission (up to 12 pages\, single-bli
  nd\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -367,7 +318,7 @@ DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
 SUMMARY:IFAC SYSID 2027 · Conference paper submission (extended)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -439,24 +390,6 @@ CATEGORIES:Control & Robotics,Reinforcement Learning,System Identification
 URL:https://roboticsconference.org/information/cfp/
 END:VEVENT
 BEGIN:VEVENT
-UID:dynamics-days-lac-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261212
-SUMMARY:Dynamics Days LAC 2026 · Conference
-DESCRIPTION:Dynamics Days Latin America and the Caribbean\nStatus: confirme
- d\, checked 2026-11-14\nOfficial source: https://fisica.ufpr.br/DDaysLAC2
- 026/index.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#dynam
- ics-days-lac-2026\nNotes: Latest organizer cutoff is October 10. Biennial
-  meeting resumed in 2024 after the pandemic gap. Contributions are talk/p
- oster abstracts\; no current full-paper proceedings commitment verified. 
- Exact cutoff hour is unannounced. Size is an editorial estimate.
-CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Tim
- e Series & Sequential Data,Computational Neuroscience
-URL:https://fisica.ufpr.br/DDaysLAC2026/index.html
-LOCATION:Curitiba\, Brazil
-END:VEVENT
-BEGIN:VEVENT
 UID:icaps-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261208T115900Z
@@ -471,23 +404,6 @@ DESCRIPTION:International Conference on Automated Planning and Scheduling\n
 CATEGORIES:Planning & Search,Knowledge Representation & Reasoning,Machine L
  earning,Control & Robotics
 URL:https://icaps27.icaps-conference.org/calls/cfp/
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-cdc-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261219
-SUMMARY:IEEE CDC 2026 · Conference
-DESCRIPTION:IEEE Conference on Decision and Control\nStatus: confirmed\, ch
- ecked 2026-11-14\nOfficial source: https://cdc2026.ieeecss.org/\nVenue Ra
- dar: https://gon-uri.github.io/venue-radar/#ieee-cdc-2026\nNotes: Annual 
- IEEE CSS conference. Main meeting excludes December 14 workshops. No curr
- ent ICORE rank is inferred from the removed CORE2018 listing. Deadline cu
- toff hours use estimated end-of-day AoE. Size is an editorial category.
-CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
- Nonlinear Dynamics & Chaos,Reinforcement Learning
-URL:https://cdc2026.ieeecss.org/
-LOCATION:Honolulu\, Hawaii\, USA
 END:VEVENT
 BEGIN:VEVENT
 UID:icaps-2027-deadline-full-paper@scientific-conference-calendar
@@ -514,7 +430,7 @@ SUMMARY:IPCAI 2027 · Initial regular-paper decisions (accept\, reject or r
  evise)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -567,7 +483,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 2: presentation of a journal arti
  on)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -585,7 +501,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 1: late-breaking research (up to
  4 pages\, unpublished work\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -603,7 +519,7 @@ SUMMARY:IPCAI 2027 · Regular-paper revisions due (invited revise decisions
   only)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -613,24 +529,6 @@ CATEGORIES:Healthcare & Clinical AI,Control & Robotics,Biomedical Imaging,C
 URL:https://sites.google.com/view/ipcai2027/conference-timeline
 END:VEVENT
 BEGIN:VEVENT
-UID:enoc-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
-SUMMARY:ENOC 2027 (est.) · Two-page extended abstract submission deadline
-DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
- 2027-07-23\, Aberdeen\, United Kingdom\nStatus: estimated\, checked 2026-
- 11-25. Check the organizer's call before relying on it.\nEstimated day on
- ly\; no cutoff hour stored. Check the organizer's call for the real date 
- and time.\nFormat: Abstract-based / 2-page extended abstracts in a digita
- l book of abstracts\; no full-paper submission\; Archival option: No\nOff
- icial source: https://enoc2027.com/author/submission-guidance\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#enoc-2027
-CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
- ynamics,Control & Robotics
-URL:https://enoc2027.com/author/submission-guidance
-END:VEVENT
-BEGIN:VEVENT
 UID:ifac-sysid-2027-deadline-discussion-paper@scientific-conference-calenda
  r
 DTSTAMP:19700101T000000Z
@@ -638,7 +536,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Discussion papers (non-archival)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -654,7 +552,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Published IFAC journal presentations
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -795,6 +693,23 @@ CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
 URL:https://ecc27.euca-ecc.org/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
+UID:enoc-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:ENOC 2027 · Two-page extended abstract submission deadline
+DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
+ 2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
+ stracts in a digital book of abstracts\; no full-paper submission\; Archi
+ val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#enoc-2027
+CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
+ ynamics,Control & Robotics
+URL:https://enoc2027.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:nice-2027-deadline-late-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270202T115900Z
@@ -870,7 +785,7 @@ DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:IFAC SYSID 2027 · Acceptance notification
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-11-20\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -887,7 +802,7 @@ DTEND:20270217T085900Z
 SUMMARY:IPCAI 2027 · Final decisions released (all papers)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -944,6 +859,22 @@ CATEGORIES:Planning & Search,Knowledge Representation & Reasoning,Machine L
 URL:https://icaps27.icaps-conference.org/calls/cfp/
 END:VEVENT
 BEGIN:VEVENT
+UID:icdl-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270302T115900Z
+DTEND:20270302T125900Z
+SUMMARY:ICDL 2027 · Full-paper submission deadline (6 pages\, IEEE Xplore)
+DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ breaking results\; Archival option: Yes (est.)\nOfficial source: https://
+ attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#icdl-2027
+CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
+ achine Learning
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
 UID:iros-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270301
@@ -952,7 +883,7 @@ SUMMARY:IROS 2027 (est.) · Paper submission deadline (IEEE RAS calendar\;
  call not yet published)
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-11-14. Check the organizer's call before relying on i
+ ated\, checked 2026-12-22. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nOfficial source: https://www.ieee-ras.
@@ -974,7 +905,7 @@ SUMMARY:IPCAI 2027 · Presenting-author registration deadline (registration
   via the CARS website)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027\nVenue Radar: https://gon-uri.github
@@ -1047,24 +978,6 @@ CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
 URL:https://cdc2027.ieeecss.org/authors/call-for-papers
 END:VEVENT
 BEGIN:VEVENT
-UID:icdl-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270320T115900Z
-DTEND:20270320T125900Z
-SUMMARY:ICDL 2027 (est.) · Full-paper submission deadline (6 pages\, IEEE 
- Xplore)
-DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nForma
- t: Full papers in IEEE Xplore + non-archival late-breaking results\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://attend.ieee.org
- /icdl-2026/contribute/call-for-papers/\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icdl-2027
-CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
- achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:alife-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270331T115900Z
@@ -1080,6 +993,23 @@ CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
  ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
  ional Cognition
 URL:https://2026.alife.org/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:enoc-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:ENOC 2027 · Notification of abstract acceptance
+DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
+ 2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
+ stracts in a digital book of abstracts\; no full-paper submission\; Archi
+ val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#enoc-2027
+CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
+ ynamics,Control & Robotics
+URL:https://enoc2027.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cdc-2027-deadline-full-paper@scientific-conference-calendar
@@ -1354,18 +1284,17 @@ UID:icdl-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
-SUMMARY:ICDL 2027 (est.) · Full-paper acceptance notification
+SUMMARY:ICDL 2027 · Full-paper acceptance notification
 DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Full papers in IEEE Xplore + non-archival l
- ate-breaking results\; Archival option: Yes (est.)\nPrevious edition's pa
- ge: https://attend.ieee.org/icdl-2026/contribute/call-for-papers/\nVenue 
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nCutoff time unannounced: official deadline day only. Ve
+ rify the organizer's submission portal.\nFormat: Full papers in IEEE Xplo
+ re + non-archival late-breaking results\; Archival option: Yes (est.)\nOf
+ ficial source: https://attend.ieee.org/icdl-2027/call-for-papers/\nVenue 
  Radar: https://gon-uri.github.io/venue-radar/#icdl-2027
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:icra-2027-conference@scientific-conference-calendar
@@ -1453,6 +1382,23 @@ CATEGORIES:Biomedical Imaging,Healthcare & Clinical AI,Deep Representation
 URL:https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html
 END:VEVENT
 BEGIN:VEVENT
+UID:icdl-2027-deadline-late-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270612T115900Z
+DTEND:20270612T125900Z
+SUMMARY:ICDL 2027 · Late-breaking result submission (1-2 pages\, poster\; 
+ not in IEEE Xplore)
+DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ breaking results\; Archival option: Yes (est.)\nOfficial source: https://
+ attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#icdl-2027
+CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
+ achine Learning
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
 UID:l4dc-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270616
@@ -1482,7 +1428,7 @@ DTEND;VALUE=DATE:20270616
 SUMMARY:IROS 2027 (est.) · Notification of paper acceptance
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-11-14. Check the organizer's call before relying on i
+ ated\, checked 2026-12-22. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nPrevious edition's page: https://2026.
@@ -1491,24 +1437,6 @@ DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
 CATEGORIES:Control & Robotics,Reinforcement Learning,Computer Vision & Patt
  ern Recognition,Planning & Search
 URL:https://2026.ieee-iros.org/contribute/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:icdl-2027-deadline-late-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270619T115900Z
-DTEND:20270619T125900Z
-SUMMARY:ICDL 2027 (est.) · Late-breaking result submission (1-2 pages\, po
- ster\; not in IEEE Xplore)
-DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nForma
- t: Full papers in IEEE Xplore + non-archival late-breaking results\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://attend.ieee.org
- /icdl-2026/contribute/call-for-papers/\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icdl-2027
-CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
- achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:icaps-2027-conference@scientific-conference-calendar
@@ -1536,7 +1464,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
 SUMMARY:IPCAI 2027 · Conference
 DESCRIPTION:International Conference on Information Processing in Computer-
- Assisted Interventions\nStatus: confirmed\, checked 2026-11-14\nOfficial 
+ Assisted Interventions\nStatus: confirmed\, checked 2026-12-22\nOfficial 
  source: https://sites.google.com/view/ipcai2027\nVenue Radar: https://gon
  -uri.github.io/venue-radar/#ipcai-2027\nNotes: 18th annual IPCAI (since 2
  010)\, held with CARS 2027 (Jun 28-Jul 1) at Langenbeck-Virchow-Haus\, Be
@@ -1636,7 +1564,7 @@ DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270710
 SUMMARY:IFAC SYSID 2027 · Conference
 DESCRIPTION:IFAC Symposium on System Identification\nStatus: confirmed\, ch
- ecked 2026-11-20\nOfficial source: https://conferences.ifac-control.org/s
+ ecked 2026-12-22\nOfficial source: https://conferences.ifac-control.org/s
  ysid2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ifac-sysid
  -2027\nNotes: Triennial TC 1.1 symposium. On 2026-10-29 the participate p
  age strikes out Nov 2 and gives Nov 15\, 2026 for conference papers (Oct 
@@ -1754,19 +1682,18 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ENOC 2027 · Conference
 DESCRIPTION:European Nonlinear Dynamics Conference\nStatus: confirmed\, che
- cked 2026-11-25\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
+ cked 2026-12-22\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#enoc-2027\nNotes: 12th ENOC (EUROMECH
   ENOCC series\, triennial per ENOC 2024)\, July 19-23\, 2027\, P&J Live\,
   Aberdeen\, per enoc2027.com and EUROMECH. Only 2-page extended abstracts
   in 21 mini-symposia\; no full papers\; at most two presentations per aut
  hor. The official templates say accepted abstracts appear in a digital bo
- ok of abstracts. The site gives only "January 2027"\; Jan 15 is a proxy f
- rom ENOC 2024's original Jan 15 deadline (extended to Feb 12) and ENOC 20
- 22's Jan 15 extended deadline. No hour is published. Key dates give abstr
- act acceptance only as March 2027 (month only\, not stored). Submission o
- pened July 2026 per key dates (templates say June)\; the portal shows onl
- y a sign-in page. Size basis - ENOC 2024 had over 350 talks. Size is an e
- ditorial estimate.
+ ok of abstracts. The home page key dates (read 2026-12-22) give abstract 
+ submission 31 January 2027 and acceptance notification 31 March 2027\; th
+ e submission-guidance page still shows only the months. No hour is publis
+ hed. Submission opened July 2026 per key dates (templates say June)\; the
+  portal shows only a sign-in page. Size basis - ENOC 2024 had over 350 ta
+ lks. Size is an editorial estimate.
 CATEGORIES:Nonlinear Dynamics & Chaos,System Identification & Data-driven D
  ynamics,Control & Robotics
 URL:https://enoc2027.com/
@@ -1831,21 +1758,21 @@ DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270925
 SUMMARY:ICDL 2027 · Conference
 DESCRIPTION:IEEE International Conference on Development and Learning\nStat
- us: confirmed\, checked 2026-10-31\nPrevious edition's page: https://atte
- nd.ieee.org/icdl-2026/\nVenue Radar: https://gon-uri.github.io/venue-rada
- r/#icdl-2027\nNotes: The official ICDL 2026 site (checked 2026-10-31) ann
- ounces ICDL 2027 in Campinas\, Brazil\, Sep 21-24\, 2027\; no 2027 site o
- r call exists yet\, so in-person mode is assumed. Annual (Prague 2025\, K
- yoto 2026). Both deadlines are proxies from identical 2025 and 2026 lead 
- times (papers 186\, late-breaking results 95 days before the meeting\; 20
- 26 cutoffs 23:59 AoE)\; papers were extended to Apr 3 both years. Journal
-  presentations of already published articles (Apr 1) are not a fresh rout
- e. icdl2027.org is the unrelated Dielectric Liquids ICDL. Size M from the
-  2026 program (about 104 full papers\, 35 late-breaking posters). Size is
-  an editorial estimate.
+ us: confirmed\, checked 2026-12-22\nOfficial source: https://attend.ieee.
+ org/icdl-2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icdl-
+ 2027\nNotes: The official ICDL 2027 site and call (read 2026-12-22) give 
+ Unicamp\, Campinas\, Brazil\, Sep 21-24\, 2027\; full papers Mar 1 (notif
+ ication May 21) and late-breaking results Jun 11 (notification Jun 25)\, 
+ cutoffs 23:59 AoE\; attendance mode is not stated\, so in-person is assum
+ ed. Annual (Prague 2025\, Kyoto 2026)\; papers were extended to Apr 3 in 
+ 2025 and 2026. Full papers go through OpenReview (portal not seen open). 
+ Journal presentations of already published articles (Apr 2) are not a fre
+ sh route. icdl2027.org is the unrelated Dielectric Liquids ICDL. Size M f
+ rom the 2026 program (about 104 full papers\, 35 late-breaking posters). 
+ Size is an editorial estimate.
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
-URL:https://attend.ieee.org/icdl-2026/
+URL:https://attend.ieee.org/icdl-2027/
 LOCATION:Campinas\, Brazil
 END:VEVENT
 BEGIN:VEVENT
@@ -1873,7 +1800,7 @@ DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20271002
 SUMMARY:IROS 2027 · Conference
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
- tems\nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://20
+ tems\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://20
  27.ieee-iros.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ir
  os-2027\nNotes: The official 2027 site and IEEE RAS venues page confirm F
  ortezza da Basso\, Florence\, Sep 27-Oct 1\, 2027 (annual since 1988). As

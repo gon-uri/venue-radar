@@ -10,21 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:ieee-bhi-2026-deadline-regular-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260704T075900Z
-DTEND:20260704T085900Z
-SUMMARY:IEEE BHI 2026 · Regular paper submission
-DESCRIPTION:IEEE EMBS International Conference on Biomedical and Health Inf
- ormatics\nMeeting: 2026-12-12 to 2026-12-15\, Hong Kong\, China\nStatus: 
- confirmed\, checked 2026-10-29\nFormat: Paper-based\; Archival option: Ye
- s\nOfficial source: https://bhi.embs.org/2026/contributors/papers/\nVenue
-  Radar: https://gon-uri.github.io/venue-radar/#ieee-bhi-2026
-CATEGORIES:Healthcare & Clinical AI,Data Mining & Data Science,Machine Lear
- ning,Human-AI Interaction & Deployment
-URL:https://bhi.embs.org/2026/contributors/papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:iui-2027-deadline-workshop-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260707T115900Z
@@ -181,21 +166,6 @@ CATEGORIES:Data Mining & Data Science,Machine Learning,Fairness & Responsib
 URL:https://www.wsdm-conference.org/2027/cffp.html
 END:VEVENT
 BEGIN:VEVENT
-UID:ieee-bhi-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260901T075900Z
-DTEND:20260901T085900Z
-SUMMARY:IEEE BHI 2026 · 1-page abstract submission
-DESCRIPTION:IEEE EMBS International Conference on Biomedical and Health Inf
- ormatics\nMeeting: 2026-12-12 to 2026-12-15\, Hong Kong\, China\nStatus: 
- confirmed\, checked 2026-10-29\nFormat: Paper-based\; Archival option: Ye
- s\nOfficial source: https://bhi.embs.org/2026/contributors/papers/\nVenue
-  Radar: https://gon-uri.github.io/venue-radar/#ieee-bhi-2026
-CATEGORIES:Healthcare & Clinical AI,Data Mining & Data Science,Machine Lear
- ning,Human-AI Interaction & Deployment
-URL:https://bhi.embs.org/2026/contributors/papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:chi-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260911T115900Z
@@ -203,42 +173,12 @@ DTEND:20260911T125900Z
 SUMMARY:CHI 2027 · Papers deadline
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/papers/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
  ity,Fairness & Responsible AI
 URL:https://chi2027.acm.org/authors/papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:ml4h-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260911T115900Z
-DTEND:20260911T125900Z
-SUMMARY:ML4H 2026 · Paper submission deadline
-DESCRIPTION:Machine Learning for Health Symposium\nMeeting: 2026-12-06 to 2
- 026-12-07\, Sydney\, Australia\nStatus: confirmed\, checked 2026-11-14\nF
- ormat: Proceedings + findings tracks\; Archival option: Yes\nOfficial sou
- rce: https://ml4h.ahli.cc/submit/call-for-papers/\nVenue Radar: https://g
- on-uri.github.io/venue-radar/#ml4h-2026
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/submit/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:ml4h-2026-deadline-demo-submission@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260915T115900Z
-DTEND:20260915T125900Z
-SUMMARY:ML4H 2026 · Demo track submission (non-archival)
-DESCRIPTION:Machine Learning for Health Symposium\nMeeting: 2026-12-06 to 2
- 026-12-07\, Sydney\, Australia\nStatus: confirmed\, checked 2026-11-14\nF
- ormat: Proceedings + findings tracks\; Archival option: Yes\nOfficial sou
- rce: https://ml4h.ahli.cc/submit/call-for-demonstrations/\nVenue Radar: h
- ttps://gon-uri.github.io/venue-radar/#ml4h-2026
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/submit/call-for-demonstrations/
 END:VEVENT
 BEGIN:VEVENT
 UID:icra-2027-deadline-full-paper@scientific-conference-calendar
@@ -488,7 +428,7 @@ SUMMARY:IPCAI 2027 · Regular-paper intention to submit (mandatory CMT regi
  stration of title\, structured abstract and authors\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -553,7 +493,7 @@ SUMMARY:IPCAI 2027 · Regular paper submission (up to 12 pages\, single-bli
  nd\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -561,42 +501,6 @@ DESCRIPTION:International Conference on Information Processing in Computer-
 CATEGORIES:Healthcare & Clinical AI,Control & Robotics,Biomedical Imaging,C
  omputer Vision & Pattern Recognition
 URL:https://sites.google.com/view/ipcai2027/conference-timeline
-END:VEVENT
-BEGIN:VEVENT
-UID:international-bci-meeting-2027-deadline-concurrent-session-proposal@sci
- entific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261030
-DTEND;VALUE=DATE:20261031
-SUMMARY:International BCI Meeting 2027 · Concurrent session (workshop/symp
- osium) proposal deadline
-DESCRIPTION:International Brain-Computer Interface Meeting\nMeeting: 2027-0
- 6-07 to 2027-06-10\, Sibenik\, Croatia\nStatus: confirmed\, checked 2026-
- 10-28\nCutoff time unannounced: official deadline day only. Verify the or
- ganizer's submission portal.\nFormat: Abstract/community-based\; Archival
-  option: No\nOfficial source: https://bcisociety.org/concurrent-proposal/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#international-bci-m
- eeting-2027
-CATEGORIES:BCI & Neurotechnology,EEG/MEG & Neural Signals,Computational Neu
- roscience,Human-AI Interaction & Deployment
-URL:https://bcisociety.org/concurrent-proposal/
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-bhi-2026-deadline-late-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261101T065900Z
-DTEND:20261101T075900Z
-SUMMARY:IEEE BHI 2026 · Late 1-page abstract submission (extended)
-DESCRIPTION:IEEE EMBS International Conference on Biomedical and Health Inf
- ormatics\nMeeting: 2026-12-12 to 2026-12-15\, Hong Kong\, China\nStatus: 
- confirmed\, checked 2026-10-29\nCutoff note: Site says Oct 31 11:59pm USA
-  (PST)\, but Pacific clocks are on PDT then\; OpenReview says Nov 1 23:59
-  UTC. Earliest (PDT) instant stored.\nFormat: Paper-based\; Archival opti
- on: Yes\nOfficial source: https://bhi.embs.org/2026/contributors/papers/\
- nVenue Radar: https://gon-uri.github.io/venue-radar/#ieee-bhi-2026
-CATEGORIES:Healthcare & Clinical AI,Data Mining & Data Science,Machine Lear
- ning,Human-AI Interaction & Deployment
-URL:https://bhi.embs.org/2026/contributors/papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:ecir-2027-deadline-resource-paper@scientific-conference-calendar
@@ -763,20 +667,23 @@ CATEGORIES:Data Mining & Data Science,Machine Learning,Fairness & Responsib
 URL:https://www.wsdm-conference.org/2027/cfdc.html
 END:VEVENT
 BEGIN:VEVENT
-UID:ml4h-2026-deadline-camera-ready@scientific-conference-calendar
+UID:international-bci-meeting-2027-deadline-concurrent-session-proposal@sci
+ entific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
-SUMMARY:ML4H 2026 · Camera-ready deadline
-DESCRIPTION:Machine Learning for Health Symposium\nMeeting: 2026-12-06 to 2
- 026-12-07\, Sydney\, Australia\nStatus: confirmed\, checked 2026-11-14\nC
- utoff time unannounced: official deadline day only. Verify the organizer'
- s submission portal.\nFormat: Proceedings + findings tracks\; Archival op
- tion: Yes\nOfficial source: https://ml4h.ahli.cc/submit/call-for-papers/\
- nVenue Radar: https://gon-uri.github.io/venue-radar/#ml4h-2026
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/submit/call-for-papers/
+SUMMARY:International BCI Meeting 2027 · Concurrent session (workshop/symp
+ osium) proposal deadline (extended)
+DESCRIPTION:International Brain-Computer Interface Meeting\nMeeting: 2027-0
+ 6-07 to 2027-06-10\, Sibenik\, Croatia\nStatus: confirmed\, checked 2026-
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ ganizer's submission portal.\nFormat: Abstract/community-based\; Archival
+  option: No\nOfficial source: https://bcisociety.org/concurrent-proposal/
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#international-bci-m
+ eeting-2027
+CATEGORIES:BCI & Neurotechnology,EEG/MEG & Neural Signals,Computational Neu
+ roscience,Human-AI Interaction & Deployment
+URL:https://bcisociety.org/concurrent-proposal/
 END:VEVENT
 BEGIN:VEVENT
 UID:naacl-2027-deadline-regular-paper@scientific-conference-calendar
@@ -818,7 +725,7 @@ DTEND:20261120T125900Z
 SUMMARY:CHI 2027 · Panel proposal submission
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/panels/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -867,7 +774,7 @@ SUMMARY:ICME 2027 · Special session proposal deadline (organizers\, by ema
  il)
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://2027.ieeeicme.org/authors/call-for-sp
  ecial-session-proposals\nVenue Radar: https://gon-uri.github.io/venue-rad
  ar/#icme-2027
@@ -883,7 +790,7 @@ DTEND;VALUE=DATE:20261128
 SUMMARY:ICME 2027 · Workshop proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -951,7 +858,7 @@ SUMMARY:CHI 2027 · Papers revise-and-resubmit deadline (papers selected fo
  r revision)
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/papers/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -982,50 +889,12 @@ DTEND:20261205T125900Z
 SUMMARY:ICME 2027 · Tutorial proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://2027.ieeeicme.org/about/important-dat
  es\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Signal Processing
 URL:https://2027.ieeeicme.org/about/important-dates
-END:VEVENT
-BEGIN:VEVENT
-UID:ml4h-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261208
-SUMMARY:ML4H 2026 · Conference
-DESCRIPTION:Machine Learning for Health Symposium\nStatus: confirmed\, chec
- ked 2026-11-14\nOfficial source: https://ml4h.ahli.cc/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#ml4h-2026\nNotes: Official ML4H 2026 p
- ages (all times AoE) confirm Dec 6-7 at the SMC Conference & Function Cen
- tre\, Sydney\, the Sep 10 paper and Sep 14 demo deadlines\, and decisions
-  released Oct 26. The CFP later moved the camera-ready deadline to Nov 13
-  (no longer tentative) with no hour\; 23:59 AoE is a placeholder.
-CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
- al Data,Deep Representation Learning
-URL:https://ml4h.ahli.cc/
-LOCATION:Sydney\, Australia
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-bhi-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261216
-SUMMARY:IEEE BHI 2026 · Conference
-DESCRIPTION:IEEE EMBS International Conference on Biomedical and Health Inf
- ormatics\nStatus: confirmed\, checked 2026-10-29\nOfficial source: https:
- //bhi.embs.org/2026/\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #ieee-bhi-2026\nNotes: Official BHI 2026 pages confirm Dec 12-15 at CUHK\
- , Hong Kong. 1-page abstracts were extended to Aug 31 and late abstracts 
- to Oct 31. The site says all deadlines are 11:59pm USA (PST)\, although P
- acific clocks are on PDT (-07:00) on those dates\; the abstract OpenRevie
- w group lists Nov 1 23:59 UTC. The closed rows keep -08:00\; the open lat
- e-abstract row stores the earliest (PDT) instant per its cutoff note.
-CATEGORIES:Healthcare & Clinical AI,Data Mining & Data Science,Machine Lear
- ning,Human-AI Interaction & Deployment
-URL:https://bhi.embs.org/2026/
-LOCATION:Hong Kong\, China
 END:VEVENT
 BEGIN:VEVENT
 UID:umap-2027-deadline-tutorial-proposal@scientific-conference-calendar
@@ -1099,7 +968,7 @@ SUMMARY:IPCAI 2027 · Initial regular-paper decisions (accept\, reject or r
  evise)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -1116,7 +985,7 @@ DTEND:20261218T125900Z
 SUMMARY:CHI 2027 · Papers final notification
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/papers/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -1132,7 +1001,7 @@ DTEND;VALUE=DATE:20261219
 SUMMARY:ICME 2027 · Grand challenge proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -1166,13 +1035,13 @@ SUMMARY:ICME 2027 · Regular paper submission deadline (including special-s
  ession papers)
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://confcats-siteplex.s3.amazonaws.com/ic
- me/files/icme27-cfp_web-05.pdf\nVenue Radar: https://gon-uri.github.io/ve
+ me/files/icme27-cfp_web-06.pdf\nVenue Radar: https://gon-uri.github.io/ve
  nue-radar/#icme-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Signal Processing
-URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-05
+URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06
  .pdf
 END:VEVENT
 BEGIN:VEVENT
@@ -1183,7 +1052,7 @@ DTEND:20270105T125900Z
 SUMMARY:ACL 2027 · ARR paper submission deadline
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
  \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
- checked 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
  source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
  .github.io/venue-radar/#acl-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
@@ -1198,7 +1067,7 @@ DTEND;VALUE=DATE:20270115
 SUMMARY:SIGIR 2027 · Full-paper abstract deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-11-07\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -1217,7 +1086,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 2: presentation of a journal arti
  on)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -1235,7 +1104,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 1: late-breaking research (up to
  4 pages\, unpublished work\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -1253,7 +1122,7 @@ SUMMARY:IPCAI 2027 · Regular-paper revisions due (invited revise decisions
   only)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -1272,7 +1141,7 @@ SUMMARY:International BCI Meeting 2027 · Abstract submission deadline (pos
  ter/oral)
 DESCRIPTION:International Brain-Computer Interface Meeting\nMeeting: 2027-0
  6-07 to 2027-06-10\, Sibenik\, Croatia\nStatus: confirmed\, checked 2026-
- 10-28\nCutoff time unannounced: official deadline day only. Verify the or
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
  ganizer's submission portal.\nFormat: Abstract/community-based\; Archival
   option: No\nOfficial source: https://bcisociety.org/bci-meeting/abstract
  -submission/\nVenue Radar: https://gon-uri.github.io/venue-radar/#interna
@@ -1289,7 +1158,7 @@ DTEND:20270121T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper submission form and conflicts 
  deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -1306,7 +1175,7 @@ DTEND:20270122T125900Z
 SUMMARY:CHI 2027 · Interactive demos submission deadline
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/interact
  ive-demos/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -1321,7 +1190,7 @@ DTEND:20270122T125900Z
 SUMMARY:CHI 2027 · Posters submission deadline
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/posters/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -1336,7 +1205,7 @@ DTEND;VALUE=DATE:20270122
 SUMMARY:SIGIR 2027 · Full paper submission deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-11-07\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -1402,7 +1271,7 @@ DTSTART:20270128T220000Z
 DTEND:20270128T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -1434,7 +1303,7 @@ DTSTART:20270129T220000Z
 DTEND:20270129T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper upload deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -1633,7 +1502,7 @@ DTEND:20270217T085900Z
 SUMMARY:IPCAI 2027 · Final decisions released (all papers)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -1660,6 +1529,22 @@ CATEGORIES:Healthcare & Clinical AI,Machine Learning,Biomedical Imaging,Pro
 URL:https://aime27.aimedicine.info/call-for-workshops-tutorials/
 END:VEVENT
 BEGIN:VEVENT
+UID:icdl-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270302T115900Z
+DTEND:20270302T125900Z
+SUMMARY:ICDL 2027 · Full-paper submission deadline (6 pages\, IEEE Xplore)
+DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ breaking results\; Archival option: Yes (est.)\nOfficial source: https://
+ attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#icdl-2027
+CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
+ achine Learning
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
 UID:iros-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270301
@@ -1668,7 +1553,7 @@ SUMMARY:IROS 2027 (est.) · Paper submission deadline (IEEE RAS calendar\;
  call not yet published)
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-11-14. Check the organizer's call before relying on i
+ ated\, checked 2026-12-22. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nOfficial source: https://www.ieee-ras.
@@ -1690,7 +1575,7 @@ SUMMARY:IPCAI 2027 · Presenting-author registration deadline (registration
   via the CARS website)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027\nVenue Radar: https://gon-uri.github
@@ -1708,7 +1593,7 @@ DTEND;VALUE=DATE:20270304
 SUMMARY:International BCI Meeting 2027 · Abstract acceptance notification
 DESCRIPTION:International Brain-Computer Interface Meeting\nMeeting: 2027-0
  6-07 to 2027-06-10\, Sibenik\, Croatia\nStatus: confirmed\, checked 2026-
- 10-28\nCutoff time unannounced: official deadline day only. Verify the or
+ 12-22\nCutoff time unannounced: official deadline day only. Verify the or
  ganizer's submission portal.\nFormat: Abstract/community-based\; Archival
   option: No\nOfficial source: https://bcisociety.org/bci-meeting/abstract
  -submission/\nVenue Radar: https://gon-uri.github.io/venue-radar/#interna
@@ -1852,6 +1737,21 @@ CATEGORIES:Healthcare & Clinical AI,Probabilistic\, Causal & Uncertainty ML
 URL:https://chil.ahli.cc/submit/doctoral-symposium/
 END:VEVENT
 BEGIN:VEVENT
+UID:acl-2027-deadline-commitment@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270316T115900Z
+DTEND:20270316T125900Z
+SUMMARY:ACL 2027 · Commitment of ARR-reviewed papers
+DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
+ \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
+ .github.io/venue-radar/#acl-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
 UID:aime-2027-deadline-tutorial-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270315
@@ -1883,24 +1783,6 @@ DESCRIPTION:ACM International Conference on User Modeling\, Adaptation and
 CATEGORIES:Recommender Systems,Human-AI Interaction & Deployment,Fairness &
   Responsible AI
 URL:https://um.org/umap2027/call-for-full-and-short-paper/
-END:VEVENT
-BEGIN:VEVENT
-UID:icdl-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270320T115900Z
-DTEND:20270320T125900Z
-SUMMARY:ICDL 2027 (est.) · Full-paper submission deadline (6 pages\, IEEE 
- Xplore)
-DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nForma
- t: Full papers in IEEE Xplore + non-archival late-breaking results\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://attend.ieee.org
- /icdl-2026/contribute/call-for-papers/\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icdl-2027
-CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
- achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:ecir-2027-conference@scientific-conference-calendar
@@ -1982,7 +1864,7 @@ DTEND;VALUE=DATE:20270325
 SUMMARY:ICME 2027 · Regular paper acceptance notification
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -2110,23 +1992,6 @@ CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
 URL:https://2026.acmmm.org/site/important-dates.html
 END:VEVENT
 BEGIN:VEVENT
-UID:acl-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
-SUMMARY:ACL 2027 (est.) · Paper acceptance notification
-DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: estimated\, 
- checked 2026-11-14. Check the organizer's call before relying on it.\nEst
- imated day only\; no cutoff hour stored. Check the organizer's call for t
- he real date and time.\nFormat: Paper-based\; Archival option: Yes\nPrevi
- ous edition's page: https://2026.aclweb.org/calls/main_conference_papers/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027
-CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
- LLM Agents & Tool Use,Information Retrieval & Search
-URL:https://2026.aclweb.org/calls/main_conference_papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:iva-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270405T115900Z
@@ -2148,18 +2013,17 @@ UID:acm-siggraph-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:ACM SIGGRAPH 2027 (est.) · Technical-paper decisions announced
+SUMMARY:ACM SIGGRAPH 2027 · Technical-paper decisions announced
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: estimated\, checked 2026-10-28. 
- Check the organizer's call before relying on it.\nEstimated day only\; no
-  cutoff hour stored. Check the organizer's call for the real date and tim
- e.\nFormat: Technical papers / conference and ACM TOG tracks\; Archival o
- ption: Yes (est.)\nPrevious edition's page: https://s2026.siggraph.org/pr
- ogram/technical-papers/\nVenue Radar: https://gon-uri.github.io/venue-rad
- ar/#acm-siggraph-2027
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
+ Cutoff time unannounced: official deadline day only. Verify the organizer
+ 's submission portal.\nFormat: Technical papers / conference and ACM TOG 
+ tracks\; Archival option: Yes (est.)\nOfficial source: https://s2027.sigg
+ raph.org/program/technical-papers/\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#acm-siggraph-2027
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
-URL:https://s2026.siggraph.org/program/technical-papers/
+URL:https://s2027.siggraph.org/program/technical-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:sigir-2027-deadline-notification@scientific-conference-calendar
@@ -2169,7 +2033,7 @@ DTEND;VALUE=DATE:20270406
 SUMMARY:SIGIR 2027 · Full paper notification
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-11-07\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -2222,7 +2086,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:ICME 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -2368,7 +2232,7 @@ DTEND;VALUE=DATE:20270501
 SUMMARY:SIGIR 2027 · Camera-ready deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-11-07\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -2484,6 +2348,22 @@ CATEGORIES:Fairness & Responsible AI,Ethics & Governance
 URL:https://2027.ecafconference.org/callForPapers
 END:VEVENT
 BEGIN:VEVENT
+UID:acl-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:ACL 2027 · Paper acceptance notification
+DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
+ \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
+ checked 2026-12-22\nCutoff time unannounced: official deadline day only. 
+ Verify the organizer's submission portal.\nFormat: Paper-based\; Archival
+  option: Yes\nOfficial source: https://2027.aclweb.org/calls/main/\nVenue
+  Radar: https://gon-uri.github.io/venue-radar/#acl-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
 UID:eaamo-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270508T115900Z
@@ -2507,7 +2387,7 @@ DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270515
 SUMMARY:CHI 2027 · Conference
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nStatu
- s: confirmed\, checked 2026-10-28\nOfficial source: https://chi2027.acm.o
+ s: confirmed\, checked 2026-12-22\nOfficial source: https://chi2027.acm.o
  rg/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027\nNotes:
   Official CHI 2027 pages (all deadlines AoE) confirm Pittsburgh\, May 10-
  14 at the David L. Lawrence Convention Center. Papers closed Sep 10 with 
@@ -2528,7 +2408,7 @@ SUMMARY:ICME 2027 · Regular paper camera-ready and author registration dea
  dline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -2608,18 +2488,17 @@ UID:icdl-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270521
 DTEND;VALUE=DATE:20270522
-SUMMARY:ICDL 2027 (est.) · Full-paper acceptance notification
+SUMMARY:ICDL 2027 · Full-paper acceptance notification
 DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Full papers in IEEE Xplore + non-archival l
- ate-breaking results\; Archival option: Yes (est.)\nPrevious edition's pa
- ge: https://attend.ieee.org/icdl-2026/contribute/call-for-papers/\nVenue 
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nCutoff time unannounced: official deadline day only. Ve
+ rify the organizer's submission portal.\nFormat: Full papers in IEEE Xplo
+ re + non-archival late-breaking results\; Archival option: Yes (est.)\nOf
+ ficial source: https://attend.ieee.org/icdl-2027/call-for-papers/\nVenue 
  Radar: https://gon-uri.github.io/venue-radar/#icdl-2027
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:icra-2027-conference@scientific-conference-calendar
@@ -2786,13 +2665,14 @@ DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270611
 SUMMARY:International BCI Meeting 2027 · Conference
 DESCRIPTION:International Brain-Computer Interface Meeting\nStatus: confirm
- ed\, checked 2026-10-28\nOfficial source: https://bcisociety.org/bci-meet
+ ed\, checked 2026-12-22\nOfficial source: https://bcisociety.org/bci-meet
  ing/\nVenue Radar: https://gon-uri.github.io/venue-radar/#international-b
  ci-meeting-2027\nNotes: Official BCI Society pages confirm the 12th Inter
  national BCI Meeting\, June 7-10\, 2027\, Convention Centre Sibenik. One-
  page poster/oral abstracts (public abstract book) are due Jan 15\, 2027\;
-  the call opens Nov 9\, 2026. No cutoff hour/zone is stated\, so T23:59 A
- oE is provisional\; the society says exact dates are subject to change.
+  the abstract call opened Nov 16\, 2026. No cutoff hour is stated\; the m
+ eeting page says dates are venue local time unless specified\, so T23:59 
+ AoE is provisional\; the society says exact dates are subject to change.
 CATEGORIES:BCI & Neurotechnology,EEG/MEG & Neural Signals,Computational Neu
  roscience,Human-AI Interaction & Deployment
 URL:https://bcisociety.org/bci-meeting/
@@ -2842,6 +2722,23 @@ CATEGORIES:Healthcare & Clinical AI,Biomedical Imaging,Machine Learning,Sig
 URL:https://aiih.cc/important-dates/
 END:VEVENT
 BEGIN:VEVENT
+UID:icdl-2027-deadline-late-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270612T115900Z
+DTEND:20270612T125900Z
+SUMMARY:ICDL 2027 · Late-breaking result submission (1-2 pages\, poster\; 
+ not in IEEE Xplore)
+DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
+ ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
+ ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ breaking results\; Archival option: Yes (est.)\nOfficial source: https://
+ attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#icdl-2027
+CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
+ achine Learning
+URL:https://attend.ieee.org/icdl-2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
 UID:iros-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270615
@@ -2849,7 +2746,7 @@ DTEND;VALUE=DATE:20270616
 SUMMARY:IROS 2027 (est.) · Notification of paper acceptance
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-11-14. Check the organizer's call before relying on i
+ ated\, checked 2026-12-22. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nPrevious edition's page: https://2026.
@@ -2876,24 +2773,6 @@ DESCRIPTION:ACM International Conference on Intelligent Virtual Agents\nMee
 CATEGORIES:Autonomous Agents & Multiagent Systems,Human-AI Interaction & De
  ployment,Natural Language Processing & LLMs
 URL:https://iva.acm.org/2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:icdl-2027-deadline-late-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270619T115900Z
-DTEND:20270619T125900Z
-SUMMARY:ICDL 2027 (est.) · Late-breaking result submission (1-2 pages\, po
- ster\; not in IEEE Xplore)
-DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
- ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: estimated\, ch
- ecked 2026-10-31. Check the organizer's call before relying on it.\nForma
- t: Full papers in IEEE Xplore + non-archival late-breaking results\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://attend.ieee.org
- /icdl-2026/contribute/call-for-papers/\nVenue Radar: https://gon-uri.gith
- ub.io/venue-radar/#icdl-2027
-CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
- achine Learning
-URL:https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:acm-facct-2027-conference@scientific-conference-calendar
@@ -2960,7 +2839,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
 SUMMARY:IPCAI 2027 · Conference
 DESCRIPTION:International Conference on Information Processing in Computer-
- Assisted Interventions\nStatus: confirmed\, checked 2026-11-14\nOfficial 
+ Assisted Interventions\nStatus: confirmed\, checked 2026-12-22\nOfficial 
  source: https://sites.google.com/view/ipcai2027\nVenue Radar: https://gon
  -uri.github.io/venue-radar/#ipcai-2027\nNotes: 18th annual IPCAI (since 2
  010)\, held with CARS 2027 (Jun 28-Jul 1) at Langenbeck-Virchow-Haus\, Be
@@ -3074,7 +2953,7 @@ DTSTART;VALUE=DATE:20270713
 DTEND;VALUE=DATE:20270718
 SUMMARY:ICME 2027 · Conference
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nStatus: c
- onfirmed\, checked 2026-10-31\nOfficial source: https://2027.ieeeicme.org
+ onfirmed\, checked 2026-12-22\nOfficial source: https://2027.ieeeicme.org
  /\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027\nNotes: 
  Official 2027 pages confirm Xiamen International Conference & Exhibition 
  Center\, July 13-17\, 2027. Regular and special-session papers share one 
@@ -3150,7 +3029,7 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270725
 SUMMARY:SIGIR 2027 · Conference
 DESCRIPTION:ACM International Conference on Research and Development in Inf
- ormation Retrieval\nStatus: confirmed\, checked 2026-11-07\nOfficial sour
+ ormation Retrieval\nStatus: confirmed\, checked 2026-12-22\nOfficial sour
  ce: https://sigir2027.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#sigir-2027\nNotes: Official site now consistently gives July 19-24
   (main conference Jul 20-22\, ICTIR Jul 24) at Signia by Hilton San Jose\
@@ -3240,13 +3119,14 @@ DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270813
 SUMMARY:ACM SIGGRAPH 2027 · Conference
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nStatus: confirmed\, checked 202
- 6-10-28\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
+ 6-12-22\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
  ://gon-uri.github.io/venue-radar/#acm-siggraph-2027\nNotes: The 2027 site
   confirms the Anaheim Convention Center\, Aug 8-12\, 2027. Its Technical 
- Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC\;
-  the older Submit page still says TBA and no exact opening is published. 
- The upload step is not a new paper route. Not SIGGRAPH Asia\; ranks refer
-  to the conference\, not TOG. XXL is an editorial estimate.
+ Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC a
+ nd\, as of 2026-12-22\, decisions announced Apr 5\, 2027\; the older Subm
+ it page still says TBA and no exact opening is published. The upload step
+  is not a new paper route. Not SIGGRAPH Asia\; ranks refer to the confere
+ nce\, not TOG. XXL is an editorial estimate.
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
 URL:https://s2027.siggraph.org/
@@ -3277,11 +3157,12 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270823
 SUMMARY:ACL 2027 · Conference
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://2027.a
+ \nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://2027.a
  clweb.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027\
  nNotes: Official site confirms Kyoto\, August 17-22 and January 4 ARR cut
  off at 23:59 AoE. Main sessions August 20-22\; tutorials/workshops earlie
- r. Commitment dates are unannounced. Size is an editorial estimate.
+ r. Commitment of ARR-reviewed papers closes March 15\, 2027 AoE\; notific
+ ation May 7\, 2027. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://2027.aclweb.org/
@@ -3508,21 +3389,21 @@ DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270925
 SUMMARY:ICDL 2027 · Conference
 DESCRIPTION:IEEE International Conference on Development and Learning\nStat
- us: confirmed\, checked 2026-10-31\nPrevious edition's page: https://atte
- nd.ieee.org/icdl-2026/\nVenue Radar: https://gon-uri.github.io/venue-rada
- r/#icdl-2027\nNotes: The official ICDL 2026 site (checked 2026-10-31) ann
- ounces ICDL 2027 in Campinas\, Brazil\, Sep 21-24\, 2027\; no 2027 site o
- r call exists yet\, so in-person mode is assumed. Annual (Prague 2025\, K
- yoto 2026). Both deadlines are proxies from identical 2025 and 2026 lead 
- times (papers 186\, late-breaking results 95 days before the meeting\; 20
- 26 cutoffs 23:59 AoE)\; papers were extended to Apr 3 both years. Journal
-  presentations of already published articles (Apr 1) are not a fresh rout
- e. icdl2027.org is the unrelated Dielectric Liquids ICDL. Size M from the
-  2026 program (about 104 full papers\, 35 late-breaking posters). Size is
-  an editorial estimate.
+ us: confirmed\, checked 2026-12-22\nOfficial source: https://attend.ieee.
+ org/icdl-2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icdl-
+ 2027\nNotes: The official ICDL 2027 site and call (read 2026-12-22) give 
+ Unicamp\, Campinas\, Brazil\, Sep 21-24\, 2027\; full papers Mar 1 (notif
+ ication May 21) and late-breaking results Jun 11 (notification Jun 25)\, 
+ cutoffs 23:59 AoE\; attendance mode is not stated\, so in-person is assum
+ ed. Annual (Prague 2025\, Kyoto 2026)\; papers were extended to Apr 3 in 
+ 2025 and 2026. Full papers go through OpenReview (portal not seen open). 
+ Journal presentations of already published articles (Apr 2) are not a fre
+ sh route. icdl2027.org is the unrelated Dielectric Liquids ICDL. Size M f
+ rom the 2026 program (about 104 full papers\, 35 late-breaking posters). 
+ Size is an editorial estimate.
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
-URL:https://attend.ieee.org/icdl-2026/
+URL:https://attend.ieee.org/icdl-2027/
 LOCATION:Campinas\, Brazil
 END:VEVENT
 BEGIN:VEVENT
@@ -3532,7 +3413,7 @@ DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20271002
 SUMMARY:IROS 2027 · Conference
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
- tems\nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://20
+ tems\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://20
  27.ieee-iros.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ir
  os-2027\nNotes: The official 2027 site and IEEE RAS venues page confirm F
  ortezza da Basso\, Florence\, Sep 27-Oct 1\, 2027 (annual since 1988). As

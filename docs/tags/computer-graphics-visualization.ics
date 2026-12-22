@@ -10,54 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:accv-2026-deadline-workshop-proposal@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260628T235900Z
-DTEND:20260629T005900Z
-SUMMARY:ACCV 2026 · Workshop and tutorial proposal deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nCutoff n
- ote: The dates and tutorial pages give 23:59 GMT\; the workshop-proposal 
- call says 23:59 AoE. The earlier GMT cutoff is stored.\nFormat: Paper-bas
- ed / Springer LNCS proceedings\; Archival option: Yes\nOfficial source: h
- ttps://accv2026.org/submissions/call-for-workshops/\nVenue Radar: https:/
- /gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/call-for-workshops/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260703T235900Z
-DTEND:20260704T005900Z
-SUMMARY:ACCV 2026 · Mandatory OpenReview paper registration (title\, abstr
- act\, authors)
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/author-guidelines/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260705T235900Z
-DTEND:20260706T005900Z
-SUMMARY:ACCV 2026 · Main-conference paper submission deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/\nVenue Radar: https://gon-uri.g
- ithub.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/
-END:VEVENT
-BEGIN:VEVENT
 UID:iui-2027-deadline-workshop-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20260707T115900Z
@@ -72,37 +24,6 @@ DESCRIPTION:ACM Conference on Intelligent User Interfaces\nMeeting: 2027-02
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
  ity,Natural Language Processing & LLMs,Recommender Systems
 URL:https://iui.acm.org/2027/call-for-workshops/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-supplementary@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260708T235900Z
-DTEND:20260709T005900Z
-SUMMARY:ACCV 2026 · Supplementary material deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/author-guidelines/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-demo-application@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20260806T235900Z
-DTEND:20260807T005900Z
-SUMMARY:ACCV 2026 · Demo abstract submission via application form (live de
- mos\; previously published work allowed)
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/call-for-demos/\nVenue Radar: ht
- tps://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/call-for-demos/
 END:VEVENT
 BEGIN:VEVENT
 UID:iui-2027-deadline-abstract@scientific-conference-calendar
@@ -206,43 +127,12 @@ DTEND:20260911T125900Z
 SUMMARY:CHI 2027 · Papers deadline
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/papers/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
  ity,Fairness & Responsible AI
 URL:https://chi2027.acm.org/authors/papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260920
-DTEND;VALUE=DATE:20260921
-SUMMARY:ACCV 2026 · Paper decision notification
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nCutoff t
- ime unannounced: official deadline day only. Verify the organizer's submi
- ssion portal.\nFormat: Paper-based / Springer LNCS proceedings\; Archival
-  option: Yes\nOfficial source: https://accv2026.org/submissions/author-gu
- idelines/\nVenue Radar: https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
-END:VEVENT
-BEGIN:VEVENT
-UID:accv-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261004T235900Z
-DTEND:20261005T005900Z
-SUMMARY:ACCV 2026 · Camera-ready deadline
-DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2026-12-14 to 202
- 6-12-18\, Osaka\, Japan\nStatus: confirmed\, checked 2026-10-31\nFormat: 
- Paper-based / Springer LNCS proceedings\; Archival option: Yes\nOfficial 
- source: https://accv2026.org/submissions/author-guidelines/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#accv-2026
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/submissions/author-guidelines/
 END:VEVENT
 BEGIN:VEVENT
 UID:iui-2027-deadline-doctoral-consortium@scientific-conference-calendar
@@ -270,7 +160,7 @@ SUMMARY:IPCAI 2027 · Regular-paper intention to submit (mandatory CMT regi
  stration of title\, structured abstract and authors\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -287,7 +177,7 @@ DTEND:20261024T125900Z
 SUMMARY:FG 2027 · Extended main and special-session abstract deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -304,7 +194,7 @@ SUMMARY:IPCAI 2027 · Regular paper submission (up to 12 pages\, single-bli
  nd\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -321,7 +211,7 @@ DTEND:20261031T125900Z
 SUMMARY:FG 2027 · Extended main and special-session paper deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -404,7 +294,7 @@ DTEND:20261115T125900Z
 SUMMARY:FG 2027 · Extended workshop and tutorial proposal deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -436,7 +326,7 @@ DTEND:20261120T125900Z
 SUMMARY:CHI 2027 · Panel proposal submission
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/panels/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -485,7 +375,7 @@ SUMMARY:ICME 2027 · Special session proposal deadline (organizers\, by ema
  il)
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://2027.ieeeicme.org/authors/call-for-sp
  ecial-session-proposals\nVenue Radar: https://gon-uri.github.io/venue-rad
  ar/#icme-2027
@@ -501,7 +391,7 @@ DTEND;VALUE=DATE:20261128
 SUMMARY:ICME 2027 · Workshop proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -536,7 +426,7 @@ SUMMARY:CHI 2027 · Papers revise-and-resubmit deadline (papers selected fo
  r revision)
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/papers/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -567,7 +457,7 @@ DTEND:20261205T125900Z
 SUMMARY:ICME 2027 · Tutorial proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://2027.ieeeicme.org/about/important-dat
  es\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
@@ -592,29 +482,6 @@ CATEGORIES:Data Mining & Data Science,Machine Learning,Probabilistic\, Caus
 URL:https://ida2027.eu/regular-paper-track/
 END:VEVENT
 BEGIN:VEVENT
-UID:accv-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261219
-SUMMARY:ACCV 2026 · Conference
-DESCRIPTION:Asian Conference on Computer Vision\nStatus: confirmed\, checke
- d 2026-10-31\nOfficial source: https://accv2026.org/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#accv-2026\nNotes: Official site of the 1
- 8th ACCV\, sponsored by the Asian Federation of Computer Vision\, confirm
- s Grand Cube Osaka\, Dec 14-18 (workshops/tutorials Dec 14-15\, main conf
- erence Dec 16-18)\, with in-person presentation required. Deadlines are 2
- 3:59 GMT\, matching the OpenReview venue configuration\; the July 3 regis
- tration was mandatory\, so every main-paper route is closed. The demo for
- m is schedule-only because demos may show published work. Co-located work
- shops run their own calls\, which are not tracked. Papers are 14-page LNC
- S\, double-blind\; award papers are invited to an IJCV special issue. L r
- eflects 378 accepted papers. Size is an editorial estimate.
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://accv2026.org/
-LOCATION:Osaka\, Japan
-END:VEVENT
-BEGIN:VEVENT
 UID:ipcai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261217T075900Z
@@ -623,7 +490,7 @@ SUMMARY:IPCAI 2027 · Initial regular-paper decisions (accept\, reject or r
  evise)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -640,7 +507,7 @@ DTEND:20261218T125900Z
 SUMMARY:CHI 2027 · Papers final notification
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/papers/\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -656,7 +523,7 @@ DTEND;VALUE=DATE:20261219
 SUMMARY:ICME 2027 · Grand challenge proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -664,6 +531,23 @@ DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting:
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Signal Processing
 URL:https://2027.ieeeicme.org/about/important-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:fg-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:FG 2027 · Main and special-session paper notification
+DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
+ ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
+ : confirmed\, checked 2026-12-22\nCutoff time unannounced: official deadl
+ ine day only. Verify the organizer's submission portal.\nFormat: Long and
+  short papers / face\, gesture\, and body recognition\; Archival option: 
+ Yes\nOfficial source: https://fg2027.ieee-biometrics.org/dates/\nVenue Ra
+ dar: https://gon-uri.github.io/venue-radar/#fg-2027
+CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
+ ,Deep Representation Learning,Machine Learning
+URL:https://fg2027.ieee-biometrics.org/dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:icme-2027-deadline-full-paper@scientific-conference-calendar
@@ -674,13 +558,13 @@ SUMMARY:ICME 2027 · Regular paper submission deadline (including special-s
  ession papers)
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://confcats-siteplex.s3.amazonaws.com/ic
- me/files/icme27-cfp_web-05.pdf\nVenue Radar: https://gon-uri.github.io/ve
+ me/files/icme27-cfp_web-06.pdf\nVenue Radar: https://gon-uri.github.io/ve
  nue-radar/#icme-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Signal Processing
-URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-05
+URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06
  .pdf
 END:VEVENT
 BEGIN:VEVENT
@@ -691,7 +575,7 @@ DTEND:20270112T125900Z
 SUMMARY:FG 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -709,7 +593,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 2: presentation of a journal arti
  on)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -727,7 +611,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 1: late-breaking research (up to
  4 pages\, unpublished work\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -745,7 +629,7 @@ SUMMARY:IPCAI 2027 · Regular-paper revisions due (invited revise decisions
   only)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -762,7 +646,7 @@ DTEND:20270121T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper submission form and conflicts 
  deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -779,7 +663,7 @@ DTEND:20270122T125900Z
 SUMMARY:CHI 2027 · Interactive demos submission deadline
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/interact
  ive-demos/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -794,7 +678,7 @@ DTEND:20270122T125900Z
 SUMMARY:CHI 2027 · Posters submission deadline
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nMeeti
  ng: 2027-05-10 to 2027-05-14\, Pittsburgh\, Pennsylvania\, USA\nStatus: c
- onfirmed\, checked 2026-10-28\nFormat: Paper-based / HCI-focused\; Archiv
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / HCI-focused\; Archiv
  al option: Yes\nOfficial source: https://chi2027.acm.org/authors/posters/
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027
 CATEGORIES:Human-AI Interaction & Deployment,Explainability & Interpretabil
@@ -825,7 +709,7 @@ DTEND:20270127T125900Z
 SUMMARY:FG 2027 · Main conference camera-ready deadline
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
- : confirmed\, checked 2026-10-30\nFormat: Long and short papers / face\, 
+ : confirmed\, checked 2026-12-22\nFormat: Long and short papers / face\, 
  gesture\, and body recognition\; Archival option: Yes\nOfficial source: h
  ttps://fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.gi
  thub.io/venue-radar/#fg-2027
@@ -840,7 +724,7 @@ DTSTART:20270128T220000Z
 DTEND:20270128T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -856,7 +740,7 @@ DTSTART:20270129T220000Z
 DTEND:20270129T230000Z
 SUMMARY:ACM SIGGRAPH 2027 · Technical-paper upload deadline
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-10-28\n
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
  Format: Technical papers / conference and ACM TOG tracks\; Archival optio
  n: Yes (est.)\nOfficial source: https://s2027.siggraph.org/program/techni
  cal-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-sigg
@@ -929,7 +813,7 @@ DTEND:20270217T085900Z
 SUMMARY:IPCAI 2027 · Final decisions released (all papers)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -964,7 +848,7 @@ SUMMARY:IPCAI 2027 · Presenting-author registration deadline (registration
   via the CARS website)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027\nVenue Radar: https://gon-uri.github
@@ -976,34 +860,32 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iccv-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270304T095900Z
-DTEND:20270304T105900Z
-SUMMARY:ICCV 2027 (est.) · Paper registration deadline
+DTSTART:20270305T115900Z
+DTEND:20270305T125900Z
+SUMMARY:ICCV 2027 · Paper enrollment deadline
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/CallForPapers\nVenue Radar
- : https://gon-uri.github.io/venue-radar/#iccv-2027
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/CallForPapers
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:iccv-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270308T095900Z
-DTEND:20270308T105900Z
-SUMMARY:ICCV 2027 (est.) · Paper submission deadline
+DTSTART:20270312T115900Z
+DTEND:20270312T125900Z
+SUMMARY:ICCV 2027 · Paper submission deadline
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/CallForPapers\nVenue Radar
- : https://gon-uri.github.io/venue-radar/#iccv-2027
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/CallForPapers
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:iccp-2027-deadline-full-paper@scientific-conference-calendar
@@ -1031,7 +913,7 @@ DTEND;VALUE=DATE:20270325
 SUMMARY:ICME 2027 · Regular paper acceptance notification
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -1045,18 +927,17 @@ UID:acm-siggraph-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:ACM SIGGRAPH 2027 (est.) · Technical-paper decisions announced
+SUMMARY:ACM SIGGRAPH 2027 · Technical-paper decisions announced
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nMeeting: 2027-08-08 to 2027-08-
- 12\, Anaheim\, California\, USA\nStatus: estimated\, checked 2026-10-28. 
- Check the organizer's call before relying on it.\nEstimated day only\; no
-  cutoff hour stored. Check the organizer's call for the real date and tim
- e.\nFormat: Technical papers / conference and ACM TOG tracks\; Archival o
- ption: Yes (est.)\nPrevious edition's page: https://s2026.siggraph.org/pr
- ogram/technical-papers/\nVenue Radar: https://gon-uri.github.io/venue-rad
- ar/#acm-siggraph-2027
+ 12\, Anaheim\, California\, USA\nStatus: confirmed\, checked 2026-12-22\n
+ Cutoff time unannounced: official deadline day only. Verify the organizer
+ 's submission portal.\nFormat: Technical papers / conference and ACM TOG 
+ tracks\; Archival option: Yes (est.)\nOfficial source: https://s2027.sigg
+ raph.org/program/technical-papers/\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#acm-siggraph-2027
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
-URL:https://s2026.siggraph.org/program/technical-papers/
+URL:https://s2027.siggraph.org/program/technical-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:3dv-2027-conference@scientific-conference-calendar
@@ -1084,7 +965,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:ICME 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -1121,7 +1002,7 @@ DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:FG 2027 · Conference
 DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
- ognition\nStatus: confirmed\, checked 2026-10-30\nOfficial source: https:
+ ognition\nStatus: confirmed\, checked 2026-12-22\nOfficial source: https:
  //fg2027.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.github.
  io/venue-radar/#fg-2027\nNotes: Official CFP and dates pages\, rechecked 
  2026-10-30\, keep the abstract and paper deadlines extended to October 23
@@ -1144,7 +1025,7 @@ DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270515
 SUMMARY:CHI 2027 · Conference
 DESCRIPTION:ACM CHI Conference on Human Factors in Computing Systems\nStatu
- s: confirmed\, checked 2026-10-28\nOfficial source: https://chi2027.acm.o
+ s: confirmed\, checked 2026-12-22\nOfficial source: https://chi2027.acm.o
  rg/\nVenue Radar: https://gon-uri.github.io/venue-radar/#chi-2027\nNotes:
   Official CHI 2027 pages (all deadlines AoE) confirm Pittsburgh\, May 10-
  14 at the David L. Lawrence Convention Center. Papers closed Sep 10 with 
@@ -1165,7 +1046,7 @@ SUMMARY:ICME 2027 · Regular paper camera-ready and author registration dea
  dline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-10-31\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -1208,6 +1089,23 @@ DESCRIPTION:IEEE International Conference on Computational Photography\nMee
 CATEGORIES:Computer Vision & Pattern Recognition,Computer Graphics & Visual
  ization,Signal Processing
 URL:https://iccp2027.iccp-conference.org/#callforpapers
+END:VEVENT
+BEGIN:VEVENT
+UID:iccv-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270610
+SUMMARY:ICCV 2027 · Main conference paper decisions
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nCutoff time unannounced: official deadline day only. Verify 
+ the organizer's submission portal.\nFormat: Paper-based / OpenReview\; Ar
+ chival option: Yes (est.)\nOfficial source: https://iccv.thecvf.com/Confe
+ rences/2027/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#ic
+ cv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
@@ -1266,29 +1164,13 @@ CATEGORIES:Computer Vision & Pattern Recognition,Computer Graphics & Visual
 URL:https://iccp2027.iccp-conference.org/#callforpapers
 END:VEVENT
 BEGIN:VEVENT
-UID:iccv-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270626T095900Z
-DTEND:20270626T105900Z
-SUMMARY:ICCV 2027 (est.) · Main conference paper decisions
-DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
- 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: estimated\, checked
-  2026-11-14. Check the organizer's call before relying on it.\nFormat: Pa
- per-based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's 
- page: https://iccv.thecvf.com/Conferences/2025/Dates\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#iccv-2027
-CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
- ng,Machine Learning
-URL:https://iccv.thecvf.com/Conferences/2025/Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:ipcai-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
 SUMMARY:IPCAI 2027 · Conference
 DESCRIPTION:International Conference on Information Processing in Computer-
- Assisted Interventions\nStatus: confirmed\, checked 2026-11-14\nOfficial 
+ Assisted Interventions\nStatus: confirmed\, checked 2026-12-22\nOfficial 
  source: https://sites.google.com/view/ipcai2027\nVenue Radar: https://gon
  -uri.github.io/venue-radar/#ipcai-2027\nNotes: 18th annual IPCAI (since 2
  010)\, held with CARS 2027 (Jun 28-Jul 1) at Langenbeck-Virchow-Haus\, Be
@@ -1306,13 +1188,28 @@ URL:https://sites.google.com/view/ipcai2027
 LOCATION:Berlin\, Germany
 END:VEVENT
 BEGIN:VEVENT
+UID:iccv-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270710T115900Z
+DTEND:20270710T125900Z
+SUMMARY:ICCV 2027 · Camera-ready deadline
+DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
+ 2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
+  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+ .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
+CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
+ ng,Machine Learning
+URL:https://iccv.thecvf.com/Conferences/2027/Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:icme-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270713
 DTEND;VALUE=DATE:20270718
 SUMMARY:ICME 2027 · Conference
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nStatus: c
- onfirmed\, checked 2026-10-31\nOfficial source: https://2027.ieeeicme.org
+ onfirmed\, checked 2026-12-22\nOfficial source: https://2027.ieeeicme.org
  /\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027\nNotes: 
  Official 2027 pages confirm Xiamen International Conference & Exhibition 
  Center\, July 13-17\, 2027. Regular and special-session papers share one 
@@ -1378,13 +1275,14 @@ DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270813
 SUMMARY:ACM SIGGRAPH 2027 · Conference
 DESCRIPTION:ACM SIGGRAPH Annual Conference\nStatus: confirmed\, checked 202
- 6-10-28\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
+ 6-12-22\nOfficial source: https://s2027.siggraph.org/\nVenue Radar: https
  ://gon-uri.github.io/venue-radar/#acm-siggraph-2027\nNotes: The 2027 site
   confirms the Anaheim Convention Center\, Aug 8-12\, 2027. Its Technical 
- Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC\;
-  the older Submit page still says TBA and no exact opening is published. 
- The upload step is not a new paper route. Not SIGGRAPH Asia\; ranks refer
-  to the conference\, not TOG. XXL is an editorial estimate.
+ Papers page (updated 2026-09-30) gives Jan 21/28/29\, 2027 at 22:00 UTC a
+ nd\, as of 2026-12-22\, decisions announced Apr 5\, 2027\; the older Subm
+ it page still says TBA and no exact opening is published. The upload step
+  is not a new paper route. Not SIGGRAPH Asia\; ranks refer to the confere
+ nce\, not TOG. XXL is an editorial estimate.
 CATEGORIES:Computer Graphics & Visualization,Machine Learning,Computer Visi
  on & Pattern Recognition
 URL:https://s2027.siggraph.org/
@@ -1433,14 +1331,17 @@ DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271008
 SUMMARY:ICCV 2027 · Conference
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nStatus: c
- onfirmed\, checked 2026-11-14\nOfficial source: https://iccv.thecvf.com/C
+ onfirmed\, checked 2026-12-22\nOfficial source: https://iccv.thecvf.com/C
  onferences/2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#iccv
  -2027\nNotes: As of 2026-10-28 the 2027 homepage header and Dates page gi
  ve Sun Oct 3 to Thu Oct 7 (workshops/tutorials Oct 3-4\, main conference 
  Oct 5-7) at the Hong Kong Convention and Expo Center (HKCEC)\; the homepa
- ge venue paragraph conflicts\, still saying Oct 2-8. No 2027 call is publ
- ished\; paper dates are biennial proxies from 2025's 23:59 Hawaii time. X
- XL is an editorial estimate.
+ ge venue paragraph conflicts\, still saying Oct 2-8. The 2027 Dates page 
+ (read 2026-12-22) gives paper enrollment Mar 4\, submission Mar 11\, fina
+ l decisions Jun 9 and camera-ready Jul 9\, 2027\, each marked Anywhere on
+  Earth\; the page's countdowns end at 23:59:59 AoE. No 2027 Call for Pape
+ rs page exists yet\, so treating enrollment as the mandatory gate follows
+  the ICCV 2025 registration rule. XXL is an editorial estimate.
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://iccv.thecvf.com/Conferences/2027

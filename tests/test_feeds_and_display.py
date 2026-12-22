@@ -180,7 +180,7 @@ class FeedTests(unittest.TestCase):
     def test_combined_feeds_leave_out_past_editions_but_keep_their_identities(self) -> None:
         past = {c["id"] for c in self.conferences} - {c["id"] for c in self.current}
         self.assertIn("ts4h-2025", past)
-        self.assertNotIn("neurips-2026", past, "a December 2026 meeting is not past on the review date")
+        self.assertNotIn("neurips-2027", past, "an upcoming meeting is not past")
         edition_uids = _uids(self.edition_text)
         for name in ("calendar-all.ics", "deadlines.ics", "conferences.ics", "submissions.ics"):
             uids = _uids(_read(self.docs / name))
@@ -225,7 +225,7 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(events["ecc-2027-deadline-full-paper"]["SUMMARY"],
                          "ECC 2027 · Extended contributed paper submission deadline")
         self.assertEqual(events["conll-2027-deadline-full-paper"]["SUMMARY"],
-                         "CoNLL 2027 (est.) · Direct paper submission deadline")
+                         "CoNLL 2027 · Direct paper submission deadline")
         self.assertEqual(events["neurips-2027-conference"]["SUMMARY"], "NeurIPS 2027 (est.) · Conference")
         # A known meeting whose call is unannounced is not an estimated meeting.
         self.assertEqual(events["conll-2026-conference"]["SUMMARY"], "CoNLL 2026 · Conference")

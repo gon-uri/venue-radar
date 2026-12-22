@@ -10,23 +10,6 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:ieee-bigdata-2026-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20260821
-DTEND;VALUE=DATE:20260822
-SUMMARY:IEEE BigData 2026 · Full paper submission deadline
-DESCRIPTION:IEEE International Conference on Big Data\nMeeting: 2026-12-14 
- to 2026-12-17\, Phoenix\, Arizona\, USA\nStatus: confirmed\, checked 2026
- -10-28\nCutoff time unannounced: official deadline day only. Verify the o
- rganizer's submission portal.\nFormat: Paper-based / mixed tracks\; Archi
- val option: Yes\nOfficial source: https://bigdataieee.org/BigData2026/imp
- ortant-dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ieee-b
- igdata-2026
-CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
- tial Data,Federated & Distributed Learning
-URL:https://bigdataieee.org/BigData2026/important-dates/
-END:VEVENT
-BEGIN:VEVENT
 UID:mlsys-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261030T190000Z
@@ -42,23 +25,6 @@ DESCRIPTION:Conference on Machine Learning and Systems\nMeeting: 2027-06-21
 CATEGORIES:ML Systems & Infrastructure,Machine Learning,Federated & Distrib
  uted Learning,Natural Language Processing & LLMs
 URL:https://mlsys.org/Conferences/2027/CallForResearchPapers
-END:VEVENT
-BEGIN:VEVENT
-UID:ieee-bigdata-2026-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261115
-SUMMARY:IEEE BigData 2026 · Camera-ready deadline
-DESCRIPTION:IEEE International Conference on Big Data\nMeeting: 2026-12-14 
- to 2026-12-17\, Phoenix\, Arizona\, USA\nStatus: confirmed\, checked 2026
- -10-28\nCutoff time unannounced: official deadline day only. Verify the o
- rganizer's submission portal.\nFormat: Paper-based / mixed tracks\; Archi
- val option: Yes\nOfficial source: https://bigdataieee.org/BigData2026/imp
- ortant-dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ieee-b
- igdata-2026
-CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
- tial Data,Federated & Distributed Learning
-URL:https://bigdataieee.org/BigData2026/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:midl-2027-deadline-abstract@scientific-conference-calendar
@@ -91,25 +57,6 @@ CATEGORIES:Biomedical Imaging,Deep Representation Learning,Healthcare & Cli
 URL:https://2027.midl.io/important-dates
 END:VEVENT
 BEGIN:VEVENT
-UID:ieee-bigdata-2026-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261218
-SUMMARY:IEEE BigData 2026 · Conference
-DESCRIPTION:IEEE International Conference on Big Data\nStatus: confirmed\, 
- checked 2026-10-28\nOfficial source: https://bigdataieee.org/BigData2026/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#ieee-bigdata-2026\n
- Notes: Official IEEE BigData 2026 pages confirm Phoenix (Sheraton Phoenix
-  Downtown)\, Dec 14-17\, the Aug 21 full-paper and Nov 14 camera-ready de
- adlines. No cutoff hour or timezone is published\, so times are provision
- al end-of-day AoE. Special-session calls set their own deadlines (Aug 29-
- Oct 15\, 2026 in the calls reviewed).
-CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
- tial Data,Federated & Distributed Learning
-URL:https://bigdataieee.org/BigData2026/
-LOCATION:Phoenix\, Arizona\, USA
-END:VEVENT
-BEGIN:VEVENT
 UID:icml-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270115T115900Z
@@ -117,22 +64,7 @@ DTEND:20270115T125900Z
 SUMMARY:ICML 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
- ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#icml-2027
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
- Representation Learning,Time Series & Sequential Data
-URL:https://icml.cc/Conferences/2027/CallForPapers
-END:VEVENT
-BEGIN:VEVENT
-UID:icml-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270123T115900Z
-DTEND:20270123T125900Z
-SUMMARY:ICML 2027 · Full paper submission deadline
-DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
- 31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -142,34 +74,49 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270202T115900Z
-DTEND:20270202T125900Z
-SUMMARY:KDD 2027 (est.) · Abstract submission deadline
+DTSTART:20270119T115900Z
+DTEND:20270119T125900Z
+SUMMARY:KDD 2027 · Abstract submission deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nFormat: Paper-based / mixed tracks\; Archival option: Yes\nPrevio
- us edition's page: https://kdd2026.kdd.org/research-track-call-for-papers
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:icml-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270123T115900Z
+DTEND:20270123T125900Z
+SUMMARY:ICML 2027 · Full paper submission deadline
+DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
+ 31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
+ 026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
+ ri.github.io/venue-radar/#icml-2027
+CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
+ Representation Learning,Time Series & Sequential Data
+URL:https://icml.cc/Conferences/2027/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270209T115900Z
-DTEND:20270209T125900Z
-SUMMARY:KDD 2027 (est.) · Paper submission deadline
+DTSTART:20270126T115900Z
+DTEND:20270126T125900Z
+SUMMARY:KDD 2027 · Paper submission deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nFormat: Paper-based / mixed tracks\; Archival option: Yes\nPrevio
- us edition's page: https://kdd2026.kdd.org/research-track-call-for-papers
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:midl-2027-deadline-notification@scientific-conference-calendar
@@ -195,7 +142,7 @@ DTEND:20270214T125900Z
 SUMMARY:ICML 2027 (est.) · Workshop application deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: estimated\, checked 2
- 026-11-14. Check the organizer's call before relying on it.\nFormat: Pape
+ 026-12-22. Check the organizer's call before relying on it.\nFormat: Pape
  r-based\; Archival option: Yes\nPrevious edition's page: https://icml.cc/
  Conferences/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-rada
  r/#icml-2027
@@ -258,7 +205,7 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:ICML 2027 · Author notification (final decisions)
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-22\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based\; Archival option: 
  Yes\nOfficial source: https://icml.cc/Conferences/2027/Dates\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#icml-2027
@@ -269,20 +216,35 @@ END:VEVENT
 BEGIN:VEVENT
 UID:kdd-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
-SUMMARY:KDD 2027 (est.) · Cycle 2 paper notification
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:KDD 2027 · Cycle 2 paper notification
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
- eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: e
- stimated\, checked 2026-11-25. Check the organizer's call before relying 
- on it.\nEstimated day only\; no cutoff hour stored. Check the organizer's
-  call for the real date and time.\nFormat: Paper-based / mixed tracks\; A
- rchival option: Yes\nPrevious edition's page: https://kdd2026.kdd.org/res
- earch-track-call-for-papers/\nVenue Radar: https://gon-uri.github.io/venu
- e-radar/#kdd-2027
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nCutoff time unannounced: official deadline
+  day only. Verify the organizer's submission portal.\nFormat: Paper-based
+  / mixed tracks\; Archival option: Yes\nOfficial source: https://kdd2027.
+ kdd.org/research-track-call-for-papers/\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#kdd-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
-URL:https://kdd2026.kdd.org/research-track-call-for-papers/
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:kdd-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270518T115900Z
+DTEND:20270518T125900Z
+SUMMARY:KDD 2027 · Camera-ready deadline
+DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
+ eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
+ onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
+ call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
+ -2027
+CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
+ tial Data,Federated & Distributed Learning
+URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-mlsp-2027-deadline-full-paper@scientific-conference-calendar
@@ -365,7 +327,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-11-14\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-22\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -374,10 +336,12 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
  E\; a mandatory gate\, since the author list freezes then) and the full-p
  aper deadline (Jan 22\, 2027\, AoE)\, with no extensions. OpenReview subm
  ission opens Jan 8\, 2027 (day only). First-stage rejections come Feb 23 
- and final decisions May 3. Position papers have a separate call (coming s
- oon)\, and submission-process updates are promised by late November. The 
- Call for Workshops still says it will be posted soon\, so the Feb 13 work
- shop date remains an estimated ICML 2026 proxy.
+ and final decisions May 3. Position papers are submitted through the main
+  track by selecting the 'Position Paper' contribution type. A USD 20 fee 
+ per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
+  is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
+ ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
+ op date remains an estimated ICML 2026 proxy.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -390,13 +354,15 @@ DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270806
 SUMMARY:KDD 2027 · Conference
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nS
- tatus: confirmed\, checked 2026-11-25\nOfficial source: https://kdd2027.k
+ tatus: confirmed\, checked 2026-12-22\nOfficial source: https://kdd2027.k
  dd.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027\nNo
  tes: Official site confirms San Jose McEnery Convention Center\, Aug 1-5.
-  Cycle 1 closed July 2026 (notification Nov 14\, 2026). As of 2026-10-28 
- the CFP/FAQ still give no Feb 2027 Cycle 2 dates\; the FAQ says it accept
- s new submissions. The abstract/paper dates here are AoE proxies from 202
- 6 Cycle 2.
+  Cycle 1 closed July 2026 (notification Nov 14\, 2026). The official Cycl
+ e 2 call (checked 2026-12-22) gives abstract Jan 18\, paper Jan 25 and no
+ tification May 3\, 2027 (AoE)\; strict\, no extensions. Camera-ready May 
+ 17. Opening evidence - the OpenReview Cycle 2 submission invitation was l
+ ive and open to all signed-in users on 2026-12-22. The FAQ still shows pl
+ aceholder Cycle 2 dates.
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
 URL:https://kdd2027.kdd.org/

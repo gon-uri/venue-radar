@@ -55,11 +55,11 @@ class NovemberEighteenReviewTests(unittest.TestCase):
         icann = self.records['icann-2027']
         self.assertEqual((icann['conference_start'], icann['conference_end'], icann['location'], icann['timezone']),
                          ('2027-08-24', '2027-08-27', 'Linköping, Sweden', 'Europe/Stockholm'))
-        self.assertTrue(all(d.get('confidence') == 'estimated' for d in icann['deadlines']))
+        # Both official 2027 calls were published by 2026-12-22 and replace the proxies.
+        self.assertFalse(any(d.get('confidence') == 'estimated' for d in icann['deadlines']))
         conll = self.kinds('conll-2027')
-        # Re-based on CoNLL 2026 (Feb 19 / Apr 21), not CoNLL 2025.
         self.assertEqual((conll['full_paper']['datetime'][:10], conll['notification']['datetime'][:10]),
-                         ('2027-02-19', '2027-04-21'))
+                         ('2027-03-18', '2027-05-20'))
 
     def test_decision_dates_cover_open_main_paper_editions(self):
         confirmed = {'icml-2027': '2027-05-03', 'sigir-2027': '2027-04-05', 'interspeech-2027': '2027-06-02',

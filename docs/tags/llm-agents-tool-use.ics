@@ -552,7 +552,7 @@ DTEND:20270105T125900Z
 SUMMARY:ACL 2027 · ARR paper submission deadline
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
  \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
- checked 2026-11-14\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
  source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
  .github.io/venue-radar/#acl-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
@@ -671,6 +671,21 @@ CATEGORIES:Natural Language Processing & LLMs,LLM Agents & Tool Use,Informa
 URL:https://2027.naacl.org/calls/main_conference_papers/
 END:VEVENT
 BEGIN:VEVENT
+UID:acl-2027-deadline-commitment@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270316T115900Z
+DTEND:20270316T125900Z
+SUMMARY:ACL 2027 · Commitment of ARR-reviewed papers
+DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
+ \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
+ checked 2026-12-22\nFormat: Paper-based\; Archival option: Yes\nOfficial 
+ source: https://2027.aclweb.org/calls/main/\nVenue Radar: https://gon-uri
+ .github.io/venue-radar/#acl-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://2027.aclweb.org/calls/main/
+END:VEVENT
+BEGIN:VEVENT
 UID:ecir-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270321
@@ -724,23 +739,6 @@ CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
 URL:https://colm.cc/Conferences/2026/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
-UID:acl-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
-SUMMARY:ACL 2027 (est.) · Paper acceptance notification
-DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: estimated\, 
- checked 2026-11-14. Check the organizer's call before relying on it.\nEst
- imated day only\; no cutoff hour stored. Check the organizer's call for t
- he real date and time.\nFormat: Paper-based\; Archival option: Yes\nPrevi
- ous edition's page: https://2026.aclweb.org/calls/main_conference_papers/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027
-CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
- LLM Agents & Tool Use,Information Retrieval & Search
-URL:https://2026.aclweb.org/calls/main_conference_papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:sigdial-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270414T115900Z
@@ -771,6 +769,22 @@ DESCRIPTION:Annual Meeting of the Special Interest Group on Discourse and D
  e/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sigdial-2027
 CATEGORIES:Natural Language Processing & LLMs,LLM Agents & Tool Use
 URL:https://2026.sigdial.org/calls/main_conference/
+END:VEVENT
+BEGIN:VEVENT
+UID:acl-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:ACL 2027 · Paper acceptance notification
+DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
+ \nMeeting: 2027-08-17 to 2027-08-22\, Kyoto\, Japan\nStatus: confirmed\, 
+ checked 2026-12-22\nCutoff time unannounced: official deadline day only. 
+ Verify the organizer's submission portal.\nFormat: Paper-based\; Archival
+  option: Yes\nOfficial source: https://2027.aclweb.org/calls/main/\nVenue
+  Radar: https://gon-uri.github.io/venue-radar/#acl-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://2027.aclweb.org/calls/main/
 END:VEVENT
 BEGIN:VEVENT
 UID:coling-2027-conference@scientific-conference-calendar
@@ -968,11 +982,12 @@ DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270823
 SUMMARY:ACL 2027 · Conference
 DESCRIPTION:Annual Meeting of the Association for Computational Linguistics
- \nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://2027.a
+ \nStatus: confirmed\, checked 2026-12-22\nOfficial source: https://2027.a
  clweb.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#acl-2027\
  nNotes: Official site confirms Kyoto\, August 17-22 and January 4 ARR cut
  off at 23:59 AoE. Main sessions August 20-22\; tutorials/workshops earlie
- r. Commitment dates are unannounced. Size is an editorial estimate.
+ r. Commitment of ARR-reviewed papers closes March 15\, 2027 AoE\; notific
+ ation May 7\, 2027. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://2027.aclweb.org/

@@ -3,11 +3,11 @@
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pathlib import Path
 import yaml
-from validate import ROOT, parse_date
+from validate import DATA_DIR, parse_date
 
-FAMILIES_PATH = ROOT / 'data' / 'topic_families.yml'
-CONFERENCE_FAMILIES_PATH = ROOT / 'data' / 'conference_families.yml'
-CITIES_PATH = ROOT / 'data' / 'cities.yml'
+FAMILIES_PATH = DATA_DIR / 'topic_families.yml'
+CONFERENCE_FAMILIES_PATH = DATA_DIR / 'conference_families.yml'
+CITIES_PATH = DATA_DIR / 'cities.yml'
 
 
 def load_mapping(path: Path) -> dict:

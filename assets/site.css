@@ -933,3 +933,12 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .agenda-view tr[data-deadline-group]:not(.is-expanded) > td.row-detail { display: none; }
   .agenda-view tr[data-deadline-group] > td.row-detail { grid-column: 1 / -1; grid-row: 5; margin-top: 10px; padding: 14px 16px; border-radius: 8px; background: var(--surface); }
 }
+
+/* ADR-069: host city and meeting dates under the name on Upcoming Deadlines. */
+.where-when { display: grid; gap: 0; margin-top: 3px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.4; }
+/* The narrowest table columns must still fit "Massachusetts,". */
+@media (min-width: 761px) and (max-width: 850px) { .where-when { font-size: .7rem; } }
+.agenda-view .where-when { display: flex; flex-wrap: wrap; column-gap: 8px; }
+@media (max-width: 760px) {
+  .where-when { display: flex; flex-wrap: wrap; column-gap: 8px; margin-top: 1px; }
+}

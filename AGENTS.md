@@ -71,6 +71,8 @@ precedence over historical notes. Never force-add or publish this directory.
 - Calendar event UIDs must be deterministic and stable. Never use random values
   for calendar UIDs. Preserve published edition IDs, deadline types, topic slugs,
   and the historical `scientific-conference-calendar` UID namespace.
+- `tests/fixtures/catalog/` is a frozen browser-test copy of old data. Never
+  cite it, and never refresh it with a data update (ADR-069).
 - Do not edit generated files by hand, stamp unreviewed sources as fresh, or
   publish candidate-backlog entries without approval and official-source review.
 

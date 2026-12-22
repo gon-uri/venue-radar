@@ -19,6 +19,7 @@ import {checkCityIndex} from './city_index.mjs';
 import {checkPlanBAndShortlist} from './plan_b_shortlist.mjs';
 import {checkReviewFixes} from './review_fixes.mjs';
 import {checkRowTimeline} from './row_timeline.mjs';
+import {checkSearch} from './search.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
 async function visibleCenter(locator) {
@@ -55,20 +56,38 @@ const url = process.argv[2] || pathToFileURL(path.resolve('docs/index.html')).hr
 const launch = {headless: true};
 if (process.env.CHROME_BIN) launch.executablePath = process.env.CHROME_BIN;
 const browser = await chromium.launch(launch);
-const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
 const errors = [];
 const fontRequests = [];
-page.on('pageerror', error => errors.push(error.message));
-page.on('request', request => {
-  if (request.resourceType() === 'font' && !request.url().startsWith('data:')) fontRequests.push(request.url());
-});
-await page.addInitScript(() => { Date.now = () => Date.parse('2026-10-06T12:00:00Z'); });
-// Local checks do not authenticate, create Discussions, or exercise Giscus.
-await page.route('https://giscus.app/**', route => route.abort());
-// Nor do they send traffic statistics to Google Tag Manager.
-await page.route('https://www.googletagmanager.com/**', route => route.abort());
+async function openPage() {
+  const opened = await browser.newPage({viewport: {width: 1440, height: 1000}});
+  opened.on('pageerror', error => errors.push(error.message));
+  opened.on('request', request => {
+    if (request.resourceType() === 'font' && !request.url().startsWith('data:')) fontRequests.push(request.url());
+  });
+  await opened.addInitScript(() => { Date.now = () => Date.parse('2026-10-06T12:00:00Z'); });
+  // Local checks do not authenticate, create Discussions, or exercise Giscus.
+  await opened.route('https://giscus.app/**', route => route.abort());
+  // Nor do they send traffic statistics to Google Tag Manager.
+  await opened.route('https://www.googletagmanager.com/**', route => route.abort());
+  return opened;
+}
+const page = await openPage();
+// Checks that start from their own page load run beside the main sequence,
+// each lane in its own browser context (own storage, clock and viewport).
+async function lane(...checks) {
+  const own = await openPage();
+  await own.goto(url);
+  for (const check of checks) await check(own, url);
+  await own.context().close();
+}
 
 try {
+  const lanes = Promise.all([
+    lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue),
+    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3),
+    lane(checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
+  ]);
+  lanes.catch(() => {});  // reported by the await below
   const output = process.env.SCREENSHOT_DIR;
   const widths = [1440, 1051, 1050, 768, 390, 320];
   if (output) await fs.mkdir(output, {recursive: true});
@@ -366,7 +385,8 @@ try {
   const logConference = page.locator('#upcoming-conferences-body [data-edition="log-2026"]');
   assert(await logConference.isVisible(), 'Search must include the sourced scope summary');
   assert.equal(await logConference.locator('[data-label="Topics"] .tag').count(), 4);
-  assert.equal(await page.locator('.city-marker').count(), 1, 'Scope search must also filter the map');
+  // Plurals match singulars (ADR-069): LoG, plus kernel methods at ESANN and S+SSPR.
+  assert.equal(await page.locator('.city-marker').count(), 3, 'Scope search must also filter the map');
   await page.locator('#tab-deadlines').click();
   assert(await page.locator('[data-deadline-group][data-edition="log-2026"]').isVisible());
   await page.locator('#clear-filters').click();
@@ -638,19 +658,7 @@ try {
     }
   }
   await checkDynamicsNeuroscience(page);
-  await checkVenueFeatures(page, url);
-  await checkMoreFeatures(page, url);
-  await checkArchivalOption(page, url);
-  await checkFilterBar(page, url);
-  await checkAboutVenue(page, url);
-  await checkHorizon(page, url);
-  await checkProvenance(page, url);
-  await checkFilterRail(page, url);
-  await checkPhase3(page, url);
-  await checkCityIndex(page, url);
-  await checkPlanBAndShortlist(page, url);
-  await checkReviewFixes(page, url);
-  await checkRowTimeline(page, url);
+  await lanes;
   assert.deepEqual(fontRequests, [], 'Embedded fonts must not require a network request');
   // ADR-067: light by default even on a dark OS; the designed dark tokens apply on request.
   await page.emulateMedia({colorScheme: 'dark'});

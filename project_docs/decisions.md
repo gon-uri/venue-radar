@@ -32,7 +32,8 @@ explicit refinements take precedence. Current rules live in
 | XLSX review mirror retired | ADR-052 (earlier ADRs' workbook clauses are historical) |
 | Traffic statistics (Google Tag Manager / GA4) | ADR-056 |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
-| Browser suite in CI | ADR-063 (advisory job) |
+| Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
+| Search matching, place and dates in deadline rows, one release command | ADR-069 (refines ADR-040's search and ADR-068's collapsed row) |
 | Colour theme: light by default, light/dark toggle | ADR-067 (replaces ADR-057's system-following dark mode and ADR-059's three-way toggle) |
 | Opening a deadline row (whole-row click, leading chevron, schedule timeline) | ADR-068 (refines ADR-040's expanded row, ADR-050's venue facts and ADR-066's phone schedule) |
 | Focus views: Plan B after a rejection, shared shortlist link | ADR-064, ADR-065 (refine ADR-040's shareable state) |
@@ -1800,3 +1801,44 @@ explicit refinements take precedence. Current rules live in
   separate detail `<tr>` (would split each edition across two rows for
   filtering, sorting and deep links); a time-proportional timeline (labels
   collide when milestones are close).
+
+## ADR-069: Search By Meaning, Place In Every Row, Browser Checks That Block
+
+- Status: Accepted by the owner on 2026-12-22, including the new visible
+  wording (see [site copy](site_copy.md)).
+- Date: 2026-12-22
+- Context: A review of the live page found that search matched letters inside
+  words ("USA" gave 49 rows, 30 of them outside the USA, through "causal"),
+  while "NIPS", "XAI" and misspelt names gave none. Deadline rows did not say
+  where or when the meeting is. The advisory browser job had been failing
+  on routine data updates since its expected dates and counts came from live
+  data, and nobody was told.
+- Decision:
+  1. Search words match from the start of a word. Words of five letters or
+     more also match inside one ("imaging" finds "neuroimaging"). Plurals and
+     -able/-ability endings are ignored on long words. A short alias list in
+     `assets/logic.js` treats terms such as NIPS/NeurIPS, XAI/explainability,
+     LLM/large language model and USA/US/United States as the same. Every
+     word must still match. The map region of a known host city is searchable.
+  2. When a search alone matches nothing, the empty state repeats it and offers
+     the closest known word, series names first.
+  3. The host city and meeting dates sit in small text under the name on
+     Upcoming Deadlines, in table, agenda and phone cards, with "(est.)" when
+     the dates are estimated.
+  4. The browser suite runs on a page built from a frozen copy of the data
+     (`tests/fixtures/catalog/`, commit `3d23ade`) through the
+     `VENUE_RADAR_DATA` variable. A second script, `tests/live_page.mjs`,
+     checks the published page without naming any conference, date or count.
+     The job no longer has `continue-on-error`.
+  5. `scripts/release_check.py` also runs the Node tests, the identity check
+     and both browser checks, so one command covers what CI covers. Missing
+     tools are reported as SKIP, never as a pass.
+- Consequences: Data updates no longer need browser-test edits. The frozen
+  copy (about 0.8 MB) changes only with code that needs new fields or cases.
+  A failed browser job turns Build red; preventing a merge on GitHub also
+  needs a branch rule, which is an owner setting. New abbreviations are
+  added to the alias list with a unit test.
+- Alternatives considered: a fuzzy-search library (weight, and unexplained
+  matches); fuzzy matching without asking (wrong rows look like answers);
+  computing the expected counts from live data (the test would repeat the
+  code it checks).

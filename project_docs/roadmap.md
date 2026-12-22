@@ -356,7 +356,7 @@ Owner approved items 1-4 on 2026-11-18.
 - Priority: Medium
 - Dependencies: Existing build scripts, selected test framework or script conventions.
 - Estimated complexity: Medium
-- Completion status: In Progress; targeted metadata/ICS tests, Node unit tests for the client logic, repeatable browser smoke checks and CI drift/identity/inline-script guardrails cover the site. Screenshot-baseline comparisons remain future work.
+- Completion status: In Progress; targeted metadata/ICS tests, Node unit tests for the client logic, repeatable browser smoke checks and CI drift/identity/inline-script guardrails cover the site. Since 2026-12-22 the browser suite runs on a frozen catalogue and blocks (ADR-069). Screenshot-baseline comparisons remain future work.
 
 ### Persistent Project State Documentation
 

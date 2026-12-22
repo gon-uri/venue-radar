@@ -120,17 +120,21 @@ jobs:
           fi
           python scripts/check_identity.py --base "$base"
 
-  # ADR-063: the Playwright browser suite on every push and pull request.
-  # Advisory for now (it never fails the build) until it has proved stable on
-  # Linux fonts; then drop continue-on-error. Uses the runner's own Chrome.
+  # ADR-063/069: Playwright checks on every push and pull request. The suite
+  # runs on a page built from a frozen catalogue, so data updates cannot break
+  # it; the published page gets data-independent checks. A failure fails CI.
   browser:
     runs-on: ubuntu-latest
-    continue-on-error: true
     timeout-minutes: 20
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: ".python-version"
 
       - name: Install Playwright (no browser download)
         env:
@@ -142,14 +146,25 @@ jobs:
           npm install --no-audit --no-fund playwright@1.48.2
           google-chrome --version
 
-      - name: Run the browser suite against the committed page
+      - name: Build the page from the frozen test catalogue
+        run: |
+          pip install -r requirements.txt
+          cp tests/*.mjs "$RUNNER_TEMP/pw/"
+          python tests/build_fixture_page.py "$RUNNER_TEMP/fixture"
+
+      - name: Run the browser suite on the frozen page
         env:
           CHROME_BIN: /usr/bin/google-chrome
           SCREENSHOT_DIR: ${{ runner.temp }}/screenshots
         run: |
           mkdir -p "$SCREENSHOT_DIR"
-          cp tests/*.mjs "$RUNNER_TEMP/pw/"
-          node "$RUNNER_TEMP/pw/browser_smoke.mjs" "file://$PWD/docs/index.html"
+          node "$RUNNER_TEMP/pw/browser_smoke.mjs" "file://$RUNNER_TEMP/fixture/index.html"
+
+      - name: Check the published page with current data
+        if: success() || failure()
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node "$RUNNER_TEMP/pw/live_page.mjs" "file://$PWD/docs/index.html"
 
       - name: Keep screenshots when the suite fails
         if: failure()

@@ -68,7 +68,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/conference_scopes.py` | Profile validation, deduplicated topic union and missing/stale/prior-edition scope queue. |
 | `scripts/build_ics.py` | Escaped/folded VCALENDAR output, stable ordering/UIDs, exact and all-day deadline events. |
 | `scripts/build_site.py` | HTML/table/milestone generation, head metadata, icon sprite, evidence lines and host-zone cutoff instants. Embeds the assets below and a small JSON config. |
-| `assets/logic.js` | Pure client logic: search normalization, countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
+| `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, offline map (token colours), optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
 | `assets/base.css`, `assets/site.css` | Base tokens and layout, then brand/mobile/feature styling; embedded in that order. |
@@ -76,13 +76,15 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/maintenance_report.py` | Read-only edition queue with urgency tiers (including a pre-deadline recheck), advisory checks, and acceptance/scope backlogs (text, markdown or JSON). |
 | `scripts/source_check.py` | Manual, networked check of cited URLs and successor pages. Report-only; never run in CI. |
 | `scripts/check_identity.py` | Fails when a published UID or edition ID disappears without a retirement entry. |
-| `scripts/release_check.py` | Local release gate: validation, tests, build, determinism, docs drift, non-blocking size budgets (WARN at 90% of the 1 MB feed limit or above 540 KB gzipped page; ADR-048, ADR-057), whitespace, private notes and dataset freshness (`last_updated` not before the newest review and not in the future). |
+| `scripts/release_check.py` | Local release gate covering what CI covers (ADR-069): validation, Python and Node tests, published identities, browser checks, build, determinism, docs drift, non-blocking size budgets (WARN at 90% of the 1 MB feed limit or above 540 KB gzipped page; ADR-048, ADR-057), whitespace, private notes and dataset freshness (`last_updated` not before the newest review and not in the future). |
 | `scripts/rollover_editions.py` | Preview or explicitly append cadence-based estimates; never overwrites existing edition IDs. |
 | `scripts/build_readme_banner.mjs`, `scripts/build_social_card.mjs` | Optional tools rendering the README banners and link-preview card from `assets/venue-radar.svg` and the embedded fonts (ADR-057). |
 | `scripts/build_readme_images.mjs` | Optional tool rendering the README screenshots (`assets/readme/`) from the committed page, offline and with a pinned clock. |
 | `tests/test_*.py` | Unit/data/rendering/workflow/documentation regressions. |
 | `tests/js/*.test.mjs` | Node built-in-runner tests for `assets/logic.js`. |
-| `tests/browser_smoke.mjs` and imported suites | Interactive desktop/mobile, route, map and overflow regressions using a frozen reference date. |
+| `tests/browser_smoke.mjs` and imported suites | Interactive desktop/mobile, route, map and overflow regressions using a frozen reference date and the frozen catalogue. |
+| `tests/build_fixture_page.py`, `tests/fixtures/catalog/` | Builds the browser suite's page from a frozen copy of `data/`, selected with `VENUE_RADAR_DATA` (ADR-069). Test input only; never current data. |
+| `tests/live_page.mjs` | Data-independent browser check of the published page. |
 
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
 in `logic.js` with a unit test; code that reads or changes the page goes in

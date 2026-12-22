@@ -43,6 +43,11 @@ additions, not from an older session entry or a filtered website screenshot.
   evidence remains Unknown; ranks are independent, not predicted acceptance.
 - Confirmed/announced future, non-online meetings in known cities appear on an
   offline Leaflet/Natural Earth map. Estimates remain in tables, not the map.
+- Search matches word starts, common abbreviations, plurals and map regions, and
+  suggests the closest word when nothing matches. Deadline rows show the host
+  city and meeting dates under the name (ADR-069, 2026-12-22).
+- The browser suite runs on a frozen catalogue and fails the Build workflow;
+  `scripts/release_check.py` runs everything CI runs (ADR-069).
 - An always-visible bar holds search, eight family chips and the archival chip.
   The remaining filters sit in "More filters", collapsed at every width unless
   a link uses them (ADR-049). Compact mobile cards put the name and countdown

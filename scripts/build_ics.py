@@ -11,6 +11,7 @@ from archival_options import ARCHIVAL_PATH, feed_label, load_archival_options, v
 from conference_scopes import SCOPES_PATH, all_topics, load_scopes, validate_scopes, with_scopes
 
 from validate import (
+    DATA_DIR,
     DATA_PATH,
     SUBMISSION_TYPES,
     load_conferences,
@@ -30,7 +31,7 @@ UID_DOMAIN = "scientific-conference-calendar"
 # Public site address used in subscribe links and feed descriptions.
 SITE_URL = "https://gon-uri.github.io/venue-radar/"
 DTSTAMP = "19700101T000000Z"
-METADATA_PATH = ROOT / "data" / "metadata.yml"
+METADATA_PATH = DATA_DIR / "metadata.yml"
 
 
 def feed_reference_date(path: Path = METADATA_PATH) -> date:

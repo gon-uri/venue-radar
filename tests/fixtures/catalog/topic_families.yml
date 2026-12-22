@@ -1,0 +1,120 @@
+families:
+  - id: ml-ai
+    label: ML & Data Science
+    chip: ML & Data
+    topics:
+      - Machine Learning
+      - Deep Representation Learning
+      - Learning Theory & Statistical Foundations
+      - Probabilistic, Causal & Uncertainty ML
+      - Federated & Distributed Learning
+      - Evolutionary Computation & Optimization
+      - ML Systems & Infrastructure
+      - Knowledge Representation & Reasoning
+      - Data Mining & Data Science
+  - id: language-agents-retrieval
+    label: NLP, Agents & Retrieval
+    chip: NLP & Agents
+    topics:
+      - Natural Language Processing & LLMs
+      - Autonomous Agents & Multiagent Systems
+      - LLM Agents & Tool Use
+      - Information Retrieval & Search
+      - Recommender Systems
+  - id: signals-vision
+    label: Vision & Multimedia
+    chip: Vision
+    topics:
+      - Computer Vision & Pattern Recognition
+      - Computer Graphics & Visualization
+      - Multimedia Learning & Retrieval
+  - id: rl-control
+    label: RL, Robotics & Control
+    chip: RL & Control
+    topics:
+      - Reinforcement Learning
+      - Control & Robotics
+      - Planning & Search
+  - id: dynamics-control
+    label: Complex Systems, Time Series & Signals
+    chip: Complex Systems
+    topics:
+      - Nonlinear Dynamics & Chaos
+      - Complex Systems & Network Science
+      - Graphs & Graph Learning
+      - System Identification & Data-driven Dynamics
+      - Time Series & Sequential Data
+      - Signal Processing
+      - Artificial Life & Adaptive Systems
+  - id: healthcare
+    label: Healthcare & Biometrics
+    chip: Healthcare
+    topics:
+      - Healthcare & Clinical AI
+      - Biomedical Imaging
+      - Biometrics & Human Sensing
+  - id: neuroscience
+    label: Neuroscience & Neurotechnology
+    chip: Neuroscience
+    topics:
+      - Computational Neuroscience
+      - EEG/MEG & Neural Signals
+      - BCI & Neurotechnology
+      - Neuroimaging & Brain Mapping
+      - Cognitive Science & Computational Cognition
+      - Neuromorphic & Brain-inspired Computing
+      - Systems & Experimental Neuroscience
+  - id: responsible-ai
+    label: Responsible & Trustworthy AI
+    chip: Responsible AI
+    topics:
+      - Fairness & Responsible AI
+      - Explainability & Interpretability
+      - Ethics & Governance
+      - Privacy-preserving ML
+      - Robustness & Safety
+      - Human-AI Interaction & Deployment
+labels:
+  Machine Learning: Machine learning
+  Deep Representation Learning: Deep learning
+  Learning Theory & Statistical Foundations: Learning theory
+  Probabilistic, Causal & Uncertainty ML: Probabilistic & causal ML
+  Natural Language Processing & LLMs: NLP & LLMs
+  Reinforcement Learning: Reinforcement learning
+  Federated & Distributed Learning: Federated & distributed ML
+  Human-AI Interaction & Deployment: Human-AI interaction
+  Data Mining & Data Science: Data mining
+  Time Series & Sequential Data: Time series
+  Signal Processing: Signal processing
+  Computer Vision & Pattern Recognition: Vision & pattern recognition
+  Computational Neuroscience: Computational neuroscience
+  EEG/MEG & Neural Signals: EEG/MEG & neural signals
+  BCI & Neurotechnology: BCI & neurotechnology
+  Neuroimaging & Brain Mapping: Neuroimaging
+  Healthcare & Clinical AI: Healthcare AI
+  Biomedical Imaging: Biomedical imaging
+  Nonlinear Dynamics & Chaos: Nonlinear dynamics
+  Complex Systems & Network Science: Complex systems & networks
+  Control & Robotics: Control & robotics
+  System Identification & Data-driven Dynamics: System identification
+  Fairness & Responsible AI: Fairness & accountability
+  Explainability & Interpretability: Explainability
+  Ethics & Governance: Ethics & governance
+  Privacy-preserving ML: Privacy-preserving ML
+  Robustness & Safety: Robustness & safety
+  Evolutionary Computation & Optimization: Evolutionary computation
+  Cognitive Science & Computational Cognition: Cognitive science
+  ML Systems & Infrastructure: ML systems & infrastructure
+  Knowledge Representation & Reasoning: Knowledge & reasoning
+  Planning & Search: Planning & search
+  Computer Graphics & Visualization: Graphics & visualization
+  Multimedia Learning & Retrieval: Multimedia & retrieval
+  Biometrics & Human Sensing: Biometrics & human sensing
+  Autonomous Agents & Multiagent Systems: Autonomous & multiagent systems
+  LLM Agents & Tool Use: LLM agents & tool use
+  Information Retrieval & Search: Information retrieval & RAG
+  Recommender Systems: Recommender systems
+  Graphs & Graph Learning: Graphs & graph learning
+  Artificial Life & Adaptive Systems: Artificial life & adaptive systems
+  Neuromorphic & Brain-inspired Computing: Neuromorphic & brain-inspired computing
+  Systems & Experimental Neuroscience: Systems & experimental neuroscience

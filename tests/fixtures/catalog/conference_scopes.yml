@@ -1,0 +1,3177 @@
+# Curated series-level profiles, not exhaustive CFP topic inventories.
+# Keep edition dates/main display topics in conferences.yml. An empty additional
+# list is valid for a focused venue; never add tags just to reach a target count.
+# source_year identifies the evidence edition, not every edition using a profile.
+
+EuroGP:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+    - Deep Representation Learning
+  scope_summary: >-
+    Genetic programming and evolutionary program synthesis, including symbolic
+    regression, program representations and operators, surrogate-assisted search,
+    multi-objective evolution, and interpretable learned programs. Evolutionary
+    machine learning, AutoML pipelines, and neuroevolution connect this focused
+    methodological community to ML. Application domains do not define its tags.
+  scope_source_urls:
+    - https://www.evostar.org/2027/eurogp/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+KR:
+  additional_topics:
+    - Machine Learning
+    - Probabilistic, Causal & Uncertainty ML
+    - Planning & Search
+  scope_summary: >-
+    Formal and symbolic AI centered on representing knowledge and drawing
+    justified conclusions: knowledge bases, description and non-classical
+    logics, ontologies, non-monotonic reasoning, argumentation, belief revision,
+    and reasoning about actions. Learning, uncertainty, and explanations matter
+    when grounded in knowledge representation or reasoning. The last published
+    CFP includes a KR Meets Machine Learning and Explanation track; this is not
+    a general-purpose ML conference or a confirmed promise of that 2027 track.
+  scope_source_urls:
+    - https://kr.org/KR2026/call_main_track.html
+    - https://kr.org/KR2026/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ICAPS:
+  additional_topics:
+    - Probabilistic, Causal & Uncertainty ML
+  scope_summary: >-
+    Automated planning and scheduling, heuristic search, constraint-based
+    reasoning, temporal and hierarchical planning, and planning under uncertainty.
+    Learning and foundation models fit when they substantially advance planning
+    or scheduling, including model acquisition and search guidance. The main CFP
+    explicitly excludes reinforcement-learning papers without a substantive
+    planning contribution; general reward-based learning is not a blanket tag.
+  scope_source_urls:
+    - https://icaps27.icaps-conference.org/calls/cfp/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+3DV:
+  additional_topics: []
+  scope_summary: >-
+    Three-dimensional computer vision and graphics, especially sensing,
+    geometric modeling and representations, reconstruction, analysis, rendering,
+    and visualization. It is a focused venue for recovering and understanding
+    3D structure rather than all of computer vision. Papers combine geometric,
+    imaging, and computational methods; unrelated applications and every
+    possible ML technique are not added as separate scope tags.
+  scope_source_urls:
+    - https://3dvconf.github.io/2027/
+    - https://3dvconf.github.io/2027/author-guidelines/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+ACM MM:
+  additional_topics:
+    - Machine Learning
+    - Natural Language Processing & LLMs
+    - Human-AI Interaction & Deployment
+    - Data Mining & Data Science
+    - Explainability & Interpretability
+  scope_summary: >-
+    Multimedia understanding, learning, generation, and retrieval across image,
+    video, audio, language, and other modalities. Characteristic work includes
+    multimodal fusion, generative and foundation models, scalable indexing and
+    search, cross-modal alignment, and human-centered multimedia experiences.
+    The 2026 steering-committee scope also emphasizes explainability. Healthcare,
+    education, and entertainment are applications, not blanket topical identities.
+  scope_source_urls:
+    - https://2026.acmmm.org/site/topics.html
+    - https://2026.acmmm.org/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ACM SIGGRAPH:
+  additional_topics:
+    - Deep Representation Learning
+    - Human-AI Interaction & Deployment
+  scope_summary: >-
+    Computer graphics and interactive techniques, centered on rendering,
+    geometric modeling, animation, physical simulation, imaging, visualization,
+    and immersive visual experiences. Generative AI and machine learning are
+    relevant when they advance visual computing, such as neural rendering and
+    learned animation. Technical papers use integrated conference and ACM TOG
+    journal tracks; this profile does not describe SIGGRAPH Asia or all of AI.
+  scope_source_urls:
+    - https://s2026.siggraph.org/program/technical-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+BMVC:
+  additional_topics:
+    - Signal Processing
+  scope_summary: >-
+    Computer vision, image processing, and visual pattern recognition, including
+    visual learning, recognition and segmentation, reconstruction, motion and
+    video analysis, and evaluation of vision methods. The single-track BMVA
+    conference combines methodological and applied vision research. It is an
+    established broad vision venue, not a specialist biomedical-imaging meeting.
+  scope_source_urls:
+    - https://bmvc2026.bmva.org/calls/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+CVPR:
+  additional_topics:
+    - Computer Graphics & Visualization
+    - Multimedia Learning & Retrieval
+    - Natural Language Processing & LLMs
+    - Biometrics & Human Sensing
+    - Robustness & Safety
+  scope_summary: >-
+    Broad computer vision and pattern recognition: visual representations,
+    recognition and segmentation, 3D reconstruction, computational imaging,
+    image and video generation, motion and tracking, and vision-language
+    learning. Graphics, multimodal learning, human face/body understanding, and
+    reliable vision are substantial recurring research areas. Peripheral
+    application fields are not tagged merely because a long CFP mentions them.
+  scope_source_urls:
+    - https://cvpr.thecvf.com/Conferences/2027/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+ECCV:
+  additional_topics:
+    - Computer Graphics & Visualization
+    - Multimedia Learning & Retrieval
+    - Natural Language Processing & LLMs
+    - Biometrics & Human Sensing
+    - Robustness & Safety
+  scope_summary: >-
+    Broad research in visual perception, representation learning, recognition,
+    segmentation, 3D geometry and reconstruction, computational imaging, and
+    image/video synthesis. Vision-language models, multimodal understanding,
+    human motion and appearance, and robust visual systems extend this core.
+    ECCV is the biennial European flagship for computer vision; the scope uses
+    the actual published 2026 CFP, not an invented 2028 call.
+  scope_source_urls:
+    - https://eccv.ecva.net/Conferences/2026/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+EUVIP:
+  additional_topics:
+    - Multimedia Learning & Retrieval
+    - Computer Graphics & Visualization
+    - Biometrics & Human Sensing
+    - Robustness & Safety
+  scope_summary: >-
+    Visual information processing across image, video, 3D, and unconventional
+    sensing modalities. Its defining areas are computational imaging,
+    restoration and enhancement, coding, recognition, multimodal fusion, and
+    subjective/objective quality assessment. Rendering and visualizing data,
+    human/biometric analysis, and robust evaluation are recurring strands.
+    An extensive applications list is not treated as equal coverage of every
+    application domain or every responsible-AI subtopic.
+  scope_source_urls:
+    - https://euvip2026.github.io/C4P.pdf
+    - https://euvip2026.github.io/calls/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+FG:
+  additional_topics:
+    - Robustness & Safety
+    - Fairness & Responsible AI
+    - Computer Graphics & Visualization
+    - Explainability & Interpretability
+  scope_summary: >-
+    Face, gesture, body movement, and human behavior from images and video,
+    including detection, tracking, recognition, facial expression and affect,
+    pose and action analysis, and soft biometrics. Characteristic methods include
+    advanced visual learning, generative modeling and neural rendering, multimodal
+    fusion, and evaluation across demographic and acquisition conditions.
+    Bias, interpretability, and robust recognition are directly tied to human
+    sensing rather than generic application tags.
+  scope_source_urls:
+    - https://fg2027.ieee-biometrics.org/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+ICCV:
+  additional_topics:
+    - Computer Graphics & Visualization
+    - Multimedia Learning & Retrieval
+    - Natural Language Processing & LLMs
+    - Biometrics & Human Sensing
+    - Robustness & Safety
+  scope_summary: >-
+    Broad computer vision, from geometry and computational imaging to visual
+    learning, recognition, segmentation, generation, and video understanding.
+    Vision-language and multimodal methods, visual graphics, face/body/gesture
+    analysis, and reliable perception are substantial strands. It is a biennial
+    flagship, not a general AI applications conference. The current scope is
+    grounded in its 2025 CFP because the 2027 call is not yet published.
+  scope_source_urls:
+    - https://iccv.thecvf.com/Conferences/2025/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2025
+
+ICMR:
+  additional_topics:
+    - Data Mining & Data Science
+    - Natural Language Processing & LLMs
+    - Privacy-preserving ML
+  scope_summary: >-
+    Search and retrieval of multimedia and multimodal content. Characteristic
+    work studies indexing, content understanding, query representations,
+    cross-modal matching, relevance feedback, recommendation, and evaluation,
+    with deep learning and multimodal models as important methods. Privacy-aware
+    retrieval and knowledge discovery extend this core. The long applications
+    list is not used to characterize ICMR as a medicine, finance, or travel venue.
+  scope_source_urls:
+    - https://www.icmr2027.org/cfc
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+IJCB:
+  additional_topics:
+    - Machine Learning
+    - Robustness & Safety
+    - Fairness & Responsible AI
+    - Explainability & Interpretability
+    - Federated & Distributed Learning
+    - Signal Processing
+  scope_summary: >-
+    Biometrics and identity science across face, fingerprint, iris, voice,
+    gait, and behavioral modalities. Defining concerns include recognition and
+    verification, multimodal fusion, presentation-attack and deepfake detection,
+    biometric template security, privacy, demographic fairness, and rigorous
+    benchmarking. Learned representations and foundation models are important
+    methods; federated learning belongs here through secure biometric systems.
+    Healthcare, banking, and robotics are applications, not blanket scope tags.
+  scope_source_urls:
+    - https://ijcb2027.ieee-biometrics.org/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+WACV:
+  additional_topics:
+    - Signal Processing
+    - Biometrics & Human Sensing
+    - Multimedia Learning & Retrieval
+  scope_summary: >-
+    Applied computer vision and visual learning, with an emphasis on practical
+    recognition, detection, segmentation, image/video analysis, 3D perception,
+    and deployable visual systems. Human analysis and multimodal visual methods
+    are established areas. Compared with the flagship trio, WACV particularly
+    welcomes meaningful application-driven contributions supported by sound
+    evaluation; its two submission rounds are routes, not different fields.
+  scope_source_urls:
+    - https://wacv.thecvf.com/Conferences/2027/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+NeurIPS:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+    - Probabilistic, Causal & Uncertainty ML
+    - Reinforcement Learning
+    - Natural Language Processing & LLMs
+    - Computer Vision & Pattern Recognition
+    - ML Systems & Infrastructure
+  scope_summary: >-
+    Broad research in machine learning, especially deep and generative models,
+    statistical foundations, optimization, probabilistic inference, and learning
+    for decision-making. Language, vision, and scalable ML systems are important
+    research communities. Interdisciplinary applications should contribute
+    insight of wider interest to the machine-learning community.
+  scope_source_urls:
+    - https://neurips.cc/Conferences/2026/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ICML:
+  additional_topics:
+    - Probabilistic, Causal & Uncertainty ML
+    - Reinforcement Learning
+    - Explainability & Interpretability
+    - Robustness & Safety
+    - ML Systems & Infrastructure
+    - Federated & Distributed Learning
+  scope_summary: >-
+    Methodological and theoretical machine learning, including supervised and
+    unsupervised learning, deep generative models, optimization, statistical
+    learning theory, Bayesian methods, and reinforcement learning. Scalable
+    systems and trustworthy learning are established parts of the scope;
+    application papers should offer contributions of wider interest to ML.
+  scope_source_urls:
+    - https://icml.cc/Conferences/2026/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ICLR:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+    - Probabilistic, Causal & Uncertainty ML
+    - Reinforcement Learning
+    - Natural Language Processing & LLMs
+    - Computer Vision & Pattern Recognition
+    - ML Systems & Infrastructure
+  scope_summary: >-
+    Learning representations and understanding deep learning, with an emphasis
+    on self-supervised learning, generative models, transfer and meta-learning,
+    and the optimization and theory of learned representations. Language,
+    vision, probabilistic modeling, and reinforcement learning are substantial
+    areas, rather than unrelated application-domain tags.
+  scope_source_urls:
+    - https://iclr.cc/Conferences/2027/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+UAI:
+  additional_topics:
+    - Deep Representation Learning
+    - Reinforcement Learning
+    - Time Series & Sequential Data
+    - Explainability & Interpretability
+    - Robustness & Safety
+  scope_summary: >-
+    Learning and reasoning under uncertainty, centered on probabilistic and
+    Bayesian modeling, graphical models, causal inference, approximate inference,
+    and decision theory. Includes Monte Carlo and variational methods,
+    uncertainty quantification, sequential models, and principled analysis of
+    learning algorithms. Uncertainty is the organizing theme, not just another
+    application of general-purpose AI.
+  scope_source_urls:
+    - https://www.auai.org/uai2026/subject_areas
+    - https://www.auai.org/uai2026/call_for_papers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+AISTATS:
+  additional_topics: []
+  scope_summary: >-
+    Research at the interface of artificial intelligence, machine learning, and
+    statistics. Its defining emphasis is on statistical foundations and
+    methodology for learning and inference, rather than a particular
+    application domain. Research bridges statistical reasoning and learning
+    algorithms, with archival contributions to both communities.
+  scope_source_urls:
+    - https://aistats.org/aistats2027/
+    - https://aistats.org/aistats2027/call-for-papers.html
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+COLT:
+  additional_topics:
+    - Deep Representation Learning
+    - Probabilistic, Causal & Uncertainty ML
+    - Reinforcement Learning
+    - Privacy-preserving ML
+    - Fairness & Responsible AI
+  scope_summary: >-
+    Theoretical foundations of learning at the intersection of computer science,
+    statistics, and applied mathematics. Characteristic work studies learnability,
+    sample and computational complexity, online learning, optimization, bandits,
+    and generalization. Neural-network, causal, reinforcement-learning, privacy,
+    and fairness papers belong here when the theoretical contribution is central.
+  scope_source_urls:
+    - https://learningtheory.org/colt2026/cfp.html
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ACML:
+  additional_topics:
+    - Deep Representation Learning
+    - Probabilistic, Causal & Uncertainty ML
+    - Reinforcement Learning
+    - Natural Language Processing & LLMs
+    - Fairness & Responsible AI
+    - Privacy-preserving ML
+  scope_summary: >-
+    Theory and practice of machine learning, including probabilistic methods,
+    representation learning, transfer and meta-learning, reinforcement learning,
+    and learning theory. Generative models, language models, and trustworthy
+    learning extend this core. The broad applications list is not treated as
+    evidence that every application field defines the conference.
+  scope_source_urls:
+    - https://www.acml-conf.org/2026/calls/papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+KDD:
+  additional_topics:
+    - Deep Representation Learning
+    - Natural Language Processing & LLMs
+    - Explainability & Interpretability
+    - Privacy-preserving ML
+    - ML Systems & Infrastructure
+  scope_summary: >-
+    Knowledge discovery and data science, centered on extracting useful
+    structure from large, heterogeneous data. Characteristic areas include
+    clustering, structured and relational learning, graph and text mining,
+    recommender systems, scalable data analysis, and responsible data use.
+    Generative AI is relevant when it advances data science, not simply because
+    a paper uses an LLM.
+  scope_source_urls:
+    - https://kdd2027.kdd.org/research-track-call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+EACL:
+  additional_topics:
+    - Explainability & Interpretability
+    - Fairness & Responsible AI
+    - Cognitive Science & Computational Cognition
+  scope_summary: >-
+    Computational linguistics and natural language processing, including
+    language modeling, multilingual processing, translation, dialogue,
+    information extraction, semantics, and linguistic analysis. Human-centered
+    evaluation, interpretability, and bias are relevant within language research.
+    The reviewed 2027 theme strengthens connections to psycholinguistics and
+    cognitive modeling; peripheral application domains are not extra tags.
+  scope_source_urls:
+    - https://2027.eacl.org/calls/papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+AutoML:
+  additional_topics:
+    - Probabilistic, Causal & Uncertainty ML
+    - Reinforcement Learning
+    - Explainability & Interpretability
+    - Natural Language Processing & LLMs
+    - Robustness & Safety
+  scope_summary: >-
+    Automating the construction and configuration of learning systems:
+    hyperparameter optimization, Bayesian optimization, neural architecture
+    search, model selection, meta-learning, and pipeline automation. Includes
+    evolutionary and reinforcement-learning approaches, AutoML for foundation
+    models, and evaluation through applications, benchmarks, challenges, and
+    datasets. Trustworthiness matters specifically in automated ML workflows.
+  scope_source_urls:
+    - https://2026.automl.cc/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+LoG:
+  additional_topics:
+    - Complex Systems & Network Science
+    - Probabilistic, Causal & Uncertainty ML
+    - Signal Processing
+    - Robustness & Safety
+    - ML Systems & Infrastructure
+  scope_summary: >-
+    Learning on graphs and geometry: graph neural networks, equivariant models,
+    graph kernels, geometric and graph generative models, and statistical theory
+    for structured data. Graph signal processing, causal graph models, robustness,
+    and scalable graph-learning infrastructure are meaningful extensions. A
+    graph or geometric contribution should remain central, even in an application
+    such as language or molecular modeling.
+  scope_source_urls:
+    - https://logconference.org/cfp/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+CoRL:
+  additional_topics:
+    - Computer Vision & Pattern Recognition
+    - Probabilistic, Causal & Uncertainty ML
+    - Human-AI Interaction & Deployment
+    - Robustness & Safety
+    - Learning Theory & Statistical Foundations
+  scope_summary: >-
+    Machine learning for physical robots, especially imitation and reinforcement
+    learning, learned perception and control, robot foundation models, and
+    learning-based task and motion planning. Includes uncertainty, generalization,
+    safety, human-robot interaction, and datasets grounded in manipulation,
+    navigation, or locomotion. General ML is relevant when it makes a substantive
+    contribution to robot learning.
+  scope_source_urls:
+    - https://www.corl.org/contributions/call-for-papers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+GECCO:
+  additional_topics:
+    - Deep Representation Learning
+    - Learning Theory & Statistical Foundations
+  scope_summary: >-
+    Genetic and evolutionary computation, including genetic algorithms,
+    genetic programming, swarm intelligence, evolutionary multiobjective and
+    combinatorial optimization, metaheuristics, and neuroevolution. Machine
+    learning is relevant through evolutionary learning and optimization, not as
+    an unrestricted substitute for the conference's evolutionary-computation
+    focus.
+  scope_source_urls:
+    - https://gecco-2027.sigevo.org/Call+for+Papers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+SaTML:
+  additional_topics:
+    - Machine Learning
+    - ML Systems & Infrastructure
+  scope_summary: >-
+    Security, safety, and trustworthiness of machine learning. Characteristic
+    work studies attacks and defenses, privacy, verification, ML-system security,
+    fairness, interpretability, and trustworthy data curation. Theoretical,
+    empirical, and applied papers must engage substantively with a safety or
+    trustworthiness question; merely using an ML model is insufficient.
+  scope_source_urls:
+    - https://satml.org/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+ProbML:
+  additional_topics:
+    - Deep Representation Learning
+    - Reinforcement Learning
+    - Time Series & Sequential Data
+    - Robustness & Safety
+  scope_summary: >-
+    Probabilistic and Bayesian machine learning, emphasizing approximate
+    inference, variational and Monte Carlo methods, Gaussian processes,
+    graphical and state-space models, calibration, and decisions under
+    uncertainty. Includes Bayesian optimization and uncertainty-aware deep
+    learning. The reviewed 2026 application focus is healthcare and climate;
+    probabilistic reasoning remains essential to a suitable contribution.
+  scope_source_urls:
+    - https://probml.cc/call/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+AAMAS:
+  additional_topics:
+    - Deep Representation Learning
+    - Probabilistic, Causal & Uncertainty ML
+    - Control & Robotics
+    - Complex Systems & Network Science
+    - Ethics & Governance
+    - Explainability & Interpretability
+  scope_summary: >-
+    Autonomous agents and multi-agent systems: learning and adaptation,
+    coordination, game theory, planning, reasoning, agent engineering, and
+    agent-based simulation. Also covers human-agent interaction, robot teams,
+    norms and governance, and generative agents. The contribution should concern
+    agents or their interaction; generic language-model or learning results are
+    not automatically in scope.
+  scope_source_urls:
+    - https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+MLSys:
+  additional_topics:
+    - Reinforcement Learning
+    - Privacy-preserving ML
+  scope_summary: >-
+    The intersection of machine learning and computer systems, including
+    efficient training, inference and serving, compilers and runtimes,
+    programming abstractions, specialized hardware, distributed learning,
+    and system monitoring. LLM and agentic workloads are considered from a
+    systems perspective. Both systems for ML and ML methods that improve
+    computing systems are relevant.
+  scope_source_urls:
+    - https://mlsys.org/Conferences/2027/CallForResearchPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+CogSci:
+  additional_topics: []
+  scope_summary: >-
+    Interdisciplinary study of cognition and the mind, connecting psychology,
+    linguistics, artificial intelligence, neuroscience, philosophy, anthropology,
+    and education. Computational models and experiments should illuminate
+    cognitive processes and behavior. An AI paper belongs here through its
+    contribution to understanding cognition, not solely through a predictive
+    performance improvement.
+  scope_source_urls:
+    - https://cognitivesciencesociety.org/submissions-faq/
+    - https://cognitivesciencesociety.org/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ICIP:
+  additional_topics: []
+  scope_summary: >-
+    Image and video processing across theory, algorithms, and imaging systems.
+    Characteristic problems include restoration, enhancement, reconstruction,
+    registration, compression, quality assessment, and visual analysis. Learning
+    methods and generative models are relevant when they advance image or video
+    processing. The long list of imaging application domains is intentionally
+    not converted into extra specialist-conference tags.
+  scope_source_urls:
+    - https://2026.ieeeicip.org/topics/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+Interspeech:
+  additional_topics: []
+  scope_summary: >-
+    Speech science and speech technology, linking spoken-language research
+    with computational methods for speech recognition, speech synthesis, and
+    speech communication. Machine learning and language models are relevant
+    through speech and spoken-language problems. The current 2027 overview
+    emphasizes the relationship between speech research and spoken-language
+    technologies.
+  scope_source_urls:
+    - https://interspeech2027.org/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+FMTS @ NeurIPS:
+  additional_topics:
+    - System Identification & Data-driven Dynamics
+    - Robustness & Safety
+  scope_summary: >-
+    Foundation models for temporal systems, centered on long-horizon and
+    probabilistic forecasting, temporal pretraining, generative simulation,
+    irregularly sampled and multimodal sequences, and state-space architectures.
+    Reliability is a defining theme: distribution shift, calibrated uncertainty,
+    leakage-aware benchmarks, and consistency of simulated trajectories.
+  scope_source_urls:
+    - https://fmts-workshop.github.io/cfp.html
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+AALTD:
+  additional_topics:
+    - Deep Representation Learning
+  scope_summary: >-
+    Analytics and learning specifically for temporal data: time-series
+    classification, clustering, forecasting, segmentation, anomaly detection,
+    temporal representations, and metric or kernel learning. Includes temporal
+    foundation models, data streams, and explainable temporal analysis. Climate,
+    health, and energy are examples of applications rather than separate
+    defining topic assignments.
+  scope_source_urls:
+    - https://ecml-aaltd.github.io/aaltd2026/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+CHIL:
+  additional_topics:
+    - Explainability & Interpretability
+    - Human-AI Interaction & Deployment
+    - Robustness & Safety
+    - Time Series & Sequential Data
+  scope_summary: >-
+    Machine learning and inference for clinical, public, and population health.
+    Distinguishing areas include causal inference, survival analysis, multimodal
+    health data, generalization across populations, interpretability, and
+    clinical evaluation and deployment. Research may emphasize methods,
+    practical applications, or societal impact. Health-focused inference and
+    evaluation remain the common thread across these tracks.
+  scope_source_urls:
+    - https://chil.ahli.cc/submit/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+MIDL:
+  additional_topics:
+    - Computer Vision & Pattern Recognition
+    - Probabilistic, Causal & Uncertainty ML
+    - Explainability & Interpretability
+    - Robustness & Safety
+    - Federated & Distributed Learning
+  scope_summary: >-
+    Deep learning for biomedical image analysis, especially segmentation,
+    detection, reconstruction, registration, generative imaging, and learning
+    from limited labels. Uncertainty, interpretability, multi-site learning,
+    robustness, and clinical validation extend that imaging core. Multimodal
+    foundation models are relevant when grounded in medical imaging.
+  scope_source_urls:
+    - https://2026.midl.io/call-for-papers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+CCN:
+  additional_topics:
+    - Cognitive Science & Computational Cognition
+    - Explainability & Interpretability
+  scope_summary: >-
+    Cognitive computational neuroscience, connecting experiments and models
+    of brain computation with artificial intelligence. Characteristic work
+    compares biological and artificial representations, models perception,
+    cognition and action, studies neural connectivity and dynamics, and uses
+    mechanistic interpretability to understand neural-network models. The aim
+    is understanding computation and behavior across brains and AI systems.
+  scope_source_urls:
+    - https://2027.ccneuro.org/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+L4DC:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+  scope_summary: >-
+    The interface of learning, dynamics, control, and optimization for physical
+    and dynamical systems. Emphasizes foundations and methods for data-driven
+    control and dynamical modeling, including theoretical, empirical, and
+    applied contributions. Pure pattern recognition without a meaningful
+    connection to dynamics or control is not the defining focus.
+  scope_source_urls:
+    - https://l4dc2027.control.ee.ethz.ch/home
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+IFAC SYSID:
+  additional_topics:
+    - Nonlinear Dynamics & Chaos
+    - Complex Systems & Network Science
+  scope_summary: >-
+    System identification and data-driven modeling for dynamical systems and
+    control. Characteristic themes include nonlinear identification, model
+    reduction, identification software and benchmarks, learning across systems,
+    and dynamic networks. Application tracks remain grounded in identifying
+    or learning dynamical models, rather than becoming general-purpose domain
+    conferences.
+  scope_source_urls:
+    - https://conferences.ifac-control.org/sysid2027/participate/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+NOLTA:
+  additional_topics:
+    - Signal Processing
+    - Evolutionary Computation & Optimization
+  scope_summary: >-
+    Nonlinear theory and its applications, centered on chaos, bifurcations,
+    oscillations, synchronization, nonlinear circuits, and complex networks.
+    Neural computation, evolutionary algorithms, control, and signal processing
+    connect to this nonlinear-systems focus. Individual application examples
+    are not taken as additional specialist identities.
+  scope_source_urls:
+    - https://nolta2026.org/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ACM FAccT:
+  additional_topics:
+    - Human-AI Interaction & Deployment
+    - Robustness & Safety
+  scope_summary: >-
+    Fairness, accountability, and transparency in computing, combining
+    algorithmic research with sociotechnical, legal, philosophical, and
+    human-centered approaches. Characteristic contributions include audits
+    and evaluation practices, governance, human experiences of systems, and
+    responsible development and deployment. A fairness or accountability
+    question should be substantive, not a passing motivation for generic ML.
+  scope_source_urls:
+    - https://facctconference.org/2026/cfp.html
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+AIES:
+  additional_topics:
+    - Human-AI Interaction & Deployment
+    - Privacy-preserving ML
+  scope_summary: >-
+    Ethics and societal consequences of AI, connecting computer science,
+    law and policy, social science, and philosophy. Defining concerns include
+    governance and power, accountability after deployment, value alignment,
+    fairness, human-AI interaction, and institutional practice. Technical
+    work is relevant through a serious ethical or societal contribution.
+  scope_source_urls:
+    - https://www.aies-conference.com/2026/call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+ACL:
+  additional_topics:
+  - Cognitive Science & Computational Cognition
+  - Explainability & Interpretability
+  - Fairness & Responsible AI
+  - Human-AI Interaction & Deployment
+  - Knowledge Representation & Reasoning
+  scope_summary: 'Computational linguistics and language processing: language modeling, linguistic
+    structure, multilinguality and translation, generation, dialogue, resources, and evaluation.
+    Language-grounded agent and retrieval work is relevant. The 2027 theme examines homogenization
+    and knowledge collapse in LLMs. A language contribution remains central; general medical
+    or robotics applications do not make this a specialist venue.'
+  scope_source_urls:
+  - https://2027.aclweb.org/calls/main/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+EMNLP:
+  additional_topics:
+  - Explainability & Interpretability
+  - Fairness & Responsible AI
+  - Robustness & Safety
+  - Human-AI Interaction & Deployment
+  scope_summary: Empirical methods for language modeling and NLP, including generation, information
+    extraction, multilinguality, dialogue, retrieval, and model evaluation. Interpretability,
+    bias, and safety matter within language systems. Curated coverage emphasizes language methods
+    and evidence rather than every application listed in the CFP.
+  scope_source_urls:
+  - https://2026.emnlp.org/calls/main_conference_papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+NAACL:
+  additional_topics:
+  - Autonomous Agents & Multiagent Systems
+  - Cognitive Science & Computational Cognition
+  - Fairness & Responsible AI
+  - Robustness & Safety
+  - Human-AI Interaction & Deployment
+  scope_summary: Language technologies and computational linguistics across the Americas community,
+    covering multilingual and low-resource NLP, language models, dialogue, retrieval, evaluation,
+    and linguistic analysis. The 2027 theme concerns language as a medium for agentic communication,
+    not merely running multiple models. General application domains are not standalone specialist
+    tags.
+  scope_source_urls:
+  - https://2027.naacl.org/calls/main_conference_papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+COLING:
+  additional_topics:
+  - Information Retrieval & Search
+  - Cognitive Science & Computational Cognition
+  - Explainability & Interpretability
+  - Fairness & Responsible AI
+  scope_summary: Computational linguistics and language processing spanning linguistic theory,
+    multilinguality, semantics and structured prediction, language models, dialogue, and empirical
+    evaluation. Agentic language systems and knowledge-grounded NLP are relevant; the defining
+    contribution should concern language, not a peripheral application domain.
+  scope_source_urls:
+  - https://2027.coling-iccl.org/calls/main_conference_papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+CoNLL:
+  additional_topics:
+  - Deep Representation Learning
+  - Multimedia Learning & Retrieval
+  scope_summary: Scientifically, cognitively, and linguistically motivated computational language
+    learning. Characteristic work concerns language acquisition, psycholinguistics, grammars
+    and meaning, multilinguality, language and the brain, and grounded language models. This
+    is a focused scientific NLP venue rather than a generic empirical language-model benchmark
+    conference.
+  scope_source_urls:
+  - https://www.conll.org/2026
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+LREC:
+  additional_topics:
+  - Multimedia Learning & Retrieval
+  - Fairness & Responsible AI
+  scope_summary: Language resources, annotation, corpora and datasets, speech and multimodal
+    resources, benchmarking, and evaluation for human-language technologies. Contributions often
+    create or analyze reusable resources and methods for linguistic coverage and reliable assessment.
+    The breadth of language applications is summarized without treating every domain as a defining
+    topic.
+  scope_source_urls:
+  - https://lrec2026.info/third-call-for-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+IJCNLP:
+  additional_topics:
+  - Cognitive Science & Computational Cognition
+  - Explainability & Interpretability
+  - Fairness & Responsible AI
+  - Human-AI Interaction & Deployment
+  scope_summary: Computational linguistics and natural-language technologies in the Asia-Pacific
+    community, including multilingual and low-resource NLP, language modeling, generation, dialogue,
+    structured prediction, and evaluation. The 2026 edition is jointly organized as AACL-IJCNLP.
+    Alias identity is preserved without inheriting the separate ACL conference ranking.
+  scope_source_urls:
+  - https://2026.aaclnet.org/calls/main_conference_papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+SIGIR:
+  additional_topics:
+  - Multimedia Learning & Retrieval
+  - Human-AI Interaction & Deployment
+  - Fairness & Responsible AI
+  - ML Systems & Infrastructure
+  scope_summary: Information access, search and ranking, query and content understanding, recommendation,
+    conversational and multimodal retrieval, and evaluation of retrieval systems. Learning and
+    language models are relevant through an information-retrieval contribution, including retrieval-augmented
+    generation. The 2027 detailed track pages contain organizer placeholders; scope should be
+    rechecked when finalized.
+  scope_source_urls:
+  - https://sigir2027.org/pages/submit-full.html
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+ECIR:
+  additional_topics:
+  - Human-AI Interaction & Deployment
+  - Explainability & Interpretability
+  - Fairness & Responsible AI
+  - Multimedia Learning & Retrieval
+  scope_summary: Information retrieval and ranking, recommendation, conversational search and
+    RAG, user information interaction, system efficiency, and rigorous evaluation. The 2027
+    call explicitly includes language models and agentic retrieval workflows. Replicability
+    and research-resource papers are distinct routes. Fairness and explainability concern information
+    access rather than generic responsible-AI topics.
+  scope_source_urls:
+  - https://www.ecir2027.co.uk/call-for-full-papers
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+RecSys:
+  additional_topics:
+  - Time Series & Sequential Data
+  - Natural Language Processing & LLMs
+  - Fairness & Responsible AI
+  - Explainability & Interpretability
+  scope_summary: 'Recommendation and personalization: user-item modeling, collaborative and
+    content-based methods, sequential and conversational recommendation, evaluation, and deployed
+    recommendation systems. Human and economic impacts matter alongside algorithms. Sequential
+    data is relevant specifically through recommendation behavior; this is not a general forecasting
+    conference.'
+  scope_source_urls:
+  - https://recsys.acm.org/recsys26/call/
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+WWW:
+  additional_topics:
+  - Knowledge Representation & Reasoning
+  - Data Mining & Data Science
+  - Fairness & Responsible AI
+  - Privacy-preserving ML
+  - Ethics & Governance
+  scope_summary: Research on the Web as infrastructure and a socio-technical ecosystem. Characteristic
+    ML-facing tracks include search and recommendation, retrieval-augmented and agentic information
+    access, graph learning, and semantic knowledge. Responsible Web and privacy research are
+    substantive strands. Merely using a web dataset or API is explicitly insufficient topical
+    relevance.
+  scope_source_urls:
+  - https://www2027.thewebconf.org/research-track-papers/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+COLM:
+  additional_topics:
+  - Learning Theory & Statistical Foundations
+  - Explainability & Interpretability
+  - Robustness & Safety
+  - Fairness & Responsible AI
+  - Multimedia Learning & Retrieval
+  scope_summary: 'Language-model foundations and methods: training and architecture, data and
+    scaling, inference and generation, evaluation, reasoning, retrieval augmentation, and tool-using
+    language agents. Alignment, interpretability, and multimodal language models are meaningful
+    extensions. A central language-model contribution distinguishes the conference from generic
+    AI applications.'
+  scope_source_urls:
+  - https://colm.cc/Conferences/2026/CallForPapers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+ISWC:
+  additional_topics:
+  - Machine Learning
+  - Explainability & Interpretability
+  scope_summary: 'Semantic Web and linked-data research: ontologies, knowledge graphs, representation
+    and reasoning, semantic integration, querying, and knowledge-supported AI. Graph learning
+    is relevant through semantic data and knowledge structures; this is not the IEEE wearable-computing
+    symposium with the same acronym.'
+  scope_source_urls:
+  - https://iswc2026.semanticweb.org/calls/research
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+ICRA:
+  additional_topics:
+  - Planning & Search
+  - Deep Representation Learning
+  - Human-AI Interaction & Deployment
+  - Robustness & Safety
+  scope_summary: Robotics and automation across perception, motion and manipulation, planning
+    and control, human-robot interaction, and autonomous systems. Learning-based robotics, reinforcement
+    and imitation learning, and data-driven models are relevant when they advance physical robotic
+    capability. Generic ML with no robotics connection is not the core remit.
+  scope_source_urls:
+  - https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+RSS:
+  additional_topics:
+  - Planning & Search
+  - Deep Representation Learning
+  - Probabilistic, Causal & Uncertainty ML
+  - Robustness & Safety
+  scope_summary: Focused robotics research linking perception, learning, planning, control,
+    manipulation, and robot-system science. Reinforcement and imitation learning, model-based
+    behavior, and reliable autonomous systems are characteristic intersections. The 2027 review
+    process emphasizes a scientifically developed robotic hypothesis through gated initial and
+    invited final submissions.
+  scope_source_urls:
+  - https://roboticsconference.org/information/cfp/
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+SMC:
+  additional_topics:
+  - Reinforcement Learning
+  - System Identification & Data-driven Dynamics
+  - BCI & Neurotechnology
+  - Cognitive Science & Computational Cognition
+  scope_summary: Systems science, cybernetics, and human-machine systems. Characteristic ML-facing
+    work includes intelligent and learning-based control, autonomous systems, adaptive decision-making,
+    and human-AI interaction; brain-machine interfaces and cognitive systems are meaningful
+    extensions. Its interdisciplinary remit is curated without tagging every industrial application
+    as a core specialty.
+  scope_source_urls:
+  - https://www.ieeesmc2026.org/call-for-papers
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+CIKM:
+  additional_topics: [Information Retrieval & Search, Recommender Systems, Knowledge Representation & Reasoning, Graphs & Graph Learning, LLM Agents & Tool Use]
+  scope_summary: >-
+    Information retrieval, knowledge management, data mining and database systems,
+    with a strong focus on effective information access and knowledge at scale.
+    The 2026 organizer description emphasizes AI for information access, knowledge
+    representation, personalization and evaluation. Agentic and graph methods are
+    relevant through these information and knowledge problems.
+  scope_source_urls: [https://cikm2026.diag.uniroma1.it/]
+  scope_last_checked: '2026-10-07'
+  source_year: 2026
+
+WSDM:
+  additional_topics: [Information Retrieval & Search, Recommender Systems, Graphs & Graph Learning, LLM Agents & Tool Use, Natural Language Processing & LLMs]
+  scope_summary: >-
+    Web search, ranking, recommendation and mining of web and social data.
+    Characteristic extensions include large-scale graph analysis, conversational
+    retrieval, foundation-model and agentic web systems, and fairness and privacy
+    in information access. The broad emerging-applications inventory is not
+    treated as evidence that WSDM is a specialist healthcare or climate venue.
+  scope_source_urls: [https://www.wsdm-conference.org/2027/cffp.html]
+  scope_last_checked: '2026-10-07'
+  source_year: 2027
+
+COMPLEX NETWORKS:
+  additional_topics:
+  - Time Series & Sequential Data
+  - Machine Learning
+  - Computational Neuroscience
+  scope_summary: Structure, inference and dynamics of complex networks, including community structure,
+    multilayer and temporal networks, spreading processes, graph learning and network neuroscience. Network
+    methods, rather than a broad inventory of every application, characterize the meeting. Full papers
+    and extended abstracts have separate publication outcomes.
+  scope_source_urls:
+  - https://complexnetworks.org/submission/
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+CompleNet:
+  additional_topics:
+  - Time Series & Sequential Data
+  - Data Mining & Data Science
+  - Machine Learning
+  scope_summary: Network science across mathematical, biological, technological and social systems, with
+    characteristic interests in network dynamics, community structure, temporal and multilayer networks,
+    network neuroscience and learning on networks. Long and short reviewed papers are distinct from abstract-only
+    presentations.
+  scope_source_urls:
+  - https://complenet.github.io/cfp.html
+  scope_last_checked: '2026-10-08'
+  source_year: 2027
+ALIFE:
+  additional_topics:
+  - Autonomous Agents & Multiagent Systems
+  - Control & Robotics
+  - Machine Learning
+  scope_summary: Artificial life and life-like processes in computational, robotic and biological systems.
+    Central questions concern emergence, evolution, adaptation, embodied intelligence and cognition. Relevant
+    ML work studies adaptive agents, evolutionary learning and computational models of living systems;
+    it is not a general-purpose AI conference.
+  scope_source_urls:
+  - https://2026.alife.org/call-for-papers/
+  - https://alife.org/conference/alife-2027/
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+NODYCON:
+  additional_topics:
+  - Time Series & Sequential Data
+  - Machine Learning
+  scope_summary: 'Nonlinear dynamics in engineering and physical systems: bifurcations, chaos, vibrations,
+    synchronization, nonlinear control, system identification and data-driven dynamical modeling. Machine
+    learning is relevant through discovering, forecasting or controlling dynamics. Publication is edition-specific:
+    past Springer volumes do not imply that every later meeting has standard proceedings.'
+  scope_source_urls:
+  - https://www.sisco-scienzadellecostruzioni.org/index.php/eventi/prossimi-eventi/conferenza/nodycon-2026
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+NICE:
+  additional_topics:
+  - ML Systems & Infrastructure
+  - Deep Representation Learning
+  - Control & Robotics
+  scope_summary: Neuromorphic and brain-inspired computing at the intersection of neuroscience, algorithms
+    and hardware. Characteristic work includes spiking neural networks, learning in neural systems, event-driven
+    computation, neuromorphic processors and embodied applications. Research papers and late-breaking
+    abstracts are different contribution routes.
+  scope_source_urls:
+  - https://easychair.org/cfp/nice2027
+  scope_last_checked: '2026-10-08'
+  source_year: 2027
+SAB:
+  additional_topics:
+  - Machine Learning
+  - Reinforcement Learning
+  - Autonomous Agents & Multiagent Systems
+  scope_summary: Understanding adaptive behavior through biological and artificial agents, including embodied
+    cognition, neural and computational models, robotics, learning, evolution and collective behavior.
+    The biennial ISAB meeting combines archival proceedings papers with deliberately non-archival contributions
+    and poster abstracts.
+  scope_source_urls:
+  - https://sab-conference.org/call-for-contributions/
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+BCI Winter:
+  additional_topics:
+  - Healthcare & Clinical AI
+  - Neuroimaging & Brain Mapping
+  scope_summary: Brain-computer interfaces, neural signal decoding, multimodal brain measurements, neurofeedback
+    and adaptive interfaces. Machine learning is central to biosignal classification and decoding; neurorehabilitation
+    and interaction with real or virtual environments are characteristic applications. IEEE-style reviewed
+    research papers are the established publication route.
+  scope_source_urls:
+  - https://brain.korea.ac.kr/bci2027/callforpaper.php
+  - https://brain.korea.ac.kr/bci2026/assets/CFP_BCI2026.pdf
+  scope_last_checked: '2026-10-08'
+  source_year: 2027
+IEEE BioCAS:
+  additional_topics:
+  - EEG/MEG & Neural Signals
+  - Machine Learning
+  - ML Systems & Infrastructure
+  scope_summary: Biomedical circuits, integrated systems and medical devices spanning biosignal acquisition
+    and processing, neural interfaces, implants, bioelectronics and low-power or on-device biomedical
+    computation. Brain-inspired hardware and machine learning are relevant when tied to biomedical engineering,
+    rather than as generic algorithms.
+  scope_source_urls:
+  - https://2026.ieee-biocas.org/2026/pages_submission/call_for_papers.vm
+  - https://2027.ieee-biocas.org/
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+ICCN:
+  additional_topics:
+  - Systems & Experimental Neuroscience
+  scope_summary: Cognitive neurodynamics and the relation between neural dynamics, computation, cognition
+    and behavior. The meeting connects theoretical and computational neuroscience with nonlinear dynamics
+    and complex neural systems. Current submission and publication details require organizer confirmation;
+    historical edited proceedings are not a guarantee for 2026.
+  scope_source_urls:
+  - https://iccn2026.jp/
+  - https://link.springer.com/book/10.1007/978-981-16-0317-4
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+AREADNE:
+  additional_topics:
+  - Cognitive Science & Computational Cognition
+  scope_summary: Encoding and decoding of neural ensembles, with emphasis on systems neuroscience, neural
+    population recordings, neural representations, computation and links to behavior. It is a focused
+    experimental/computational neuroscience meeting rather than a general neuroscience congress. Contributions
+    are reviewed abstracts for talks and posters; its proceedings book is a collection of abstracts.
+  scope_source_urls:
+  - https://areadne.org/
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+SfN Neuroscience:
+  additional_topics:
+  - EEG/MEG & Neural Signals
+  - BCI & Neurotechnology
+  scope_summary: Broad neuroscience annual meeting spanning molecular and cellular neuroscience, neural
+    circuits, systems and behavioral neuroscience, cognition, development and disease. Computational neuroscience,
+    neuroimaging and neurotechnology are relevant parts of this broad remit, not its exclusive identity.
+    Research abstracts are presented and archived; they are not standard full-paper conference proceedings.
+  scope_source_urls:
+  - https://www.sfn.org/cfa
+  - https://www.sfn.org/meetings
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+Dynamics Days Europe:
+  additional_topics:
+  - Machine Learning
+  - Computational Neuroscience
+  - Control & Robotics
+  - Graphs & Graph Learning
+  scope_summary: 'Theory and applications of nonlinear dynamics: chaos, bifurcations, synchronization,
+    pattern formation, complex networks, stochastic dynamics and time-series analysis. ML and neurodynamics
+    are characteristic interdisciplinary extensions. Contributed talks and posters use abstracts, while
+    minisymposium proposals are organizer activity.'
+  scope_source_urls:
+  - https://dde-2026.sci-meet.net/abstract-submission-2
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+Dynamics Days US:
+  additional_topics:
+  - Computational Neuroscience
+  - Time Series & Sequential Data
+  scope_summary: Single-track nonlinear science meeting on chaos, dynamical systems and their interdisciplinary
+    applications. Contributed abstract selection and poster discussion connect mathematical methods with
+    physical, biological and neural systems. It is an abstract-based meeting, not a routine archival full-paper
+    proceedings venue.
+  scope_source_urls:
+  - https://www.ddays.org/2027/
+  - https://www.ddays.org/2027/abstract-submission/
+  scope_last_checked: '2026-10-08'
+  source_year: 2027
+Dynamics Days LAC:
+  additional_topics:
+  - Machine Learning
+  - Graphs & Graph Learning
+  - Control & Robotics
+  scope_summary: Nonlinear and complex systems across disciplines, including chaos, synchronization, networks,
+    time series, neurodynamics and learning-based modeling. The Latin American and Caribbean meeting supports
+    contributed scientific talks and posters through abstracts, with an explicit interest in cross-disciplinary
+    nonlinear science.
+  scope_source_urls:
+  - https://fisica.ufpr.br/DDaysLAC2026/page1.html
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+Dynamics Days Asia-Pacific:
+  additional_topics:
+  - Machine Learning
+  scope_summary: Nonlinear dynamics and nonequilibrium complex systems, including chaos, collective behavior,
+    statistical physics and dynamics of learning. The latest verified meeting was linked to a broader
+    Yukawa Institute workshop; its invited-talk format should not be mistaken for a verified open full-paper
+    call.
+  scope_source_urls:
+  - https://www2.yukawa.kyoto-u.ac.jp/~frontier24/DDAP13/
+  - https://dynamicsdays.info/ap/
+  scope_last_checked: '2026-10-08'
+  source_year: 2024
+Dynamics Days CAC:
+  additional_topics: []
+  scope_summary: Fundamental nonlinear science and complex-system physics, including chaos, collective
+    dynamics, statistical physics and biological systems. The Central Asian and Caucasian meeting promotes
+    collaboration across nonlinear science and its physical applications. Its oral/poster submission form
+    uses paper terminology, but the official date table specifies abstract submissions.
+  scope_source_urls:
+  - https://physics-congress.kz/dynamics_days
+  scope_last_checked: '2026-10-08'
+  source_year: 2026
+AIiH:
+  additional_topics:
+  - Ethics & Governance
+  - Privacy-preserving ML
+  - Human-AI Interaction & Deployment
+  scope_summary: Artificial intelligence for healthcare and medicine, including predictive analytics,
+    early diagnosis and prevention, machine and deep learning on health data, AI-aided medical signal
+    processing and imaging, digital pathology and neurology, drug discovery, digital twins and precision
+    medicine. Ethics, patient data privacy and patient-centred deployment are recurring themes. Original
+    research papers, abstracts and state-of-the-art surveys are accepted.
+  scope_source_urls:
+  - https://aiih.cc/call-for-papers/
+  - https://aiih.cc/call-for-stars/
+  scope_last_checked: '2026-10-29'
+  source_year: 2027
+
+ACCV:
+  additional_topics:
+    - Biometrics & Human Sensing
+    - Natural Language Processing & LLMs
+    - Computer Graphics & Visualization
+    - Signal Processing
+  scope_summary: >-
+    Broad computer vision: 3D vision and depth, recognition, matching and
+    shape representation, segmentation and scene understanding, motion,
+    tracking and video event analysis, low-level vision and image processing,
+    and computational photography, illumination and physics-based vision.
+    Deep and generative models, statistical learning and optimization are core
+    methods. Face, gesture, pose, action and biometrics, and vision and
+    language, are recurring areas. Biomedical image analysis, document images,
+    autonomous driving and robot vision are listed application areas, not
+    separate specialist identities. ACCV is the biennial conference sponsored
+    by the Asian Federation of Computer Vision, with Springer LNCS proceedings;
+    this profile uses the published 2026 call.
+  scope_source_urls:
+    - https://accv2026.org/submissions/
+    - https://accv2026.org/submissions/author-guidelines/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ALT:
+  additional_topics:
+    - Reinforcement Learning
+    - Deep Representation Learning
+    - Probabilistic, Causal & Uncertainty ML
+    - Robustness & Safety
+    - Privacy-preserving ML
+  scope_summary: >-
+    All theoretical and algorithmic aspects of machine learning, at the annual
+    conference of the Association for Algorithmic Learning Theory, whose sister
+    association runs COLT. Characteristic work designs and analyses learning
+    algorithms and studies their statistical, computational and
+    information-theoretic foundations: online and multi-agent learning and game
+    theory, convex and nonconvex optimization, implicit bias, and supervised,
+    active and reinforcement learning. The 2027 call also highlights theory of
+    deep learning, transformers and large language models, sampling and diffusion
+    models, distribution shift, high-dimensional and nonparametric statistics,
+    causality, Bayesian and kernel methods, and trustworthy-AI theory covering
+    privacy, adaptive data analysis, fairness, alignment and robustness. Learning
+    under distributed, federated, memory or streaming constraints also appears.
+    Empirical results are welcome as support for the theoretical analysis.
+  scope_source_urls:
+    - https://algorithmiclearningtheory.org/alt2027/call-for-papers/
+    - https://algorithmiclearningtheory.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+AMIA:
+  additional_topics:
+  - Natural Language Processing & LLMs
+  - Machine Learning
+  - Knowledge Representation & Reasoning
+  - Ethics & Governance
+  - Fairness & Responsible AI
+  scope_summary: Biomedical and health informatics across six programme areas, from molecules to populations - clinical informatics (EHRs, clinical decision support, standards and interoperability, safety and quality), clinical research informatics, translational bioinformatics, consumer health, public health informatics and informatics education. Submissions are classed as Foundations (methods for structuring, processing and analysing health information), Applications (design, implementation and evaluation of real-world systems) or Policy. Characteristic strands include AI and analytics on clinical data (machine learning, LLMs, NLP and information extraction, causal inference, real-world evidence), terminologies, ontologies and knowledge representation, usability and human-centred design, data governance and privacy, and health equity. The 2026 theme was informatics for learning health systems. Much of the programme is implementation, evaluation and policy rather than ML methods.
+  scope_source_urls:
+  - https://web.archive.org/web/20260506064156/https://amia.org/education-events/amia-2026-annual-symposium/call-participation
+  - https://web.archive.org/web/20261001143649/https://amia.org/education-events/amia-2026-annual-symposium
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ASRU:
+  additional_topics:
+  - Biometrics & Human Sensing
+  scope_summary: >-
+    Biennial flagship workshop of the IEEE SPS Speech and Language Processing
+    Technical Committee on automatic speech recognition and understanding,
+    bringing academia and industry together in an intimate, poster-only
+    format. Characteristic 2025 areas are speech recognition systems, spoken
+    language processing and spoken dialog systems, speech enhancement and
+    separation, speech analysis, speaker and language recognition and
+    diarization, emotion recognition and paralinguistics, multilingual and
+    multimodal speech processing, speech synthesis and spoken-language
+    generation, resources such as corpora, toolkits and evaluation metrics,
+    and machine learning for speech. The 2025 edition emphasized large
+    language models for speech and speech foundation models, and made its
+    demo, system and data papers an archival track. Speaker recognition,
+    diarization and paralinguistics form a recurring human-sensing strand;
+    text-only language processing is listed, but the venue is speech-centred.
+    From 2027 the IEEE ASLI conference builds on ASRU and SLT and brings their
+    communities together.
+  scope_source_urls:
+  - https://2025.ieeeasru.org/calls/call-for-papers/
+  - https://2025.ieeeasru.org/
+  - https://2025.ieeeasru.org/calls/call-for-demos/
+  - https://2027.ieeeasli.org/call-for-papers/
+  scope_last_checked: '2026-10-31'
+  source_year: 2025
+
+BIOSIG:
+  additional_topics:
+    - Explainability & Interpretability
+    - Ethics & Governance
+    - Human-AI Interaction & Deployment
+  scope_summary: >-
+    European biometrics venue of the GI BIOSIG special interest group, linking
+    academic research with government, standards and industry practice. Core
+    themes are biometric recognition across modalities and multibiometric
+    fusion, presentation-attack (liveness), morphing and deepfake detection,
+    template protection and de-identification, sample quality, performance
+    measurement and standards/interoperability, ageing of reference data,
+    continuous authentication and forensics. Large-scale public deployments such
+    as border control and identity documents motivate the call, and usability,
+    user-interface design, trustworthiness, explainability and ethical, legal
+    and socio-technical aspects are explicit topics. Recent programmes centre on
+    face, fingerprint, iris and periocular analysis, with voice, gait, EEG and
+    handwriting contributions; reproducible research on public datasets and
+    ISO/IEC biometric vocabulary are encouraged.
+  scope_source_urls:
+    - https://biosig.de/
+    - https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2026/BIOSIG-CfP.pdf
+    - https://biosig.de/paper-submission
+    - https://biosig.de/program
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+CHIIR:
+  additional_topics:
+  - Recommender Systems
+  - Natural Language Processing & LLMs
+  - Ethics & Governance
+  scope_summary: User-centred information access, seeking, retrieval and use. Characteristic work covers individual
+    and collaborative information-seeking behaviour and sensemaking, search and discovery interfaces, conversational
+    and multimodal interaction, context-aware and personalised search including interaction with recommendation
+    technologies, and user-centred evaluation through lab, field, log, eye-tracking, crowdsourcing, simulation and
+    qualitative studies. The 2027 call explicitly invites studies of generative AI for information access (retrieval-augmented
+    and non-retrieval interactions) and ethical and societal aspects of information access; language models enter
+    through human interaction studies rather than NLP methods. The meeting is multidisciplinary, drawing on HCI,
+    psychology, sociology, education and ethnography, and its new design-paper track welcomes design-led HCI work
+    without a running system.
+  scope_source_urls:
+  - https://chiir2027.github.io/papers.html
+  - https://chiir2027.github.io/full-papers.html
+  - https://chiir2027.github.io/demo-and-design-papers.html
+  - https://www.chiir.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+CLeaR:
+  additional_topics:
+  - Deep Representation Learning
+  - Reinforcement Learning
+  - Fairness & Responsible AI
+  - Explainability & Interpretability
+  scope_summary: >-
+    Specialist venue for causality across AI and statistics: theory, methodology
+    and applications of causal discovery (including large-scale and complex
+    environments), causal effect identification and estimation, intervention
+    models, and causal representation learning and abstraction. A characteristic
+    strand uses the causal view to tackle machine-learning problems such as
+    transfer across heterogeneous data sources, causal generative modelling,
+    deep learning and reinforcement learning, alongside causal approaches to
+    fairness, explainability and recourse. Application papers need not propose
+    new methods but must use causal methods soundly; benchmarks and benchmark
+    datasets are solicited, and the series runs a separate non-archival
+    causal-dataset track. Philosophical and psychological perspectives on causal
+    inference are also welcome.
+  scope_source_urls:
+  - https://www.cclear.cc/2027/CallforPapers
+  - https://www.cclear.cc/2027/CallforDatasets
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+CNS CogNeuro:
+  additional_topics:
+  - Computational Neuroscience
+  scope_summary: Annual spring meeting of the Cognitive Neuroscience Society, whose mission is mind and brain research
+    on the psychological, computational and neuroscientific bases of cognition. The four-day meeting brings researchers
+    together to share the latest work across all aspects of cognitive neuroscience, the interdisciplinary study of
+    how the brain enables thought. Contributed work is presented mainly as posters, including a Sketchpad Series
+    for work in progress, a late-breaking round for results obtained after the main deadline, and five-minute Data
+    Blitz talks for selected posters. Member-organised symposia focus on a special-interest topic, such as a methodological
+    issue, a disease or a focused problem within a domain like language, and complement invited symposia, a keynote
+    and award lectures. Submissions are 250-word abstracts published by default in the online meeting proceedings,
+    not full papers. It is a cognitive-neuroscience venue rather than a machine-learning one, and is distinct from
+    the OCNS CNS* computational neuroscience meeting.
+  scope_source_urls:
+  - https://www.cogneurosociety.org/background/
+  - https://www.cogneurosociety.org/annual-meeting/
+  - https://www.cogneurosociety.org/exhibit/
+  - https://www.cogneurosociety.org/submit-a-poster/
+  - https://www.cogneurosociety.org/submit-a-symposium/
+  - https://www.cogneurosociety.org/data-blitz/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+COPA:
+  additional_topics:
+  - Explainability & Interpretability
+  - Time Series & Sequential Data
+  scope_summary: >-
+    Conformal prediction and related distribution-free, probabilistic prediction:
+    set predictions and predictive distributions with user-controlled error
+    levels under weak (exchangeability-type) assumptions. Characteristic strands
+    are validity and optimality theory, novel conformity measures, Venn and
+    Venn-Abers multi-probability prediction, conformal predictive distributions,
+    algorithmic randomness and on-line compression modelling, conformal anomaly
+    detection, and conformal test martingales for change-point and shift
+    detection. A recurring strand uses conformal methods for explanation,
+    fairness and decision making. Applications across medicine, bioinformatics,
+    LLMs and security appear, but the community is defined by conformal
+    methodology rather than an application domain.
+  scope_source_urls:
+  - https://copa-conference.com/
+  - https://proceedings.mlr.press/v329/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+ENOC:
+  additional_topics: []
+  scope_summary: 'EUROMECH''s European Nonlinear Dynamics Conference keeps the historical ENOC acronym (European Nonlinear
+    Oscillations Conference) and spans nonlinear dynamics across theoretical and applied mechanics, applied mathematics
+    and physics: nonlinear oscillations and vibrations, bifurcations, slow-fast, non-smooth, time-delay, time-periodic and
+    random dynamical systems, asymptotic and computational methods, reduced-order modelling and system identification,
+    and control and synchronization of nonlinear systems. Applications are engineering-heavy (structures, MEMS/NEMS,
+    fluid-structure interaction, metamaterials and wave propagation, energy transfer and harvesting, robotics), with a
+    smaller biological-systems strand; the 2027 programme includes one data-driven dynamics and machine-learning
+    mini-symposium. Contributions are two-page abstracts grouped into mini-symposia, with no full-paper submission.'
+  scope_source_urls:
+  - https://enoc2027.com/
+  - https://enoc2027.com/Programme/mini-symposia
+  - https://enoc2027.com/author/submission-guidance
+  - https://enoc2020.sciencesconf.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+ESWC:
+  additional_topics:
+  - Natural Language Processing & LLMs
+  - Machine Learning
+  - Explainability & Interpretability
+  scope_summary: 'Semantic Web and knowledge-graph research: ontologies, rules, shapes and reasoning; knowledge-graph
+    construction, querying, matching and integration; linked and FAIR data, provenance and data quality; and
+    semantics-grounded AI such as language models with knowledge graphs, knowledge-graph retrieval-augmented generation,
+    graph embeddings and neuro-symbolic hybrids. Research, resources (datasets, ontologies, benchmarks) and in-use
+    application tracks share one LNCS proceedings. The call states that ML or NLP work with no direct impact on
+    semantic technologies is not relevant. Now overseen by SWSA, which also runs ISWC; rejected ISWC research papers
+    may be resubmitted.'
+  scope_source_urls:
+  - https://2027.eswc-conferences.org/calls/papers-research-track/
+  - https://2027.eswc-conferences.org/calls/papers-resource-track/
+  - https://2027.eswc-conferences.org/calls/papers-in-use-track/
+  - https://2027.eswc-conferences.org/calls/iswc/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+FENS Forum:
+  additional_topics:
+  - Neuroimaging & Brain Mapping
+  - EEG/MEG & Neural Signals
+  - BCI & Neurotechnology
+  scope_summary: Biennial flagship meeting of the Federation of European Neuroscience Societies, covering all fields
+    of neuroscience. Its abstract themes span development and stem cells, neurons and glia, synaptic communication
+    and plasticity, sensory and motor systems, cognition and behaviour, internal states and homeostasis, and nervous-system
+    disorders, so much of the programme is cellular, molecular and translational. Most relevant here are its circuit
+    dynamics and oscillations theme, a computational and theoretical neuroscience theme (data analysis, data-driven
+    modelling, pure theory) and a methods theme covering electrophysiology, imaging, intervention methods, neuromorphic
+    engineering, AI and large language models, plus brain-machine interfaces under motor systems. Fresh contributions
+    are short poster abstracts presented in person; symposia and technical workshops are organiser proposals. It is
+    a broad neuroscience meeting, not a computational or machine-learning venue.
+  scope_source_urls:
+  - https://fensforum.org/themes-and-topics/
+  - https://www.fens.org/meetings/fens-forum
+  - https://fensforum.org/abstract-submission/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+FORC:
+  additional_topics:
+  - Robustness & Safety
+  - Ethics & Governance
+  scope_summary: >-
+    Mathematically rigorous research on computation and society, held annually since 2020
+    with LIPIcs proceedings. The community brings theoretical computer science, statistics,
+    economics and related analytical fields to pressing societal problems. Characteristic
+    work covers theoretical fairness in machine learning (definitions, algorithms, lower
+    bounds and trade-offs), formal privacy and especially differential privacy, computational
+    social choice including apportionment and redistricting, fair allocation and division,
+    and incentives and mechanism design for social good. The call also lists robustness and
+    formal explainability, bias in the formation of and diffusion through social networks,
+    mathematical links between computer science, law and ethics, and AI safety and alignment,
+    and invites rigorous work on less-studied domains such as education, housing, climate and
+    labor markets. Submissions should explain their contribution to responsible computing and
+    include proofs of central claims.
+  scope_source_urls:
+  - https://responsiblecomputing.org/forc-2027-call-for-papers/
+  - https://responsiblecomputing.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+ICCP:
+  additional_topics:
+    - Deep Representation Learning
+  scope_summary: >-
+    Computational imaging and photography: joint design of optics, sensors,
+    illumination and displays with the algorithms that form images.
+    Characteristic work covers computational cameras and optics,
+    structured-light and time-of-flight imaging, capture of appearance, shape
+    and illumination, imaging models and their limits, advanced image and video
+    processing, sensing for robotics, and physics-based, neural and
+    differentiable rendering. Combining imaging physics with machine learning,
+    for example learned or generative priors for inverse imaging, is an
+    explicit research direction. Mobile, scientific, medical, biological and
+    AR/VR imaging appear as applications, not as separate scope tags.
+  scope_source_urls:
+    - https://iccp2027.iccp-conference.org/#callforpapers
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+ICDL:
+  additional_topics:
+  - Reinforcement Learning
+  - Computational Neuroscience
+  - Human-AI Interaction & Deployment
+  scope_summary: Interdisciplinary IEEE meeting on how humans, other animals and machines develop and learn, linking
+    developmental psychology, cognitive science and neuroscience with developmental robotics and machine learning.
+    Characteristic themes are embodied and sensorimotor learning in infants and robots, developmental stages and
+    sensitive periods, architectures for cognitive development and lifelong learning, curiosity, intrinsic motivation,
+    exploration and play, emergence of body knowledge, affordances and communication, and social interaction. Machine
+    learning is central when developmentally inspired or applied to developmental and behavioral science; it is not
+    a general ML or robotics venue. Full papers appear in IEEE Xplore; late-breaking results and presentations of
+    published journal articles are non-archival posters.
+  scope_source_urls:
+  - https://attend.ieee.org/icdl-2026/contribute/call-for-papers/
+  - https://attend.ieee.org/icdl-2026/
+  - https://attend.ieee.org/icdl-2026/program/detailed-program/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ICME:
+  additional_topics:
+    - Machine Learning
+    - Computer Graphics & Visualization
+    - Data Mining & Data Science
+    - Human-AI Interaction & Deployment
+  scope_summary: >-
+    Flagship multimedia venue jointly sponsored by the IEEE Circuits and Systems,
+    Communications, Computer and Signal Processing societies, bridging multimedia
+    signal processing and multimedia computing. Characteristic work covers image,
+    video, speech and audio processing; multimedia analysis and generation;
+    AI/ML-based multimedia; multimodal media computing and human-machine
+    interaction; 3D, AR/VR and immersive media; quality assessment and metrics;
+    multimedia communications, networking and standards; security, privacy and
+    forensics; and social-media and multimedia-database analysis. Emerging
+    application domains are not converted into specialist tags.
+  scope_source_urls:
+    - https://2027.ieeeicme.org/
+    - https://2027.ieeeicme.org/authors/call-for-papers
+    - https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-05.pdf
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+ICMNS:
+  additional_topics: []
+  scope_summary: 'Mathematical neuroscience: mathematicians, theoretical and computational neuroscientists and experimentalists
+    using mathematical concepts and methods to understand brain function and dysfunction across spatial and temporal
+    scales. Characteristic tools are dynamical systems and bifurcation theory, probability and stochastic processes,
+    statistics, PDEs, geometry and topology, information theory and numerical analysis, plus new mathematics motivated
+    by neuroscience; the 2027 announcement frames this broadly as theory, modelling, computation, data and links to
+    experiments. Editions typically combine keynote and invited lectures with contributed talks, minisymposia and poster
+    sessions, contributed work being selected from submitted abstracts. A mathematical theory meeting rather than a
+    machine-learning venue.'
+  scope_source_urls:
+  - https://icmns.org/about/
+  - https://listserver.vu.nl/pipermail/icmns-beta/2026-September/000076.html
+  - https://project.inria.fr/icmns2027/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+ICONS:
+  additional_topics: []
+  scope_summary: Neuromorphic computing systems with a strong hardware and systems emphasis. Characteristic work spans
+    neuromorphic circuits and sensors, emerging devices, in-memory and other non-von Neumann architectures; algorithms
+    for training, configuring and programming spiking and event-driven networks, including biologically inspired and
+    continual learning; software, compilers and efficient large-scale simulation for neuromorphic platforms; and
+    benchmarks, datasets and applications that show a neuromorphic advantage. The 2026 call foregrounds ultra-low-power,
+    spike-based machine learning and energy-efficient edge AI. Full and short papers enter the ACM proceedings; tutorial
+    and special-session proposals are not published, and a separate students-only poster competition runs alongside.
+  scope_source_urls:
+  - https://iconsneuromorphic.cc/calls-2026/
+  - https://iconsneuromorphic.cc/
+  - https://iconsneuromorphic.cc/Students-2026/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ICWSM:
+  additional_topics:
+  - Graphs & Graph Learning
+  - Information Retrieval & Search
+  scope_summary: 'Computational social science and social computing on the web: interdisciplinary research that
+    combines computational and social-science methods to study human social behaviour through online and digital
+    traces, with research questions of societal relevance. Characteristic themes include social network analysis
+    and community detection, information diffusion, sentiment, stance and linguistic analysis, misinformation and
+    credibility, political communication and civic engagement, platform and media studies, web mining and retrieval
+    on platforms, privacy, health and well-being online, and human mobility. Data come from social networks, microblogs,
+    Wikipedia, news sites, forums, video and Q&A communities, reviews and newer traces such as mobility or satellite
+    data. Work that only advances algorithms, or uses web data merely for method evaluation, is out of scope; ICWSM
+    2027 also desk-rejects LLM papers that are not about, or evaluated on, web and social media. Contributions are
+    full papers in three rolling rounds, poster, demo and dataset papers, and a non-archival Social Science and
+    Sociophysics track.'
+  scope_source_urls:
+  - https://www.icwsm.org/2027/
+  - https://www.icwsm.org/2027/submit/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+IEEE CEC:
+  additional_topics:
+    - Deep Representation Learning
+    - Artificial Life & Adaptive Systems
+  scope_summary: >-
+    Flagship IEEE CIS congress spanning evolutionary computation from theory to
+    applications: genetic algorithms and programming, evolution strategies,
+    differential evolution, estimation-of-distribution and memetic algorithms,
+    and swarm intelligence; multi-objective, constrained, dynamic, large-scale
+    and uncertain optimization; and EC theory such as runtime and
+    fitness-landscape analysis. A machine-learning-for-optimization strand
+    covers surrogate-assisted search, hyper-heuristics, automated heuristic
+    design and algorithm portfolios, evolutionary neural architecture search
+    and reinforcement learning, and LLMs for optimization. Bio-inspired
+    adaptive systems (coevolution, artificial life, evolutionary robotics,
+    evolvable hardware) form a recurring strand; listed application domains do
+    not define its tags.
+  scope_source_urls:
+    - https://ieeecec.org/2027/authors/call-for-papers
+    - https://confcats-siteplex.s3.amazonaws.com/ieeecec/files/cec27-cfp_web-13.pdf
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+INLG:
+  additional_topics:
+  - Explainability & Interpretability
+  - Cognitive Science & Computational Cognition
+  - Multimedia Learning & Retrieval
+  scope_summary: Specialist ACL SIGGEN venue for natural language generation from data, concepts, text and
+    images, with LLM-based generation now prominent. Characteristic strands are evaluation and error analysis
+    of generated text (a dedicated Best Evaluation Award since 2024 rewards thorough evaluation), NLG
+    architectures and the classic generation pipeline, summarization, paraphrase and storytelling, explainability
+    and trustworthiness of NLG systems, cognitive modeling of language production, and multimodal grounding.
+    A Generation Challenges track hosts shared tasks. It is a focused generation venue rather than a general
+    NLP conference.
+  scope_source_urls:
+  - https://2026.inlgmeeting.org/calls.html
+  - https://inlgmeeting.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+IPCAI:
+  additional_topics:
+  - Machine Learning
+  - Computer Graphics & Visualization
+  - Human-AI Interaction & Deployment
+  scope_summary: Information processing for computer-assisted surgery and minimally invasive interventions, joining
+    clinicians, engineers and computer scientists. Core themes are surgical data science; surgical workflow, activity
+    and skill analysis; surgical and interventional robotics, including haptics, soft robotics and autonomous sensing;
+    interventional imaging and image fusion; tracking and navigation; and AR/VR/mixed-reality guidance with intraoperative
+    visualization and surgeon-facing interfaces. Machine learning is a major strand when applied to interventions.
+    Contributions range from new methods and computer-integrated interventional systems to intervention planning,
+    simulation, and clinical application, evaluation and validation. The interventional setting, rather than general
+    diagnostic image analysis, defines the venue.
+  scope_source_urls:
+  - https://sites.google.com/view/ipcai2027/call-for-papers-and-long-abstracts
+  - https://sites.google.com/view/ipcai2027
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+IPMI:
+  additional_topics:
+  - Probabilistic, Causal & Uncertainty ML
+  - Deep Representation Learning
+  - Neuroimaging & Brain Mapping
+  - Healthcare & Clinical AI
+  scope_summary: >-
+    Methodological foundations of medical image computing: mathematical,
+    statistical and computational methods for image acquisition and
+    reconstruction, inverse problems and optimization, registration,
+    segmentation and multimodal or multiscale fusion, together with
+    computational anatomy and physiology, geometric learning and statistical
+    modelling. Machine learning is central when methodologically new, including
+    architectures and theory, foundation and generative models, domain
+    adaptation, uncertainty quantification and interpretable or causal
+    learning. Functional, diffusion and molecular imaging and applied results in
+    neuroscience, cardiology and microscopy recur. Clinical translation such as
+    computer-aided diagnosis and image-guided intervention is in scope, but the
+    call emphasizes innovative algorithms and sound theory. A small biennial
+    single-track meeting with unlimited discussion of each paper.
+  scope_source_urls:
+  - https://2027.ipmi-conf.org/
+  - https://editions.ipmi-conf.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+IROS:
+  additional_topics:
+  - Human-AI Interaction & Deployment
+  - Deep Representation Learning
+  scope_summary: Broad flagship robotics conference on intelligent robots and smart machines, sponsored by IEEE
+    RAS, RSJ, SICE, IEEE IES and NTF. Core strands are robot design, kinematics, dynamics and control, robot perception
+    and vision, localization and mapping, manipulation and grasping, motion and path planning, and mobile, aerial,
+    marine, field, humanoid and legged robots, with multi-robot, micro/nano, bio-inspired and medical or rehabilitation
+    robotics as standing subject areas. AI in robotics is a large strand; the IROS 2025 chairs' recap names reinforcement
+    learning, deep learning methods, motion and path planning and visual perception among its core topics, but generic
+    ML without a robotic system is not the remit. Cognitive, social and physical human-robot interaction is a standing
+    subject area, and the 2027 Florence edition is themed Human-Centric Robots for Sustainable Life. Medical robotics
+    is covered as a robotics application, not as clinical AI.
+  scope_source_urls:
+  - https://2026.ieee-iros.org/contribute/call-for-papers/
+  - https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/iros/keywords-4/
+  - https://2027.ieee-iros.org/
+  - https://ieeexplore.ieee.org/document/11563949
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ISF:
+  additional_topics:
+  - Deep Representation Learning
+  - Data Mining & Data Science
+  scope_summary: Annual meeting of the International Institute of Forecasters on forecasting research and practice.
+    Characteristic methods are probabilistic forecasting and uncertainty quantification, Bayesian and causal or scenario
+    forecasting, hierarchical and temporal reconciliation, forecast combination and evaluation, exponential smoothing
+    and state-space models, multivariate and high-dimensional models, nowcasting with alternative data, and judgmental
+    forecasting, alongside a strong econometrics and financial-volatility strand. Machine learning, deep learning,
+    global and meta-learning models, and foundation models, LLMs and agents for forecasting form a substantial strand.
+    Energy, macroeconomics, supply chains, epidemiology and other application areas are examples of domains rather
+    than defining tags; attendees include researchers, practitioners and students from academia, industry and government.
+  scope_source_urls:
+  - https://isf.forecasters.org/abstracts/
+  - https://isf.forecasters.org/
+  - https://isf.forecasters.org/overview/about/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+IUI:
+  additional_topics:
+  - LLM Agents & Tool Use
+  - Fairness & Responsible AI
+  - Computer Graphics & Visualization
+  scope_summary: 'The intersection of AI and HCI: interfaces that tackle practical interaction problems with machine
+    intelligence and are judged on both computational and human-centred evidence (user studies, system evaluations,
+    mixed methods). Characteristic strands are end-user interaction with and steering of LLMs, agents and generative
+    models (a dedicated CFP section and a large share of recent papers), interactive and human-in-the-loop machine
+    learning, explainable AI, trust and reliance, and user modelling, adaptive personalization and human-centred
+    recommendation. Multimodal assistants, embodied agents, intelligent visualization and visual analytics also
+    recur. Education, health, assistive and automotive settings appear as applications rather than separate identities,
+    and authors are encouraged to reflect on societal impact and responsible AI.'
+  scope_source_urls:
+  - https://iui.acm.org/2027/call-for-papers/
+  - https://iui.acm.org/2026/accepted-papers/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+IVA:
+  additional_topics:
+  - Cognitive Science & Computational Cognition
+  scope_summary: 'Intelligent virtual agents: socially interactive characters such as virtual humans and embodied
+    conversational agents (and, in the 2026 definition, robotic agents) that communicate through speech, facial expression
+    and gesture. Characteristic work covers computational models of cognition, emotion, personality and social perception
+    for agents; verbal-nonverbal behavior coordination and multimodal, multi-party conversation, including data-driven,
+    generative and LLM-driven agent behavior; real-time social agent architectures and toolkits; and empirical evaluation
+    of human-agent interaction through user studies. Agents as instruments for psychological and behavioral research,
+    and applications in education, training, health, counseling, games and VR/AR, are also in scope. The 2026 theme
+    was social cognition for human-AI cooperation. Generic NLP or ML results without an interactive-agent contribution
+    are not the focus.'
+  scope_source_urls:
+  - https://iva.acm.org/2026/call-for-papers/
+  - https://iva.acm.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+MTNS:
+  additional_topics:
+  - Nonlinear Dynamics & Chaos
+  - Graphs & Graph Learning
+  scope_summary: Biennial interdisciplinary symposium on mathematical systems theory, networks and control that
+    brings mathematicians and engineers together. Characteristic strands are linear, nonlinear, algebraic, hybrid
+    and infinite-dimensional (distributed-parameter, port-Hamiltonian) systems, operator theory, optimal, robust and
+    stochastic control, estimation, optimization, and networked systems and systems on graphs. The 2026 program
+    placed particular emphasis on learning-based and data-driven control with formal guarantees, and keeps a
+    tradition of a plenary talk in mathematics. Applied machine learning without a systems-theoretic contribution
+    is not the defining focus.
+  scope_source_urls:
+  - https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/
+  - https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/program/technical-program
+  - https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/sites/default/files/uploads/documents/mtns2026_program_booklet.pdf
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+NAISys:
+  additional_topics:
+  - Cognitive Science & Computational Cognition
+  - Explainability & Interpretability
+  - Control & Robotics
+  scope_summary: Cold Spring Harbor Laboratory's NeuroAI meeting on how principles and insights from neuroscience
+    can lead to better artificial intelligence, motivated by natural intelligence's real-time interaction with the
+    world, adaptation to change and operation under physical and energetic constraints. The 2027 call (unchanged
+    from 2024) highlights neurally inspired learning and meta-learning rules, neurally inspired circuits and network
+    architectures, computing with spiking networks, continual and online learning, inductive biases, active perception,
+    and unsupervised and self-supervised learning, with interpretable neural networks, cognitive models in AI and
+    bio-inspired robotics as named topics. Talks mix invited speakers from neuroscience and machine learning with
+    organizer-selected abstracts across eight oral and two poster sessions; contributions are new, unpublished one-page
+    abstracts rather than papers.
+  scope_source_urls:
+  - https://meetings.cshl.edu/meetings.aspx?meet=NAISYS&year=27
+  - https://meetings.cshl.edu/meetings.aspx?meet=NAISYS&year=24
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+NCM:
+  additional_topics:
+  - Control & Robotics
+  scope_summary: How the brain controls the eyes, head, trunk and limbs, studied from genetic expression and intracellular
+    function to whole-organism behavior, with a strong clinical-investigator community. Themes include eye and head
+    movement, posture and gait, reaching and grasping, sensorimotor integration, motor adaptation and plasticity, and
+    disorders of motor control. A characteristic theoretical and computational motor-control strand covers internal
+    models, prediction and motor learning; the 2027 satellite examines cerebellar computation. Control & Robotics
+    reflects this biological sensorimotor-control theory, not robotics engineering. Members submit team sessions (panels,
+    perspectives, tutorials), individual oral talks and posters as non-archival abstracts.
+  scope_source_urls:
+  - https://ncm-society.org/submission/
+  - https://ncm-society.org/about-the-society/
+  - https://ncm-society.org/satellite-meeting/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+NetSci-X:
+  additional_topics:
+  - Data Mining & Data Science
+  scope_summary: 'The Network Science Society''s winter school and conference, meant to broaden participation in
+    network science and grow its communities around the world. Its scope is network science across computer and
+    information sciences, physics, mathematics, statistics, life sciences, neuroscience, environmental and social
+    sciences, economics and finance. NetSciX 2026 illustrates the mix: a school on meso-scale structure and its
+    statistical inference, deep graph learning and ecological networks, and thematic sessions on biological networks,
+    human mobility, the science of science and algorithmic fairness in network science. NetSciX 2027 adds a special
+    focus, Network Science meets AI, covering network methods for AI problems and AI subjects such as graph neural
+    networks and LLMs. Contributions are short extended abstracts for talks or posters, without announced proceedings.
+    Network methods, not any single application domain, define the meeting; its application breadth is not a specialist
+    identity.'
+  scope_source_urls:
+  - https://netscix2027.github.io/
+  - https://netscix2027.github.io/submissions/
+  - https://netscisociety.net/call-for-netscix-2028/
+  - https://netscix2026.github.io/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+Neural Interfaces:
+  additional_topics:
+  - Systems & Experimental Neuroscience
+  - Signal Processing
+  - Machine Learning
+  - Ethics & Governance
+  scope_summary: Translational neurotechnology meeting run by the North American Neuromodulation Society and descended
+    from the 1970 NIH Neural Prosthesis Workshop. It centres on invasive and non-invasive neural interfaces, including
+    brain-computer interfaces, sensory and motor neuroprostheses (auditory and visual prostheses among them), deep-brain
+    and peripheral-nerve stimulation, bioelectronic medicine, electrodes, materials, wireless devices, and neural
+    recording and signal processing. Clinical applications in pain, movement disorders and rehabilitation sit beside
+    data and AI methods, regulatory and commercial translation, outcomes, ethics and policy. Clinicians, engineers,
+    scientists, industry and agencies such as NIH and FDA take part. Contributions are research abstracts and
+    community-proposed sessions rather than full papers; machine learning appears as a tool for neural interfaces,
+    not as a general ML venue.
+  scope_source_urls:
+  - https://www.nans.org/neural-interfaces/
+  - https://web.archive.org/web/20250408143058/https://www.neuromodulation.org/neuralinterfaces.html
+  - https://web.archive.org/web/20250326143538/https://www.neuromodulation.org/nic-abstracts.html
+  - https://web.archive.org/web/20250117010055/https://www.neuromodulation.org/uploads/1/4/5/5/145560650/neural_interfaces_2025_call_for_abstracts_guidelines.pdf
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+PPSN:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+  scope_summary: >-
+    Natural computing and iterative optimization heuristics: evolutionary
+    algorithms and evolution strategies, genetic programming, evolutionary
+    multi-objective and surrogate-assisted optimization, and other
+    nature-inspired or randomized search methods. Work ranges from rigorously
+    derived mathematical results on search heuristics (a distinct
+    runtime-analysis theory strand) to carefully designed empirical and
+    benchmarking studies, and the call explicitly welcomes connections between
+    search heuristics and machine learning or other AI approaches. Application
+    domains do not define its tags.
+  scope_source_urls:
+    - https://ppsn2026.disi.unitn.it/
+    - https://ppsn2026.disi.unitn.it/program.html
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+RLC:
+  additional_topics:
+  - Learning Theory & Statistical Foundations
+  - Deep Representation Learning
+  - Planning & Search
+  - Autonomous Agents & Multiagent Systems
+  scope_summary: Dedicated venue for reinforcement learning research, whose accepted papers appear in the Reinforcement
+    Learning Journal. Its core is RL algorithms and new problem settings, exploration, hierarchical RL and skill
+    discovery, bandits, RL theory and unifying foundations, model-based planning under uncertainty, deep RL, multi-agent
+    RL and self-play, imitation and inverse RL, and RL from human feedback or verified rewards. Evaluation methodology,
+    benchmarks and replicability are explicit categories alongside applied RL. Safety, fairness and interpretability
+    enter as social aspects of RL, and neuroscience or cognitive-science work is welcome when it targets a computational
+    RL audience. Review favours rigorous methods and clearly scoped contribution claims over perceived importance.
+  scope_source_urls:
+  - https://rl-conference.cc/2026/callforpapers.html
+  - https://rl-conference.cc/2026/index.html
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+RLDM:
+  additional_topics:
+  - Machine Learning
+  - Systems & Experimental Neuroscience
+  scope_summary: >-
+    Interdisciplinary, non-archival meeting on learning and decision making over
+    time to achieve a goal, in humans, animals and algorithms, with a particular
+    focus on reinforcement learning. It deliberately joins a "dry" community
+    (artificial intelligence, machine learning, autonomous systems, robotics) with
+    a "wet" one (cognitive science, neuroscience, psychology, behavioural
+    economics, ethology). Contributions may report empirical results from human,
+    animal or animat experiments, theory, simulations or modeling, and should
+    speak to an interdisciplinary audience without sacrificing technical depth.
+    The 2025 program spanned exploration, planning, habits and agency,
+    multi-agent interaction, world models, computational psychiatry and neural
+    learning signals such as dopamine. Because there are no proceedings, work
+    submitted elsewhere is welcome.
+  scope_source_urls:
+  - https://rldm.org/
+  - https://rldm.org/call-for-abstracts-2027/
+  - https://rldm.org/past-meetings/rldm2025/program-at-a-glance/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+SIGDIAL:
+  additional_topics:
+  - Human-AI Interaction & Deployment
+  - Autonomous Agents & Multiagent Systems
+  scope_summary: Discourse and dialogue research from the joint ACL/ISCA special interest group. Core areas are task-oriented
+    and open-domain dialogue systems (spoken, multimodal, situated or text-based), including state tracking, policy learning,
+    generation and evaluation; discourse processing such as coherence relations, discourse parsing, reference resolution
+    and argument mining; and pragmatics and semantics of conversation beyond the single sentence, supported by corpus, annotation
+    and evaluation methodology. The 2026 call adds dedicated areas on LLM-based dialogue technologies, agentic AI in which
+    dialogue drives reasoning, planning and tool use (with multi-agent coordination, negotiation and human-agent teaming),
+    and LLM-based user simulation and persona modeling. Spoken dialogue and human-robot interaction recur as settings, but
+    speech processing itself is not the defining focus.
+  scope_source_urls:
+  - https://2026.sigdial.org/calls/main_conference/
+  - https://www.sigdial.org/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+SLT:
+  additional_topics:
+  - Biometrics & Human Sensing
+  scope_summary: >-
+    Biennial IEEE Signal Processing Society workshop on spoken language
+    technology, organized by its Speech and Language Processing Technical
+    Committee. Characteristic areas are automatic speech recognition
+    (conversational, multi-speaker, far-field, low-resource and multilingual),
+    speech separation and enhancement, speaker and language recognition and
+    diarization, spoken language understanding and spoken dialogue systems,
+    speech-to-speech translation, speech summarization and spoken document
+    retrieval, text-to-speech, audio-visual speech, emotion recognition and
+    child speech. The 2026 call stresses speech foundation models,
+    self-supervised representation learning and large language models for
+    spoken language processing; demo, system, dataset and benchmark papers
+    became a peer-reviewed proceedings track. Its special theme on social
+    wellbeing and privacy (voice technology in healthcare, privacy and
+    anonymization, spoofing and deepfake detection, fairness, forensics) is
+    edition-specific and not tagged. Speaker recognition and emotion
+    recognition motivate the human-sensing tag. SPS describes SLT 2026 as the
+    last standalone SLT before its new ASLI conference starts in 2027.
+  scope_source_urls:
+  - https://attend.ieee.org/slt-2026/call-for-papers/
+  - https://attend.ieee.org/slt-2026/call-for-demo-system-and-data-papers/
+  - https://signalprocessingsociety.org/events/2026-ieee-spoken-language-technology-workshop-slt
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+SNL:
+  additional_topics:
+  - Computational Neuroscience
+  - Natural Language Processing & LLMs
+  - Healthcare & Clinical AI
+  scope_summary: 'Neurobiological basis of language: how the brain perceives, comprehends, produces, acquires and
+    reads spoken, signed and written language in children and adults. The society''s meeting brings together behavioral,
+    neuroimaging (fMRI, structural/diffusion MRI), electrophysiological (EEG/MEG, intracranial recordings), neurostimulation
+    and neuropsychological approaches, plus animal and comparative models. Recurring submission areas include speech
+    perception and motor control, lexical and combinatorial semantics, syntax, discourse, multilingualism, reading
+    and writing, sign language and gesture, and executive control. Acquired and developmental language disorders
+    such as aphasia and speech-language treatment form a characteristic clinical strand. A smaller computational
+    strand covers encoding models and alignment of brain responses with large language models; NLP work belongs
+    here only through what it reveals about language in the brain. Contributions are peer-reviewed 500-word abstracts
+    for slide or poster presentations, plus organizer-proposed symposia.'
+  scope_source_urls:
+  - https://2026.neurolang.org/about/
+  - https://2026.neurolang.org/abstract-submissions/
+  - https://2026.neurolang.org/poster-sessions/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+UMAP:
+  additional_topics:
+  - Explainability & Interpretability
+  - Natural Language Processing & LLMs
+  - Information Retrieval & Search
+  - Data Mining & Data Science
+  scope_summary: 'User modeling, adaptation and personalization at the boundary of AI and HCI: building, evaluating and
+    using models of users'' preferences, knowledge, capabilities, context and cognitive or affective states so that interactive
+    systems can adapt to them. Characteristic strands are recommender systems and personalized information access
+    (including search and conversational recommendation), intelligent and adaptive user interfaces, adaptive e-learning
+    and educational systems, personalized behavior change and health or well-being applications, and group modeling.
+    The 2027 call stresses generative AI and LLMs for personalization, user modeling for conversational, embodied
+    and agentic systems, long-term user models with user-controlled memory, and user simulation. A strong human-centered
+    strand covers explainable, inspectable and editable user models, user agency and control, fairness, bias, privacy
+    and inclusivity, plus longitudinal and interactive evaluation of adaptive systems. Contributions range from algorithms
+    to theoretical and human-centered studies, but must make clear their contribution to user modeling, adaptation
+    or personalization.'
+  scope_source_urls:
+  - https://um.org/umap2027/call-for-full-and-short-paper/
+  - https://um.org/umap2027/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+WASPAA:
+  additional_topics:
+  - Deep Representation Learning
+  scope_summary: Biennial workshop of the IEEE SPS Audio and Acoustic Signal Processing Technical Committee on signal
+    processing applied to audio and acoustics, in a small residential format where all papers are posters and the
+    top-scored get spotlight talks. Characteristic strands are microphone- and loudspeaker-array processing, source
+    separation, dereverberation, noise and echo reduction, room acoustics and spatial audio; acoustic scene and
+    event analysis, localization and audio captioning; music signal analysis, transcription, separation and content-based
+    retrieval; generative audio and neural audio coding; hearing aids, auditory perception and quality or intelligibility
+    assessment; and audio security and privacy such as deepfake detection, watermarking and speaker de-identification.
+    Speech appears through enhancement, coding, generation and intelligibility rather than recognition or language
+    processing. The call names generative models and representation learning explicitly. Profile from the WASPAA
+    2025 call; the 2027 call was not yet posted on 2026-10-31.
+  scope_source_urls:
+  - https://www.waspaa.com/waspaa25/call-for-papers/
+  - https://waspaa.com/
+  - https://signalprocessingsociety.org/our-story/news-updates/2025/11/waspaa-2025-lake-tahoe-new-chapter-beloved-audio-and-acoustic-signal-processing-workshop
+  scope_last_checked: '2026-10-31'
+  source_year: 2025
+
+EAAMO:
+  additional_topics:
+    - Human-AI Interaction & Deployment
+    - Probabilistic, Causal & Uncertainty ML
+    - Autonomous Agents & Multiagent Systems
+  scope_summary: >-
+    Algorithms, mechanism design and optimization that advance equity and
+    access to opportunity for underserved communities, across the
+    research-to-practice pipeline. The venue joins AI/ML, operations research,
+    economics and market design with HCI and social-science perspectives.
+    Characteristic work includes fair division and resource allocation,
+    matching markets such as school choice, computational social choice and
+    game theory, causal evaluation of algorithmic interventions, empirical
+    studies of deployed systems and policies, datasets and benchmarks, and data
+    and AI governance and regulation, in domains such as education, housing,
+    labor, credit, healthcare and public services. Tracks also take position
+    papers and problem pitches, and papers are expected to engage with ethical
+    implications; an equity or access question should be central rather than
+    a passing motivation for generic ML or optimization.
+  scope_source_urls:
+    - https://conference2026.eaamo.org/cfp/
+    - https://conference2026.eaamo.org/program/paper_session/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ECAF:
+  additional_topics:
+  - Explainability & Interpretability
+  - Human-AI Interaction & Deployment
+  scope_summary: Interdisciplinary algorithmic fairness research grounded in Europe's legal and societal framework, bringing together computer science, law, philosophy and social science. Characteristic themes include fairness concepts and metrics, bias mitigation and auditing of deployed decision systems, the implications of EU non-discrimination, data protection, platform and AI regulation, empirical studies of discrimination and intersectional inequality in European contexts, fairness-transparency trade-offs, and systemic risks of generative AI and large online platforms. Work without a European focus on other fairness themes is also welcome.
+  scope_source_urls:
+  - https://2027.ecafconference.org/callForPapers
+  - https://ecafconference.org/about/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+IFAC WC:
+  additional_topics:
+  - Reinforcement Learning
+  - Machine Learning
+  - Complex Systems & Network Science
+  - Signal Processing
+  scope_summary: >-
+    IFAC's triennial flagship congress, aiming at the most complete view of control techniques with the
+    widest coverage of application fields. Contributions follow IFAC's nine coordinating committees:
+    systems and signals (identification, adaptive and learning, hybrid, stochastic and networked systems);
+    design methods (linear, nonlinear, optimal/predictive, robust and distributed-parameter control);
+    computers, cognition and communication; mechatronics, robotics and human-machine systems; manufacturing
+    and logistics; process and power systems; transportation and vehicles; bio- and ecological systems; and
+    social systems, plus new topics. Theory and application papers are roughly balanced. Learning-based
+    control (reinforcement and deep learning in control, ML for modelling and identification) and
+    multi-agent/networked systems are recurring strands; machine learning and multi-agent systems were the
+    two most used keywords among 2023 accepted papers. Energy, automotive, aerospace, biomedical and
+    agricultural tracks are control applications rather than separate domain-conference identities.
+  scope_source_urls:
+  - https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG
+  - https://www.ifac2023.org/submission/cfp.html
+  - https://www.ifac2023.org/archives/001/202404/IFAC2023_FinalReport.pdf
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+SIAM MDS:
+  additional_topics:
+  - Deep Representation Learning
+  - Probabilistic, Causal & Uncertainty ML
+  - System Identification & Data-driven Dynamics
+  scope_summary: >-
+    Mathematical, statistical and computational foundations of data science; the
+    meeting of the SIAM Activity Group on Data Science. Characteristic work covers
+    learning theory and generalization, the mathematics of deep and diffusion or
+    flow generative models, optimization and sampling algorithms, kernel and
+    Gaussian-process methods, optimal and measure transport, geometric and
+    topological data analysis, tensor methods and randomized numerical linear
+    algebra, and scientific machine learning such as operator learning,
+    data-driven model reduction, inverse problems and data assimilation. MDS26
+    emphasizes data science in high dimensions: dimensionality reduction and
+    embeddings, scalable and parallel algorithms, and algebraic and geometric data
+    analysis. Contributions are presentation abstracts, mostly in minisymposia,
+    not archival papers.
+  scope_source_urls:
+  - https://engage.siam.org/events/event-description?CalendarEventKey=1e208b3f-237c-4753-826e-019d075b34d7&Home=%2fevents%2fcalendar
+  - https://meetings.siam.org/program.cfm?CONFCODE=mds26
+  - https://web.archive.org/web/20250623175859/https://www.siam.org/get-involved/connect-with-a-community/activity-groups/data-science/
+  scope_last_checked: '2026-10-31'
+  source_year: 2026
+
+ASLI:
+  additional_topics:
+    - Multimedia Learning & Retrieval
+    - Biometrics & Human Sensing
+  scope_summary: >-
+    IEEE Signal Processing Society conference on audio, speech and language
+    intelligence, launched in 2027 as the successor of the ASRU and SLT
+    workshops of the Speech and Language Processing Technical Committee,
+    joined by the audio and acoustic signal processing community.
+    Characteristic work covers speech recognition, enhancement, translation
+    and synthesis; speaker recognition; multilingual and low-resource speech;
+    spoken language understanding and large language models for speech and
+    audio; audio signal processing, source separation, microphone and
+    loudspeaker arrays, spatial audio, acoustic scene analysis and audio
+    generation; music analysis and generation; and datasets and resources.
+  scope_source_urls:
+    - https://2027.ieeeasli.org/call-for-papers/
+  scope_last_checked: '2026-10-31'
+  source_year: 2027
+
+# Profiles added 2026-11-18 (ADR-054 review round): drafted from official pages
+# and independently verified; see review_2026-11-18.md.
+
+AAAI:
+  additional_topics:
+    - Natural Language Processing & LLMs
+    - Computer Vision & Pattern Recognition
+    - Knowledge Representation & Reasoning
+    - Planning & Search
+    - Autonomous Agents & Multiagent Systems
+    - Human-AI Interaction & Deployment
+  scope_summary: >-
+    General artificial-intelligence conference covering AI broadly conceived.
+    Submission areas include machine learning, natural language processing,
+    computer vision, data mining and knowledge management, multiagent systems,
+    game theory, knowledge representation and reasoning, constraint
+    satisfaction, search, planning and scheduling, reasoning under uncertainty,
+    intelligent robotics, humans and AI, cognitive modeling, and the philosophy
+    and ethics of AI. Work that cuts across technical areas of AI, or bridges AI
+    with fields such as neuroscience and cognitive science, is explicitly
+    encouraged. Main-track papers share one review process; separate special
+    tracks on AI alignment and AI for social impact use their own review
+    rubrics.
+  scope_source_urls:
+    - https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/
+    - https://aaai.org/conference/aaai/aaai-27/areas-and-topics/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ACC:
+  additional_topics: []
+  scope_summary: >-
+    Annual conference of the American Automatic Control Council, the U.S.
+    national member organization of IFAC, co-sponsored by IEEE-CSS, ASME, AIAA,
+    AIChE, SIAM, INFORMS and other societies. Submissions are encouraged in all
+    areas of the theory and practice of automatic control, presented as
+    contributed regular papers, invited and tutorial sessions, and special
+    sessions. Papers submitted to IEEE Control Systems Letters may also be
+    presented at ACC.
+  scope_source_urls:
+    - https://acc2028.a2c2.org/call-for-papers/
+    - https://acc2028.a2c2.org/wp-content/uploads/2026/02/ACC2028-CFP-pdf-1.pdf
+  scope_last_checked: '2026-11-18'
+  source_year: 2028
+
+ACPR:
+  additional_topics:
+    - Signal Processing
+    - Biomedical Imaging
+  scope_summary: >-
+    IAPR-supported Asian conference on pattern recognition covering computer
+    vision, image, speech and sensor pattern processing, and machine
+    intelligence. Topics span pattern recognition and machine learning (neural
+    networks, classification and clustering, structural pattern recognition,
+    deep and transfer learning), computer and robot vision (detection, tracking,
+    scene understanding, 3D vision, computational photography), signal, speech
+    and video processing, document analysis and handwriting recognition,
+    biometrics, multimedia analysis and retrieval, and biomedical imaging and
+    bioinformatics. It is a four-day single-track event with main conference,
+    tutorials and workshops.
+  scope_source_urls:
+    - http://acpr2027.com/?CFP/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ADMA:
+  additional_topics: []
+  scope_summary: >-
+    International forum for original research in data mining, spanning
+    algorithms, software, systems and applications. Its topics cover data-mining
+    foundations and algorithms, stream, graph, spatial-temporal, text,
+    multimedia and web mining, social networks, correlation and causality
+    analysis, recommender systems, deep and generative models for data mining,
+    trustworthy, private and federated data mining, and parallel and distributed
+    mining. A broad applications list covers healthcare, finance, e-commerce,
+    IoT, education, smart cities, cybersecurity and the sciences. Papers go to a
+    research track, an industry track for deployed solutions, or special
+    sessions, and appear in Springer LNAI.
+  scope_source_urls:
+    - https://adma2027.github.io/call_for_papers.html
+    - https://adma2026.github.io/call_for_papers.html
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+AIME:
+  additional_topics:
+    - Natural Language Processing & LLMs
+    - Knowledge Representation & Reasoning
+    - Explainability & Interpretability
+    - Human-AI Interaction & Deployment
+  scope_summary: >-
+    Artificial intelligence in medicine and healthcare: original AI methods,
+    systems and applications for medical problems. Methodological areas include
+    multimodal, generative and foundation models, causal inference,
+    reinforcement and transfer learning, federated and privacy-preserving
+    methods, knowledge graphs, ontologies and symbolic reasoning, Bayesian
+    networks, clinical NLP, and biomedical imaging and signal processing.
+    Application areas cover clinical decision support, deployment and human-AI
+    collaboration in care workflows, mHealth and remote monitoring, public
+    health, omics and precision medicine, and AI-driven drug discovery.
+    Explainability, fairness, regulation and safe evaluation are cross-cutting
+    themes.
+  scope_source_urls:
+    - https://aime27.aimedicine.info/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+Bernstein Conference:
+  additional_topics:
+    - Cognitive Science & Computational Cognition
+    - Nonlinear Dynamics & Chaos
+    - BCI & Neurotechnology
+  scope_summary: >-
+    Annual meeting of the Bernstein Network for the international computational
+    neuroscience community. Abstract categories cover data analysis, machine
+    learning and neuroinformatics; learning, plasticity and memory; motor
+    control and navigation; attention, reward and decision making; behavior and
+    cognition; brain disease and intervention; single neurons and biophysics;
+    networks and dynamical systems; sensory processing and perception; and
+    neurotechnology. Contributions are short abstracts (up to 2,500 characters)
+    for posters or contributed talks, with contributed talks chosen by
+    double-blind review; there are no full proceedings papers.
+  scope_source_urls:
+    - https://bernstein-network.de/en/bernstein-conference/general-information/important-dates-faq/
+    - https://bernstein-network.de/en/bernstein-conference/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+BIOMAG:
+  additional_topics: []
+  scope_summary: >-
+    Biennial international conference of the biomagnetism community, centered on
+    the precise measurement of magnetic fields generated by the human body, with
+    particular attention to brain function and to continuing innovation in
+    magnetic sensor technologies, including optically pumped magnetometers
+    (OPMs). Work spans cognitive and clinical neuroscience, cardiology and
+    analysis software. Contributions are submitted as abstracts and presented in
+    symposia, oral and poster sessions rather than as full papers.
+  scope_source_urls:
+    - https://mm.scimeeting.cn/en/web/index/31426
+    - https://mm.scimeeting.cn/en/web/index/31426_3480231
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+CCS:
+  additional_topics:
+    - Artificial Life & Adaptive Systems
+  scope_summary: >-
+    Flagship conference of the Complex Systems Society, covering complex-systems
+    research across disciplines. Topics include theoretical foundations,
+    nonlinear dynamics and chaos, systems and information theory, game and
+    decision theory with socio-economic applications, self-organization, pattern
+    formation and collective behavior, structure and dynamics of complex
+    networks, sustainability and adaptability, bio-inspired systems, machine
+    learning and evolutionary computation, and data-driven approaches to complex
+    systems. Contributions are abstracts for oral and poster presentations.
+  scope_source_urls:
+    - https://comdig.cssociety.org/2026/04/06/call-for-abstracts-ccs-2026-the-2026-conference-on-complex-systems-binghamton-ny-usa/
+    - https://ccs27.pwr.edu.pl/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+CHI:
+  additional_topics:
+    - Computer Graphics & Visualization
+  scope_summary: >-
+    Flagship venue for original research from all areas of human-computer
+    interaction, from academia or industry and spanning science, engineering,
+    craft, analysis and design. In 2026 papers were reviewed by subcommittees
+    covering accessibility and aging, interactive systems and tools, novel
+    devices and fabrication, computational interaction, critical computing and
+    sustainability, design, games, health, interaction techniques, collaboration
+    and group interaction, learning and families, privacy and security, specific
+    application areas, empirical understanding of people, user experience, and
+    visualization.
+  scope_source_urls:
+    - https://chi2027.acm.org/authors/papers/
+    - https://chi2026.acm.org/authors/papers/selecting-a-subcommittee/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+CNS*:
+  additional_topics:
+    - Systems & Experimental Neuroscience
+  scope_summary: >-
+    Annual meeting of the Organization for Computational Neurosciences on the
+    development, simulation and analysis of multi-scale models and theories of
+    neural function, from molecules and cells through networks to cognition and
+    behavior. It welcomes experimental, model-based and theoretical approaches
+    to neurobiological computation, particularly work that integrates experiment
+    and theory, as well as new technical solutions, methods and software for
+    computational neuroscience. Contributions are structured short abstracts for
+    posters and talks; accepted abstracts are published with individual DOIs.
+  scope_source_urls:
+    - https://ocns.memberclicks.net/cns-2026-abstract-submission
+    - https://www.cnsorg.org/computational-neuroscience
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+COSYNE:
+  additional_topics:
+    - Systems & Experimental Neuroscience
+  scope_summary: >-
+    Meeting for experimental and theoretical approaches to problems in systems
+    neuroscience, bringing together experimentalists and theoreticians
+    interested in the functional properties of neural systems, with
+    computational biology and related fields. Pure machine-learning studies
+    without ties to the brain, and single-neuron studies without clear
+    implications for neural systems, are typically not accepted. Contributions
+    are two-page abstracts for posters and talks; the published summaries are
+    citable but are not full proceedings and do not preclude later publication.
+  scope_source_urls:
+    - https://www.cosyne.org/abstracts-submission
+    - https://www.cosyne.org/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+Discovery Science:
+  additional_topics:
+    - Probabilistic, Causal & Uncertainty ML
+  scope_summary: >-
+    Forum for AI and data-science methods for discovering and advancing
+    scientific knowledge, drawing on machine learning, data mining, intelligent
+    data analysis and big-data analytics, and their application in the physical,
+    life, environmental and social sciences. Methods that automate all or part
+    of the discovery process, such as hypothesis generation, causal discovery
+    and equation discovery, are central. General ML and data-mining topics are
+    also welcome, including causal modeling, physics-informed and neuro-symbolic
+    learning, data streams and concept drift, time series, graphs and complex
+    networks, process discovery and explainable AI. Accepted main-track papers
+    appear in Springer LNCS.
+  scope_source_urls:
+    - https://discovery-science.org/main-research-track/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+DSAA:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+  scope_summary: >-
+    Interdisciplinary data-science and analytics conference joining statistics
+    (via ASA) with computing and information sciences (via IEEE and ACM). The
+    research track covers data-science foundations and theory, mathematics and
+    statistics for analytics, data characteristics and quality, machine, deep
+    and statistical learning, generative AI and LLMs, knowledge discovery,
+    optimization and inference, and evaluation, explanation and visualization.
+    An application, data and benchmark track requires real problems and problem
+    owners across business, government, health, science and engineering,
+    including deployment, infrastructure, ethics, privacy and fairness. The call
+    also plans journal tracks with Machine Learning and JDSA.
+  scope_source_urls:
+    - https://dsaa.co/dsaa2026-calls-for-papers/
+    - https://dsaa.co/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+ECAI:
+  additional_topics:
+    - Knowledge Representation & Reasoning
+    - Planning & Search
+    - Autonomous Agents & Multiagent Systems
+    - Natural Language Processing & LLMs
+    - Probabilistic, Causal & Uncertainty ML
+    - Human-AI Interaction & Deployment
+  scope_summary: >-
+    The European general artificial-intelligence conference, organized by EurAI,
+    welcoming contributions on all aspects of AI. Its last standalone call
+    (2025) listed machine learning and data mining alongside symbolic and
+    agent-based AI: knowledge representation and reasoning, constraints and
+    satisfiability, planning and search, uncertainty in AI, multiagent systems,
+    and game theory and economic paradigms. Natural language processing,
+    computer vision, intelligent robotics, humans and AI, and fairness, ethics
+    and trust were also named areas, as were multidisciplinary topics. It is a
+    broad AI venue rather than a machine-learning-only conference.
+  scope_source_urls:
+    - https://ecai2025.org/call-for-papers/
+    - https://ecai2027.org/
+  scope_last_checked: '2026-11-18'
+  source_year: 2025
+
+ECC:
+  additional_topics: []
+  scope_summary: >-
+    The annual European Control Conference of the European Control Association
+    (EUCA), on control theory and its applications. Its topic list spans linear,
+    nonlinear, hybrid, stochastic, uncertain, robust, multivariable and
+    decentralized control, estimation, modeling, optimization, fault detection
+    and management, networked control systems and learning systems. Application
+    areas include automotive, aerospace, process, manufacturing, transportation,
+    mechatronics, robotics and biological and medical systems. The call
+    explicitly encourages papers on recent advances in applied control research
+    for industry.
+  scope_source_urls:
+    - https://ecc27.euca-ecc.org/call-for-papers/
+    - https://ecc27.euca-ecc.org/topics/
+    - https://ecc27.euca-ecc.org/about-the-ecc/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ECML PKDD:
+  additional_topics: []
+  scope_summary: >-
+    European conference on machine learning and knowledge discovery in
+    databases. Its research track solicits papers in all fields of machine
+    learning, knowledge discovery and data mining that improve the state of the
+    art or provide new theoretical insights. The program also includes an
+    applied data science track, a demo track, an industry track, a PhD forum,
+    workshops, tutorials and a discovery challenge. The research call gives no
+    detailed topic list, so both methodological and applied work across machine
+    learning and data mining is in scope.
+  scope_source_urls:
+    - https://ecmlpkdd.org/2026/submissions-research-track/
+    - https://ecmlpkdd.org/2026/
+    - https://ecmlpkdd.org/2027/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+ESANN:
+  additional_topics: []
+  scope_summary: >-
+    A single-track European symposium on artificial neural networks, machine
+    learning, statistical information processing and computational intelligence.
+    Its central topics are mathematical foundations, algorithms, and ML tools
+    and methods for generic use: neural networks and deep learning, kernel
+    machines, graphical models and Bayesian learning, clustering and
+    self-organizing maps, recurrent networks and dynamical systems, time-series
+    forecasting, dimensionality reduction and statistical aspects of learning.
+    Applications are not a central focus. Application papers are considered only
+    if their scope is of generic interest to most participants.
+  scope_source_urls:
+    - https://www.esann.org/node/3
+    - https://www.esann.org/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+EUSIPCO:
+  additional_topics:
+    - Biomedical Imaging
+  scope_summary: >-
+    The European Signal Processing Conference of EURASIP (European Association
+    for Signal Processing), on signal processing theory, methods and
+    applications. Technical sessions follow EURASIP's technical area committees:
+    acoustic, speech and music signal processing; information forensics and
+    security; biomedical image and signal analytics; signal and data analytics
+    for machine learning; signal processing for communications and networking;
+    sensor array and multichannel processing; theoretical and methodological
+    trends; and visual information processing. Original research appears as
+    five-page papers.
+  scope_source_urls:
+    - https://eusipco2027.de/conference-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ICANN:
+  additional_topics:
+    - Neuromorphic & Brain-inspired Computing
+    - Graphs & Graph Learning
+  scope_summary: >-
+    Annual conference, organized with the European Neural Network Society, on
+    artificial intelligence, neural networks, neuroscience and brain-inspired
+    computing. The AI/ML strand covers neural network theory and new
+    architectures, graph neural networks and learning on graphs, explainable AI,
+    large language models, clustering and reinforcement learning. The
+    neuroscience strand covers theoretical and cognitive neuroscience,
+    spike-train decoding, functional neuroimaging, neuromorphic systems and
+    virtual brain models. Application topics include biosignal processing,
+    medicine, speech and language, vision, robotics and drug discovery.
+  scope_source_urls:
+    - https://e-nns.org/icann2026/conference-topics/
+    - https://e-nns.org/icann2026/call-for-papers/
+    - https://e-nns.org/icann2027/about/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+ICASSP:
+  additional_topics: []
+  scope_summary: >-
+    The IEEE Signal Processing Society's annual conference on acoustics, speech
+    and signal processing. The call spans signal processing theory and methods,
+    audio and acoustics, speech and language processing, image, video and
+    multidimensional processing, computational imaging and computer vision,
+    biomedical imaging and signal processing, and sensor-array and multichannel
+    processing. It also covers communications, information forensics and
+    security, sparse modeling, signal processing over graphs, machine learning
+    and generative AI, and emerging areas such as quantum and green signal
+    processing.
+  scope_source_urls:
+    - https://2027.ieeeicassp.org/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ICDM:
+  additional_topics:
+    - Graphs & Graph Learning
+  scope_summary: >-
+    The IEEE international research conference on data mining, covering
+    algorithms, software, systems and applications. Topics include foundations,
+    models and theory of data mining including big data, deep learning and
+    statistical methods, and mining of heterogeneous data such as text, graphs,
+    streams, web and multimedia. Also listed are scalable, secure and
+    privacy-aware systems, modeling, visualization, personalization and
+    recommendation, cyber-physical systems and time-evolving networks, and data
+    mining with large models. The call encourages emerging topics such as
+    interpretable and ethical analytics, evolving environments and multi-modal
+    mining. A separate applied track takes deployed systems, interdisciplinary
+    applications, datasets and benchmarks.
+  scope_source_urls:
+    - https://www3.cs.stonybrook.edu/~icdm2026/calls/list.htm
+    - https://www3.cs.stonybrook.edu/~icdm2026/CallforAppliedTrack/list.htm
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+ICONIP:
+  additional_topics:
+    - Cognitive Science & Computational Cognition
+  scope_summary: >-
+    Annual conference of the Asia Pacific Neural Network Society on neural
+    information processing theory and applications. Its call has four strands.
+    Theory and algorithms covers machine learning, neural network models,
+    neurodynamics, optimization, pattern recognition, causality and explainable
+    AI, generative and responsible AI, and time-series analysis. Cognitive
+    neurosciences covers affective and cognitive learning, brain-machine
+    interfaces, computational psychiatry, neuroeconomics, neural data analysis,
+    reasoning, sensory perception and social cognition. Human-centred computing
+    and applications span healthcare and bioinformatics, human-computer
+    interaction, neuromorphic hardware, recommender systems, vision, language
+    processing, robotics and control, and information retrieval.
+  scope_source_urls:
+    - https://iconip2026.org/call-for-papers
+    - https://iconip2025.apnns.org/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+ICPR:
+  additional_topics:
+    - Biometrics & Human Sensing
+    - Signal Processing
+  scope_summary: >-
+    The leading conference of the International Association for Pattern
+    Recognition, on pattern-recognition methods and their application. The main
+    topic areas are machine learning and AI in pattern recognition, computer and
+    robot vision, image, speech, signal and video processing, biometrics and
+    human-computer interaction, document analysis and recognition, and
+    biomedical image analysis and bioinformatics. It is a broad
+    pattern-recognition venue spanning vision, signals and documents, not only
+    computer vision.
+  scope_source_urls:
+    - https://icpr2028.org/cfp/
+    - https://icpr2028.org/wp-content/uploads/2026/08/ICPR-2028-CALL-FOR-PAPERS.pdf
+  scope_last_checked: '2026-11-18'
+  source_year: 2028
+
+IDA:
+  additional_topics:
+    - Explainability & Interpretability
+    - Computer Graphics & Visualization
+    - Graphs & Graph Learning
+  scope_summary: >-
+    A symposium on all areas of intelligent data analysis, whose stated mission
+    is to promote ideas over performance: a well-motivated novel idea can count
+    as much as exhaustive empirical evaluation. Topics include foundations and
+    new paradigms of data analysis, machine learning, data mining and pattern
+    recognition, statistical methods, representation learning, and causal
+    discovery and inference. Also listed are explainable and trustworthy AI,
+    generative models for data analysis, information visualization and visual
+    analytics, graph and relational data, and temporal, spatial and multimodal
+    data. Distributed and privacy-preserving analysis, human-centric data
+    analysis and AI for scientific discovery complete the list.
+  scope_source_urls:
+    - https://ida2027.eu/regular-paper-track/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IDEAL:
+  additional_topics:
+    - Evolutionary Computation & Optimization
+    - Information Retrieval & Search
+    - Autonomous Agents & Multiagent Systems
+  scope_summary: >-
+    Annual conference on emerging and challenging topics in intelligent data
+    science and data mining and their associated learning systems and paradigms.
+    Its core themes are big data analytics, machine learning and deep learning,
+    data mining, information retrieval and management, and bio- and
+    neuro-informatics. Bio-inspired models (neural networks, evolutionary
+    computation and swarm intelligence), agents and hybrid intelligent systems,
+    and real-world applications of intelligent techniques are also core themes.
+    Workshops and special sessions add focused topics.
+  scope_source_urls:
+    - https://www.ideal2026.org/calls/themes
+    - https://www.ideal2026.org/calls/call-for-papers
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+IEEE BHI:
+  additional_topics:
+    - Biometrics & Human Sensing
+    - Explainability & Interpretability
+  scope_summary: >-
+    The IEEE Engineering in Medicine and Biology Society's conference on
+    biomedical and health informatics. Its themes are AI implementation and
+    clinical translation; computational and preventive health modeling; wearable
+    and pervasive health monitoring; and human-computer interaction in
+    healthcare. They also include robotic and intelligent interventions,
+    precision and predictive healthcare, multimodal biomedical data fusion,
+    generative, cognitive, explainable and causal AI for health informatics, and
+    digital twins and personalized AI models.
+  scope_source_urls:
+    - https://bhi.embs.org/2026/contributors/papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+IEEE BigData:
+  additional_topics:
+    - ML Systems & Infrastructure
+  scope_summary: >-
+    Big data research, development and applications with emphasis on the 5Vs
+    (volume, velocity, variety, value, veracity). Core areas are big data
+    foundations and data quality, computing infrastructure (cloud, stream, HPC
+    and energy-efficient platforms), data management and integration, search and
+    mining of scientific, social, sensor/IoT and multimedia data, and the data
+    ecosystem, including trust, privacy, governance and fairness studies. The
+    call also covers data management for foundation models, big data for
+    science, benchmarks and datasets, and a wide range of industry application
+    domains.
+  scope_source_urls:
+    - https://bigdataieee.org/BigData2026/calls/papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+IEEE CDC:
+  additional_topics: []
+  scope_summary: >-
+    IEEE Control Systems Society conference on the theory and practice of
+    systems and control, bringing together researchers and practitioners in
+    automatic control around new results and applications in decision-making,
+    systems and control, and related areas. The program combines contributed and
+    invited papers with tutorial sessions and pre-conference workshops. Initial
+    submissions can be made jointly with IEEE Control Systems Letters (L-CSS) or
+    to the CDC alone. The call gives no detailed topic list.
+  scope_source_urls:
+    - https://cdc2027.ieeecss.org/authors/call-for-papers
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IEEE EMBC:
+  additional_topics:
+    - Biomedical Imaging
+    - Biometrics & Human Sensing
+  scope_summary: >-
+    Annual flagship conference of the IEEE Engineering in Medicine and Biology
+    Society, covering biomedical engineering broadly: biomedical signal
+    processing, imaging and image processing, bionanotechnology and BioMEMS,
+    cardiopulmonary and physiology-based engineering, neural and rehabilitation
+    engineering, wearable sensors and systems, biorobotics and biomechanics,
+    therapeutic and diagnostic technologies, health informatics, and biomedical
+    engineering education and translation. Full papers have four pages of
+    technical content plus a references page, with a separate one-page poster
+    route that is not indexed in IEEE Xplore.
+  scope_source_urls:
+    - https://embc.embs.org/2027/
+    - https://embc.embs.org/2027/papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IEEE ICMLA:
+  additional_topics: []
+  scope_summary: >-
+    General machine-learning conference spanning theory and applications, with
+    particular encouragement for interdisciplinary work and papers on real-world
+    problems. The topic list covers statistical, neural, fuzzy, evolutionary,
+    reinforcement, multi-agent, online and federated learning, knowledge
+    discovery and representation, computational learning theory, and deep and
+    transfer learning, alongside applications in medicine and bioinformatics,
+    industry, security, smart cities, business and forecasting.
+  scope_source_urls:
+    - https://www.icmla-conference.org/icmla27/callforpapers.html
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IEEE MLSP:
+  additional_topics:
+    - Graphs & Graph Learning
+    - Probabilistic, Causal & Uncertainty ML
+    - Federated & Distributed Learning
+  scope_summary: >-
+    IEEE Signal Processing Society workshop on machine learning for signal
+    processing. The last published call covers optimization, Bayesian and
+    probabilistic inference, information-theoretic learning, kernel, dictionary,
+    subspace, manifold, matrix and tensor methods, deep learning, learning on
+    graphs and graph representation learning, distributed, federated and edge
+    processing, multimodal learning, and learning theory. Application strands
+    include biosignals, healthcare, neuroscience, wireless communications,
+    finance and education. Papers are six pages including references and appear
+    in IEEE Xplore.
+  scope_source_urls:
+    - https://mlsp26.ieeesps.org/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+IEEE NER:
+  additional_topics:
+    - Computational Neuroscience
+  scope_summary: >-
+    IEEE EMBS conference on neural engineering, spanning neural interfaces,
+    sensors, probes and biomaterials; in vitro and in vivo preclinical models;
+    neural signal and image analysis, computational modelling and machine
+    learning for understanding the nervous system and diagnosing neurological
+    disease; closed-loop and personalized neuromodulation; and
+    neurorehabilitation through brain-computer interfaces, neuroprostheses,
+    rehabilitation robotics and wearables. Clinical translation, including
+    validation, safety, ethics and regulation of neural technologies, is a main
+    theme.
+  scope_source_urls:
+    - https://neuro.embs.org/2027/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IEEE SSCI:
+  additional_topics: []
+  scope_summary: >-
+    IEEE Computational Intelligence Society symposium series: a set of themed
+    applied computational-intelligence symposia intended to cross-pollinate
+    theories and algorithms across disciplines. The 2027 call lists symposia on
+    energy, transport and sustainability; engineering and cyber-physical
+    systems; image, signal processing and synthetic media; artificial life and
+    cooperative intelligent systems; security, defence and biometrics; health
+    and medicine; finance and economics; NLP and social media; trustworthy,
+    explainable and responsible CI; and multidisciplinary incubators. Fit is
+    judged per symposium.
+  scope_source_urls:
+    - https://attend.ieee.org/ssci-2027/submissions/call-for-papers/
+    - https://attend.ieee.org/ssci-2027/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IEEE SSP:
+  additional_topics:
+    - Learning Theory & Statistical Foundations
+  scope_summary: >-
+    IEEE workshop on statistical signal processing: detection and estimation
+    theory, Bayesian techniques, high-dimensional inference, sparsity and
+    compressive sensing, sampling and reconstruction, matrix and tensor methods,
+    adaptive and distributed processing, multi-target tracking, array, radar and
+    sonar processing, and graph signal processing, together with data-driven and
+    machine-learning methods. Applications include communications, biomedical
+    signals and images, audio and speech, finance, geoscience and astrophysics.
+    Papers are four pages plus references.
+  scope_source_urls:
+    - https://ssp27.ieeesps.org/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IJCAI:
+  additional_topics: []
+  scope_summary: >-
+    General artificial-intelligence conference whose main track accepts
+    significant, original results on any aspect of AI, especially encouraging
+    novel AI research problems, AI techniques for new application domains, and
+    work crossing discipline boundaries within AI. Special tracks cover AI for
+    science, AI and health, AI, the arts and creativity, and AI for social good,
+    alongside journal and sister-conference tracks. The call publishes no topic
+    list.
+  scope_source_urls:
+    - https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/
+    - https://2027.ijcai.org/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+IJCAI-ECAI:
+  additional_topics: []
+  scope_summary: >-
+    Joint 2026 edition of IJCAI and the European Conference on Artificial
+    Intelligence, organized with the European Artificial Intelligence
+    Association. Its main track invited significant, original results on any
+    aspect of AI, especially novel AI research problems, AI techniques for new
+    application domains, and work crossing discipline boundaries within AI.
+    Special tracks covered human-centred AI, AI for social good, AI enabling
+    critical technologies, AI and health, and AI and robotics, alongside survey,
+    journal and sister-conference tracks.
+  scope_source_urls:
+    - https://2026.ijcai.org/ijcai-ecai-2026-call-for-papers-main-track/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+IJCNN:
+  additional_topics:
+    - Neuromorphic & Brain-inspired Computing
+    - Computational Neuroscience
+    - Reinforcement Learning
+    - Graphs & Graph Learning
+    - Explainability & Interpretability
+    - Probabilistic, Causal & Uncertainty ML
+  scope_summary: >-
+    Neural-network conference covering the foundations of neural networks and AI
+    and their applications. Topic areas include neural-network fundamentals,
+    representation learning and generative AI, foundation models, graph and
+    relational networks, reinforcement learning and decision making, continual
+    learning, efficient and distributed learning, trustworthy and explainable
+    AI, multimodal and neuro-symbolic learning, probabilistic, causal and
+    uncertainty-aware learning, physics-informed and scientific ML, and agentic
+    and quantum AI. A distinctive strand connects neural networks to brain
+    science: neuromorphic and spiking systems, computational neuroscience,
+    neural engineering and brain-machine interfaces.
+  scope_source_urls:
+    - https://ijcnn.org/2027/authors/call-for-papers
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+International BCI Meeting:
+  additional_topics:
+    - Signal Processing
+    - Ethics & Governance
+  scope_summary: >-
+    The BCI Society's meeting covers brain-computer interfaces from basic
+    science to clinical translation, bringing together scientists, engineers,
+    clinicians, users and industry. Abstract themes cover non-implanted and
+    implantable BCIs (basic science, methods and technology, control and other
+    applications), signal analysis, simulation, machine learning and AI for
+    decoding, and user factors, user experience and ethics. Contributions are
+    one-page abstracts for oral or poster presentation rather than full papers.
+  scope_source_urls:
+    - https://bcisociety.org/bci-meeting/abstract-submission/
+    - https://bcisociety.org/bci-meeting/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ISBI:
+  additional_topics:
+    - Computer Vision & Pattern Recognition
+    - Deep Representation Learning
+  scope_summary: >-
+    Joint IEEE SPS and EMBS symposium on the mathematical, algorithmic and
+    computational aspects of biological and medical imaging across all scales.
+    Topics span image formation, acquisition and reconstruction; physical,
+    biological and statistical modelling; image processing, segmentation and
+    registration; quality assessment and harmonization; foundation,
+    self-supervised and generative models; multimodal and multiscale imaging;
+    computer-aided diagnosis; uncertainty and trustworthy AI; radiomics and
+    imaging genomics; and bioimage informatics, visualization and spatial
+    biology. Regular papers are four pages; one-page abstracts form a
+    non-archival poster track.
+  scope_source_urls:
+    - https://biomedicalimaging.org/2027/
+    - https://confcats-event-sessions.s3.us-east-1.amazonaws.com/isbi27/isbi27-cfp_web-05.pdf
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+ITISE:
+  additional_topics: []
+  scope_summary: >-
+    Interdisciplinary conference on time series analysis and forecasting,
+    bringing together computer science, mathematics, statistics, forecasting and
+    econometrics, with an emphasis on new computational techniques and methods.
+    Topics include nonparametric and functional methods, forecasting
+    uncertainty, nonstationarity, ensemble, hierarchical and interval
+    forecasting and performance evaluation, econometric and macroeconomic
+    forecasting, online machine learning and computational intelligence for time
+    series, and high-dimensional or big-data forecasting. Applications span
+    energy and electricity markets, finance, climate and hydrology, health,
+    traffic, tourism and telecommunications. Full papers, abstracts and
+    significant work in progress are accepted.
+  scope_source_urls:
+    - https://itise.ugr.es/index.html
+    - https://itise.ugr.es/topics.html
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+LOD:
+  additional_topics:
+    - Evolutionary Computation & Optimization
+    - Deep Representation Learning
+  scope_summary: >-
+    Now held as the Artificial Intelligence Symposium (AIS), this series began
+    as the International Conference on Machine Learning, Optimization and Big
+    Data (LOD). It is a broad multidisciplinary forum for artificial
+    intelligence, deep and machine learning, generative AI and foundation
+    models, knowledge discovery and data science, including real-world
+    applications. Optimization was a core strand of the LOD calls, covering
+    continuous, discrete, multi-objective and metaheuristic methods, and
+    continues in multi-objective optimization and deep-neuroevolution tracks.
+    Special tracks cover foundation models and topics such as AI for
+    sustainability, biomedical engineering, genomics and finance.
+  scope_source_urls:
+    - https://ais2027.icas.events/call-for-papers/
+    - https://ais2027.icas.events/tracks/
+    - https://lod2025.icas.events/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+MICCAI:
+  additional_topics:
+    - Computer Vision & Pattern Recognition
+    - Control & Robotics
+  scope_summary: >-
+    Medical image computing and computer-assisted intervention. Core areas
+    include image formation and reconstruction, segmentation and anomaly
+    detection, image synthesis, computer-aided diagnosis, and the integration of
+    imaging with non-imaging and multimodal data. The intervention side covers
+    surgical data science, image-guided and robotic surgery, and point-of-care
+    imaging. The 2026 call also lists clinical implementation, trustworthy and
+    generalizable AI, and fairness and equity in medical imaging. The scope
+    centers on medical imaging and image-guided intervention rather than general
+    clinical ML.
+  scope_source_urls:
+    - https://conferences.miccai.org/2026/en/CALL-FOR-PAPERS.html
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+ML4H:
+  additional_topics:
+    - Fairness & Responsible AI
+    - Human-AI Interaction & Deployment
+    - Probabilistic, Causal & Uncertainty ML
+  scope_summary: >-
+    Machine learning for health across healthcare, biomedicine and public
+    health. Submissions fall into three areas: models and methods for
+    health-focused inference and estimation; applications and practice,
+    including datasets, simulation frameworks, benchmarks, auditing and
+    deployment tools; and impact and society, covering responsible AI design,
+    equity and bias, public health, policy and barriers to adoption. Recurring
+    themes include data integration, temporal models, causality and
+    interpretability. An archival proceedings track sits alongside a
+    non-archival findings track.
+  scope_source_urls:
+    - https://ml4h.ahli.cc/submit/call-for-papers/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+MLHC:
+  additional_topics: []
+  scope_summary: >-
+    Machine learning for healthcare, bringing clinicians and AI researchers
+    together to turn complex medical data into actionable insight. The archival
+    research track seeks methodologically rigorous work grounded in real
+    clinical problems, judged on generalizable insights and the clarity of its
+    ML contribution. A non-archival clinical abstracts track covers clinical
+    applications, implementation experiences and real-world impact.
+  scope_source_urls:
+    - https://mlhc.org/faq
+    - https://mlhc.org/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+NetSci:
+  additional_topics:
+    - Graphs & Graph Learning
+  scope_summary: >-
+    The NetSci conference covers all areas of network science and welcomes work
+    that pushes the field's boundaries. Topics include network models, measures
+    and statistical inference, community detection, dynamics on and of networks
+    (synchronization, control, critical phenomena, resilience), and
+    higher-order, multilayer, temporal, spatial and signed networks.
+    Applications range across biological, brain, ecological, social, mobility,
+    financial and technological networks, plus network epidemiology and graph
+    machine learning. Contributions are one-page abstracts for talks or posters.
+  scope_source_urls:
+    - https://netsci2027.github.io/calls/abstracts/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+OHBM:
+  additional_topics:
+    - Cognitive Science & Computational Cognition
+    - Systems & Experimental Neuroscience
+  scope_summary: >-
+    Human brain mapping: studying the brain's anatomical and functional
+    organization with neuroimaging. Abstract categories span imaging acquisition
+    (MRI, diffusion, fMRI, EEG, MEG, PET), modeling and analysis methods
+    including connectivity and AI methods, neuroanatomy, physiology and
+    neurotransmission, brain stimulation, genetics, and neuroinformatics and
+    data sharing. Cognitive and affective neuroscience is a large component
+    (perception, attention, memory, language, decision making, social
+    neuroscience), alongside lifespan development and clinical conditions.
+    Contributions are short abstracts of completed work; planned studies go
+    through a separate registered-reports track.
+  scope_source_urls:
+    - https://humanbrainmapping.org/2027CallforContent/
+    - https://www.humanbrainmapping.org/files/2027-Toronto/OHBM_2027_Abstract_Submission_Guidelines_FINAL_docx_(2).pdf
+    - https://humanbrainmapping.org/ohbm-2027/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+PAKDD:
+  additional_topics:
+    - Privacy-preserving ML
+    - Fairness & Responsible AI
+  scope_summary: >-
+    Knowledge discovery and data science across theoretical foundations,
+    learning methods and data processing. Characteristic areas include
+    clustering and pattern mining, anomaly detection, stream and time-series
+    learning, graph mining and graph neural networks, representation and causal
+    learning, and distribution shift. Security, privacy and information
+    integrity form a named part of the scope, as do trustworthy, fair and
+    interpretable models and misinformation detection. Application papers that
+    offer technical advances in domains such as social media, health, finance
+    and urban computing are also invited.
+  scope_source_urls:
+    - https://pakdd2027.org/pages/calls/research
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+S+SSPR:
+  additional_topics:
+    - Graphs & Graph Learning
+  scope_summary: >-
+    Joint IAPR workshops on statistical (SPR) and structural and syntactic
+    (SSPR) pattern recognition. The statistical side covers classification,
+    ensembles, feature and model selection, dimensionality reduction,
+    dissimilarity and metric representations, clustering, semi- and weakly
+    supervised, active and deep learning. The structural side covers structural
+    matching, graph-theoretic methods and graph neural networks, graphical
+    models, structural kernels, spectral methods and syntactic pattern
+    recognition, with applications in shape, document and multimedia analysis.
+  scope_source_urls:
+    - https://ssspr2026.inf.unibe.ch/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+SDM:
+  additional_topics:
+    - Probabilistic, Causal & Uncertainty ML
+    - Privacy-preserving ML
+    - Fairness & Responsible AI
+  scope_summary: >-
+    SIAM's data-mining conference, for original data mining algorithms and their
+    applications on large, complex and noisy data, with an emphasis on sound
+    theoretical and statistical principles. Topics span anomaly detection,
+    clustering and classification, causal inference, probabilistic and
+    statistical methods, representation and deep learning, knowledge-guided and
+    physics-informed ML, and mining streams, graphs, spatio-temporal, text and
+    web data. A human-factors strand covers interpretability, privacy-preserving
+    mining, privacy and fairness models, and algorithmic bias. AI-for-science
+    and healthcare are named application areas.
+  scope_source_urls:
+    - https://www.siam.org/conferences-events/siam-conferences/sdm26/
+  scope_last_checked: '2026-11-18'
+  source_year: 2026
+
+SIAM DS:
+  additional_topics: []
+  scope_summary: >-
+    The SIAM Activity Group on Dynamical Systems conference on applying
+    dynamical-systems theory outside mathematics. It covers theory, computation,
+    experiments, real-world data and data-driven methods, applied to biological,
+    chemical, physical and social systems. Highlighted applications include ML-
+    and AI-informed dynamical systems, fluid and geophysical/climate dynamics,
+    networks and complex systems, pattern formation, population dynamics,
+    non-smooth and hybrid dynamics, and stochastic, non-autonomous and
+    tipping-point behavior. Contributions are abstracts for lectures, posters
+    and minisymposia.
+  scope_source_urls:
+    - https://www.siam.org/conferences-events/siam-conferences/ds27/
+  scope_last_checked: '2026-11-18'
+  source_year: 2027
+
+TS4H:
+  additional_topics:
+    - Probabilistic, Causal & Uncertainty ML
+  scope_summary: >-
+    Formerly Time Series for Health, now Structured Data for Health (SD4H), an
+    ICML workshop on modeling structured health data: tabular electronic health
+    records and high-frequency physiological time series. Topics include
+    foundation models and new architectures, self-supervised and probabilistic
+    modeling with uncertainty, irregular and missing data, multimodal fusion
+    with images or text, causal inference from observational data, and transfer
+    across patients and devices. Clinical applications include forecasting, risk
+    stratification and digital biomarkers, with attention to interpretability,
+    reliability and deployment. It is a non-archival workshop.
+  scope_source_urls:
+    - https://structureddata4health.github.io/call_for_papers.html
+  scope_last_checked: '2026-11-18'
+  source_year: 2026

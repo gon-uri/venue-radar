@@ -8,9 +8,9 @@ from urllib.parse import urlsplit
 
 import yaml
 
-from validate import ROOT, call_is_out, parse_date
+from validate import DATA_DIR, call_is_out, parse_date
 
-SCOPES_PATH = ROOT / "data" / "conference_scopes.yml"
+SCOPES_PATH = DATA_DIR / "conference_scopes.yml"
 MAX_ADDITIONAL_TOPICS = 6
 
 

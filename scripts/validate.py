@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -10,11 +11,14 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "conferences.yml"
-TOPICS_PATH = ROOT / "data" / "topics.yml"
-ICORE_PATH = ROOT / "data" / "icore_rankings.yml"
-CCF_PATH = ROOT / "data" / "ccf_rankings.yml"
-ACCEPTANCE_PATH = ROOT / "data" / "acceptance_rates.yml"
+# The canonical data. The browser tests build a page from a frozen copy instead
+# (tests/build_fixture_page.py), so data updates cannot break them (ADR-069).
+DATA_DIR = Path(os.environ.get("VENUE_RADAR_DATA") or ROOT / "data")
+DATA_PATH = DATA_DIR / "conferences.yml"
+TOPICS_PATH = DATA_DIR / "topics.yml"
+ICORE_PATH = DATA_DIR / "icore_rankings.yml"
+CCF_PATH = DATA_DIR / "ccf_rankings.yml"
+ACCEPTANCE_PATH = DATA_DIR / "acceptance_rates.yml"
 
 REQUIRED_FIELDS = {
     "id",

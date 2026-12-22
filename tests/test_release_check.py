@@ -96,6 +96,9 @@ class OrderingTests(unittest.TestCase):
             "check_whitespace": fake("git diff --check"),
             "check_private_notes": fake("private notes"),
             "check_freshness": fake("last_updated"),
+            "check_node_tests": fake("client logic tests"),
+            "check_identity": fake("published identities"),
+            "check_browser": lambda: [fake("browser suite")(), fake("published page")()],
         }
         return calls, mock.patch.multiple(release_check, **patches)
 
@@ -103,9 +106,12 @@ class OrderingTests(unittest.TestCase):
         calls, patcher = self._patched(PASS)
         with patcher:
             results = release_check.run_checks()
-        expected = ["validate", "unit tests", "build", "deterministic build",
-                    "docs/ vs git index", "size budgets", "git diff --check", "private notes", "last_updated"]
-        self.assertEqual(calls, expected)
+        expected = ["validate", "unit tests", "client logic tests", "build", "deterministic build",
+                    "docs/ vs git index", "size budgets", "git diff --check", "private notes", "last_updated",
+                    "published identities", "browser suite", "published page"]
+        # The two test runners start together, so only their results are ordered.
+        self.assertCountEqual(calls, expected)
+        self.assertEqual(calls[3:], expected[3:])
         self.assertEqual([result.name for result in results], expected)
 
     def test_skip_tests_and_failed_build_skip_dependent_checks(self) -> None:
@@ -120,6 +126,19 @@ class OrderingTests(unittest.TestCase):
         self.assertEqual(statuses["docs/ vs git index"], SKIP)
         self.assertEqual(statuses["size budgets"], SKIP)
         self.assertEqual(statuses["last_updated"], PASS)
+        self.assertEqual(statuses["browser suite"], SKIP)
+
+    def test_browser_checks_are_skipped_not_passed_without_their_tools(self) -> None:
+        with mock.patch.dict("os.environ", {"PLAYWRIGHT_DIR": ""}):
+            results = release_check.check_browser()
+        self.assertEqual([result.status for result in results], [SKIP, SKIP])
+        self.assertIn("PLAYWRIGHT_DIR", results[0].detail)
+
+    def test_ci_browser_job_blocks_and_uses_the_frozen_page(self) -> None:
+        workflow = (release_check.ROOT / ".github" / "workflows" / "build.yml").read_text(encoding="utf-8")
+        self.assertNotIn("continue-on-error", workflow)
+        self.assertIn("tests/build_fixture_page.py", workflow)
+        self.assertIn("live_page.mjs", workflow)
 
     def test_size_warnings_fire_before_the_hard_feed_limit_and_page_budget(self) -> None:
         from release_check import FEED_SIZE_LIMIT, PAGE_GZIP_BUDGET, size_warnings

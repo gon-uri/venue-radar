@@ -8,8 +8,8 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), 'utf8');
 const context = vm.createContext({Intl, Date});
-vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, formatRemaining, countdownText, describeRemaining, openLabel, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction};`, context);
-const {normalizeSearch, matchesSearch, formatRemaining, countdownText, describeRemaining, openLabel, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction} = context.api;
+vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, openLabel, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction};`, context);
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, openLabel, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction} = context.api;
 const TYPES = new Set(['abstract', 'discussion_paper', 'extended_abstract', 'full_paper', 'journal_paper',
   'late_abstract', 'poster', 'regular_paper', 'resource_paper', 'short_paper', 'special_session_paper', 'workshop_paper']);
 
@@ -18,14 +18,48 @@ test('search folds accents and punctuation', () => {
   assert.equal(normalizeSearch('S+SSPR / CNS*'), 's sspr cns');
 });
 
-test('every word must match; short words match word starts only', () => {
-  const haystack = ` ${normalizeSearch('IEEE CDC 2027 Lisbon Portugal Control & Robotics AIES fairness')} `;
-  assert(matchesSearch(haystack, ['lisbon', 'control']));
-  assert(matchesSearch(haystack, ['control', 'lisbon']));
-  assert(!matchesSearch(haystack, ['lisbon', 'vision']));
-  assert(matchesSearch(haystack, ['ai']), 'AIES starts with ai');
-  assert(!matchesSearch(' fairness ', ['ai']), 'no infix match for two-letter words');
-  assert(matchesSearch(' neurips 2027 ', ['ips']), 'longer tokens keep infix matches');
+const hay = (text) => ` ${normalizeSearch(text)} `;
+const finds = (text, query) => matchesSearch(hay(text), parseSearch(query));
+
+test('every word must match, from the start of a word', () => {
+  const text = 'IEEE CDC 2027 Lisbon Portugal Control & Robotics AIES fairness causal neuroimaging';
+  assert(finds(text, 'lisbon control') && finds(text, 'control lisbon'));
+  assert(!finds(text, 'lisbon vision'));
+  assert(finds(text, 'ai'), 'AIES starts with ai');
+  assert(!finds('fairness', 'ai'));
+  assert(!finds(text, 'usa'), '"usa" is not inside "causal"');
+  assert(finds(text, 'imaging'), 'words of five letters or more also match inside a word');
+  assert(finds(text, 'robot'), 'the start of a word is enough');
+});
+
+test('aliases, plurals and word endings find the same rows', () => {
+  assert(finds('NeurIPS 2027', 'NIPS'));
+  assert(finds('Explainability & Interpretability', 'XAI'));
+  assert(finds('Explainability & Interpretability', 'explainable'));
+  assert(finds('explainable AI', 'explainability'));
+  assert(finds('Natural Language Processing & LLMs', 'large language models'));
+  assert(finds('large language models', 'llms'));
+  assert(finds('Atlanta, Georgia, USA', 'united states') && finds('Atlanta, Georgia, USA', 'US'));
+  assert(!finds('using data', 'US') && !finds('usability', 'USA'), 'country codes match whole words only');
+  assert(finds('graph network methods', 'networks'));
+  assert(finds('RLC reinforcement learning conference 2027 Providence', 'rl providence'));
+  assert(!finds('NeurIPS 2027', 'nips 2028'), 'other words still have to match');
+});
+
+test('word endings are cut only from long words', () => {
+  assert.equal(searchStem('interpretability'), 'interpret');
+  assert.equal(searchStem('networks'), 'network');
+  for (const word of ['reliable', 'series'.slice(0, 5), 'analysis', 'corpus', 'usable']) assert.equal(searchStem(word), word);
+});
+
+test('a misspelt search suggests the closest known word', () => {
+  const rows = [hay('NeurIPS 2027 machine learning'), hay('ICML 2027 causal learning'), hay('MICCAI Vienna Austria')];
+  const names = ['neurips', 'icml', 'miccai'];
+  assert.equal(suggestSearch('nuerips', rows, names), 'neurips');
+  assert.equal(suggestSearch('micai 2027', rows, names), null, 'a suggestion must find something');
+  assert.equal(suggestSearch('micai', rows, names), 'miccai');
+  assert.equal(suggestSearch('zzzzzz', rows, names), null);
+  assert.equal(suggestSearch('neurips', rows, names), null);
 });
 
 test('exact countdowns sharpen to minutes on the last day', () => {

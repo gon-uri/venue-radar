@@ -7,10 +7,97 @@ function normalizeSearch(value) {
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
 
-// Every word must match; one- and two-letter words match word starts only,
-// so "ai" finds AIES but not "fairness".
-function matchesSearch(haystack, tokens) {
-  return tokens.every((token) => haystack.includes(token.length <= 2 ? ` ${token}` : token));
+// Search (ADR-069). Terms people use for the same thing; any of them finds
+// rows that mention another. Normalized text; country codes match whole words.
+const SEARCH_ALIASES = [
+  ["nips", "neurips"],
+  ["xai", "explainability", "explainable"],
+  ["llm", "large language model"],
+  ["nlp", "natural language processing"],
+  ["rl", "reinforcement learning"],
+  ["gnn", "graph neural network", "graph learning"],
+  ["bci", "brain computer interface", "brain machine interface"],
+  ["hci", "human computer interaction"],
+  ["rag", "retrieval augmented generation"],
+  ["usa", "us", "united states"],
+  ["uk", "united kingdom", "great britain"],
+];
+const WHOLE_WORDS = new Set(["usa", "us", "uk", "rag"]);
+
+// "explainable" and "explainability" -> "explain", "networks" -> "network".
+// Only long words are cut, and only when at least five letters remain.
+function searchStem(word) {
+  const stem = word.replace(/(?:abilities|ibilities|ability|ibility|able|ible)$/, "");
+  if (stem !== word && stem.length >= 5) return stem;
+  return word.length >= 6 && /[^siu]s$/.test(word) ? word.slice(0, -1) : word;
+}
+
+// Words match from their start, so "usa" does not find "causal". Longer words
+// also match inside a word: "imaging" finds "neuroimaging".
+function matchesTerm(haystack, term) {
+  if (WHOLE_WORDS.has(term)) return haystack.includes(` ${term} `);
+  const words = term.split(" ");
+  const stemmed = [...words.slice(0, -1), searchStem(words[words.length - 1])].join(" ");
+  return haystack.includes(` ${stemmed}`) || (words.length === 1 && stemmed.length >= 5 && haystack.includes(stemmed));
+}
+
+// A query as groups of alternatives: every group must match, by any of its terms.
+function parseSearch(value) {
+  let rest = ` ${normalizeSearch(value)} `;
+  const groups = [];
+  SEARCH_ALIASES.forEach((terms) => {
+    const found = terms.filter((term) => rest.includes(` ${term} `) || rest.includes(` ${term}s `));
+    if (!found.length) return;
+    found.forEach((term) => { rest = rest.replace(` ${term}s `, " ").replace(` ${term} `, " "); });
+    groups.push(terms);
+  });
+  return [...rest.split(" ").filter(Boolean).map((word) => [word]), ...groups];
+}
+
+function matchesSearch(haystack, groups) {
+  return groups.every((terms) => terms.some((term) => matchesTerm(haystack, term)));
+}
+
+// Typing slips between two words; swapped neighbours count once. Stops at max.
+function editDistance(a, b, max = 2) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let before = [];
+  let last = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    if (Math.min(...row) > max) return max + 1;
+    before = last;
+    last = row;
+  }
+  return last[b.length];
+}
+
+// "nuerips" -> "neurips": replaces each word no row contains with the closest
+// known one. preferred (series names) wins ties. Null when nothing is close.
+function suggestSearch(value, haystacks, preferred = []) {
+  const favourites = new Set(preferred);
+  const known = new Set([...preferred, ...haystacks.flatMap((text) => text.split(" "))].filter((word) => word.length >= 3));
+  let changed = false;
+  const words = normalizeSearch(value).split(" ").filter(Boolean).map((word) => {
+    if (word.length < 4 || haystacks.some((text) => matchesTerm(text, word))) return word;
+    const max = word.length >= 6 ? 2 : 1;
+    let best = null;
+    known.forEach((candidate) => {
+      const score = editDistance(word, candidate, max) - (favourites.has(candidate) ? 0.5 : 0);
+      if (score <= max && (!best || score < best.score)) best = { candidate, score };
+    });
+    if (!best) return word;
+    changed = true;
+    return best.candidate;
+  });
+  if (!changed) return null;
+  const suggestion = words.join(" ");
+  const groups = parseSearch(suggestion);
+  return haystacks.some((text) => matchesSearch(text, groups)) ? suggestion : null;
 }
 
 const MINUTE_MS = 60 * 1000;

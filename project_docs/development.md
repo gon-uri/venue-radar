@@ -50,7 +50,7 @@ does not commit regenerated files or independently confirm organizer facts.
 ### Release Check And Identity Check
 
 ```sh
-python3 scripts/release_check.py [--skip-tests]
+PLAYWRIGHT_DIR=/path/to/tools python3 scripts/release_check.py [--skip-tests] [--skip-browser]
 python3 scripts/check_identity.py --base origin/main
 ```
 
@@ -60,8 +60,10 @@ budgets (a non-blocking WARN near the 1 MB feed limit or above 540 KB gzipped
 page, ADR-057), the whitespace check below, an empty `git ls-files private_notes/`, and
 `metadata.yml` `last_updated` not older than the newest `last_checked`. Run it
 after staging the intended change; it regenerates `docs/` but never stages,
-commits or pushes. It does not run the Node tests, browser smoke or the
-identity check. `check_identity.py` compares the UIDs in `docs/calendar-all.ics`
+commits or pushes. It also runs the Node tests, the identity check against
+`origin/main` and both browser checks (ADR-069). `PLAYWRIGHT_DIR` is a folder
+whose `node_modules` has Playwright; without it, Node or Chrome the browser
+checks are reported as SKIP, and CI remains the gate. `check_identity.py` compares the UIDs in `docs/calendar-all.ics`
 plus every per-edition feed (combined feeds leave out past editions, ADR-053)
 and the edition IDs with a base ref; run it after `build_all.py`. A removal needs a
 reviewed entry in `data/retired_identities.yml` (see the
@@ -91,13 +93,18 @@ city-index (`tests/city_index.mjs`, ADR-061) and review-fix
 1440/1051/1050/768/390/320px, route/countdown/gate transitions, independent card
 expansion, filters/scope matching, maps, branding, light and dark schemes,
 accessibility and overflow.
-Catalog-specific expected counts/IDs need review after additions; derive them
-from built data at the frozen date. Do not weaken semantics to satisfy old counts.
-It blocks Giscus and Google Tag Manager requests (no statistics are sent) and
-never signs in, comments, posts on X or stars.
-CI runs the same suite in the advisory `browser` job (ADR-063) against the
-committed page with the runner's Chrome; a failure keeps screenshots as the
-`browser-screenshots` artifact for 7 days but does not fail the build yet.
+It also covers search and the place/date lines (`tests/search.mjs`, ADR-069).
+Independent checks run side by side, each in its own browser context.
+
+The suite tests a page built from the frozen catalogue in
+`tests/fixtures/catalog/`, so its expected dates, counts and IDs do not change
+with data updates. Do not refresh that copy or edit expectations for a data
+release; change them only with the code that needs it.
+`tests/live_page.mjs` checks the published page with current data and names no
+conference, date or count. Both block Giscus and Google Tag Manager requests
+(no statistics are sent) and never sign in, comment, post on X or star.
+CI runs both in the `browser` job (ADR-063, ADR-069). A failure fails the
+Build workflow and keeps screenshots as `browser-screenshots` for 7 days.
 
 Browser checks need optional Playwright and an existing compatible browser.
 In Codex, discover the configured Node/dependency paths through the workspace-
@@ -113,12 +120,14 @@ folder, with `CHROME_BIN` pointing at the system Chrome.
 TOOLS_DIR="$(mktemp -d "${TMPDIR:-/tmp}/venue-radar-tools.XXXXXX")"
 ln -s "$NODE_DEPENDENCIES" "$TOOLS_DIR/node_modules"
 cp tests/*.mjs "$TOOLS_DIR/"
-CHROME_BIN="$CHROME_BIN" SCREENSHOT_DIR="$TOOLS_DIR/previews" "$NODE_BIN" "$TOOLS_DIR/browser_smoke.mjs"
+python3 tests/build_fixture_page.py "$TOOLS_DIR/fixture"
+CHROME_BIN="$CHROME_BIN" SCREENSHOT_DIR="$TOOLS_DIR/previews" "$NODE_BIN" "$TOOLS_DIR/browser_smoke.mjs" "file://$TOOLS_DIR/fixture/index.html"
+CHROME_BIN="$CHROME_BIN" "$NODE_BIN" "$TOOLS_DIR/live_page.mjs"
 ```
 
-With no URL argument, the runner correctly builds a file URL from the current
-checkout, including paths with spaces. To verify a published site, supply
-`https://gon-uri.github.io/venue-radar/` as its final argument. Report unavailable
+With no URL argument, `live_page.mjs` checks `docs/index.html` in the current
+checkout, including paths with spaces. To verify the published site, pass it
+`https://gon-uri.github.io/venue-radar/`. Report unavailable
 browser tooling rather than claiming checks ran. Keep helper imports together.
 
 ## Branding Tools
@@ -170,10 +179,9 @@ regenerate artwork during a conference-data or documentation-only update.
    metadata review dates and companion-file completeness. Update dataset
    `last_updated` **before** generation for reviewed data changes; do not change
    it merely because a build or documentation edit happened.
-2. Run `scripts/release_check.py`
-   (or standalone validation, all Python tests and the full build) plus the
-   Node tests, and perform affected browser/visual checks. Run
-   `scripts/check_identity.py --base origin/main` before pushing.
+2. Run `scripts/release_check.py` with `PLAYWRIGHT_DIR` set; it covers
+   validation, Python and Node tests, the build, published identities and the
+   browser checks. Look at the affected views yourself as well.
 3. Review generated HTML/feed links, estimated versus confirmed labels,
    gated countdowns, archive/map placement and existing UID stability.
    Source changes without rebuilt committed output are not a published update.

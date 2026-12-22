@@ -4,10 +4,16 @@ Order: standalone validation, unit tests, full build, a second build to prove
 deterministic output, docs/ drift against the git index, size budgets (a
 non-blocking WARN before a feed reaches the hard 1 MB limit or the page grows
 past its gzip budget), whitespace check (excluding CRLF-folded ICS), no
-tracked private notes, and dataset last_updated freshness. The builds regenerate docs/ exactly like
-scripts/build_all.py; nothing else is modified and nothing is committed.
+tracked private notes, dataset last_updated freshness, published identities
+against origin/main, and the same browser checks as CI. The builds regenerate
+docs/ exactly like scripts/build_all.py; nothing else is modified and nothing
+is committed.
 
-Usage: python3 scripts/release_check.py [--skip-tests]
+The browser checks need Node and Playwright; set PLAYWRIGHT_DIR to a folder
+whose node_modules has playwright (see project_docs/development.md). Without
+it they are reported as SKIP and CI remains the gate.
+
+Usage: python3 scripts/release_check.py [--skip-tests] [--skip-browser]
 """
 
 from __future__ import annotations
@@ -15,8 +21,12 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -90,8 +100,9 @@ def format_table(results: list[Result]) -> str:
     return "\n".join(rows)
 
 
-def _run(args: list[str]) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+def _run(args: list[str], env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                          env={**os.environ, **env} if env else None)
 
 
 def _tail(text: str, lines: int = 25) -> str:
@@ -112,6 +123,60 @@ def check_validate() -> Result:
 def check_tests() -> Result:
     return _command("unit tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"],
                     "all tests passed")
+
+
+def check_node_tests() -> Result:
+    node = shutil.which("node")
+    if not node:
+        return Result("client logic tests", SKIP, "node not found; CI runs them")
+    tests = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / "tests" / "js").glob("*.test.mjs"))
+    return _command("client logic tests", [node, "--test", *tests], "all tests passed")
+
+
+def check_identity() -> Result:
+    if _run(["git", "rev-parse", "--verify", "--quiet", "origin/main"]).returncode != 0:
+        return Result("published identities", SKIP, "no origin/main; run git fetch origin")
+    return _command("published identities", [sys.executable, "scripts/check_identity.py", "--base", "origin/main"],
+                    "no published UID or edition removed")
+
+
+def _chrome() -> str | None:
+    candidates = [os.environ.get("CHROME_BIN"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                  shutil.which("google-chrome"), shutil.which("chromium")]
+    return next((path for path in candidates if path and Path(path).exists()), None)
+
+
+def check_browser() -> list[Result]:
+    """The CI browser job: the suite on a page built from the frozen catalogue,
+    and the data-independent checks on docs/index.html (ADR-069)."""
+    names = ("browser suite", "published page")
+    node, chrome, modules = shutil.which("node"), _chrome(), os.environ.get("PLAYWRIGHT_DIR")
+    missing = [label for label, found in (("node", node), ("Chrome", chrome), ("PLAYWRIGHT_DIR", modules)) if not found]
+    if missing:
+        return [Result(name, SKIP, f"needs {', '.join(missing)}; CI runs it") for name in names]
+    source = Path(modules).resolve() / "node_modules"
+    if not (source / "playwright").is_dir():
+        return [Result(name, FAIL, f"{source} has no playwright") for name in names]
+    with tempfile.TemporaryDirectory() as work:
+        folder = Path(work)
+        for script in (ROOT / "tests").glob("*.mjs"):
+            shutil.copy(script, folder)
+        (folder / "node_modules").symlink_to(source)
+        built = _run([sys.executable, "tests/build_fixture_page.py", str(folder / "fixture")])
+        if built.returncode != 0:
+            return [Result(name, FAIL, "fixture page did not build", _tail(built.stdout + built.stderr)) for name in names]
+        pages = ((names[0], "browser_smoke.mjs", folder / "fixture" / "index.html"),
+                 (names[1], "live_page.mjs", DOCS_DIR / "index.html"))
+
+        def run(item: tuple[str, str, Path]) -> Result:
+            name, script, page = item
+            result = _run([node, str(folder / script), page.resolve().as_uri()], {"CHROME_BIN": chrome})
+            if result.returncode == 0:
+                return Result(name, PASS, result.stdout.strip().splitlines()[-1])
+            return Result(name, FAIL, f"exit {result.returncode}", _tail(result.stdout + result.stderr))
+
+        with ThreadPoolExecutor(2) as pool:
+            return list(pool.map(run, pages))
 
 
 def check_build() -> Result:
@@ -196,9 +261,13 @@ def check_freshness() -> Result:
     return Result("last_updated", PASS, f"{metadata.get('last_updated')} >= newest last_checked")
 
 
-def run_checks(skip_tests: bool = False) -> list[Result]:
+def run_checks(skip_tests: bool = False, skip_browser: bool = False) -> list[Result]:
     results = [check_validate()]
-    results.append(Result("unit tests", SKIP, "--skip-tests") if skip_tests else check_tests())
+    if skip_tests:
+        results.extend(Result(name, SKIP, "--skip-tests") for name in ("unit tests", "client logic tests"))
+    else:
+        with ThreadPoolExecutor(2) as pool:
+            results.extend(pool.map(lambda check: check(), (check_tests, check_node_tests)))
     build = check_build()
     results.append(build)
     if build.status == PASS:
@@ -206,16 +275,22 @@ def run_checks(skip_tests: bool = False) -> list[Result]:
     else:
         results.extend(Result(name, SKIP, "build failed")
                        for name in ("deterministic build", "docs/ vs git index", "size budgets"))
-    results.extend([check_whitespace(), check_private_notes(), check_freshness()])
+    results.extend([check_whitespace(), check_private_notes(), check_freshness(), check_identity()])
+    if skip_browser or build.status != PASS:
+        reason = "--skip-browser" if skip_browser else "build failed"
+        results.extend(Result(name, SKIP, reason) for name in ("browser suite", "published page"))
+    else:
+        results.extend(check_browser())
     return results
 
 
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--skip-tests", action="store_true", help="skip the unit-test step")
+    parser.add_argument("--skip-browser", action="store_true", help="skip the browser checks")
     args = parser.parse_args(list(argv) if argv is not None else None)
 
-    results = run_checks(skip_tests=args.skip_tests)
+    results = run_checks(skip_tests=args.skip_tests, skip_browser=args.skip_browser)
     print(format_table(results))
     failures = [result for result in results if result.status == FAIL]
     for result in failures:

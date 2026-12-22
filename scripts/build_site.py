@@ -12,11 +12,12 @@ from urllib.parse import urlencode
 
 import yaml
 from build_ics import SITE_URL, _older_year_link, series_display_name, series_groups, series_slug
-from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
+from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, city_region, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
 from archival_options import ARCHIVAL_PATH, archival_label, load_archival_options, validate_archival_options, with_archival
 from conference_scopes import SCOPES_PATH, all_topics, load_scopes, validate_scopes, with_scopes
 
 from validate import (
+    DATA_DIR,
     DATA_PATH,
     CCF_PATH,
     ACCEPTANCE_PATH,
@@ -40,7 +41,7 @@ from validate import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS_DIR = ROOT / "docs"
-METADATA_PATH = ROOT / "data" / "metadata.yml"
+METADATA_PATH = DATA_DIR / "metadata.yml"
 ASSETS_DIR = ROOT / "assets"
 TOPIC_CATALOG = load_mapping(FAMILIES_PATH)
 CITIES = load_mapping(CITIES_PATH)
@@ -215,6 +216,40 @@ def _display_conference_dates(start_value: Any, end_value: Any) -> str:
     )
 
 
+def _region(conference: dict[str, Any]) -> str:
+    """Map region of a known host city, so "Europe" finds Vienna (ADR-069)."""
+    for city in CITIES.values():
+        if conference.get("location") in city.get("locations", []):
+            return city_region(city) or ""
+    return ""
+
+
+def _short_dates(start_value: Any, end_value: Any) -> str:
+    """Compact meeting dates for the deadlines row, e.g. "Jul 31–Aug 5, 2027"."""
+    start, end = parse_date(start_value), parse_date(end_value)
+    first = f"{MONTHS[start.month - 1][:3]} {start.day}"
+    if start == end:
+        return f"{first}, {start.year}"
+    if start.year != end.year:
+        return f"{first}, {start.year}–{MONTHS[end.month - 1][:3]} {end.day}, {end.year}"
+    last = str(end.day) if start.month == end.month else f"{MONTHS[end.month - 1][:3]} {end.day}"
+    return f"{first}–{last}, {end.year}"
+
+
+def _where_when(conference: dict[str, Any]) -> str:
+    """Host city and meeting dates under the name on Upcoming Deadlines (ADR-069)."""
+    location = str(conference.get("location") or "")
+    if location.casefold() in {"", "tbd", "to be announced"}:
+        location = "Location to be announced"
+    estimate = ""
+    if conference["confidence"] in {"estimated", "not_yet_announced", "stale"}:
+        estimate = ' <span class="milestone-estimate" title="Conference dates estimated">(est.)</span>'
+    # Month and day stay together; narrow columns may break before the year.
+    dates = re.sub(r"([A-Z][a-z]{2}) ", "\\1&nbsp;", escape(_short_dates(conference["conference_start"], conference["conference_end"])))
+    return (f'<span class="where-when"><span class="visually-hidden">Meeting: </span>'
+            f'<span class="where">{escape(location)}</span> <span class="when">{dates}{estimate}</span></span>')
+
+
 def _search_text(conference: dict[str, Any], extra: list[str] | None = None) -> str:
     topics = all_topics(conference)
     parts = [
@@ -222,6 +257,7 @@ def _search_text(conference: dict[str, Any], extra: list[str] | None = None) -> 
         conference["title"],
         conference["short_title"],
         conference.get("location", ""),
+        _region(conference),
         conference.get("confidence", ""),
         conference.get("size", ""),
         conference.get("submission_type", ""),
@@ -795,7 +831,7 @@ def _deadline_group_rows(
             f'data-search-base="{_utf16_length(base_text)}" '
             f'data-deadline-group="{_attr(group_id)}" data-expanded="false">'
             f"{toggle_html}"
-            f"<td data-label=\"Conference\"><a href=\"{_attr(conference['website'])}\">{escape(conference['short_title'])}</a>{_star_button(conference)}</td>"
+            f"<td data-label=\"Conference\"><a href=\"{_attr(conference['website'])}\">{escape(conference['short_title'])}</a>{_star_button(conference)}{_where_when(conference)}</td>"
             '<td data-label="Submission status"><div class="status-cell">'
             '<span class="submission-status" data-submission-status>Checking...</span>'
             '<span class="next-step" data-next-step hidden></span>'

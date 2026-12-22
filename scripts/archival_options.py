@@ -13,8 +13,9 @@ from typing import Any
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-ARCHIVAL_PATH = ROOT / "data" / "archival_options.yml"
+from validate import DATA_DIR
+
+ARCHIVAL_PATH = DATA_DIR / "archival_options.yml"
 ARCHIVAL_VALUES = ("yes", "no")
 REQUIRED = ("archival", "estimated", "track", "source_url", "source_year", "checked")
 

@@ -1,0 +1,263 @@
+checked_on: "2026-10-07"
+# Percentages describe the named historical track, not the chance of acceptance
+# at the next edition. Leave a series absent when evidence is insufficient.
+rates:
+  "ACL":
+    percent: 20.3
+    year: 2025
+    track: "Main conference; chairs' rate over unique ARR submissions (Findings excluded)"
+    source_url: "https://aclanthology.org/2025.acl-long.0.pdf"
+  "EMNLP":
+    percent: 22.16
+    year: 2025
+    track: "Main conference (1,811 of 8,174 ARR submissions; desk rejections and withdrawals included, Findings excluded)"
+    source_url: "https://aclanthology.org/2025.emnlp-main.0.pdf"
+  "NAACL":
+    percent: 22.0
+    approximate: true
+    year: 2025
+    track: "Main conference; chairs' estimated rate over October ARR papers intending NAACL (not commitment-only rate; Findings excluded)"
+    source_url: "https://aclanthology.org/2025.naacl-long.0.pdf"
+  "RecSys":
+    percent: 19.0
+    approximate: true
+    year: 2025
+    track: "Long papers (49 accepted of 261 submitted); official rounded rate"
+    source_url: "https://recsys.acm.org/statistics/"
+  "CVPR":
+    percent: 25.41
+    year: 2026
+    track: "Main technical program (4,089 presentations of 16,092 submissions in the official program release)"
+    source_url: "https://cvpr.thecvf.com/Conferences/2026/News/Technical_Program"
+  "ECCV":
+    percent: 27.8
+    year: 2024
+    track: "Main papers (2,387 accepted of 8,585 valid submissions); calculated from organizer counts"
+    source_url: "https://eccv.ecva.net/media/eccv-2024/Slides/2822.pdf"
+  "ICAPS":
+    percent: 25.0
+    approximate: true
+    year: 2024
+    track: "Main papers; council minutes report rounded 25% (82 accepted of 335 submitted)"
+    source_url: "https://www.icaps-conference.org/wp-content/uploads/2025/12/MinutesICAPS2024CouncilMeeting_v2.pdf"
+  "ICCV":
+    percent: 24.0
+    approximate: true
+    year: 2025
+    track: "Main papers; chairs' rounded rate (2,701 accepted of 11,239 valid submissions)"
+    source_url: "https://media.eventhosts.cc/Conferences/ICCV2025/iccv25_main_program.pdf"
+  "WACV":
+    percent: 33.0
+    approximate: true
+    year: 2026
+    track: "Main papers across both rounds; chairs' rounded rate (832 accepted of 2,550 submissions)"
+    source_url: "https://media.eventhosts.cc/Conferences/WACV2026/wacv_2026_program_v18_Digital.pdf"
+  "AutoML":
+    percent: 42.0
+    approximate: true
+    year: 2024
+    track: "Methods and ABCD main tracks (19 accepted of 45 submitted); organizer-reported rounded rate"
+    source_url: "https://www.linkedin.com/posts/mlindauer_automl-activity-7191396371353022464-i7wW"
+  "AAMAS":
+    percent: 25.5
+    approximate: true
+    year: 2026
+    track: "Main-track full papers; program chairs' reported rate (extended abstracts excluded; withdrawals affect counts)"
+    source_url: "https://www.ifaamas.org/Proceedings/aamas2026/pdfs/welcome.pdf"
+  "LoG":
+    percent: 31.14
+    year: 2023
+    track: "Proceedings full papers (38 accepted of 122 submitted; non-archival abstracts excluded)"
+    source_url: "https://proceedings.mlr.press/v231/villar24a/villar24a.pdf"
+  "ACML":
+    percent: 29.0
+    year: 2025
+    track: "Conference track (79 accepted of 272 submitted)"
+    source_url: "https://www.acml-conf.org/"
+  "AAAI":
+    percent: 17.5
+    year: 2026
+    track: "Main technical track"
+    source_url: "https://aaai.org/wp-content/uploads/2026/01/AAAI-26-Opening-Ceremony.pdf"
+  "AIES":
+    percent: 31.8
+    year: 2025
+    track: "Main papers (238 accepted of 748 reviewed)"
+    source_url: "https://aaai.org/wp-content/uploads/2025/10/AIES-2025-Program-10.14.pdf"
+  "AISTATS":
+    percent: 28.1
+    year: 2026
+    track: "Main conference (590 accepted of 2,102 submitted)"
+    source_url: "https://www.linkedin.com/posts/asolin_aistats2026-tangier-morocco-activity-7424831733768044544-DjfS"
+  "CHI":
+    percent: 24.9
+    year: 2025
+    track: "Papers track"
+    source_url: "https://chi2025.acm.org/chi-2025-papers-track-post-pc-outcomes-report/"
+  "CIKM":
+    percent: 27.0
+    year: 2025
+    track: "Full research papers (443 accepted of 1,627 submitted)"
+    source_url: "https://www.sigir.org/wp-content/uploads/2026/02/p18.pdf"
+  "ECML PKDD":
+    percent: 23.9
+    approximate: true
+    year: 2025
+    track: "Research and applied data science tracks combined (300 of 1,253)"
+    source_url: "https://link.springer.com/book/10.1007/978-3-662-72243-5"
+  "EACL":
+    percent: 20.3
+    year: 2024
+    track: "Main conference (226 accepted of 1,114 candidate papers; Findings excluded)"
+    source_url: "https://2024.eacl.org/downloads/handbook.pdf"
+  "ICASSP":
+    percent: 42.9
+    approximate: true
+    year: 2026
+    track: "Regular papers overall (nearly 11,200 submitted; close to 4,800 accepted)"
+    source_url: "https://signalprocessingsociety.org/index.php/newsletter/2026/06/meet-icassp-2026-organizers-ana-isabel-perez-neira-and-xavier-mestre"
+  "ICLR":
+    percent: 27.4
+    year: 2026
+    track: "Main conference; accepted / valid submissions"
+    source_url: "https://blog.iclr.cc/2026/"
+  "ICML":
+    percent: 27.0
+    year: 2025
+    track: "Main track"
+    source_url: "https://media.icml.cc/Conferences/ICML2025/ICML2025_Fact_Sheet.pdf"
+  "ICPR":
+    percent: 44.26
+    year: 2024
+    track: "Main conference papers"
+    source_url: "https://icpr2024.org/book/978-3-031-78347-0_Book_OnlinePDF.pdf"
+  "IJCAI":
+    percent: 14.0
+    year: 2024
+    track: "Main conference papers (791 accepted of 5,650 reviewed)"
+    source_url: "https://2025.ijcai.org/wp-content/uploads/2024/12/IJCAI25-Sponsorship-Infographics.pdf"
+  "IDA":
+    percent: 38.46
+    year: 2025
+    track: "Full papers (35 accepted of 91 submitted)"
+    source_url: "https://link.springer.com/book/10.1007/978-3-031-91398-3"
+  "KDD":
+    percent: 19.0
+    year: 2025
+    track: "Research track, August cycle"
+    source_url: "https://kdd.org/kdd2025/frequently-asked-questions/"
+  "MICCAI":
+    percent: 29.0
+    year: 2025
+    track: "Main conference papers"
+    source_url: "https://miccai.org/2025/06/20/miccai-quarterly-summer-june-2025/"
+  "NeurIPS":
+    percent: 24.52
+    year: 2025
+    track: "Main track"
+    source_url: "https://blog.neurips.cc/2025/09/30/"
+  "EUSIPCO":
+    percent: 66.4
+    approximate: true
+    year: 2024
+    track: "Conference papers (about 550 of 828)"
+    source_url: "https://eurasip.org/newsletter/newsletter_2024-09.html"
+  "ACPR":
+    percent: 50.85
+    year: 2025
+    track: "Full papers (60 accepted of 118 submitted)"
+    source_url: "https://link.springer.com/book/10.1007/978-981-95-4398-4"
+  "SDM":
+    percent: 29.55
+    year: 2024
+    track: "Research papers; program chairs' reported rate"
+    source_url: "https://epubs.siam.org/doi/pdf/10.1137/1.9781611978032.fm"
+  "UAI":
+    band: "Low"
+    basis: "Qualitative estimate from organizer-reported 2019 (~26%) and 2021 (205 of 777) rates; not a current-edition forecast"
+    year: 2021
+    track: "Main conference papers"
+    source_url: "https://proceedings.mlr.press/v161/campos21a/campos21a.pdf"
+  "WSDM":
+    band: "Very low"
+    basis: "Qualitative estimate from 2021-2023 organizer rates of 18.6%, 20.5%, and 17.8%; not a current-edition forecast"
+    year: 2023
+    track: "Research papers"
+    source_url: "https://www.sigir.org/wp-content/uploads/2023/07/p08.pdf"
+  "ACCV":
+    percent: 32.18
+    year: 2024
+    track: "Main conference (270 full papers selected from 839 submissions, per the Springer LNCS proceedings description); calculated"
+    source_url: "https://link.springer.com/book/10.1007/978-981-96-0901-7"
+  "ALT":
+    percent: 35.42
+    year: 2025
+    track: "Main papers (51 accepted of 144 submissions); calculated from the PMLR v272 preface counts"
+    source_url: "https://raw.githubusercontent.com/mlresearch/v272/main/assets/kamath25a/kamath25a.pdf"
+  "ASRU":
+    percent: 47.43
+    year: 2025
+    track: "All paper tracks combined (212 of 447 submissions: regular, special session, challenge and demo)"
+    source_url: "https://signalprocessingsociety.org/our-story/news-updates/2025/12/ieee-asru-2025-towards-new-era-speech-understanding"
+  "BIOSIG":
+    percent: 58.8
+    approximate: true
+    year: 2025
+    track: "Full scientific papers in the LNI proceedings (preface states ~58.8%; double-blind, at least five reviews per paper)"
+    source_url: "https://dl.gi.de/handle/20.500.12116/48128"
+  "CHIIR":
+    percent: 35.1
+    year: 2026
+    track: "Full and perspective papers (27 accepted of 77 submissions; chairs' rounded rate 35%)"
+    source_url: "https://sigir.org/wp-content/uploads/2026/07/p04.pdf"
+  "FORC":
+    percent: 48.89
+    year: 2026
+    track: "Archival papers across both submission cycles (22 selected of 45 submissions); calculated from the LIPIcs vol. 368 preface counts"
+    source_url: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol368-forc2026/LIPIcs.FORC.2026.0/LIPIcs.FORC.2026.0.pdf"
+  "INLG":
+    percent: 39.4
+    year: 2025
+    track: "Long and short papers (50 accepted of 127 conference submissions, including 5 from ARR; demos excluded); calculated from the proceedings preface counts"
+    source_url: "https://aclanthology.org/2025.inlg-main.0.pdf"
+  "IPCAI":
+    percent: 63.04
+    year: 2022
+    track: "Regular papers (29 accepted of 46 submissions, per the IJCARS IPCAI 2022 special-issue editorial)"
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9110467/"
+  "IPMI":
+    percent: 35.66
+    year: 2025
+    track: "Full papers (51 accepted of 143 submissions; LNCS 15829-15830)"
+    source_url: "https://link.springer.com/book/10.1007/978-3-031-96628-6"
+  "IROS":
+    percent: 46.2
+    approximate: true
+    year: 2025
+    track: "Conference papers; chairs' stated rate (1,991 accepted; the same recap reports 4,381 submissions, i.e. 45.4%); 686 journal transfers excluded"
+    source_url: "https://ieeexplore.ieee.org/document/11563949"
+  "SIGDIAL":
+    percent: 45.5
+    year: 2026
+    track: "Main conference, long, short and demo papers combined (61 accepted of 134 submissions left after desk rejections and withdrawals, 5 of them ARR commitments); chairs' rate"
+    source_url: "https://aclanthology.org/2026.sigdial-1.0.pdf"
+  "UMAP":
+    percent: 29.2
+    year: 2026
+    track: "Main track long and short papers (35 full + 22 short accepted of 195 submissions, after 248 abstract registrations); calculated from organizer counts"
+    source_url: "https://www.um.org/umap2026/wp-content/uploads/2026/06/Opening-slides-UMAP-2026.pdf"
+  "WASPAA":
+    percent: 45.02
+    year: 2025
+    track: "Regular 4+1-page papers (95 accepted of 211 reviewed; 246 initial submissions); calculated from the general chairs' counts, reported as 45%"
+    source_url: "https://signalprocessingsociety.org/our-story/news-updates/2025/11/waspaa-2025-lake-tahoe-new-chapter-beloved-audio-and-acoustic-signal-processing-workshop"
+  "ECAF":
+    percent: 70.0
+    year: 2026
+    track: "Full papers (21 accepted of 30 submitted); calculated from the ECAF'26 proceedings preface; extended abstracts (48 of 54) excluded"
+    source_url: "https://proceedings.mlr.press/v350/de-bie26a.html"
+  "IFAC WC":
+    percent: 72.4
+    year: 2023
+    track: "Overall rate for papers in the official IFAC-PapersOnLine proceedings (official final report; 73% for regular and survey papers, 78% open invited tracks, 85% invited sessions; discussion papers are preprints only)"
+    source_url: "https://www.ifac2023.org/archives/001/202404/IFAC2023_FinalReport.pdf"

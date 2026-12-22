@@ -117,7 +117,7 @@ function filterContext() {
   return {
     within: withinDays,
     now: Date.now(),
-    tokens: normalizeSearch(search.value).split(" ").filter(Boolean),
+    terms: parseSearch(search.value),
     groups: metadataGroups.map((group) => [group, new Set(selectedValues(group))])
       .filter(([, values]) => values.size),
     topics: topicFilterContext(),
@@ -127,7 +127,7 @@ function filterContext() {
 
 function rowMatchesFilters(row, context = filterContext()) {
   const cache = rowCache.get(row);
-  return matchesSearch(cache.haystack, context.tokens)
+  return matchesSearch(cache.haystack, context.terms)
     && context.groups.every(([group, values]) => [...cache.groups[group]].some((value) => values.has(value)))
     && venueTopicMatch(row, context.topics, cache)
     && (!context.starredOnly || starred.has(row.dataset.seriesSlug))
@@ -375,6 +375,12 @@ function showClosedAndUnannounced() {
   openOnly.focus();
 }
 
+// Words of the series names, preferred when correcting a misspelt search.
+function seriesWords() {
+  return [...new Set([...document.querySelectorAll("[data-star]")]
+    .flatMap((button) => normalizeSearch(button.dataset.starName).split(" ")))];
+}
+
 // Explains an empty view instead of showing a bare table header.
 function renderEmptyState(container, show, hiddenCount) {
   container.hidden = !show;
@@ -384,15 +390,29 @@ function renderEmptyState(container, show, hiddenCount) {
     delete container.dataset.key;
     return;
   }
-  const key = String(hiddenCount);
+  const query = search.value.trim();
+  const key = `${hiddenCount}|${query}`;
   if (container.dataset.key === key) return;
   container.dataset.key = key;
   const message = document.createElement("p");
+  // A search nothing matches names the query and offers the closest known word (ADR-069).
+  const tableRows = container === deadlinesEmpty ? deadlineGroups : conferenceRows;
+  const haystacks = query && !hiddenCount ? tableRows.map((row) => rowCache.get(row).haystack) : [];
+  const terms = parseSearch(query);
+  const unknown = haystacks.length > 0 && !haystacks.some((text) => matchesSearch(text, terms));
+  const suggestion = unknown ? suggestSearch(query, haystacks, seriesWords()) : null;
   message.textContent = hiddenCount
     ? `No open or upcoming submission options match these filters. ${hiddenCount} matching conference${hiddenCount === 1 ? " is" : "s are"} closed or ${hiddenCount === 1 ? "has" : "have"} no announced deadline.`
-    : "No conferences match these filters.";
+    : unknown ? `No conferences match "${query}".` : "No conferences match these filters.";
   const actions = document.createElement("p");
   actions.className = "empty-state-actions";
+  if (suggestion) {
+    actions.append(actionButton(`Search for "${suggestion}"`, () => {
+      search.value = suggestion;
+      applyFilters();
+      search.focus();
+    }));
+  }
   if (hiddenCount) actions.append(actionButton(hiddenCount === 1 ? "Show it" : "Show them", showClosedAndUnannounced));
   actions.append(actionButton("Clear filters", () => clearFilters.click()));
   const request = document.createElement("a");

@@ -59,7 +59,7 @@ export async function checkVenueFeatures(page, url) {
   assert(accented.includes('aaai-2027'));
   await search('control lisbon');
   assert.deepEqual(await visibleIds(), await (async () => { await search('lisbon control'); return visibleIds(); })());
-  assert(await page.evaluate(() => matchesSearch(' aies 2027 ', ['ai']) && !matchesSearch(' fairness ', ['ai'])));
+  assert(await page.evaluate(() => matchesSearch(' aies 2027 ', parseSearch('ai')) && !matchesSearch(' fairness ', parseSearch('ai'))));
   await search('');
 
   // An empty filtered view explains hidden closed rows and offers to show them.

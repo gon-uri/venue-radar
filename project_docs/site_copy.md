@@ -206,3 +206,11 @@ Approved by the owner on 2026-11-25.
   qualifiers (16+ characters) move to the opened timeline.
 - The opened timeline marks passed stops "Passed"; a phone card's schedule is
   headed "Schedule".
+
+## Search And Deadline Rows (ADR-069, approved 2026-12-22)
+
+- Under each name on Upcoming Deadlines: "<place>" and "<Jul 13–17, 2027>",
+  plus "(est.)" (tooltip "Conference dates estimated") when estimated, and
+  "Location to be announced" when the place is unknown.
+- Search with no match: "No conferences match "<search>"." with the button
+  "Search for "<closest word>"" when one is close.

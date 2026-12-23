@@ -1874,7 +1874,8 @@ explicit refinements take precedence. Current rules live in
 - Consequences: Series keys are page addresses too, so they must not change.
   Data updates rewrite the pages of the series they touch. Series pages have
   no analytics tag while the consent question is open, so their visits are not
-  counted. The owner submits the sitemap in Google Search Console.
+  counted. The owner submits the sitemap in Google Search Console;
+  the `google-site-verification` tag on the main page proves ownership and must stay.
 - Alternatives considered: one page per edition (thin pages that compete with
   each other and go stale); keeping all editions on the main page (no size
   gain); removing every finished edition (a search for a series with nothing

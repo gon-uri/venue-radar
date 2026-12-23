@@ -75,6 +75,8 @@ class PageFeatureTests(unittest.TestCase):
         self.assertIn('<meta name="twitter:card" content="summary_large_image">', self.html)
         self.assertTrue((Path(__file__).resolve().parents[1] / "assets/branding/social-card.png").exists())
         self.assertIn('<link rel="canonical" href="https://gon-uri.github.io/venue-radar/">', self.html)
+        # Removing this tag would undo the owner's Search Console verification.
+        self.assertIn('<meta name="google-site-verification" content="PGd9dIW_XbiBZH85QKT3Rygb9Qgsj9HOiVwk-INsvPQ">', self.html)
 
 
 if __name__ == "__main__":

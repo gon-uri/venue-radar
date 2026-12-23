@@ -2649,7 +2649,7 @@
     datetime: '2027-05-03T23:59:00-12:00'
     time_precision: date
     source_url: https://icml.cc/Conferences/2027/Dates
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-23'
   confidence: confirmed
   notes: The new official ICML 2027 site and Dates page confirm Riocentro, Rio de
     Janeiro, July 31-August 6 (Expo July 31, tutorials August 1, main conference August
@@ -3542,7 +3542,7 @@
     time_precision: date
     source_url: https://www.cnsorg.org/cns-2027-dates
     confidence: estimated
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-23'
   confidence: confirmed
   notes: OCNS confirms CNS*2027 in Gran Canaria, Jul 10-14 (no venue or city named). The 2027 abstract
     page (read 2026-12-22) gives Mar 11, 2027, 11 PM Pacific; the 2027 dates page calls all dates tentative
@@ -4067,7 +4067,7 @@
       time_precision: date
       source_url: https://probml.cc/call/
       confidence: estimated
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-23'
   confidence: estimated
   notes: Formerly AABI. As of 2026-10-28 probml.cc still shows ProbML 2026 and no
     2027 schedule is published. Meeting and submission dates project ProbML 2026
@@ -10091,7 +10091,7 @@
     time_precision: date
     source_url: https://www.icwsm.org/2027/submit/
     confidence: confirmed
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-23'
   confidence: estimated
   notes: 21st ICWSM (AAAI). On 2026-10-31 the official site and AAAI page confirm Edinburgh but give no dates or
     format; May 26-29, 2027 and in-person are one-year proxies from ICWSM 2026. On 2026-12-22
@@ -10429,7 +10429,7 @@
   - https://2026.ieee-iros.org/contribute/call-for-late-breaking-results/
   - https://2023.ieee-iros.org/
   - https://ramagazine.ieee.org/2026/06/29/advancing-the-human-robot-frontiers-through-global-collaboration-a-recap-of-iros-2025-in-hangzhou-china-conference-highlights/
-  - https://www.ieee-ras.org/event/call-for-papers-paper-submission-deadline-iros-2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-27403-0/
+  - https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/
   location: Florence, Italy
   mode: in-person
   conference_start: '2027-09-27'
@@ -10446,7 +10446,7 @@
   - type: full_paper
     label: Paper submission deadline (IEEE RAS calendar; call not yet published)
     datetime: '2027-03-01T23:59:00-12:00'
-    source_url: https://www.ieee-ras.org/event/call-for-papers-paper-submission-deadline-iros-2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-27403-0/
+    source_url: https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/
     confidence: estimated
     time_precision: date
   - type: notification
@@ -10455,7 +10455,7 @@
     time_precision: date
     source_url: https://2026.ieee-iros.org/contribute/call-for-papers/
     confidence: estimated
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-23'
   confidence: confirmed
   notes: 'The official 2027 site and IEEE RAS venues page confirm Fortezza da Basso,
     Florence, Sep 27-Oct 1, 2027 (annual since 1988). As of 2026-11-14 no 2027 call
@@ -11222,6 +11222,7 @@
   source_urls:
   - https://rl-conference.cc/2027/index.html
   - https://rlj.org/
+  - https://rlj.org/submit
   - https://rl-conference.cc/2026/callforpapers.html
   - https://rl-conference.cc/2026/index.html
   - https://rl-conference.cc/2025/index.html
@@ -11248,7 +11249,7 @@
     datetime: '2027-05-01T23:59:00-12:00'
     source_url: https://rl-conference.cc/2027/index.html
     time_precision: date
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-23'
   confidence: confirmed
   notes: 'The official RLC 2027 page (fourth RLC) confirms two sites: Brown University,
     Providence, RI, Aug 9-13 (Aug 2-6 until the page changed, seen 2026-12-22), and Nyborg,
@@ -11258,7 +11259,9 @@
     or submission deadline (as of 2026-11-14 the 2027 callforpapers.html returns 404).
     The paper date is an estimate from the 2026 Mar 5 AoE cutoff. Size is an editorial
     estimate. The 2024-2026 abstract step was removed on the owner''s decision (2026-11-14):
-    the 2027 page publishes none, and RLJ takes rolling submissions.'
+    the 2027 page publishes none, and RLJ takes rolling submissions. The 2027 page says
+    there will not be a separate RLC call for papers this year. RLJ says submissions are
+    paused during December 2026 and reopen on January 1, 2027 (no hour given; seen 2026-12-23).'
 - id: rldm-2027
   series: RLDM
   year: 2027
@@ -11579,12 +11582,12 @@
   deadlines:
   - type: workshop_proposal
     label: Workshop proposal submission
-    datetime: '2026-12-11T23:59:00-12:00'
-    source_url: https://um.org/umap2027/call-for-workshop-proposals/
+    datetime: '2026-12-19T23:59:00-12:00'
+    source_url: https://um.org/umap2027/
   - type: tutorial_proposal
     label: Tutorial proposal submission
-    datetime: '2026-12-11T23:59:00-12:00'
-    source_url: https://um.org/umap2027/call-for-tutorial-proposals/
+    datetime: '2026-12-19T23:59:00-12:00'
+    source_url: https://um.org/umap2027/
   - type: abstract
     label: Mandatory abstract registration for long and short papers (title, abstract, final author list)
     datetime: '2027-01-22T23:59:00-12:00'
@@ -11612,14 +11615,14 @@
     source_url: https://um.org/umap2027/call-for-late-breaking-results-lbr-demos/
   - type: camera_ready
     label: Long and short paper camera-ready
-    datetime: '2027-03-30T23:59:00-12:00'
+    datetime: '2027-04-02T23:59:00-12:00'
     source_url: https://um.org/umap2027/call-for-full-and-short-paper/
-    cutoff_note: The paper call gives March 30, 2027; the homepage important dates give April 2, 2027.
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-23'
   confidence: confirmed
   notes: Official UMAP 2027 pages confirm the 35th edition, fully in person at Conviser Law Center, Chicago, June
     9-12, 2027 (workshops and tutorials June 9; Doctoral Consortium for selected students June 8). All dates are
-    11:59 pm AoE. The January 22 abstract with the final author list is mandatory for long and short papers. Long,
+    11:59 pm AoE. The homepage strikes out December 11 and gives December 19, 2026 for workshop and tutorial
+    proposals (seen 2026-12-23); the two call pages still show December 11. The January 22 abstract with the final author list is mandatory for long and short papers. Long,
     short, industry, LBR and demo papers appear in the ACM DL (open access; long and short papers may owe an APC);
     workshop papers go to CEUR-WS via per-workshop calls not yet published. On 2026-10-31 EasyChair said new submissions
     were open, but several tracks share it, so no opening is recorded. UMAP 2026 accepted 57 of 195 main-track papers.

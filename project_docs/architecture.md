@@ -17,7 +17,7 @@ Website: https://gon-uri.github.io/venue-radar/
 reviewed YAML + local assets
         -> validate.py + Python tests
         -> build_all.py
-        -> committed docs/index.html + ICS feeds
+        -> committed docs/: index.html, series pages, conferences.json, ICS feeds
         -> GitHub Pages (main/docs)
 
 ```
@@ -72,6 +72,8 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, offline map (token colours), optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
 | `assets/base.css`, `assets/site.css` | Base tokens and layout, then brand/mobile/feature styling; embedded in that order. |
+| `scripts/build_series.py`, `assets/series.css`, `assets/series.js` | One static page per series, shared `docs/static/` files and `sitemap.xml` (ADR-070). Colours come from the tokens in `base.css`; the countdown comes from `logic.js`. |
+| `scripts/build_data.py` | The public data file; fields are listed in [public data](public_data.md). |
 | `scripts/build_all.py` | Validate source data, build ICS and standalone HTML. Run the standalone validator too; do not skip registry checks. |
 | `scripts/maintenance_report.py` | Read-only edition queue with urgency tiers (including a pre-deadline recheck), advisory checks, and acceptance/scope backlogs (text, markdown or JSON). |
 | `scripts/source_check.py` | Manual, networked check of cited URLs and successor pages. Report-only; never run in CI. |
@@ -84,6 +86,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `tests/js/*.test.mjs` | Node built-in-runner tests for `assets/logic.js`. |
 | `tests/browser_smoke.mjs` and imported suites | Interactive desktop/mobile, route, map and overflow regressions using a frozen reference date and the frozen catalogue. |
 | `tests/build_fixture_page.py`, `tests/fixtures/catalog/` | Builds the browser suite's page from a frozen copy of `data/`, selected with `VENUE_RADAR_DATA` (ADR-069). Test input only; never current data. |
+| `tests/series_pages.mjs` | Data-independent browser check of every series page. |
 | `tests/live_page.mjs` | Data-independent browser check of the published page. |
 
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
@@ -110,6 +113,9 @@ reason to move behavior.
   meeting and every milestone ended before `metadata.yml`'s `last_updated`
   (ADR-053). The two feed kinds below keep every edition.
 - `docs/conferences/<edition-id>.ics`: one edition's meeting and milestones.
+- `docs/series/<series-key-slug>/index.html`: every edition of one series; the
+  address is as stable as the feed key.
+- `docs/conferences.json`: the whole catalogue; `docs/sitemap.xml`: all pages.
 - `docs/series/<series-key-slug>.ics`: every edition of one series; subscriptions
   roll forward as new editions are added. Keyed by the exact `series` value.
 

@@ -20,12 +20,12 @@ export async function checkMoreFeatures(page, url) {
   await page.evaluate(() => followHash());
   assert(await row('aistats-2027').isVisible(), 'A linked closed edition is shown');
   assert(!(await page.locator('#open-only').isChecked()));
-  // A past edition opens inside the archive.
-  await page.goto(`${base}#ts4h-2025`);
+  // The latest edition of a series with nothing upcoming stays in the archive.
+  await page.goto(`${base}#nodycon-2026`);
   await freeze();
   await page.evaluate(() => followHash());
   assert(await page.locator('#past-conferences-section').evaluate(details => details.open), 'The archive opens');
-  assert(await page.locator('#conference-ts4h-2025').isVisible(), 'A past edition is shown');
+  assert(await page.locator('#conference-nodycon-2026').isVisible(), 'A past edition is shown');
   // Starred only never hides a linked edition.
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
   await page.goto(`${base}?starred=1#neurips-2027`);
@@ -47,10 +47,10 @@ export async function checkMoreFeatures(page, url) {
   assert.match(await page.evaluate(() => location.search), /giscus=abc/);
   assert(await page.locator('[data-filter-group="size"][value="s"]').isChecked());
   // Element-id hashes (old successor hrefs) become the edition hash; a past one opens the archive.
-  await page.goto(`${base}#deadline-ts4h-2025`);
+  await page.goto(`${base}#deadline-nodycon-2026`);
   await freeze();
-  assert.equal(await page.evaluate(() => location.hash), '#ts4h-2025');
-  assert(await page.locator('#conference-ts4h-2025').isVisible());
+  assert.equal(await page.evaluate(() => location.hash), '#nodycon-2026');
+  assert(await page.locator('#conference-nodycon-2026').isVisible());
   // Back restores the controls from the URL after a link rewrote the entry.
   await page.goto(`${base}?q=neurips`);
   await page.evaluate(() => { location.hash = '#aistats-2027'; });

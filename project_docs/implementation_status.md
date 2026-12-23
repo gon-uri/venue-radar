@@ -43,6 +43,11 @@ additions, not from an older session entry or a filtered website screenshot.
   evidence remains Unknown; ranks are independent, not predicted acceptance.
 - Confirmed/announced future, non-online meetings in known cities appear on an
   offline Leaflet/Natural Earth map. Estimates remain in tables, not the map.
+- Every series has its own static page with all its editions, listed in
+  `sitemap.xml`; the catalogue is public as `conferences.json` (ADR-070,
+  2026-12-23). The main page keeps current editions plus the latest edition of
+  a series with nothing upcoming; old links to moved editions redirect.
+  Series pages carry no analytics tag until the owner decides on consent.
 - Search matches word starts, common abbreviations, plurals and map regions, and
   suggests the closest word when nothing matches. Deadline rows show the host
   city and meeting dates under the name (ADR-069, 2026-12-22).
@@ -148,7 +153,7 @@ identities, and runs Node unit tests for the client logic.
 ADR-048 (2026-11-14) keeps the weekly issue to doable work: on that date it
 shows 8 advisories instead of 65, 62 scope items instead of 150 and 13
 archival items instead of 36, plus Rollover ready (10) and New this week.
-`release_check.py` warns at 90% of the 1 MB feed limit and above a 540 KB
+`release_check.py` warns at 90% of the 1 MB feed limit and above a 500 KB
 gzipped page (raised from 480 KB for the embedded fonts, ADR-057).
 
 [Adding conferences](adding_conferences.md) covers identity/approval, all owning

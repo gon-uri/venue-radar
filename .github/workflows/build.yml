@@ -166,6 +166,12 @@ jobs:
           CHROME_BIN: /usr/bin/google-chrome
         run: node "$RUNNER_TEMP/pw/live_page.mjs" "file://$PWD/docs/index.html"
 
+      - name: Check every series page
+        if: success() || failure()
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+        run: node "$RUNNER_TEMP/pw/series_pages.mjs" docs
+
       - name: Keep screenshots when the suite fails
         if: failure()
         uses: actions/upload-artifact@v4

@@ -98,7 +98,7 @@ class OrderingTests(unittest.TestCase):
             "check_freshness": fake("last_updated"),
             "check_node_tests": fake("client logic tests"),
             "check_identity": fake("published identities"),
-            "check_browser": lambda: [fake("browser suite")(), fake("published page")()],
+            "check_browser": lambda: [fake("browser suite")(), fake("published page")(), fake("series pages")()],
         }
         return calls, mock.patch.multiple(release_check, **patches)
 
@@ -108,7 +108,7 @@ class OrderingTests(unittest.TestCase):
             results = release_check.run_checks()
         expected = ["validate", "unit tests", "client logic tests", "build", "deterministic build",
                     "docs/ vs git index", "size budgets", "git diff --check", "private notes", "last_updated",
-                    "published identities", "browser suite", "published page"]
+                    "published identities", "browser suite", "published page", "series pages"]
         # The two test runners start together, so only their results are ordered.
         self.assertCountEqual(calls, expected)
         self.assertEqual(calls[3:], expected[3:])
@@ -131,7 +131,7 @@ class OrderingTests(unittest.TestCase):
     def test_browser_checks_are_skipped_not_passed_without_their_tools(self) -> None:
         with mock.patch.dict("os.environ", {"PLAYWRIGHT_DIR": ""}):
             results = release_check.check_browser()
-        self.assertEqual([result.status for result in results], [SKIP, SKIP])
+        self.assertEqual({result.status for result in results}, {SKIP})
         self.assertIn("PLAYWRIGHT_DIR", results[0].detail)
 
     def test_ci_browser_job_blocks_and_uses_the_frozen_page(self) -> None:
@@ -139,6 +139,7 @@ class OrderingTests(unittest.TestCase):
         self.assertNotIn("continue-on-error", workflow)
         self.assertIn("tests/build_fixture_page.py", workflow)
         self.assertIn("live_page.mjs", workflow)
+        self.assertIn("series_pages.mjs", workflow)
 
     def test_size_warnings_fire_before_the_hard_feed_limit_and_page_budget(self) -> None:
         from release_check import FEED_SIZE_LIMIT, PAGE_GZIP_BUDGET, size_warnings

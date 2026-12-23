@@ -43,7 +43,8 @@ PASS, FAIL, SKIP, WARN = "PASS", "FAIL", "SKIP", "WARN"
 # Warn early: the 1 MB feed limit is a hard test failure, and community
 # reports say Google Calendar rejects URL feeds above about 1 MB.
 FEED_WARN_RATIO = 0.9
-PAGE_GZIP_BUDGET = 540_000
+PAGE_GZIP_BUDGET = 500_000
+BROWSER_CHECKS = ("browser suite", "published page", "series pages")
 
 
 @dataclass
@@ -148,8 +149,9 @@ def _chrome() -> str | None:
 
 def check_browser() -> list[Result]:
     """The CI browser job: the suite on a page built from the frozen catalogue,
-    and the data-independent checks on docs/index.html (ADR-069)."""
-    names = ("browser suite", "published page")
+    and the data-independent checks on docs/index.html (ADR-069) and every
+    series page (ADR-070)."""
+    names = BROWSER_CHECKS
     node, chrome, modules = shutil.which("node"), _chrome(), os.environ.get("PLAYWRIGHT_DIR")
     missing = [label for label, found in (("node", node), ("Chrome", chrome), ("PLAYWRIGHT_DIR", modules)) if not found]
     if missing:
@@ -166,16 +168,17 @@ def check_browser() -> list[Result]:
         if built.returncode != 0:
             return [Result(name, FAIL, "fixture page did not build", _tail(built.stdout + built.stderr)) for name in names]
         pages = ((names[0], "browser_smoke.mjs", folder / "fixture" / "index.html"),
-                 (names[1], "live_page.mjs", DOCS_DIR / "index.html"))
+                 (names[1], "live_page.mjs", DOCS_DIR / "index.html"),
+                 (names[2], "series_pages.mjs", DOCS_DIR))
 
         def run(item: tuple[str, str, Path]) -> Result:
             name, script, page = item
-            result = _run([node, str(folder / script), page.resolve().as_uri()], {"CHROME_BIN": chrome})
+            result = _run([node, str(folder / script), page.resolve().as_uri() if page.suffix else str(page.resolve())], {"CHROME_BIN": chrome})
             if result.returncode == 0:
                 return Result(name, PASS, result.stdout.strip().splitlines()[-1])
             return Result(name, FAIL, f"exit {result.returncode}", _tail(result.stdout + result.stderr))
 
-        with ThreadPoolExecutor(2) as pool:
+        with ThreadPoolExecutor(3) as pool:
             return list(pool.map(run, pages))
 
 
@@ -278,7 +281,7 @@ def run_checks(skip_tests: bool = False, skip_browser: bool = False) -> list[Res
     results.extend([check_whitespace(), check_private_notes(), check_freshness(), check_identity()])
     if skip_browser or build.status != PASS:
         reason = "--skip-browser" if skip_browser else "build failed"
-        results.extend(Result(name, SKIP, reason) for name in ("browser suite", "published page"))
+        results.extend(Result(name, SKIP, reason) for name in BROWSER_CHECKS)
     else:
         results.extend(check_browser())
     return results

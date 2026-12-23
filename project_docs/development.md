@@ -56,8 +56,8 @@ python3 scripts/check_identity.py --base origin/main
 
 `release_check.py` runs validation, the Python tests, the build, a second build
 compared byte for byte, a check that `docs/` matches the git index, size
-budgets (a non-blocking WARN near the 1 MB feed limit or above 540 KB gzipped
-page, ADR-057), the whitespace check below, an empty `git ls-files private_notes/`, and
+budgets (a non-blocking WARN near the 1 MB feed limit or above 500 KB gzipped
+page, ADR-057, ADR-070), the whitespace check below, an empty `git ls-files private_notes/`, and
 `metadata.yml` `last_updated` not older than the newest `last_checked`. Run it
 after staging the intended change; it regenerates `docs/` but never stages,
 commits or pushes. It also runs the Node tests, the identity check against
@@ -101,9 +101,10 @@ The suite tests a page built from the frozen catalogue in
 with data updates. Do not refresh that copy or edit expectations for a data
 release; change them only with the code that needs it.
 `tests/live_page.mjs` checks the published page with current data and names no
-conference, date or count. Both block Giscus and Google Tag Manager requests
+conference, date or count. `tests/series_pages.mjs docs` checks every series
+page the same way (ADR-070). They block Giscus and Google Tag Manager requests
 (no statistics are sent) and never sign in, comment, post on X or star.
-CI runs both in the `browser` job (ADR-063, ADR-069). A failure fails the
+CI runs all three in the `browser` job (ADR-063, ADR-069). A failure fails the
 Build workflow and keeps screenshots as `browser-screenshots` for 7 days.
 
 Browser checks need optional Playwright and an existing compatible browser.
@@ -123,6 +124,7 @@ cp tests/*.mjs "$TOOLS_DIR/"
 python3 tests/build_fixture_page.py "$TOOLS_DIR/fixture"
 CHROME_BIN="$CHROME_BIN" SCREENSHOT_DIR="$TOOLS_DIR/previews" "$NODE_BIN" "$TOOLS_DIR/browser_smoke.mjs" "file://$TOOLS_DIR/fixture/index.html"
 CHROME_BIN="$CHROME_BIN" "$NODE_BIN" "$TOOLS_DIR/live_page.mjs"
+CHROME_BIN="$CHROME_BIN" "$NODE_BIN" "$TOOLS_DIR/series_pages.mjs" docs
 ```
 
 With no URL argument, `live_page.mjs` checks `docs/index.html` in the current

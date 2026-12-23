@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from build_data import build_data
 from build_ics import build_calendars
-from build_site import build_site
+from build_series import build_series
+from build_site import DOCS_DIR, build_site
 from conference_scopes import load_scopes, validate_scopes
 from validate import (
     ROOT,
@@ -37,6 +39,8 @@ def main() -> int:
     outputs: list[Path] = []
     outputs.extend(build_calendars())
     outputs.append(build_site())
+    outputs.extend(build_series(DOCS_DIR))
+    outputs.append(build_data(DOCS_DIR))
 
     print("Generated:")
     for output in outputs:

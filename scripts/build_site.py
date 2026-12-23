@@ -73,6 +73,8 @@ PAGE_DESCRIPTION = (
 SOCIAL_CARD_URL = "https://raw.githubusercontent.com/gon-uri/venue-radar/main/assets/branding/social-card.png"
 # Owner-supplied Google Tag Manager container for traffic statistics (ADR-056).
 GTM_CONTAINER_ID = "GTM-MKS3WJCL"
+# Proves ownership in Google Search Console. Public, and must stay: Google rechecks it.
+GOOGLE_SITE_VERIFICATION = "PGd9dIW_XbiBZH85QKT3Rygb9Qgsj9HOiVwk-INsvPQ"
 SHARE_TEXT = (
     "Check out Venue Radar, a new conference calendar for ML, AI, neuroscience, and related fields. "
     "Search and filter submission deadlines, compare ICORE/CCF rankings, "
@@ -1188,6 +1190,7 @@ def build_site(
   <title>{escape(PAGE_TITLE)}</title>
   <meta name="description" content="{_attr(PAGE_DESCRIPTION)}">
   <link rel="canonical" href="{_attr(SITE_URL)}">
+  <meta name="google-site-verification" content="{_attr(GOOGLE_SITE_VERIFICATION)}">
   <meta name="theme-color" content="#f7fbfb">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Venue Radar">

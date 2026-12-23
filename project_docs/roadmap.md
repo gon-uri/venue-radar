@@ -319,7 +319,7 @@ Owner approved items 1-4 on 2026-11-18.
    (ADR-062) and Plan B after a rejection (ADR-064), with items 5 and 8.
 - Rejected for now: the "after a rejection" planner (revisit with item 2's
   data), networked source watching from CI, per-series landing pages and a
-  sitemap, splitting the build script before item 5 lands.
+  sitemap (reversed and built on 2026-12-23, ADR-070), splitting the build script before item 5 lands.
 
 ### Repeatable Data Refresh
 

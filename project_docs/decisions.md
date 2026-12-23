@@ -33,6 +33,7 @@ explicit refinements take precedence. Current rules live in
 | Traffic statistics (Google Tag Manager / GA4) | ADR-056 |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
+| Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
 | Search matching, place and dates in deadline rows, one release command | ADR-069 (refines ADR-040's search and ADR-068's collapsed row) |
 | Colour theme: light by default, light/dark toggle | ADR-067 (replaces ADR-057's system-following dark mode and ADR-059's three-way toggle) |
 | Opening a deadline row (whole-row click, leading chevron, schedule timeline) | ADR-068 (refines ADR-040's expanded row, ADR-050's venue facts and ADR-066's phone schedule) |
@@ -1842,3 +1843,39 @@ explicit refinements take precedence. Current rules live in
   matches); fuzzy matching without asking (wrong rows look like answers);
   computing the expected counts from live data (the test would repeat the
   code it checks).
+
+## ADR-070: Series Pages, Sitemap And Public Data File
+
+- Status: Accepted by the owner on 2026-12-23 (page design and wording approved
+  from samples).
+- Date: 2026-12-23
+- Context: Everything sat on one page, so a search for one conference's
+  deadline had no matching page to find. The page was 533 KB gzipped, near its
+  540 KB budget, and finished editions made up a large part of it. Reusing the
+  data meant parsing the repository's YAML.
+- Decision:
+  1. `scripts/build_series.py` writes `docs/series/<key>/index.html` for every
+     series: facts, upcoming editions with all dates, scope, feed and past
+     editions. All dates are in the HTML; a small script adds the countdown and
+     "Passed" marks. Pages share one stylesheet, script and font set in
+     `docs/static/`, addressed with a content hash.
+  2. Confirmed upcoming meetings carry schema.org Event data. Estimates never
+     do, and descriptions say "(estimated)".
+  3. The main page keeps editions that were not over at the last data review,
+     plus the latest edition of a series that has no such edition. Earlier
+     editions are only on their series page. `#icml-2026` and the older
+     `#deadline-` and `#conference-` forms redirect there.
+  4. `docs/sitemap.xml` lists the calendar and all series pages with their last
+     review day.
+  5. `docs/conferences.json` publishes the catalogue in a versioned format,
+     documented in [public data](public_data.md) and checked against that guide.
+     Working notes stay out.
+  6. The page budget is now 500 KB gzipped.
+- Consequences: Series keys are page addresses too, so they must not change.
+  Data updates rewrite the pages of the series they touch. Series pages have
+  no analytics tag while the consent question is open, so their visits are not
+  counted. The owner submits the sitemap in Google Search Console.
+- Alternatives considered: one page per edition (thin pages that compete with
+  each other and go stale); keeping all editions on the main page (no size
+  gain); removing every finished edition (a search for a series with nothing
+  upcoming, such as ASRU, would find nothing).

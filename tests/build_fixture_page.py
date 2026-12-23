@@ -7,6 +7,7 @@ Usage: python tests/build_fixture_page.py <output directory>
 
 import os
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,9 +21,13 @@ def main() -> int:
     # Read by scripts/validate.py at import time, so set it before importing.
     os.environ["VENUE_RADAR_DATA"] = str(FIXTURE)
     sys.path.insert(0, str(ROOT / "scripts"))
+    from build_series import build_series
     from build_site import build_site
 
-    print(build_site(docs_dir=Path(sys.argv[1]).resolve()))
+    # The suite's frozen clock; editions finished before it are left out (ADR-070).
+    folder, today = Path(sys.argv[1]).resolve(), date(2026, 10, 6)
+    print(build_site(docs_dir=folder, reference=today))
+    build_series(folder, reference=today)
     return 0
 
 

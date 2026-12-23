@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import base64
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
@@ -11,7 +11,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import yaml
-from build_ics import SITE_URL, _older_year_link, series_display_name, series_groups, series_slug
+from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
 from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, city_region, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
 from archival_options import ARCHIVAL_PATH, archival_label, load_archival_options, validate_archival_options, with_archival
 from conference_scopes import SCOPES_PATH, all_topics, load_scopes, validate_scopes, with_scopes
@@ -495,6 +495,24 @@ def _archival_filter() -> str:
     )
 
 
+def _series_page_link(conference: dict[str, Any], short: bool = False) -> str:
+    """Link to the series page with every edition (ADR-070)."""
+    label = f' aria-label="All dates and past editions of {_attr(conference["series"])}"' if short else ""
+    return (f'<a class="series-page-link" href="series/{_attr(series_slug(conference["series"]))}/"{label}>'
+            f'{"All dates" if short else "All dates and past editions"}</a>')
+
+
+def listed_editions(conferences: list[dict[str, Any]], reference: date) -> list[dict[str, Any]]:
+    """Editions on the main page (ADR-070): all that were not over at the last
+    review, plus the latest edition of a series that has no such edition."""
+    listed = []
+    for group in series_groups(conferences).values():
+        current = [item for item in group["conferences"] if not is_past_edition(item, reference)]
+        listed += current or [max(group["conferences"], key=lambda item: str(item["conference_start"]))]
+    keep = {item["id"] for item in listed}
+    return [item for item in conferences if item["id"] in keep]
+
+
 def _evidence_line(conference: dict[str, Any]) -> str:
     """Sources, review date and actions for one edition (ADR-040)."""
     estimated = conference["confidence"] != "confirmed"
@@ -513,6 +531,7 @@ def _evidence_line(conference: dict[str, Any]) -> str:
         items.append(f'<span>{escape(conference["mode"].capitalize())}</span>')
     if estimated:
         items.append('<span>Dates estimated</span>')
+    items.append(_series_page_link(conference))
     items.append(f'<button class="link-button" type="button" data-copy-link="{_attr(conference["id"])}" hidden>Copy link</button>')
     report = REPOSITORY_URL + "/issues/new?" + urlencode({
         "template": "correction.yml", "edition": conference["id"],
@@ -790,9 +809,10 @@ def _deadline_group_rows(
     ccf_page: str,
     rates: dict[str, Any],
     successors: dict[str, dict[str, Any]] | None = None,
+    previous: dict[tuple[str, str], dict[str, str]] | None = None,
 ) -> str:
     successors = successors or {}
-    previous = _previous_dates(conferences)
+    previous = _previous_dates(conferences) if previous is None else previous
     rows = []
     for conference in conferences:
         milestones = _milestones(conference, previous)
@@ -883,7 +903,7 @@ def _conference_rows(
             f'<td class="mobile-detail" data-label="Accept. rate">{_acceptance_cell(conference, rates)}</td>'
             f'<td class="mobile-detail" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
             f"<td class=\"mobile-detail\" data-label=\"Size\">{_metadata_label(conference.get('size', ''))}</td>"
-            f"<td class=\"mobile-detail\" data-label=\"Calendar\">{_conference_calendar_link(conference)}</td>"
+            f"<td class=\"mobile-detail\" data-label=\"Calendar\">{_conference_calendar_link(conference)}{_series_page_link(conference, short=True)}</td>"
             f"{_mobile_row_disclosure(conference['short_title'])}"
             "</tr>"
         )
@@ -1074,6 +1094,7 @@ def build_site(
     acceptance_path: Path = ACCEPTANCE_PATH,
     scopes_path: Path = SCOPES_PATH,
     archival_path: Path = ARCHIVAL_PATH,
+    reference: date | None = None,
 ) -> Path:
     conferences = load_conferences(data_path)
     icore_data = load_icore_rankings(rankings_path)
@@ -1094,6 +1115,11 @@ def build_site(
     if errors:
         raise ValueError("conference data is invalid; run scripts/validate.py")
     conferences = with_archival(with_scopes(conferences, scopes), archival)
+    # Finished editions live on their series page (ADR-070); old links to them
+    # (#icml-2026) are sent there by core.js.
+    listed = listed_editions(conferences, reference or feed_reference_date())
+    on_page = {item["id"] for item in listed}
+    moved = {item["id"]: series_slug(item["series"]) for item in conferences if item["id"] not in on_page}
 
     docs_dir.mkdir(parents=True, exist_ok=True)
     output = docs_dir / "index.html"
@@ -1120,9 +1146,10 @@ def build_site(
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
     core_js = (ASSETS_DIR / 'core.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
-                               'planBTypes': sorted(PLAN_B_TYPES)}).replace('</', '<\\/')
+                               'planBTypes': sorted(PLAN_B_TYPES),
+                               'movedEditions': moved}, separators=(',', ':')).replace('</', '<\\/')
     map_data = json.dumps({
-        'events': map_events(conferences, cities),
+        'events': map_events(listed, cities),
         'land': _round_coordinates(json.loads((ASSETS_DIR / 'vendor' / 'world-land.geojson').read_text())),
         'resetIcon': (ASSETS_DIR / 'vendor' / 'globe.svg').read_text(encoding='utf-8'),
     }, separators=(',', ':')).replace('</', '<\\/')
@@ -1318,7 +1345,7 @@ def build_site(
               </tr>
             </thead>
             <tbody id="deadlines-body">
-              {_deadline_group_rows(conferences, icore, ccf, ccf_page, rates, successors)}
+              {_deadline_group_rows(listed, icore, ccf, ccf_page, rates, successors, _previous_dates(conferences))}
             </tbody>
           </table>
         </div>
@@ -1359,12 +1386,13 @@ def build_site(
               </tr>
             </thead>
             <tbody id="upcoming-conferences-body">
-              {_conference_rows(conferences, icore, ccf, ccf_page, rates)}
+              {_conference_rows(listed, icore, ccf, ccf_page, rates)}
             </tbody>
           </table>
         </div>
         <details id="past-conferences-section" hidden>
           <summary>Ongoing and past conferences</summary>
+          <p class="past-note">Older editions are on each conference's own page.</p>
           <div class="table-wrap">
             <table>
               <caption class="visually-hidden">Ongoing and past conferences</caption>
@@ -1396,7 +1424,7 @@ def build_site(
       <div>ICORE 2026 and CCF 2026 ranks are separate assessments of main-track full papers; a dash means no direct rank is shown. Historical acceptance rates refer to the linked year and track, not the next edition's expected outcome. Unknown means no defensible rate is available.</div>
       <div>Size is a qualitative scale, not a verified attendance count. A time-estimated milestone has a published day but no confirmed cutoff hour. Always check the organizer's call before submitting.</div>
       <div class="author">Created and maintained by <strong>Gonzalo Uribarri</strong>.</div>
-      <div class="author-links"><a href="https://www.su.se/profiles/g/gour8957">University profile</a><a href="https://scholar.google.com/citations?user=q5sweuIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/gon-uri">GitHub</a><a href="https://github.com/gon-uri/venue-radar/blob/main/LICENSE">Code: MIT</a><a href="https://github.com/gon-uri/venue-radar/blob/main/CONTENT-LICENSE.md">Original content: CC BY 4.0</a></div>
+      <div class="author-links"><a href="https://www.su.se/profiles/g/gour8957">University profile</a><a href="https://scholar.google.com/citations?user=q5sweuIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/gon-uri">GitHub</a><a href="conferences.json">Download the data (JSON)</a><a href="https://github.com/gon-uri/venue-radar/blob/main/LICENSE">Code: MIT</a><a href="https://github.com/gon-uri/venue-radar/blob/main/CONTENT-LICENSE.md">Original content: CC BY 4.0</a></div>
     </footer>
   </main>
   <script>const venueMapData = {map_data};

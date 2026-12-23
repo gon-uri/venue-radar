@@ -49,8 +49,9 @@ precedence over historical notes. Never force-add or publish this directory.
   central identities in the eight-family taxonomy. Broad family filters use
   these identities; individual subtopics use the curated topic union.
   Consult `project_docs/topic_audit.md` when adding or retagging a series.
-- `docs/` is reserved for generated GitHub Pages outputs: `index.html` and
-  `.ics` feeds.
+- `docs/` is reserved for generated GitHub Pages outputs: `index.html`, one
+  page per series, their `static/` files, `sitemap.xml`, `conferences.json`
+  and `.ics` feeds (ADR-070).
 - `project_docs/` contains maintained project-state documentation.
 - `private_notes/` is gitignored local working history: detailed session logs,
   brainstorming, personal preferences, unfinished plans and rejected designs.

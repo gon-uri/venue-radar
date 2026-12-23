@@ -942,3 +942,8 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 @media (max-width: 760px) {
   .where-when { display: flex; flex-wrap: wrap; column-gap: 8px; margin-top: 1px; }
 }
+
+/* ADR-070: link to the series page in the Calendar column of Conferences & Map. */
+td[data-label="Calendar"] .series-page-link { display: block; width: fit-content; margin-top: 6px; font-size: .75rem; white-space: nowrap; }
+.past-note { margin: 0 0 12px; color: var(--muted); font-size: .875rem; }
+@media (max-width: 760px) { td[data-label="Calendar"] .series-page-link { grid-column: 2; padding-block: 6px; } }

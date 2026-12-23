@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
-from build_site import PLAN_B_BUTTON, PLAN_B_TYPES
+from build_ics import feed_reference_date
+from build_site import PLAN_B_BUTTON, PLAN_B_TYPES, listed_editions
 from validate import SUBMISSION_TYPES, load_conferences
 
 
@@ -19,7 +20,8 @@ class FocusViewMarkupTests(unittest.TestCase):
         cls.html = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
 
     def test_every_decision_date_offers_a_script_only_plan_b(self):
-        with_decision = {c['id'] for c in load_conferences()
+        listed = listed_editions(load_conferences(), feed_reference_date())
+        with_decision = {c['id'] for c in listed
                          if any(d['type'] == 'notification' for d in c['deadlines'])}
         buttons = re.findall(r'<span class="plan-b-line" hidden><button class="link-button" type="button" '
                              r'data-plan-b="([a-z0-9-]+)">([^<]+)</button></span>', self.html)

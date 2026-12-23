@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 40 40">
+  <style>
+    .t { fill: #0d6064; } .r { fill: none; stroke: #f7fbfb; stroke-width: 3.2; } .b { fill: #c85c62; }
+    @media (prefers-color-scheme: dark) { .t { fill: #22989d; } .r { stroke: #101c1f; } .b { fill: #e8787d; } }
+  </style>
+  <clipPath id="c"><rect x="4" y="4" width="40" height="40" rx="11"/></clipPath>
+  <rect class="t" x="4" y="4" width="40" height="40" rx="11"/>
+  <g clip-path="url(#c)">
+    <circle class="r" cx="31" cy="17" r="9.5"/>
+    <circle class="r" cx="31" cy="17" r="17" stroke-opacity=".7"/>
+  </g>
+  <circle class="b" cx="31" cy="17" r="4.6"/>
+</svg>

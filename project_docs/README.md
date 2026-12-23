@@ -36,6 +36,7 @@ before new implementation work. Do not silently change code to match old prose.
 | Set up Python, build/test, preview, publish | [Development and publication](development.md) |
 | Triage the weekly Review queue, check sources, handle correction reports | [Data maintenance](data_maintenance.md) |
 | Configure Giscus or migrate repository URLs | [Data maintenance: project services](data_maintenance.md#project-services) |
+| Reuse the catalogue as JSON, field by field | [Public data file](public_data.md) |
 | Find deferred conference candidates | [Candidate backlog](conference_candidates.md) |
 | Understand a technical tradeoff | [Decisions](decisions.md) |
 | Check release verification | [Current status](implementation_status.md), relevant tests, commits and CI results |

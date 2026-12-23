@@ -827,7 +827,19 @@ function canonicalHash() {
   } catch (error) { /* file:// or sandboxed */ }
 }
 
+// Finished editions moved to their series page (ADR-070); old links follow.
+function movedEditionUrl(hash) {
+  const id = hash.replace(/^#(?:deadline-|conference-)?/, "");
+  const moved = venueConfig.movedEditions || {};
+  return Object.hasOwn(moved, id) ? `series/${moved[id]}/#${id}` : null;
+}
+
 function followHash() {
+  const moved = movedEditionUrl(location.hash);
+  if (moved) {
+    location.replace(moved);
+    return;
+  }
   canonicalHash();
   const target = linkedRow(location.hash);
   if (!target) {

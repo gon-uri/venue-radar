@@ -214,3 +214,23 @@ Approved by the owner on 2026-11-25.
   "Location to be announced" when the place is unknown.
 - Search with no match: "No conferences match "<search>"." with the button
   "Search for "<closest word>"" when one is close.
+
+## Series Pages (ADR-070, approved 2026-12-23)
+
+- Title: "<ICML 2027> deadlines, dates and location | Venue Radar", or
+  "<ASRU> dates and past editions | Venue Radar" with nothing upcoming.
+- Description: "<ICML 2027> takes place in <place>, <dates>. Submission
+  deadline: <date>. All <ICML> dates, past editions, ranks and calendar feed."
+  Estimated editions say "is expected around <dates> (estimated)".
+- Estimate note: "Dates marked (est.) are based on earlier editions. The
+  organizers have not published them yet."
+- Nothing upcoming: "No upcoming <ASRU> edition is listed. It continues as
+  <ASLI 2027>."
+- Feed: "Follow <ICML>"; "This calendar feed has every <ICML> edition.
+  Subscribe once and new dates appear automatically."
+- Main page link to a series page: "All dates and past editions" in an opened
+  deadline row; "All dates" in the Calendar column of Conferences & Map, with
+  the full text and series name for screen readers.
+- Also: "Older editions are on each conference's own page."
+  (above the past conferences table) and the footer link "Download the data
+  (JSON)".

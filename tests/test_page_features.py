@@ -53,12 +53,12 @@ class PageFeatureTests(unittest.TestCase):
 
     def test_evidence_line_names_sources_and_prefills_corrections(self) -> None:
         line = _evidence_line({
-            "id": "demo-2027", "short_title": "DEMO 2027", "year": 2027, "confidence": "estimated",
+            "id": "demo-2027", "series": "DEMO", "short_title": "DEMO 2027", "year": 2027, "confidence": "estimated",
             "website": "https://demo.org/", "cfp_url": "https://demo.org/2026/cfp",
             "source_urls": ["https://demo.org/2026/dates"], "last_checked": "2026-10-29", "mode": "hybrid",
         })
         for text in ("Previous call", "Previous dates", "Checked Oct 29, 2026", "Hybrid", "Dates estimated",
-                     'data-copy-link="demo-2027"', "template=correction.yml", "edition=demo-2027"):
+                     'data-copy-link="demo-2027"', "template=correction.yml", "edition=demo-2027", 'href="series/demo/">All dates and past editions</a>'):
             self.assertIn(text, line)
 
     def test_conference_rows_are_lighter_and_icons_are_shared(self) -> None:

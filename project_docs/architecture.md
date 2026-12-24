@@ -154,15 +154,18 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   action. Mandatory gates precede paper deadlines and can close that route.
   Organizer proposals, openings and production dates stay schedule-only.
   Exact status/evidence rules are in [data schema](data_schema.md#public-status-contract).
-- Show submission options only defaults checked and includes open, scheduled,
-  confirmed opening-unverified and estimated routes. It is deadlines-only.
-  Clear filters removes every restriction, including that checkbox.
+- Upcoming Deadlines lists open, scheduled, confirmed opening-unverified and
+  estimated routes; "Show N closed" adds the rest and "Hide closed" removes
+  them (`openOnly` in `core.js`). Clear filters returns to that default list.
+- Deadline columns: Conference, Time left, Next milestone, ICORE / CCF,
+  Accept. rate, Topics, Size. Status appears as a tag beside the date, only for
+  exceptions; closed rows show two topics and "+N" (ADR-073).
 - At meeting start, the edition leaves Upcoming Deadlines and the future table;
   ongoing/past editions remain in a separate collapsible conference table.
   Map markers require confirmed/announced, mapped, non-online future meetings.
 - Mobile is up to 760px: compact cards put the name and countdown (or dates)
-  on the first row with status and next step below, plus independent More info
-  disclosures. Desktop keeps all columns under a sticky header, with topics on
+  on the first row with the next milestone and any known rank and rate below,
+  plus independent More info disclosures. Desktop keeps all columns under a sticky header, with topics on
   one wrapped line. Search and the family/archival chips stay visible; "More
   filters" starts collapsed at every width unless the link uses one of its
   filters (ADR-049). Expanded rows add the archival track line and a closed
@@ -172,13 +175,13 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   preserves the user's disclosure choices; no-JS retains full metadata access.
 - Abstract-only publication formats use existing milestone/status wording and
   documented notes (ADR-036). The archival option tag and filter (ADR-047)
-  are the one publication UI: a tag under the status (Upcoming Deadlines) or
-  dates (Conferences & Map) with an instant `data-tip` bubble, a full-width
+  are the one publication UI: a Non-archival tag beside the next milestone (Upcoming Deadlines;
+  ADR-073), both kinds under the dates (Conferences & Map) with an instant `data-tip` bubble, a full-width
   filter row with visible description, `archival=1` in the link, and a
   result-line count of conferences hidden as not checked yet.
 - Confirmed exact cutoffs show their stored clock ("23:59 AoE", "20:00 UTC")
   and the viewer's local time; estimated/date-only ones never show an hour.
-  Mobile cards repeat the counted-down action under Time left (ADR-039).
+  Mobile cards show the counted-down action under the name (ADR-073).
 - Search is accent-insensitive and requires every word; short words match word
   starts. Empty views explain hidden closed/unannounced matches; closed rows
   link to a tracked successor edition. Re-renders never move focused rows.

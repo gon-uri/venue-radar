@@ -21,6 +21,7 @@ import {checkReviewFixes} from './review_fixes.mjs';
 import {checkRowTimeline} from './row_timeline.mjs';
 import {checkSearch} from './search.mjs';
 import {checkMovedEditions} from './moved_editions.mjs';
+import {clearFilters, onlyOpen, showClosed, tokenColor} from './ui.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
 async function visibleCenter(locator) {
@@ -122,7 +123,7 @@ try {
     if (output) await page.screenshot({path: path.join(output, `default-filters-${width}.png`)});
   }
   await checkMobileCards(page, url, output);
-  assert(await page.locator('#open-only').isChecked(), 'Submission options must be selected on first load');
+  assert(await onlyOpen(page), 'Submission options must be selected on first load');
   assert.equal(await page.locator('[data-deadline-group]:visible').count(), 173);  // +44 related venues and ASLI (2026-10-31); +ECC/CVPR/ICASSP 2028 (2026-11-18)
   assert(await page.locator('[data-deadline-group]:visible').evaluateAll(rows =>
     rows.every(row => ['open', 'scheduled', 'opportunity', 'estimated'].includes(stateByRow.get(row).kind))));
@@ -176,21 +177,10 @@ try {
   assert.equal(await commentClient.getAttribute('data-category-id'), 'DIC_kwDOTQKmZs4DHLTi');
   assert.equal(await commentClient.getAttribute('data-mapping'), 'specific');
   assert.equal(await commentClient.getAttribute('data-term'), 'Venue Radar community');
-  const openStatuses = page.locator('#panel-deadlines .status-open');
-  const openLabels = await openStatuses.allTextContents();
-  assert(openLabels.includes('Open abstract submissions'));
-  assert(openLabels.includes('Open paper submissions'));
-  // ADR-057: every status carries a shape; open is the filled dot on the open tint.
-  assert(await openStatuses.evaluateAll(labels => labels.every(label => {
-    const probe = document.createElement('i');
-    probe.style.color = 'var(--open)';
-    document.body.append(probe);
-    const open = getComputedStyle(probe).color;
-    probe.remove();
-    return getComputedStyle(label, '::before').content === '""' &&
-      getComputedStyle(label).fontWeight === '600' &&
-      getComputedStyle(label).color === open;
-  })), 'Open submission statuses must show the filled-dot shape in the open colour');
+  // ADR-073: every open step carries the same tag in the open colour.
+  const openTags = page.locator('#deadlines-body .status-tag[data-kind="open"]');
+  assert(await openTags.count() > 0 && (await openTags.allTextContents()).every(text => text === 'Open now'));
+  assert.equal(await openTags.first().evaluate(tag => getComputedStyle(tag).color), await tokenColor(page, '--open'));
   await checkSubmissionBehavior(page);
   // ADR-049 bar interactions apply below the 1200px rail (ADR-058).
   await page.setViewportSize({width: 1180, height: 1000});
@@ -202,14 +192,19 @@ try {
   assert.equal(await filterSummary.locator('span:nth-child(2)').innerText(), 'More filters');
   assert(await filterSummary.locator('#filter-count').isHidden(), 'No active-filter badge by default');
   assert.equal(await page.locator('.filter-disclosure-icon').getAttribute('aria-hidden'), 'true');
-  assert.equal(await page.locator('input:not(#open-only):not(#starred-only):not(#search):not(#city-filter), select').evaluateAll(controls => controls.filter(control => !control.closest('#filter-details') && !control.closest('#calendar-menu')).length), 0);
+  assert.equal(await page.locator('input:not(#starred-only):not(#search):not(#city-filter), select').evaluateAll(controls => controls.filter(control => !control.closest('#filter-details') && !control.closest('#calendar-menu')).length), 0);
   assert(await page.locator('#clear-filters').evaluate(button => !button.closest('#filter-details') && !!button.closest('.filter-section')));
-  assert(await page.getByLabel('Show submission options only', {exact: true}).isVisible());
-  assert(await page.locator('#open-only').evaluate(input => !input.closest('#filter-details') && !!input.closest('.tab-toolbar')));
-  assert(Number.parseFloat(await page.locator('.open-toggle').evaluate(label => getComputedStyle(label).fontSize)) >= 15);
-  assert.deepEqual(await page.locator('#open-only').evaluate(input => [input.clientWidth, input.clientHeight]), [19, 19]);
+  // ADR-073: one toolbar line; one control lists or hides closed editions.
+  assert.equal(await page.locator('.tab-toolbar > :visible').evaluateAll(items => new Set(items.map(item => {
+    const box = item.getBoundingClientRect();
+    return Math.round((box.top + box.bottom) / 4);
+  })).size), 1, 'The toolbar takes one line');
+  assert.match(await page.locator('#show-hidden').innerText(), /^Show \d+ closed$/);
+  await page.locator('#show-hidden').click();
+  assert.equal(await page.locator('#show-hidden').innerText(), 'Hide closed');
+  await page.locator('#show-hidden').click();
   const tabsBox = await page.locator('.table-tabs').boundingBox();
-  const opportunitiesBox = await page.locator('.open-toggle').boundingBox();
+  const opportunitiesBox = await page.locator('#show-hidden').boundingBox();
   assert(opportunitiesBox.x > tabsBox.x + tabsBox.width && Math.abs(opportunitiesBox.y + opportunitiesBox.height / 2 - tabsBox.y - tabsBox.height / 2) < 1);
   await filterSummary.click();
   assert.notEqual(await page.locator('.filter-disclosure-icon').evaluate(icon => getComputedStyle(icon).transform), 'none');
@@ -222,7 +217,8 @@ try {
   const ccfPage = 'https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml';
   assert.equal(await page.getByRole('link', {name: 'CCF Rank', exact: true}).getAttribute('href'), ccfPage);
   assert(await page.locator('.rank-link-ccf').evaluateAll(links => links.every(link => link.href === 'https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml')));
-  assert.equal(await page.locator('.calendar-caption').innerText(), 'Auto-updating .ics feeds');
+  assert.equal(await page.locator('.calendar-caption').innerText(), 'Auto-updating .ics feeds · Recent deadline changes');
+  assert.equal(await page.locator('.calendar-caption a').getAttribute('href'), 'changes/');
   assert(await page.locator('header').evaluate(header => header.querySelector('.calendar-action').getBoundingClientRect().right > header.querySelector('.brand-line').getBoundingClientRect().right));
   assert.equal(await page.locator('.brand-mark').evaluate(mark => Math.round(mark.getBoundingClientRect().width)), 40);
   assert.equal(await page.locator('h1').evaluate(title => getComputedStyle(title).fontSize), '28px');
@@ -257,12 +253,14 @@ try {
   await page.locator('#search').fill('mlsys');
   await page.locator('[data-filter-group="size"][value="L" i]').check();
   await filterSummary.click();
+  await showClosed(page, true);
   await page.locator('#clear-filters').click();
   assert(!(await page.locator('#filter-details').evaluate(details => details.open)), 'Clear filters must not open the collapsed panel');
   assert.equal(await page.locator('#search').inputValue(), '');
   assert.equal(await page.locator('[data-filter-group]:checked, [data-family-toggle]:checked').count(), 0);
-  assert(!(await page.locator('#open-only').isChecked()), 'Clear filters removes the optional submission restriction too');
+  assert(await onlyOpen(page), 'Clear filters returns to the default list of open editions (ADR-073)');
   assert(await page.locator('#search').evaluate(input => document.activeElement === input), 'Clear filters returns focus to the always-visible search');
+  await showClosed(page, true);
   await filterSummary.click();
   const sysid = page.locator('[data-deadline-group][data-edition="ifac-sysid-2027"]');
   const timeEstimate = sysid.locator('[data-label="Time left"] [data-time-estimate]');
@@ -276,7 +274,7 @@ try {
   await sysid.locator('.deadline-toggle').click();
   assert(!(await page.locator('[data-deadline-group][data-edition="aistats-2027"] [data-time-estimate]').isVisible()));
   assert(!(await page.locator('[data-deadline-group][data-edition="uai-2027"] [data-time-estimate]').isVisible()));
-  assert((await page.locator('[data-deadline-group][data-edition="uai-2027"] [data-label="Next milestone"]').innerText()).includes('(est.)'));
+  assert((await page.locator('[data-deadline-group][data-edition="uai-2027"] [data-label="Next milestone"]').innerText()).includes('Estimated'));
   await page.evaluate(() => {
     Date.now = () => Date.parse('2027-06-01T12:00:00Z');
     applyFilters();
@@ -293,7 +291,7 @@ try {
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   await toggle.click();
   await filterSummary.click();
-  await page.locator('#open-only').check();
+  await showClosed(page, false);
   for (const [date, id, expected] of [
     ['2026-10-07', 'www-2027', true],
     ['2026-10-13', 'naacl-2027', true],  // Independent industry routes do not use ARR.
@@ -341,7 +339,7 @@ try {
     applyFilters();
   });
   // MLSys opens Oct 19, 20:00 UTC (CFP and OpenReview).
-  assert.equal(await page.locator('[data-edition="mlsys-2027"] [data-submission-status]').innerText(), 'Open paper submissions');
+  assert.equal(await page.locator('[data-edition="mlsys-2027"] [data-submission-status]').getAttribute('data-kind'), 'open');
   await page.evaluate(() => {
     Date.now = () => Date.parse('2026-11-06T12:00:00Z');
     applyFilters();
@@ -364,7 +362,7 @@ try {
   await filterSummary.click();
 
   await page.locator('#tab-conferences').click();
-  assert(!(await page.locator('#open-only').isVisible()));
+  assert(!(await page.locator('#show-hidden').isVisible()));
   assert.equal(await page.locator('#map-count').innerText(), '155 confirmed editions in 117 cities');  // 2026-11-14: ACM MM 2027 (Hong Kong), ISWC 2027 (new Montevideo marker) and ICMLA 2027 (new Miami marker) are confirmed.
   assert.equal(await page.locator('.city-marker').count(), 117);
   assert.equal(await page.locator('#panel-conferences [data-submission-status]').count(), 0);
@@ -379,7 +377,7 @@ try {
   await montreal.hover();
   assert.match(await page.locator('.city-popup').innerText(), /COSYNE 2027/);
 
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
 
   await page.locator('#search').fill('graph kernels');
   const logConference = page.locator('#upcoming-conferences-body [data-edition="log-2026"]');
@@ -389,7 +387,7 @@ try {
   assert.equal(await page.locator('.city-marker').count(), 3, 'Scope search must also filter the map');
   await page.locator('#tab-deadlines').click();
   assert(await page.locator('[data-deadline-group][data-edition="log-2026"]').isVisible());
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   // Conferences rows reuse the deadline row's text prefix, so milestone labels
   // stay searchable on Upcoming Deadlines only, as before the deduplication.
   await page.locator('#search').fill('registered abstracts only');
@@ -399,7 +397,7 @@ try {
   await page.locator('#search').fill('autonomous agents');
   assert(await page.locator('#upcoming-conferences-body [data-edition="aamas-2027"]').isVisible());
   await page.locator('#tab-deadlines').click();
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   const probabilityInput = page.locator('[data-topic-family][value="probabilistic-causal-uncertainty-ml"]');
   await probabilityInput.evaluate(input => input.closest('details').open = true);
   await probabilityInput.check();
@@ -409,11 +407,11 @@ try {
   assert(!(await automlDeadline.locator('[data-label="Topics"]').innerText()).includes('Probabilistic'));
   await page.locator('#tab-conferences').click();
   assert(await page.locator('#upcoming-conferences-body [data-edition="automl-2027"]').isVisible());
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   await probabilityInput.evaluate(input => input.closest('details').open = false);
   await page.locator('#search').fill('bayesian optimization');
   assert(await page.locator('#upcoming-conferences-body [data-edition="automl-2027"]').isVisible());
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
 
   await page.locator('[data-filter-group="ccf"][value="B"]').check();
   const ccfMatches = page.locator('#upcoming-conferences-body [data-conference-row]:visible');
@@ -424,10 +422,10 @@ try {
   assert(await ccfMatches.evaluateAll(rows => rows.some(row => row.dataset.edition === 'icassp-2027')));
   await page.locator('#tab-deadlines').click();
   assert(await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.length > 0 && rows.every(row => row.dataset.ccf === 'B' && row.dataset.icore === 'Unranked')));
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   await page.locator('[data-filter-group="ccf"][value="Unranked"]').check();
   assert(await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.length > 0 && rows.every(row => row.dataset.ccf === 'Unranked')));
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   await page.locator('#tab-conferences').click();
   for (const [family, topic, expected] of [
     ['ml-ai', 'evolutionary-computation-optimization', 'gecco-2027'],
@@ -449,7 +447,7 @@ try {
     await disclosure.evaluate(details => details.open = true);
     await page.locator(`[data-topic-family="${family}"][value="${topic}"]`).check();
     assert(await page.locator(`#upcoming-conferences-body [data-edition="${expected}"]`).isVisible(), `${topic} must include ${expected}`);
-    await page.locator('#clear-filters').click();
+    await clearFilters(page);
     await disclosure.evaluate(details => details.open = false);
   }
   const familySummary = page.locator('.topic-family summary').first();
@@ -457,7 +455,7 @@ try {
   await page.keyboard.press('Enter');
   await page.locator('[data-topic-family="ml-ai"]').first().check();
   assert(await page.locator('[data-family-toggle="ml-ai"]').evaluate(input => input.indeterminate));
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   await familySummary.focus();
   await page.keyboard.press('Enter');
   await page.locator('[data-family-toggle="dynamics-control"]').check();
@@ -467,15 +465,15 @@ try {
   assert(intersection.includes('log-2026'));
   assert(!intersection.includes('l4dc-2027'));
   assert(!intersection.includes('netsci-2027'));
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   await page.locator('[data-family-toggle="ml-ai"]').check();
   assert(!(await page.locator('#upcoming-conferences-body [data-edition="miccai-2027"]').isVisible()));
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   const machineLearning = page.locator('[data-topic-family="ml-ai"][value="deep-representation-learning"]');
   await machineLearning.evaluate(input => input.closest('details').open = true);
   await machineLearning.check();
   assert(await page.locator('#upcoming-conferences-body [data-edition="miccai-2027"]').isVisible());
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   await machineLearning.evaluate(input => input.closest('details').open = false);
   const timeSeriesInput = page.locator('[data-topic-family="dynamics-control"][value="time-series-sequential-data"]');
   await timeSeriesInput.evaluate(input => input.closest('details').open = true);
@@ -484,13 +482,13 @@ try {
     assert(await page.locator(`#upcoming-conferences-body [data-edition="${id}"]`).isVisible());
   }
   assert(!(await page.locator('#upcoming-conferences-body [data-edition="acl-2027"]').isVisible()));
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert(!(await timeSeriesInput.isChecked()));
   await timeSeriesInput.evaluate(input => input.closest('details').open = false);
   await page.locator('#search').fill('no-such-conference-xyz');
   assert.equal(await page.locator('.city-marker').count(), 0);
   assert(await page.locator('#map-empty').isVisible());
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
 
   if (output) {
     const iconPreview = await browser.newPage({viewport: {width: 200, height: 96}});
@@ -523,6 +521,7 @@ try {
       range.selectNodeContents(subtitle);
       const box = subtitle.getBoundingClientRect();
       const brand = document.querySelector('.brand-line').getBoundingClientRect();
+      if (innerWidth <= 760) return box.width <= 1;  // ADR-073: phones keep it for screen readers only
       return box.top >= brand.bottom && [...range.getClientRects()].every(text =>
         text.left >= box.left && text.right <= box.right &&
         text.top >= box.top && text.bottom <= box.bottom);
@@ -556,7 +555,7 @@ try {
       await page.screenshot({path: path.join(output, `map-${width}.png`)});
     }
     await page.locator('#tab-deadlines').click();
-    await page.locator('#open-only').check();
+    await showClosed(page, false);
     assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `Deadline overflow at ${width}px`);
     assert(await page.locator('td[data-label="Conference"] > a:visible').evaluateAll(names => names.every(name => {
       const range = document.createRange();
@@ -598,7 +597,7 @@ try {
     }
     if (width >= 1200) {
       // ADR-058: the rail shows the panel open, with no summary and no chips.
-      await page.locator('#open-only').uncheck();
+      await showClosed(page, true);
       assert(await page.locator('#filter-details').evaluate(details => details.open), `Rail shows filters at ${width}px`);
       assert(await filterSummary.isHidden() && await page.locator('.qb-chips').isHidden(), `Rail hides the summary and chips at ${width}px`);
       assert(await page.locator('#search').isVisible() && await page.locator('#clear-filters').isVisible());
@@ -606,9 +605,9 @@ try {
       if (output) await page.screenshot({path: path.join(output, `filters-${width}.png`)});
       await page.locator('#tab-conferences').click();
     } else {
-      await page.locator('#open-only').uncheck();
+      await showClosed(page, true);
       assert(!(await page.locator('#filter-details').evaluate(details => details.open)));
-      assert(await page.locator('#open-only').isVisible());
+      assert(await page.locator('#show-hidden').isVisible());
       assert(await page.locator('#clear-filters').isVisible());
       await filterSummary.click();
       assert(await page.locator('#clear-filters').isVisible());
@@ -631,8 +630,9 @@ try {
       assert(await page.locator('.calendar-action').evaluate(action => {
         const button = action.querySelector('summary').getBoundingClientRect();
         const caption = action.querySelector('.calendar-caption').getBoundingClientRect();
-        return caption.top >= button.bottom && caption.left >= button.left && caption.right <= button.right;
-      }), `Calendar caption must fit below its button at ${width}px`);
+        if (innerWidth <= 760) return !caption.width;  // ADR-073: phones leave the caption out
+        return caption.top >= button.bottom && caption.left >= 0 && Math.abs(caption.right - button.right) < 2;
+      }), `Calendar caption sits below its button, right-aligned, at ${width}px`);
       assert(await page.locator('.header-actions').evaluate(actions => {
         const links = [...actions.querySelectorAll(':scope > a, .calendar-menu > summary')].map(link => link.getBoundingClientRect());
         return links.at(-1).right >= Math.max(...links.map(link => link.right)) - 1 &&

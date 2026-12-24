@@ -30,12 +30,11 @@ additions, not from an older session entry or a filtered website screenshot.
   ordered by meeting date and ongoing/past editions separately accessible.
 - Status, countdown and collapsed milestone identify the same next eligible
   contribution action, including mandatory abstract/registration gates.
-  Open, scheduled and confirmed opening-unverified opportunities are green;
-  estimated opportunities yellow, closed red, unannounced grey. Closed rows
+  Rows carry a tag only for exceptions (Estimated, Open now, Opens <date>,
+  Deadline unannounced, Non-archival); opened rows state the rest. Closed rows
   say Closed, not time until camera-ready. Expanded schedules retain other steps.
-- Show submission options only defaults checked, is deadlines-only and includes
-  the four eligible states. Clear filters removes all restrictions, even when
-  the panel is collapsed. See [the status contract](data_schema.md#public-status-contract).
+- Upcoming Deadlines lists the four eligible states; "Show N closed" adds the
+  rest. Clear filters returns to that list, even when the panel is collapsed. See [the status contract](data_schema.md#public-status-contract).
 - Shared topics, search, sizes, independent ICORE/CCF and acceptance filters
   affect both views/map. Whole families use central identities; individual
   leaves use curated main/additional topics. Tables keep four main tags.
@@ -93,7 +92,7 @@ additions, not from an older session entry or a filtered website screenshot.
   posts/stars automatically. Per-edition downloads and a Series feed link stay
   in Conferences & Map, not deadline rows.
 - Confirmed exact cutoffs show their clock ("23:59 AoE") and the viewer's local
-  time; mobile cards repeat the counted-down action under Time left. Closed or
+  time; mobile cards show the counted-down action, rank and rate without opening. Closed or
   unannounced rows link to a tracked successor edition. Empty views explain
   hidden closed/unannounced matches; an active-filter badge shows on the panel.
 - Day-only cutoffs count down to 23:59 in the host city (never later than AoE).
@@ -101,7 +100,7 @@ additions, not from an older session entry or a filtered website screenshot.
   an asterisk and a note (12 deadlines on 2026-10-29). Rows have deep links
   (`#<edition-id>`, `#<series>`), filters live in the URL, series can be
   starred per browser, and expanded rows show an evidence line with Copy link
-  and a prefilled correction form. A status guide explains the pills; link
+  and a prefilled correction form. A guide below the table explains the tags; link
   previews use a 1200x630 card (ADR-040).
 - Search is accent-insensitive and matches every word. Re-renders keep keyboard
   focus. Tablet tables wrap between words; focus outlines, captions, a skip
@@ -114,6 +113,10 @@ additions, not from an older session entry or a filtered website screenshot.
   (ADR-063). Wording approved by the owner on 2026-11-25.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
+- Denser deadline list (ADR-073, 2026-12-24): time left and next deadline follow
+  the name, one toolbar line from 1280px, 8 full rows on a 1440x900 screen
+  (5 before), rank and rate on phone cards. Wording and layout approved
+  by the owner.
 - Every ICORE A*/A series has a sourced historical acceptance rate except ICDM
   and ICWSM (no edition-specific organizer figure found) and ACM SIGGRAPH (only
   a rounded total and a conditional list), reviewed 2026-12-24.

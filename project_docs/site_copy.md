@@ -73,7 +73,7 @@ Approved with ADR-039 (implementation proposal; adjust wording here first):
 - Empty deadlines view: "No open or upcoming submission options match these
   filters. N matching conferences are closed or have no announced deadline."
   with Show them, Clear filters and Request a conference; otherwise "No
-  conferences match these filters." Toolbar link: "Show N closed or unannounced".
+  conferences match these filters." Toolbar link: "Show N closed" / "Hide closed" (ADR-073).
 - Filter badge: "N active". No-JS note: "Live submission status, countdowns and
   filters need JavaScript. Every conference, date and milestone is still listed below."
 
@@ -85,8 +85,8 @@ Approved with ADR-040:
   "Conference deadlines for machine learning, AI, neuroscience, healthcare,
   complex systems and control, with live countdowns, rankings, acceptance rates
   and auto-updating calendars." The same text feeds the Open Graph and X tags.
-- Status guide (collapsed above the deadlines table): "What do the statuses
-  mean?" It defines each status pill, "~3 weeks · (est.)" ("Estimated countdown
+- Status guide (now "What do the tags mean?", below the table; ADR-073). It
+  defines each tag, "~3 weeks · (est.)" ("Estimated countdown
   or date."; estimates use one coarse unit since ADR-044), "(time est.)" ("Official
   day; the cutoff hour is not announced.") and "*" ("Official sources disagree
   on the cutoff; the earliest stated time is shown, with the note below it.").
@@ -107,8 +107,8 @@ Approved with ADR-040:
   edition; the new call is not out yet."
 - Row and card tags: "Archival option", "Archival option (est.)",
   "Non-archival", "Non-archival (est.)"; no tag when not checked yet. Shown
-  under the submission status (Upcoming Deadlines) or the dates (Conferences
-  & Map); the Conference cell holds only the name and star (owner,
+  under the dates (Conferences & Map); Upcoming Deadlines shows only the
+  Non-archival tags, beside the next milestone (ADR-073); the Conference cell holds only the name and star (owner,
   2026-11-05). Estimated tags append the filter text's "(est.) means it is
   based on the previous edition; the new call is not out yet." to the tip.
 - Tag tooltip: "At least one track for new papers offers archival
@@ -246,3 +246,24 @@ Approved by the owner on 2026-12-24:
 - Lines: "January 27, 2027. Moved from January 20, 2027"; "Published, our estimate
   was February 8, 2027"; "Published, same as our estimate"; "Newly published".
 - On a deadline: "Moved from January 20, 2027".
+
+## Deadline List Layout (ADR-073)
+
+Approved by the owner on 2026-12-24:
+
+- Row tags: "Estimated", "Open now", "Opens Jan 26", "Deadline unannounced"
+  (existing) and "Non-archival" (existing). Confirmed dates carry no tag.
+- Opened row: "Deadline: confirmed" or "estimated"; "Submission site: open",
+  "opens Jan 26" or "opening not verified".
+- Toolbar: "137 open"; "Show 42 closed" / "Hide closed", with the tooltip
+  "Conferences whose submission routes have closed, or whose deadline is not
+  announced yet".
+- Unknown acceptance rate: "–" (read as "Unknown" by screen readers). Phone
+  cards shorten the label to "Accept.".
+- Header: "Auto-updating .ics feeds · Recent deadline changes". Phones hide this
+  line and the introduction.
+- Guide below the table, "What do the tags mean?": "Projected from the previous
+  edition or not yet confirmed by the organizers. Dates without this tag are
+  confirmed."; "The submission site is confirmed open."; "The organizers
+  announced when submissions open."; "The meeting is known but no call is
+  published yet."; "Accepted work is not published in proceedings."

@@ -1,21 +1,11 @@
 import assert from 'node:assert/strict';
+import {onlyOpen, showClosed, tokenColor} from './ui.mjs';
 
-// Resolve a theme token to the computed colour, so checks follow the tokens (ADR-057).
-async function tokenColor(page, name) {
-  return page.evaluate(token => {
-    const probe = document.createElement('i');
-    probe.style.color = `var(${token})`;
-    document.body.append(probe);
-    const value = getComputedStyle(probe).color;
-    probe.remove();
-    return value;
-  }, name);
-}
 
 
 export async function checkSubmissionBehavior(page) {
-  const opportunitiesOnly = await page.locator('#open-only').isChecked();
-  await page.locator('#open-only').uncheck();
+  const opportunitiesOnly = await onlyOpen(page);
+  await showClosed(page, true);
   const aamas = page.locator('[data-deadline-group][data-edition="aamas-2027"]');
   const mlsys = page.locator('[data-deadline-group][data-edition="mlsys-2027"]');
   const status = row => row.locator('[data-submission-status]');
@@ -32,8 +22,11 @@ export async function checkSubmissionBehavior(page) {
   };
 
   await setClock('2026-10-07T12:00:00Z');
-  assert.equal(await status(aamas).innerText(), 'Submission opportunity');
-  assert.match(await status(aamas).getAttribute('title'), /opening information has not been verified/);
+  assert.equal(await status(aamas).getAttribute('data-kind'), 'opportunity');
+  // ADR-073: no tag for a confirmed date; the opened row states both facts.
+  assert(await status(aamas).isHidden());
+  const facts = row => row.locator('[data-submission-facts]').textContent();
+  assert.equal(await facts(aamas), 'Deadline: confirmedSubmission site: opening not verified');
   assert.equal(await summary(aamas).getAttribute('data-deadline-type'), 'late_abstract');
   assert.match(await summary(aamas).innerText(), /Blue Sky Ideas abstract registration/);
   await checkCountdown(aamas, '2026-11-06T11:59:00Z');
@@ -42,53 +35,57 @@ export async function checkSubmissionBehavior(page) {
   assert.equal(await aamas.locator('[data-deadline-type="abstract"] [data-deadline-passed]').innerText(), 'Passed');
   await aamas.locator('.deadline-toggle').click();
 
-  assert.equal(await status(mlsys).innerText(), 'Scheduled submission');
-  assert.match(await status(mlsys).getAttribute('title'), /opens Oct 19, 2026, 20:00 UTC \(your time: /);
+  assert.equal(await status(mlsys).getAttribute('data-kind'), 'scheduled');
+  assert.match(await status(mlsys).getAttribute('data-tip'), /opens Oct 19, 2026, 20:00 UTC \(your time: /);
   assert.equal(await summary(mlsys).getAttribute('data-deadline-type'), 'full_paper');
   await checkCountdown(mlsys, '2026-10-30T19:00:00Z');
   await mlsys.locator('.deadline-toggle').click();
   assert(await mlsys.locator('[data-deadline-type="full_paper_opens"]').isVisible());
   await mlsys.locator('.deadline-toggle').click();
-  for (const row of [aamas, mlsys]) {
-    assert.equal(await status(row).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--open'));
-  }
+  assert.match(await status(mlsys).innerText(), /^Opens Oct (19|20)$/);
+  assert.match(await facts(mlsys), /Submission site: opens Oct (19|20)$/);
+  assert.equal(await status(mlsys).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--open'));
   const estimated = page.locator('[data-deadline-group][data-edition="uai-2027"]');
-  assert.equal(await status(estimated).innerText(), 'Submission opportunity (estimated)');
-  assert.equal(await status(estimated).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--open'));
+  assert.equal(await status(estimated).getAttribute('data-kind'), 'estimated');
+  assert.equal(await status(estimated).innerText(), 'Estimated');
+  assert.equal(await status(estimated).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--warn'));
+  assert.match(await facts(estimated), /^Deadline: estimated/);
   assert.match(await timeLeft(estimated).innerText(), /^~/);
 
   await setClock('2026-10-19T19:59:59Z');
-  assert.equal(await status(mlsys).innerText(), 'Scheduled submission');
+  assert.equal(await status(mlsys).getAttribute('data-kind'), 'scheduled');
   await setClock('2026-10-19T20:00:00Z');
-  assert.equal(await status(mlsys).innerText(), 'Open paper submissions');
+  assert.equal(await status(mlsys).getAttribute('data-kind'), 'open');
+  assert.equal(await status(mlsys).innerText(), 'Open now');
+  assert.match(await facts(mlsys), /Submission site: open$/);
   await checkCountdown(mlsys, '2026-10-30T19:00:00Z');
 
   await setClock('2026-11-06T12:00:00Z');
-  assert.equal(await status(aamas).innerText(), 'Closed to new submissions');
+  assert.equal(await status(aamas).getAttribute('data-kind'), 'closed');
   assert.equal(await timeLeft(aamas).innerText(), 'Closed');
-  assert.equal(await status(aamas).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--closed'));
+  assert(await status(aamas).isHidden(), 'Time left already says Closed');
   assert.equal(await summary(aamas).getAttribute('data-deadline-type'), 'short_paper');
-  await page.locator('#open-only').check();
+  await showClosed(page, false);
   assert(!(await aamas.isVisible()), 'A passed abstract gate must close the future paper route');
-  await page.locator('#open-only').uncheck();
+  await showClosed(page, true);
   await setClock('2026-11-07T12:00:00Z');
   for (const id of ['naacl-2027', 'coling-2027']) {
     const row = page.locator(`[data-deadline-group][data-edition="${id}"]`);
-    assert.equal(await status(row).innerText(), 'Submission opportunity');
+    assert.equal(await status(row).getAttribute('data-kind'), 'opportunity');
     assert.equal(await summary(row).getAttribute('data-deadline-type'), 'regular_paper');
     assert.match(await summary(row).innerText(), /Industry-track/);
   }
   for (const id of ['sigir-2027', 'ieee-ner-2027']) {
     const row = page.locator(`[data-deadline-group][data-edition="${id}"]`);
-    assert.equal(await status(row).innerText(), 'Submission opportunity');
+    assert.equal(await status(row).getAttribute('data-kind'), 'opportunity');
   }
-  assert.equal(await status(estimated).innerText(), 'Submission opportunity (estimated)');
+  assert.equal(await status(estimated).getAttribute('data-kind'), 'estimated');
   await setClock('2026-11-14T12:00:00Z');
   const naacl = page.locator('[data-deadline-group][data-edition="naacl-2027"]');
   const coling = page.locator('[data-deadline-group][data-edition="coling-2027"]');
-  assert.equal(await status(naacl).innerText(), 'Closed to new submissions');
+  assert.equal(await status(naacl).getAttribute('data-kind'), 'closed');
   assert.equal(await timeLeft(naacl).innerText(), 'Closed');
-  assert.equal(await status(coling).innerText(), 'Submission opportunity');
+  assert.equal(await status(coling).getAttribute('data-kind'), 'opportunity');
   await setClock('2026-10-07T12:00:00Z');
 
   const cases = await page.evaluate(() => {
@@ -178,6 +175,6 @@ export async function checkSubmissionBehavior(page) {
         ? [] : [row.dataset.edition];
     }));
   assert.deepEqual(renderErrors, [], 'Every visible edition must match its selected countdown and collapsed action');
-  if (opportunitiesOnly) await page.locator('#open-only').check();
+  if (opportunitiesOnly) await showClosed(page, false);
   console.log(`Submission behavior passed: AAMAS/MLSys transitions and ${cases.length} route fixtures.`);
 }

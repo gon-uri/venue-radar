@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {clearFilters} from './ui.mjs';
 
 // Regressions for ADR-058: from 1200px the filters form a sticky left rail
 // beside the tables. The rail reuses the ADR-049 controls (search, family and
@@ -36,7 +37,7 @@ export async function checkFilterRail(page, url) {
   const neuro = await page.locator('[data-deadline-group]:visible').count();
   assert(neuro > 0 && neuro < all);
   assert.equal(await page.locator('[data-chip-family="neuroscience"]').getAttribute('aria-pressed'), 'true', 'The hidden chip still mirrors the box');
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert(!(await page.locator('[data-family-toggle="neuroscience"]').isChecked()), 'Clear filters clears the rail boxes');
   await page.waitForFunction(() => !location.search.includes('families='));
   assert.equal(await page.evaluate(() => document.activeElement.id), 'search', 'Clear filters returns focus to search');

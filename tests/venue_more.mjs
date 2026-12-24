@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {clearFilters, onlyOpen, showClosed} from './ui.mjs';
 
 // Regressions for ADR-040: deep links and URL state, evidence line and
 // correction form, starred series, status guide and spoken countdowns,
@@ -19,7 +20,7 @@ export async function checkMoreFeatures(page, url) {
   await freeze();
   await page.evaluate(() => followHash());
   assert(await row('aistats-2027').isVisible(), 'A linked closed edition is shown');
-  assert(!(await page.locator('#open-only').isChecked()));
+  assert(!(await onlyOpen(page)));
   // The latest edition of a series with nothing upcoming stays in the archive.
   await page.goto(`${base}#nodycon-2026`);
   await freeze();
@@ -82,9 +83,9 @@ export async function checkMoreFeatures(page, url) {
   assert.equal(await page.locator('#search').inputValue(), 'vision');
   assert(await page.locator('[data-filter-group="size"][value="xxl"]').isChecked());
   assert.deepEqual(await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.map(r => r.dataset.edition)), visible);
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert.equal(await page.evaluate(() => location.search), '?all=1', 'Clear filters keeps only the unchecked submission toggle');
-  await page.locator('#open-only').check();
+  await showClosed(page, false);
   assert.equal(await page.evaluate(() => location.search), '');
 
   // Evidence line: sources, review date, copy link and a prefilled correction form.
@@ -104,7 +105,7 @@ export async function checkMoreFeatures(page, url) {
   await row('uai-2027').locator('.deadline-toggle').click();
   // ADR-068: every row opens, single-milestone ones included, and a click
   // anywhere on the summary opens it (the evidence line lives in the panel).
-  await page.locator('#open-only').uncheck();
+  await showClosed(page, true);
   assert.equal(await row('iccn-2026').locator('.deadline-toggle').count(), 1);
   assert(!(await row('iccn-2026').locator('.evidence-line').isVisible()));
   await row('iccn-2026').locator('td[data-label="Topics"]').click();
@@ -113,7 +114,7 @@ export async function checkMoreFeatures(page, url) {
   assert.equal(await row('iccn-2026').getAttribute('data-expanded'), 'true', 'Clicks inside the open panel keep it open');
   await row('iccn-2026').locator('td[data-label="Topics"]').click();
   assert.equal(await row('iccn-2026').getAttribute('data-expanded'), 'false');
-  await page.locator('#open-only').check();
+  await showClosed(page, false);
 
   // Starred series: per browser, keyed by series, with a filter and feed shortcuts.
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
@@ -139,7 +140,7 @@ export async function checkMoreFeatures(page, url) {
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
 
   // Status guide and spoken countdowns.
-  assert.equal(await page.locator('.status-guide > summary').innerText(), 'What do the statuses mean?');
+  assert.equal(await page.locator('.status-guide > summary').innerText(), 'What do the tags mean?');
   assert.equal(await row('mlsys-2027').locator('[data-time-left]').getAttribute('aria-hidden'), 'true');
   assert.match(await row('mlsys-2027').locator('[data-time-left-sr]').textContent(), /^\d+ days? \d+ hours? left$/);
   assert.match(await row('bci-winter-2027').locator('[data-time-left-sr]').textContent(), /left, exact hour unannounced$/);
@@ -166,10 +167,10 @@ export async function checkMoreFeatures(page, url) {
   // Compact mobile cards: name and countdown share the first row.
   await page.setViewportSize({width: 390, height: 844});
   const card = row('mlsys-2027');
-  const [name, left, status] = await Promise.all(['Conference', 'Time left', 'Submission status']
+  const [name, left, status] = await Promise.all(['Conference', 'Time left', 'Next milestone']
     .map(label => card.locator(`td[data-label="${label}"]`).boundingBox()));
   assert(Math.abs(name.y - left.y) < 2 && left.x > name.x, 'Countdown sits beside the name');
-  assert(status.y >= name.y + name.height - 2, 'Status sits below the name');
+  assert(status.y >= name.y + name.height - 2, 'The milestone sits below the name');
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   // The deep-link highlight shows on compact cards too.
   await card.evaluate(tr => tr.classList.add('is-linked'));

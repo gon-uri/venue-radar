@@ -43,12 +43,13 @@ class IcoreTests(unittest.TestCase):
 
     def test_new_columns_appear_in_both_tables(self) -> None:
         neurips = next(item for item in self.conferences if item["id"] == "neurips-2026")
-        for rendered in (
-            _conference_rows([neurips], self.rankings, self.ccf_data["rankings"], self.ccf_data["page_url"], self.rates),
-            _deadline_group_rows([neurips], self.rankings, self.ccf_data["rankings"], self.ccf_data["page_url"], self.rates),
-        ):
-            self.assertLess(rendered.index('data-label="Topics"'), rendered.index('data-label="Accept. rate"'))
-            self.assertLess(rendered.index('data-label="Accept. rate"'), rendered.index('data-label="ICORE / CCF"'))
+        # ADR-073: deadline rows put the answer first, topics last.
+        orders = ((_conference_rows, ("Topics", "Accept. rate", "ICORE / CCF")),
+                  (_deadline_group_rows, ("Conference", "Time left", "Next milestone", "ICORE / CCF", "Accept. rate", "Topics", "Size")))
+        for build, labels in orders:
+            rendered = build([neurips], self.rankings, self.ccf_data["rankings"], self.ccf_data["page_url"], self.rates)
+            places = [rendered.index(f'data-label="{label}"') for label in labels]
+            self.assertEqual(places, sorted(places))
             self.assertNotIn('data-label="Difficulty"', rendered)
             self.assertNotIn('data-label="Confidence"', rendered)
 

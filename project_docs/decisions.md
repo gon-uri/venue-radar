@@ -32,6 +32,7 @@ explicit refinements take precedence. Current rules live in
 | XLSX review mirror retired | ADR-052 (earlier ADRs' workbook clauses are historical) |
 | Traffic statistics (GoatCounter, no cookies) | ADR-071 (replaces ADR-056's Google tag) |
 | Deadline-change log, page and feed | ADR-072 |
+| Deadline list layout, status tags, one toolbar line, phone card content | ADR-073 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -1937,3 +1938,33 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: deriving the list from git at build time (needs full
   history, cannot mark corrections); an extensions field on each deadline
   (loses the date seen, and earlier moves).
+
+## ADR-073: Deadline Rows Lead With Time Left And Next Deadline
+
+- Status: Built on 2026-12-24 after the owner chose design suggestions 1-5
+  ("Build them"); the owner approved the result and wording the same day.
+- Date: 2026-12-24
+- Context: A laptop showed five rows. Most rows repeated "Submission
+  opportunity", the deadline stood in the fourth column, and four lines of
+  controls came before the table. Phone cards hid rank and rate.
+- Decision:
+  1. Columns: Conference, Time left, Next milestone, ICORE / CCF, Accept. rate,
+     Topics, Size. The Submission status column is gone.
+  2. A tag beside the date marks exceptions only: Estimated, Open now,
+     Opens <date>, Deadline unannounced, and Non-archival while a route is
+     open. The opened row states deadline and submission-site facts for every
+     venue, so "no tag" is never the only record of an unverified opening.
+  3. One toolbar line on common laptop widths (1280px up; from 1440px once
+     venues are starred). "Show N closed" / "Hide closed" replaces the
+     checkbox. Clear filters returns to the default open list.
+  4. Closed rows show two topics and "+N"; a filtered topic comes first.
+  5. Phone cards show the milestone, then known rank and rate. The
+     introduction and feed caption stay out of the phone header.
+  6. The tag guide moves below the table.
+- Consequences: State kinds, eligibility and ordering are unchanged (ADR-032).
+  "Archival option" is no longer a tag in Upcoming Deadlines; the filter, the
+  opened row and Conferences & Map keep it. The Conference cell still holds no
+  archival tag (owner, 2026-11-05). Browser tests share `tests/ui.mjs`.
+- Alternatives considered: keeping the status column with shorter labels (still
+  a column of mostly equal values); hiding Topics or Size (both are used to
+  scan).

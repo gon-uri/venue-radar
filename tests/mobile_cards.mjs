@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {onlyOpen} from './ui.mjs';
 
 async function visibleLabels(row) {
   return row.locator('td:visible').evaluateAll(cells => cells.map(cell => cell.dataset.label || 'More info'));
@@ -56,7 +57,7 @@ export async function checkMobileCards(page, url, output) {
     assert(!(await filters.evaluate(details => details.open)), `Mobile filters start closed at ${width}px`);
     assert(await page.locator('#search').isVisible(), 'Search stays visible on phones (ADR-049)');
     assert(await page.locator('#clear-filters').isVisible());
-    assert(await page.locator('#open-only').isChecked());
+    assert(await onlyOpen(page));
     await summary.focus();
     await page.keyboard.press('Enter');
     await page.setViewportSize({width: 1440, height: 1000});
@@ -69,8 +70,8 @@ export async function checkMobileCards(page, url, output) {
     const deadlines = page.locator('[data-deadline-group]:visible');
     const first = page.locator('[data-deadline-group][data-edition="ifac-sysid-2027"]');
     const other = page.locator('[data-deadline-group]:visible:not([data-edition="ifac-sysid-2027"])').first();
-    assert.equal(await deadlines.locator('.mobile-detail:visible').count(), 0);
-    await checkDisclosure(first, ['Conference', 'Submission status', 'Time left']);
+    assert.equal(await deadlines.locator('.mobile-detail:not(.mobile-glance):visible').count(), 0);
+    await checkDisclosure(first, ['Conference', 'Time left', 'Next milestone']);
     const collapsedHeight = (await first.boundingBox()).height;
     if (output) await first.screenshot({path: path.join(output, `mobile-deadline-collapsed-${width}.png`)});
     const toggle = first.locator('.mobile-info-toggle');
@@ -79,17 +80,17 @@ export async function checkMobileCards(page, url, output) {
     assert.equal(await toggle.locator('[data-mobile-info-label]').innerText(), 'Less info');
     assert.equal(await first.locator('.mobile-detail:visible').count(), 5);
     await checkMobilePresentation(first);
-    assert.equal(await other.locator('.mobile-detail:visible').count(), 0, 'Cards expand independently');
+    assert.equal(await other.locator('.mobile-detail:not(.mobile-glance):visible').count(), 0, 'Cards expand independently');
     assert((await first.boundingBox()).height > collapsedHeight + 100);
     assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
     if (output) await first.screenshot({path: path.join(output, `mobile-deadline-expanded-${width}.png`)});
     // ADR-066: an open card shows the whole schedule; the inner toggle is hidden.
     assert.equal(await first.locator('.deadline-toggle:visible').count(), 0);
     assert.equal(await first.locator('[data-deadline-row]:visible').count(), await first.locator('[data-deadline-row]').count());
-    assert(!(await first.locator('.next-step').isVisible()), 'The summary next step is not repeated in an open card');
+    assert(!(await first.locator('.next-summary').isVisible()), 'The summary next step is not repeated in an open card');
     await toggle.focus();
     await page.keyboard.press('Space');
-    await checkDisclosure(first, ['Conference', 'Submission status', 'Time left']);
+    await checkDisclosure(first, ['Conference', 'Time left', 'Next milestone']);
     assert(await toggle.evaluate(button => document.activeElement === button), 'Collapsing retains keyboard focus');
     await page.keyboard.press('Enter');
     assert.equal(await first.locator('[data-deadline-row]:visible').count(), await first.locator('[data-deadline-row]').count(), 'Reopening the card shows the whole schedule again');
@@ -119,7 +120,7 @@ export async function checkMobileCards(page, url, output) {
     const conferences = page.locator('#upcoming-conferences-body [data-conference-row]:visible');
     const conference = conferences.first();
     const neighbor = conferences.nth(1);
-    assert.equal(await conferences.locator('.mobile-detail:visible').count(), 0);
+    assert.equal(await conferences.locator('.mobile-detail:not(.mobile-glance):visible').count(), 0);
     await checkDisclosure(conference, ['Conference', 'Dates', 'Location']);
     if (output) await conference.screenshot({path: path.join(output, `mobile-conference-collapsed-${width}.png`)});
     await conference.locator('.mobile-info-toggle').focus();
@@ -127,7 +128,7 @@ export async function checkMobileCards(page, url, output) {
     assert.equal(await conference.locator('.mobile-detail:visible').count(), 5);
     await checkMobilePresentation(conference);
     assert(await conference.locator('.row-calendar-button').isVisible());
-    assert.equal(await neighbor.locator('.mobile-detail:visible').count(), 0);
+    assert.equal(await neighbor.locator('.mobile-detail:not(.mobile-glance):visible').count(), 0);
     assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
     if (output) await conference.screenshot({path: path.join(output, `mobile-conference-expanded-${width}.png`)});
     await page.locator('#tab-deadlines').click();

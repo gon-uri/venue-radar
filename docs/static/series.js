@@ -219,19 +219,29 @@ function describeInstant(time) {
   return `${utcFormatter.format(time)} UTC (your time: ${localFormatter.format(time)})`;
 }
 
-function openLabel(type) {
-  if (["abstract", "late_abstract", "extended_abstract"].includes(type)) return "Open abstract submissions";
-  if (type === "poster") return "Open poster submissions";
-  if (type === "discussion_paper") return "Open discussion papers (non-archival)";
-  if (type === "journal_paper") return "Open joint journal/paper submissions";
-  return "Open paper submissions";
+// ADR-073: a row's tag names only what differs from "confirmed date, opening
+// not verified". The opened row states both facts for every open route.
+function openingDay(time) {
+  return new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(time);
+}
+function submissionTag(state) {
+  if (state.kind === "estimated") return "Estimated";
+  if (state.kind === "open") return "Open now";
+  if (state.kind === "scheduled") return `Opens ${openingDay(Date.parse(state.action.opens_at))}`;
+  return state.kind === "unknown" ? "Deadline unannounced" : "";
+}
+function submissionFacts(state) {
+  if (!state.action) return [];
+  const site = state.kind === "open" ? "open"
+    : state.kind === "scheduled" ? `opens ${openingDay(Date.parse(state.action.opens_at))}` : "opening not verified";
+  return [["Deadline", state.kind === "estimated" ? "estimated" : "confirmed"], ["Submission site", site]];
 }
 
 function computeSubmissionState(details, conferenceStart, conferenceEnd, confidence, now, types) {
   const end = Date.parse(`${conferenceEnd}T23:59:59Z`);
   const start = Date.parse(`${conferenceStart}T00:00:00Z`);
-  if (end < now) return { kind: "past", label: "Edition passed" };
-  if (start <= now) return { kind: "ongoing", label: "Closed to new submissions" };
+  if (end < now) return { kind: "past" };
+  if (start <= now) return { kind: "ongoing" };
   const milestones = details.flatMap((item) => [
     item,
     ...(item.opens_at ? [{
@@ -271,8 +281,6 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     const action = { ...next.action, estimated };
     return {
       kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
-      label: estimated ? "Submission opportunity (estimated)"
-        : open ? openLabel(action.type) : scheduled ? "Scheduled submission" : "Submission opportunity",
       description: estimated ? "Submission timing or eligibility is estimated; check the organizer's call."
         : open ? "Opening evidence is recorded for this submission step."
         : scheduled ? `This submission step opens ${describeInstant(opensAt)}; the countdown targets its deadline.`
@@ -282,11 +290,10 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     };
   }
   if (submissions.length === 0) {
-    return { kind: "unknown", label: "Deadline unannounced", milestone: scheduleMilestone };
+    return { kind: "unknown", milestone: scheduleMilestone };
   }
   return {
     kind: "closed",
-    label: "Closed to new submissions",
     milestone: scheduleMilestone,
   };
 }

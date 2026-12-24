@@ -328,7 +328,7 @@
     .tab-panel[hidden] {
       display: none;
     }
-    .open-toggle, .starred-toggle {
+    .starred-toggle {
       display: flex;
       align-items: center;
       gap: 7px;
@@ -347,7 +347,7 @@
       font-size: .875rem;
       white-space: nowrap;
     }
-    .open-toggle input, .starred-toggle input {
+    .starred-toggle input {
       width: auto;
       margin: 0;
       accent-color: var(--accent);
@@ -501,20 +501,6 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    .submission-status {
-      display: inline-block;
-      border-radius: 4px;
-      padding: 3px 5px;
-      font-size: .8125rem;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .status-open { background: var(--open-bg); color: var(--open); }
-    .status-scheduled, .status-opportunity { background: var(--open-bg); color: var(--open); }
-    .status-estimated { background: var(--warn-bg); color: var(--warn); }
-    .status-closed, .status-ongoing { background: var(--closed-bg); color: var(--closed); }
-    .status-past { background: var(--closed-bg); color: var(--closed); }
-    .status-unknown { background: var(--closed-bg); color: var(--closed); }
     .acceptance-cell strong {
       display: block;
       font-size: .8125rem;
@@ -651,7 +637,7 @@
         margin-bottom: 10px;
       }
       .tab-toolbar { align-items: stretch; }
-      .open-toggle, .starred-toggle { padding: 0 2px 4px; }
+      .starred-toggle { padding: 0 2px 4px; }
       .tab-button {
         width: 100%;
         text-align: left;

@@ -48,7 +48,7 @@ export async function checkReviewFixes(page, url) {
   await page.goto(base);
   await ida.locator('.mobile-info-toggle').click();
   assert.equal(await ida.locator('.deadline-toggle:visible').count(), 0);
-  assert(!(await ida.locator('.next-step').isVisible()));
+  assert(!(await ida.locator('.next-summary').isVisible()));
   const chip = await ida.locator('td[data-label="Size"] .meta-pill').boundingBox();
   assert(chip.width < 60, 'The size chip keeps its own width');
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));

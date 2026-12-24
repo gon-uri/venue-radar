@@ -8,8 +8,8 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), 'utf8');
 const context = vm.createContext({Intl, Date});
-vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, openLabel, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction};`, context);
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, openLabel, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction} = context.api;
+vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction};`, context);
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction} = context.api;
 const TYPES = new Set(['abstract', 'discussion_paper', 'extended_abstract', 'full_paper', 'journal_paper',
   'late_abstract', 'poster', 'regular_paper', 'resource_paper', 'short_paper', 'special_session_paper', 'workshop_paper']);
 
@@ -93,10 +93,20 @@ test('estimated countdowns use one coarse unit', () => {
   assert.equal(countdownText(days(4), now), '4d 5h');
 });
 
-test('open labels follow the contribution type', () => {
-  assert.equal(openLabel('late_abstract'), 'Open abstract submissions');
-  assert.equal(openLabel('poster'), 'Open poster submissions');
-  assert.equal(openLabel('regular_paper'), 'Open paper submissions');
+test('row tags name exceptions and the opened row states both facts (ADR-073)', () => {
+  const action = {opens_at: '2026-10-10T12:00:00Z'};
+  const plain = {action: {}};
+  assert.equal(submissionTag({kind: 'opportunity', ...plain}), '');
+  assert.equal(submissionTag({kind: 'closed'}), '');
+  assert.equal(submissionTag({kind: 'estimated', ...plain}), 'Estimated');
+  assert.equal(submissionTag({kind: 'open', ...plain}), 'Open now');
+  assert.equal(submissionTag({kind: 'scheduled', action}), 'Opens Oct 10');
+  assert.equal(submissionTag({kind: 'unknown'}), 'Deadline unannounced');
+  const facts = (state) => [...submissionFacts(state)].map((pair) => pair.join(': '));
+  assert.deepEqual(facts({kind: 'opportunity', ...plain}), ['Deadline: confirmed', 'Submission site: opening not verified']);
+  assert.deepEqual(facts({kind: 'estimated', ...plain}), ['Deadline: estimated', 'Submission site: opening not verified']);
+  assert.deepEqual(facts({kind: 'scheduled', action}), ['Deadline: confirmed', 'Submission site: opens Oct 10']);
+  assert.deepEqual(facts({kind: 'closed'}), []);
 });
 
 test('instants are described in UTC with the viewer time', () => {

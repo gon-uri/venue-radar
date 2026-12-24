@@ -15,6 +15,7 @@ from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_e
 from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, city_region, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
 from archival_options import ARCHIVAL_PATH, archival_label, load_archival_options, validate_archival_options, with_archival
 from conference_scopes import SCOPES_PATH, all_topics, load_scopes, validate_scopes, with_scopes
+from deadline_changes import load_changes, moved_from
 
 from validate import (
     DATA_DIR,
@@ -651,6 +652,9 @@ def _milestone_label(label: str, estimated: bool) -> str:
     return shown
 
 
+MOVED = moved_from(load_changes())
+
+
 def _milestones(conference: dict[str, Any],
                 previous: dict[tuple[str, str], dict[str, str]] | None = None) -> list[dict[str, Any]]:
     milestones = []
@@ -659,6 +663,7 @@ def _milestones(conference: dict[str, Any],
         estimated = deadline.get("confidence", conference["confidence"]) != "confirmed"
         milestones.append({
             "previous": previous.get((conference.get("id"), deadline["type"])),
+            "moved_from": None if estimated else MOVED.get((conference.get("id"), deadline["type"], str(deadline["datetime"])[:10])),
             "type": deadline["type"],
             "label": _milestone_label(deadline["label"], estimated),
             "datetime": deadline["datetime"],
@@ -742,6 +747,9 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
             # What an estimate rests on: the confirmed date in the last edition that had it.
             basis = (f'<span class="deadline-basis">Last edition: '
                      f'<a href="{_attr(milestone["previous"]["url"])}">{escape(milestone["previous"]["date"])}</a></span>')
+        if milestone.get("moved_from"):
+            # The organizers changed this date (ADR-072); the collapsed row repeats it.
+            basis += f'<span class="deadline-basis" data-moved>{_moved_text(milestone["moved_from"])}</span>'
         if milestone["type"] == "notification" and edition:
             # Plan B (ADR-064): venues in the same field still open after this
             # decision. Script-only, so it starts hidden; site.js reveals it.
@@ -758,6 +766,10 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
         )
     grid_attr = f' id="{_attr(grid_id)}"' if grid_id else ""
     return f'<div class="deadline-grid" data-deadline-grid{grid_attr}>{"".join(rows)}</div>'
+
+
+def _moved_text(day: str) -> str:
+    return f'Moved from {_display_deadline_datetime(f"{day}T00:00:00Z")}'
 
 
 def _short_label(label: str) -> str:
@@ -1308,6 +1320,7 @@ def build_site(
 
       <div class="tab-panel" id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines" data-tab-panel="deadlines">
         <div class="view-switch" role="group" aria-label="Deadline layout"><span class="view-label" aria-hidden="true">View</span><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="agenda" aria-pressed="false">Agenda</button></div>
+        <a class="changes-link" href="changes/">Recent deadline changes</a>
         <details class="status-guide">
           <summary>What do the statuses mean?</summary>
           <dl>
@@ -1420,7 +1433,7 @@ def build_site(
       <div>ICORE 2026 and CCF 2026 ranks are separate assessments of main-track full papers; a dash means no direct rank is shown. Historical acceptance rates refer to the linked year and track, not the next edition's expected outcome. Unknown means no defensible rate is available.</div>
       <div>Size is a qualitative scale, not a verified attendance count. A time-estimated milestone has a published day but no confirmed cutoff hour. Always check the organizer's call before submitting.</div>
       <div class="author">Created and maintained by <strong>Gonzalo Uribarri</strong>.</div>
-      <div class="author-links"><a href="https://www.su.se/profiles/g/gour8957">University profile</a><a href="https://scholar.google.com/citations?user=q5sweuIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/gon-uri">GitHub</a><a href="conferences.json">Download the data (JSON)</a><a href="https://github.com/gon-uri/venue-radar/blob/main/LICENSE">Code: MIT</a><a href="https://github.com/gon-uri/venue-radar/blob/main/CONTENT-LICENSE.md">Original content: CC BY 4.0</a></div>
+      <div class="author-links"><a href="https://www.su.se/profiles/g/gour8957">University profile</a><a href="https://scholar.google.com/citations?user=q5sweuIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/gon-uri">GitHub</a><a href="changes/">Recent deadline changes</a><a href="conferences.json">Download the data (JSON)</a><a href="https://github.com/gon-uri/venue-radar/blob/main/LICENSE">Code: MIT</a><a href="https://github.com/gon-uri/venue-radar/blob/main/CONTENT-LICENSE.md">Original content: CC BY 4.0</a></div>
     </footer>
   </main>
   <script>const venueMapData = {map_data};

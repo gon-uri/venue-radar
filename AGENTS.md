@@ -50,8 +50,8 @@ precedence over historical notes. Never force-add or publish this directory.
   these identities; individual subtopics use the curated topic union.
   Consult `project_docs/topic_audit.md` when adding or retagging a series.
 - `docs/` is reserved for generated GitHub Pages outputs: `index.html`, one
-  page per series, their `static/` files, `sitemap.xml`, `conferences.json`
-  and `.ics` feeds (ADR-070).
+  page per series, their `static/` files, `changes/` and `changes.xml`,
+  `sitemap.xml`, `conferences.json` and `.ics` feeds (ADR-070, ADR-072).
 - `project_docs/` contains maintained project-state documentation.
 - `private_notes/` is gitignored local working history: detailed session logs,
   brainstorming, personal preferences, unfinished plans and rejected designs.
@@ -60,6 +60,7 @@ precedence over historical notes. Never force-add or publish this directory.
 - `project_docs/conference_candidates.md` preserves the dated AI Deadlines
   comparison and untracked candidate backlog. Consult it before expanding the
   catalog; candidates are not approved additions or confirmed calendar data.
+- Log changed submission dates with `scripts/record_changes.py` (ADR-072).
 - Use `estimated` for inferred or placeholder dates. Do not make uncertain data
   look confirmed. Meeting dates, deadline confidence, cutoff precision and
   portal-opening evidence are different facts; see the schema guide.

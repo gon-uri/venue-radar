@@ -947,3 +947,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 td[data-label="Calendar"] .series-page-link { display: block; width: fit-content; margin-top: 6px; font-size: .75rem; white-space: nowrap; }
 .past-note { margin: 0 0 12px; color: var(--muted); font-size: .875rem; }
 @media (max-width: 760px) { td[data-label="Calendar"] .series-page-link { grid-column: 2; padding-block: 6px; } }
+/* ADR-072: a published deadline the organizers changed. */
+.moved-note { color: var(--warn); font-size: .75rem; font-weight: 600; }
+[data-moved] { color: var(--warn); }
+.changes-link { display: inline-block; margin: 0 0 10px 14px; padding: 6px 0; font-size: .8125rem; font-weight: 600; vertical-align: top; }

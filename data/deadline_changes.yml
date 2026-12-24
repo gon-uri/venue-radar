@@ -1,0 +1,213 @@
+# Submission deadlines that changed, newest first (ADR-072). Filled by
+#   python3 scripts/record_changes.py --base origin/main --write
+# date: the day a review saw the change, not the day the organizers made it.
+# kind: moved (the organizers changed a published date), published (a real date
+# replaced our estimate, or a new route), or correction (our record was wrong;
+# kept here, never shown). History starts on 2026-11-14.
+- date: '2026-12-22'
+  edition: ecml-pkdd-2027
+  type: journal_paper
+  label: Journal Track last submission (MLJ / DAMI; capped intake, may close earlier)
+  kind: published
+  to: '2027-01-31'
+- date: '2026-12-22'
+  edition: uai-2027
+  type: full_paper
+  label: Paper submission deadline
+  kind: published
+  from: '2027-02-25'
+  to: '2027-02-26'
+- date: '2026-12-22'
+  edition: ecml-pkdd-2027
+  type: abstract
+  label: Abstract submission deadline
+  kind: published
+  from: '2027-03-05'
+  to: '2027-03-05'
+- date: '2026-12-22'
+  edition: ecml-pkdd-2027
+  type: full_paper
+  label: Full paper submission deadline
+  kind: published
+  from: '2027-03-12'
+  to: '2027-03-12'
+- date: '2026-12-22'
+  edition: kdd-2027
+  type: abstract
+  label: Abstract submission deadline
+  kind: published
+  from: '2027-02-01'
+  to: '2027-01-18'
+- date: '2026-12-22'
+  edition: kdd-2027
+  type: full_paper
+  label: Paper submission deadline
+  kind: published
+  from: '2027-02-08'
+  to: '2027-01-25'
+- date: '2026-12-22'
+  edition: icann-2027
+  type: full_paper
+  label: Full paper and abstract submission deadline
+  kind: published
+  from: '2027-03-16'
+  to: '2027-03-16'
+- date: '2026-12-22'
+  edition: iccv-2027
+  type: abstract
+  label: Paper enrollment deadline
+  kind: published
+  from: '2027-03-03'
+  to: '2027-03-04'
+- date: '2026-12-22'
+  edition: iccv-2027
+  type: full_paper
+  label: Paper submission deadline
+  kind: published
+  from: '2027-03-07'
+  to: '2027-03-11'
+- date: '2026-12-22'
+  edition: conll-2027
+  type: full_paper
+  label: Direct paper submission deadline
+  kind: published
+  from: '2027-02-19'
+  to: '2027-03-18'
+- date: '2026-12-22'
+  edition: enoc-2027
+  type: abstract
+  label: Two-page extended abstract submission deadline
+  kind: published
+  from: '2027-01-15'
+  to: '2027-01-31'
+- date: '2026-12-22'
+  edition: icdl-2027
+  type: full_paper
+  label: Full-paper submission deadline (6 pages, IEEE Xplore)
+  kind: published
+  from: '2027-03-19'
+  to: '2027-03-01'
+- date: '2026-12-22'
+  edition: icdl-2027
+  type: late_abstract
+  label: Late-breaking result submission (1-2 pages, poster; not in IEEE Xplore)
+  kind: published
+  from: '2027-06-18'
+  to: '2027-06-11'
+- date: '2026-12-22'
+  edition: icmns-2027
+  type: abstract
+  label: Abstract deadline for contributed talks and posters
+  kind: published
+  from: '2027-02-28'
+  to: '2027-01-22'
+- date: '2026-12-22'
+  edition: rldm-2027
+  type: extended_abstract
+  label: Extended abstract submission (summary plus 1-4 page extended abstract; posters and oral talks)
+  kind: moved
+  from: '2027-01-20'
+  to: '2027-01-27'
+- date: '2026-12-16'
+  edition: isbi-2027
+  type: workshop_paper
+  label: Workshop paper submission deadline (check individual workshop call)
+  kind: published
+  to: '2027-01-26'
+- date: '2026-12-16'
+  edition: mlhc-2027
+  type: full_paper
+  label: Full submission deadline
+  kind: published
+  from: '2027-04-17'
+  to: '2027-04-16'
+- date: '2026-12-16'
+  edition: nice-2027
+  type: regular_paper
+  label: Regular research paper submission deadline (extended)
+  kind: moved
+  from: '2026-11-11'
+  to: '2026-12-01'
+- date: '2026-12-16'
+  edition: sfn-neuroscience-2027
+  type: abstract
+  label: Regular research abstract submission deadline
+  kind: published
+  from: '2027-05-19'
+  to: '2027-05-25'
+- date: '2026-12-16'
+  edition: sfn-neuroscience-2027
+  type: late_abstract
+  label: Late-breaking research abstract submission deadline
+  kind: published
+  to: '2027-08-12'
+- date: '2026-12-16'
+  edition: biosig-2027
+  type: full_paper
+  label: Paper submission deadline
+  kind: published
+  from: '2027-07-29'
+  to: '2027-07-15'
+- date: '2026-11-30'
+  edition: coling-2027
+  type: regular_paper
+  label: Industry-track paper submission (separate from ARR)
+  kind: moved
+  from: '2026-11-30'
+  to: '2026-12-07'
+- date: '2026-11-28'
+  edition: ncm-2027
+  type: abstract
+  label: Individual oral abstracts (NCM members only; team session submissions close the same day)
+  kind: moved
+  from: '2026-12-01'
+  to: '2026-12-03'
+- date: '2026-11-27'
+  edition: midl-2027
+  type: full_paper
+  label: Full paper submission deadline
+  kind: moved
+  from: '2026-12-04'
+  to: '2026-12-11'
+- date: '2026-11-25'
+  edition: miccai-2027
+  type: registration
+  label: Paper registration deadline
+  kind: published
+  from: '2027-02-12'
+  to: '2027-02-11'
+- date: '2026-11-25'
+  edition: miccai-2027
+  type: full_paper
+  label: Full paper submission deadline
+  kind: published
+  from: '2027-02-26'
+  to: '2027-02-25'
+- date: '2026-11-20'
+  edition: pakdd-2027
+  type: regular_paper
+  label: Applied Data Science, Survey and LLM/Agentic AI track paper submission deadline (extended)
+  kind: moved
+  from: '2026-11-20'
+  to: '2026-12-04'
+- date: '2026-11-18'
+  edition: pakdd-2027
+  type: full_paper
+  label: Research Track paper submission deadline (extended)
+  kind: moved
+  from: '2026-11-20'
+  to: '2026-12-04'
+- date: '2026-11-18'
+  edition: bci-winter-2027
+  type: full_paper
+  label: Paper submission deadline (extended)
+  kind: moved
+  from: '2026-11-15'
+  to: '2026-11-25'
+- date: '2026-11-14'
+  edition: esann-2027
+  type: full_paper
+  label: Paper submission deadline (extended)
+  kind: moved
+  from: '2026-11-17'
+  to: '2026-11-25'

@@ -20,6 +20,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from archival_options import archival_label, load_archival_options, with_archival
+from build_changes import changes_feed, changes_page
 from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
 from build_site import (
     ASSETS_DIR,
@@ -35,6 +36,7 @@ from build_site import (
     _feed_actions,
     _icore_cell,
     _milestones,
+    _moved_text,
     _previous_dates,
     _rank_slug,
     _shows_clock,
@@ -42,6 +44,7 @@ from build_site import (
 )
 from catalog_metadata import successor_map
 from conference_scopes import load_scopes, with_scopes
+from deadline_changes import load_changes
 from validate import (
     SUBMISSION_TYPES,
     load_acceptance_rates,
@@ -140,6 +143,8 @@ def _schedule(conference: dict[str, Any], previous: dict[tuple[str, str], dict[s
         estimate = ' <span class="est">(est.)</span>' if item["estimated"] else ""
         last = item.get("previous") if item["estimated"] and not past else None
         basis = f'<span class="basis">Last edition: <a href="{_attr(last["url"])}">{escape(last["date"])}</a></span>' if last else ""
+        if item.get("moved_from"):
+            basis += f'<span class="basis">{_moved_text(item["moved_from"])}</span>'
         rows.append(
             f'<tr data-instant="{_attr(instant)}" data-until="{_attr(until)}"'
             f'{" data-estimated" if item["estimated"] else ""}{" data-day-only" if item.get("approximate_time") or meeting else ""}>'
@@ -265,10 +270,11 @@ def _stylesheet() -> str:
     return "\n".join([*tokens, (ASSETS_DIR / "series.css").read_text(encoding="utf-8")])
 
 
-def sitemap(groups: dict[str, dict[str, Any]]) -> str:
+def sitemap(groups: dict[str, dict[str, Any]], changed: str = "") -> str:
     """sitemap.xml: the calendar and every series page, dated by its last review."""
     checked = {slug: max(str(c["last_checked"]) for c in group["conferences"]) for slug, group in groups.items()}
     entries = [(SITE_URL, max(checked.values()))]
+    entries += [(f"{SITE_URL}changes/", changed)] if changed else []
     entries += [(f"{SITE_URL}series/{slug}/", day) for slug, day in sorted(checked.items())]
     body = "".join(f"  <url><loc>{escape(url)}</loc><lastmod>{day}</lastmod></url>\n" for url, day in entries)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -314,7 +320,14 @@ def build_series(docs_dir: Path, only: set[str] | None = None, reference: date |
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(series_page(slug, group, context), encoding="utf-8")
         outputs.append(page)
-    (docs_dir / "sitemap.xml").write_text(sitemap(groups), encoding="utf-8")
+    changes = load_changes()
+    if changes:
+        page = docs_dir / "changes" / "index.html"
+        page.parent.mkdir(exist_ok=True)
+        page.write_text(changes_page(changes, conferences, context), encoding="utf-8")
+        (docs_dir / "changes.xml").write_text(changes_feed(changes, conferences), encoding="utf-8")
+        outputs += [page, docs_dir / "changes.xml"]
+    (docs_dir / "sitemap.xml").write_text(sitemap(groups, changes[0]["date"] if changes else ""), encoding="utf-8")
     return [*outputs, docs_dir / "sitemap.xml"]
 
 

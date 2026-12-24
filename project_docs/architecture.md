@@ -71,6 +71,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, offline map (token colours), optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
+| `data/deadline_changes.yml`, `scripts/deadline_changes.py`, `scripts/record_changes.py`, `scripts/build_changes.py` | The deadline-change log, its checks, and its page and feed (ADR-072). |
 | `assets/visits.js` | The cookie-free visit counter on every page (ADR-071). |
 | `assets/base.css`, `assets/site.css` | Base tokens and layout, then brand/mobile/feature styling; embedded in that order. |
 | `scripts/build_series.py`, `assets/series.css`, `assets/series.js` | One static page per series, shared `docs/static/` files and `sitemap.xml` (ADR-070). Colours come from the tokens in `base.css`; the countdown comes from `logic.js`. |
@@ -79,7 +80,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/maintenance_report.py` | Read-only edition queue with urgency tiers (including a pre-deadline recheck), advisory checks, and acceptance/scope backlogs (text, markdown or JSON). |
 | `scripts/source_check.py` | Manual, networked check of cited URLs and successor pages. Report-only; never run in CI. |
 | `scripts/check_identity.py` | Fails when a published UID or edition ID disappears without a retirement entry. |
-| `scripts/release_check.py` | Local release gate covering what CI covers (ADR-069): validation, Python and Node tests, published identities, browser checks, build, determinism, docs drift, non-blocking size budgets (WARN at 90% of the 1 MB feed limit or above 540 KB gzipped page; ADR-048, ADR-057), whitespace, private notes and dataset freshness (`last_updated` not before the newest review and not in the future). |
+| `scripts/release_check.py` | Local release gate covering what CI covers (ADR-069): validation, Python and Node tests, published identities, logged deadline changes, browser checks, build, determinism, docs drift, non-blocking size budgets (WARN at 90% of the 1 MB feed limit or above 540 KB gzipped page; ADR-048, ADR-057), whitespace, private notes and dataset freshness (`last_updated` not before the newest review and not in the future). |
 | `scripts/rollover_editions.py` | Preview or explicitly append cadence-based estimates; never overwrites existing edition IDs. |
 | `scripts/build_readme_banner.mjs`, `scripts/build_social_card.mjs` | Optional tools rendering the README banners and link-preview card from `assets/venue-radar.svg` and the embedded fonts (ADR-057). |
 | `scripts/build_readme_images.mjs` | Optional tool rendering the README screenshots (`assets/readme/`) from the committed page, offline and with a pinned clock. |
@@ -116,6 +117,7 @@ reason to move behavior.
 - `docs/conferences/<edition-id>.ics`: one edition's meeting and milestones.
 - `docs/series/<series-key-slug>/index.html`: every edition of one series; the
   address is as stable as the feed key.
+- `docs/changes/index.html`, `docs/changes.xml`: recent deadline changes.
 - `docs/conferences.json`: the whole catalogue; `docs/sitemap.xml`: all pages.
 - `docs/series/<series-key-slug>.ics`: every edition of one series; subscriptions
   roll forward as new editions are added. Keyed by the exact `series` value.

@@ -234,3 +234,15 @@ Approved by the owner on 2026-11-25.
 - Also: "Older editions are on each conference's own page."
   (above the past conferences table) and the footer link "Download the data
   (JSON)".
+
+## Deadline Changes (ADR-072)
+
+Approved by the owner on 2026-12-24:
+
+- Link and page title: "Recent deadline changes".
+- Introduction: "Submission deadlines that organizers moved or published, newest
+  first. Each date is the day we saw the change."
+- Feed link: "Follow these changes in a feed reader (RSS)".
+- Lines: "January 27, 2027. Moved from January 20, 2027"; "Published, our estimate
+  was February 8, 2027"; "Published, same as our estimate"; "Newly published".
+- On a deadline: "Moved from January 20, 2027".

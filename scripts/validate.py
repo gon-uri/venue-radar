@@ -571,6 +571,7 @@ def validate_acceptance_rates(
 def main() -> int:
     from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, load_mapping, validate_catalog_metadata, validate_conference_families
     from conference_scopes import load_scopes, validate_scopes
+    from deadline_changes import load_changes, validate_changes
     from archival_options import load_archival_options, validate_archival_options
 
     try:
@@ -595,6 +596,7 @@ def main() -> int:
     errors.extend(validate_ccf_rankings(conferences, ccf_rankings))
     errors.extend(validate_acceptance_rates(conferences, acceptance_rates))
     errors.extend(validate_scopes(conferences, scopes, controlled_topics or set()))
+    errors.extend(validate_changes(load_changes(), conferences))
     errors.extend(validate_archival_options(conferences, archival_options))
     if errors:
         print("Validation failed:", file=sys.stderr)

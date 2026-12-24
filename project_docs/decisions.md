@@ -31,6 +31,7 @@ explicit refinements take precedence. Current rules live in
 | Review-queue truthfulness, size guardrails, search-text deduplication | ADR-048 (refines ADR-040/042's queue and ADR-047's archival queue rule) |
 | XLSX review mirror retired | ADR-052 (earlier ADRs' workbook clauses are historical) |
 | Traffic statistics (GoatCounter, no cookies) | ADR-071 (replaces ADR-056's Google tag) |
+| Deadline-change log, page and feed | ADR-072 |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -1908,3 +1909,31 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: Google Analytics behind a consent banner (a pop-up
   for everyone, no data from those who decline); Cloudflare Web Analytics
   (reasonable fallback); Umami Cloud (free plan keeps six months).
+
+## ADR-072: A Log Of Deadline Changes
+
+- Status: Built on 2026-12-24 at the owner's request ("Start Batch C"); the
+  owner approved the public wording the same day.
+- Date: 2026-12-24
+- Context: Extensions and newly published dates were visible only in git
+  history. Readers had no way to notice them or to follow them.
+- Decision:
+  1. `data/deadline_changes.yml` logs changed submission deadlines and their
+     mandatory gates. `moved`: the organizers changed a published date.
+     `published`: a real date replaced our estimate, or a new route appeared.
+     `correction`: our record was wrong; logged, never shown.
+  2. `scripts/record_changes.py` finds unlogged changes against a git ref and
+     writes them with `--write`. `release_check.py` and CI fail while one is
+     missing, so scheduled reviews cannot forget it. A person or agent checks
+     each kind, because a diff cannot tell an extension from a correction.
+  3. The build reads the file, not git history, so it stays deterministic.
+  4. Output: `docs/changes/index.html`, an Atom feed `docs/changes.xml` with
+     stable entry ids (edition and day), and "Moved from <date>" on the deadline
+     in the main list and on the series page.
+- Consequences: The day shown is when a review saw the change. History starts on
+  2026-11-14; earlier bulk reviews mixed corrections with news. Decision dates,
+  camera-ready dates and proposals are not logged. Tests:
+  `tests/test_deadline_changes.py`.
+- Alternatives considered: deriving the list from git at build time (needs full
+  history, cannot mark corrections); an extensions field on each deadline
+  (loses the date seen, and earlier moves).

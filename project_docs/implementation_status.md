@@ -112,6 +112,11 @@ additions, not from an older session entry or a filtered website screenshot.
   feeds in `docs/families/` with a "Deadlines in one field" picker
   (ADR-062). The browser suite also runs in CI as an advisory job
   (ADR-063). Wording approved by the owner on 2026-11-25.
+- Moved and newly published submission deadlines are logged and shown on
+  `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
+- Every ICORE A*/A series has a sourced historical acceptance rate except ICDM
+  and ICWSM (no edition-specific organizer figure found) and ACM SIGGRAPH (only
+  a rounded total and a conditional list), reviewed 2026-12-24.
 - Traffic statistics: every page reports one page view to the owner's
   GoatCounter site (`venue-radar.goatcounter.com`) without cookies; shortlists,
   searches and sign-in codes are never sent (ADR-071, 2026-12-24). The Google

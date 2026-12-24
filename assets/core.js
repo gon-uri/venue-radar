@@ -208,7 +208,7 @@ function renderNextStep(group, state, summaryDetail) {
   // The collapsed card keeps only the asterisk; the note shows when opened.
   const conflict = Boolean(summaryDetail.querySelector(".cutoff-note-mark"));
   const parts = [`${clock ? `${when}, ${clock}` : when}${conflict ? "*" : ""}`, state.action.estimated ? "(est.)" : "", label,
-    local && !local.hidden ? local.textContent : ""];
+    local && !local.hidden ? local.textContent : "", summaryDetail.querySelector("[data-moved]")?.textContent || ""];
   const key = parts.join("|");
   if (nextStep.dataset.key !== key) {
     nextStep.dataset.key = key;
@@ -217,6 +217,7 @@ function renderNextStep(group, state, summaryDetail) {
     const what = document.createElement("span");
     what.textContent = `${parts[1] ? parts[1] + " " : ""}${label}`;
     nextStep.replaceChildren(date, what);
+    if (parts[4]) nextStep.append(movedNote(parts[4]));
     if (parts[3]) {
       const yours = document.createElement("span");
       yours.className = "next-step-local";
@@ -225,6 +226,14 @@ function renderNextStep(group, state, summaryDetail) {
     }
   }
   nextStep.hidden = false;
+}
+
+// ADR-072: the organizers changed this date after publishing it.
+function movedNote(text) {
+  const note = document.createElement("span");
+  note.className = "moved-note";
+  note.textContent = text;
+  return note;
 }
 
 function shortLabel(detail) {
@@ -244,7 +253,8 @@ function renderSummary(group, summaryDetail) {
   const local = summaryDetail.querySelector("[data-local-time]");
   const yours = local && !local.hidden ? local.textContent : "";
   const label = shortLabel(summaryDetail);
-  const key = [when, clock, mark, estimate, label, yours].join("|");
+  const moved = summaryDetail.querySelector("[data-moved]")?.textContent || "";
+  const key = [when, clock, mark, estimate, label, yours, moved].join("|");
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   const date = document.createElement("strong");
@@ -264,6 +274,7 @@ function renderSummary(group, summaryDetail) {
   what.className = "next-what";
   what.textContent = `${estimate}${label}`;
   box.replaceChildren(date, what);
+  if (moved) box.append(movedNote(moved));
   if (yours) {
     const local = document.createElement("span");
     local.className = "next-local";

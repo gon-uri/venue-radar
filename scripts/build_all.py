@@ -7,6 +7,7 @@ from build_ics import build_calendars
 from build_series import build_series
 from build_site import DOCS_DIR, build_site
 from conference_scopes import load_scopes, validate_scopes
+from deadline_changes import load_changes, validate_changes
 from validate import (
     ROOT,
     load_acceptance_rates,
@@ -28,6 +29,7 @@ def main() -> int:
     errors.extend(validate_ccf_rankings(conferences, load_ccf_rankings()))
     errors.extend(validate_acceptance_rates(conferences, load_acceptance_rates()))
     errors.extend(validate_scopes(conferences, load_scopes(), load_controlled_topics() or set()))
+    errors.extend(validate_changes(load_changes(), conferences))
     if errors:
         print("Validation failed:")
         for error in errors:

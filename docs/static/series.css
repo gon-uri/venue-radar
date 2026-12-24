@@ -202,3 +202,13 @@ footer a { margin-right: 18px; }
   .schedule td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
   .links a, footer a { padding-block: 4px; }
 }
+
+/* Recent deadline changes (ADR-072). */
+.follow { margin: 14px 0 8px; }
+.change-day { margin-top: 26px; }
+.change-day h2 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
+.change { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.change h3 { margin: 0; font-size: 1rem; }
+.change ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.change li { padding: 2px 0; overflow-wrap: anywhere; }
+.change p { margin: 4px 0 0; font-size: .8125rem; }

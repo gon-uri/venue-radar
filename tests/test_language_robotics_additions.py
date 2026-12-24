@@ -90,7 +90,7 @@ class LanguageRoboticsAdditionTests(unittest.TestCase):
         self.assertEqual(ADDED & set(ccf), ADDED - {'COLM', 'RSS', 'LREC', 'IJCNLP'})
         self.assertEqual(icore['ISWC']['portal_id'], 1338)
         self.assertIn('Semantic Web', self.records['iswc-2026']['title'])
-        self.assertEqual(ADDED & set(rates), {'ACL', 'EMNLP', 'NAACL', 'RecSys'})
+        self.assertEqual(ADDED & set(rates), {'ACL', 'ECIR', 'EMNLP', 'ICRA', 'ISWC', 'NAACL', 'RecSys', 'SIGIR', 'WWW'})
         self.assertEqual(rates['ACL']['percent'], 20.3)
         self.assertTrue(rates['NAACL']['approximate'])
 

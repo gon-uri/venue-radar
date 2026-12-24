@@ -92,7 +92,7 @@ class SeriesPageTests(unittest.TestCase):
     def test_sitemap_lists_the_calendar_and_every_series(self) -> None:
         tree = ElementTree.parse(self.root / "sitemap.xml")
         urls = [node.text for node in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertCountEqual(urls, [SITE_URL, *(f"{SITE_URL}series/{slug}/" for slug in self.groups)])
+        self.assertCountEqual(urls, [SITE_URL, f"{SITE_URL}changes/", *(f"{SITE_URL}series/{slug}/" for slug in self.groups)])
 
     def test_a_replaced_series_links_to_its_successor(self) -> None:
         self.assertRegex(self.pages["asru"], r'It continues as <a href="../[a-z-]+/">ASLI 2027</a>')

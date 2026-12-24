@@ -116,7 +116,7 @@ class VisionAIAdditionTests(unittest.TestCase):
 
     def test_acceptance_evidence_is_track_specific_not_rank_inference(self):
         rates = load_acceptance_rates()['rates']
-        self.assertEqual({s for s in ADDED if s in rates}, {'CVPR', 'ECCV', 'ICAPS', 'ICCV', 'WACV'})
+        self.assertEqual({s for s in ADDED if s in rates}, {'ACM MM', 'BMVC', 'CVPR', 'ECCV', 'ICAPS', 'ICCV', 'KR', 'WACV'})
         self.assertEqual(rates['WACV']['year'], 2026)
         self.assertIn('both rounds', rates['WACV']['track'])
         self.assertNotIn('FG', rates)

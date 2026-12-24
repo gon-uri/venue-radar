@@ -98,6 +98,7 @@ class OrderingTests(unittest.TestCase):
             "check_freshness": fake("last_updated"),
             "check_node_tests": fake("client logic tests"),
             "check_identity": fake("published identities"),
+            "check_changes": fake("deadline changes"),
             "check_browser": lambda: [fake("browser suite")(), fake("published page")(), fake("series pages")()],
         }
         return calls, mock.patch.multiple(release_check, **patches)
@@ -108,7 +109,7 @@ class OrderingTests(unittest.TestCase):
             results = release_check.run_checks()
         expected = ["validate", "unit tests", "client logic tests", "build", "deterministic build",
                     "docs/ vs git index", "size budgets", "git diff --check", "private notes", "last_updated",
-                    "published identities", "browser suite", "published page", "series pages"]
+                    "published identities", "deadline changes", "browser suite", "published page", "series pages"]
         # The two test runners start together, so only their results are ordered.
         self.assertCountEqual(calls, expected)
         self.assertEqual(calls[3:], expected[3:])

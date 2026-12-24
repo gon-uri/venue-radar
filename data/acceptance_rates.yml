@@ -261,3 +261,81 @@ rates:
     year: 2023
     track: "Overall rate for papers in the official IFAC-PapersOnLine proceedings (official final report; 73% for regular and survey papers, 78% open invited tracks, 85% invited sessions; discussion papers are preprints only)"
     source_url: "https://www.ifac2023.org/archives/001/202404/IFAC2023_FinalReport.pdf"
+  "COLT":
+    percent: 29.07
+    year: 2026
+    track: "All submissions (191 accepted of 657); calculated from the program chairs' preface, which does not separate desk rejections or withdrawals"
+    source_url: "https://raw.githubusercontent.com/mlresearch/v336/main/assets/hanneke26a/hanneke26a.pdf"
+  "ECAI":
+    percent: 23.0
+    approximate: true
+    year: 2025
+    track: "Main track; organizers' rounded rate (2,667 full papers received; accepted count not stated)"
+    source_url: "https://ebooks.iospress.nl/doi/10.3233/FAIA413"
+  "GECCO":
+    percent: 36.1
+    year: 2025
+    track: "Full papers across all tracks (181 accepted of 501 submitted; posters excluded)"
+    source_url: "https://sigevo.hosting.acm.org/public_html/sigevolution/?p=1241"
+  "Interspeech":
+    percent: 44.91
+    year: 2026
+    track: "Whole program (1,360 accepted of 3,028 reviewed; desk rejections and withdrawals excluded); calculated from the program chairs' counts, reported as 45%"
+    source_url: "https://www.isca-archive.org/interspeech_2026/booklet.pdf"
+  "KR":
+    percent: 24.8
+    year: 2026
+    track: "Main track (66 accepted of 266 submitted, desk rejections included)"
+    source_url: "https://proceedings.kr.org/2026/kr2026-preface.pdf"
+  "ACM MM":
+    percent: 23.98
+    year: 2026
+    track: "Research track (1,703 accepted of 7,103 papers that entered review)"
+    source_url: "https://acmmm.org/"
+  "BMVC":
+    percent: 28.04
+    year: 2026
+    track: "All submissions (406 accepted of 1,448); calculated from the organizers' counts"
+    source_url: "https://bmvc2026.bmva.org/programme/accepted_papers/"
+  "SIGIR":
+    percent: 20.23
+    year: 2024
+    track: "Full papers (160 accepted of 791 valid submissions); calculated from the proceedings front matter, reported as 20%"
+    source_url: "https://par.nsf.gov/servlets/purl/10580580"
+  "ECIR":
+    percent: 23.0
+    year: 2026
+    track: "Full papers (46 accepted of 200 submitted; 10 further Findings papers excluded)"
+    source_url: "https://sigir.org/wp-content/uploads/2026/07/p08.pdf"
+  "WWW":
+    percent: 20.1
+    year: 2026
+    track: "Research track; organizers' stated rate, counts not given (short papers 23.6%, separate)"
+    source_url: "https://web.archive.org/web/20260204041616/https://www2026.thewebconf.org/index.html"
+  "ISWC":
+    percent: 21.98
+    year: 2026
+    track: "Research track full papers (51 accepted of 232 submissions); calculated from the proceedings description"
+    source_url: "https://link.springer.com/book/10.1007/978-3-032-42015-2"
+  "ICRA":
+    percent: 37.79
+    year: 2025
+    track: "Conference papers (1,606 accepted of 4,250 submitted; transferred journal papers excluded); calculated from the organizers' counts"
+    source_url: "https://2025.ieee-icra.org/announcements/icra-2025-highlight-statistics/"
+  "ICME":
+    percent: 27.0
+    approximate: true
+    year: 2025
+    track: "All papers; calculated from the organizers' counts (3,737 submissions; the page gives both 1,016 and 1,022 accepted)"
+    source_url: "https://2025.ieeeicme.org/"
+  "IUI":
+    percent: 20.0
+    approximate: true
+    year: 2026
+    track: "Full papers; calculated from two announcements by the organizing chair (114 accepted; 561 submitted, https://groups.google.com/g/ml-news/c/pa37uXIMnPo)"
+    source_url: "https://groups.google.com/g/ml-news/c/FICaTaRDm2o"
+  "PPSN":
+    percent: 31.31
+    year: 2026
+    track: "All papers (165 accepted of 527 submissions); calculated from the proceedings description"
+    source_url: "https://link.springer.com/book/10.1007/978-3-032-36217-9"

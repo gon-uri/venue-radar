@@ -141,6 +141,13 @@ def check_identity() -> Result:
                     "no published UID or edition removed")
 
 
+def check_changes() -> Result:
+    if _run(["git", "rev-parse", "--verify", "--quiet", "origin/main"]).returncode != 0:
+        return Result("deadline changes", SKIP, "no origin/main; run git fetch origin")
+    return _command("deadline changes", [sys.executable, "scripts/record_changes.py", "--base", "origin/main"],
+                    "every changed submission date is logged")
+
+
 def _chrome() -> str | None:
     candidates = [os.environ.get("CHROME_BIN"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                   shutil.which("google-chrome"), shutil.which("chromium")]
@@ -278,7 +285,7 @@ def run_checks(skip_tests: bool = False, skip_browser: bool = False) -> list[Res
     else:
         results.extend(Result(name, SKIP, "build failed")
                        for name in ("deterministic build", "docs/ vs git index", "size budgets"))
-    results.extend([check_whitespace(), check_private_notes(), check_freshness(), check_identity()])
+    results.extend([check_whitespace(), check_private_notes(), check_freshness(), check_identity(), check_changes()])
     if skip_browser or build.status != PASS:
         reason = "--skip-browser" if skip_browser else "build failed"
         results.extend(Result(name, SKIP, reason) for name in BROWSER_CHECKS)

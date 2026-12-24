@@ -96,7 +96,7 @@ jobs:
             node --check "$file"
           done
 
-      - name: Check published UIDs and edition IDs are not removed
+      - name: Check published identities and the deadline-change log
         env:
           EVENT_NAME: ${{ github.event_name }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -119,6 +119,7 @@ jobs:
             exit 0
           fi
           python scripts/check_identity.py --base "$base"
+          python scripts/record_changes.py --base "$base"
 
   # ADR-063/069: Playwright checks on every push and pull request. The suite
   # runs on a page built from a frozen catalogue, so data updates cannot break

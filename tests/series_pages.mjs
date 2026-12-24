@@ -50,6 +50,13 @@ try {
   await page.goto(pathToFileURL(path.join(root, 'series', slugs[0], 'index.html')).href);
   assert(await page.locator('.schedule tbody tr').count() > 0 && await page.locator('.schedule tbody tr').first().isVisible());
   assert.deepEqual(problems, []);
+  const changes = await browser.newPage();
+  await changes.goto(pathToFileURL(path.join(root, 'changes', 'index.html')).href);
+  assert(await changes.locator('.change').count() > 0, 'The changes page lists changes');
+  for (const width of [320, 1100]) {
+    await changes.setViewportSize({width, height: 800});
+    assert(await changes.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `The changes page fits at ${width}px`);
+  }
   await checkVisits(browser, root);
   console.log(`Series pages passed: ${slugs.length} pages at 320/1100px; next step, passed marks, no script errors, no-JS.`);
 } finally {

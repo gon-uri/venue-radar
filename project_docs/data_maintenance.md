@@ -136,6 +136,19 @@ otherwise every HTTPS URL shows as `tls-error`. A `tls-error` on only a few
 URLs usually means that site's certificate is broken; check it in a browser.
 Neither case is evidence that a page is gone.
 
+### Log Deadline Changes
+
+After editing submission dates, before the release check:
+
+```sh
+python3 scripts/record_changes.py --base origin/main --write
+```
+
+It adds each changed date to `data/deadline_changes.yml`. Check every new entry's
+`kind`: `moved` only when the organizers changed a date they had published,
+`published` when a real date replaced our estimate, and `correction` when our
+record was wrong. The release check fails while a change is not logged (ADR-072).
+
 ### Correction Reports
 
 "Report outdated info" in each evidence line opens the `correction.yml` issue

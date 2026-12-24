@@ -3,6 +3,7 @@ import {readdirSync, existsSync} from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
+import {checkVisits} from './visits.mjs';
 
 // Checks every series page (ADR-070) with today's data and clock: no script
 // errors, no sideways scrolling on narrow phones or desktop, one next step at
@@ -49,6 +50,7 @@ try {
   await page.goto(pathToFileURL(path.join(root, 'series', slugs[0], 'index.html')).href);
   assert(await page.locator('.schedule tbody tr').count() > 0 && await page.locator('.schedule tbody tr').first().isVisible());
   assert.deepEqual(problems, []);
+  await checkVisits(browser, root);
   console.log(`Series pages passed: ${slugs.length} pages at 320/1100px; next step, passed marks, no script errors, no-JS.`);
 } finally {
   await browser.close();

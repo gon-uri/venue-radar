@@ -30,7 +30,7 @@ explicit refinements take precedence. Current rules live in
 | Expanded-row venue facts (archival track line, "About this venue" toggle) | ADR-050; ADR-055 adds "Last edition" provenance under estimated milestones |
 | Review-queue truthfulness, size guardrails, search-text deduplication | ADR-048 (refines ADR-040/042's queue and ADR-047's archival queue rule) |
 | XLSX review mirror retired | ADR-052 (earlier ADRs' workbook clauses are historical) |
-| Traffic statistics (Google Tag Manager / GA4) | ADR-056 |
+| Traffic statistics (GoatCounter, no cookies) | ADR-071 (replaces ADR-056's Google tag) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -1363,8 +1363,9 @@ explicit refinements take precedence. Current rules live in
 
 ## ADR-056: Count Visits With The Owner's Google Tag Manager Container
 
-- Status: Accepted by the owner on 2026-11-20 ("add the following snippet on
-  venue radar, so I can track the traffic using google analytics").
+- Status: Superseded by ADR-071 on 2026-12-24. Accepted by the owner on
+  2026-11-20 ("add the following snippet on venue radar, so I can track the
+  traffic using google analytics").
 - Date: 2026-11-20
 - Context: The owner wants traffic statistics. The page is static and had no
   third-party script besides the optional, lazily loaded Giscus client.
@@ -1872,11 +1873,38 @@ explicit refinements take precedence. Current rules live in
      Working notes stay out.
   6. The page budget is now 500 KB gzipped.
 - Consequences: Series keys are page addresses too, so they must not change.
-  Data updates rewrite the pages of the series they touch. Series pages have
-  no analytics tag while the consent question is open, so their visits are not
-  counted. The owner submits the sitemap in Google Search Console;
+  Data updates rewrite the pages of the series they touch. Series pages had
+  no analytics tag until ADR-071. The owner submits the sitemap in Google Search Console;
   the `google-site-verification` tag on the main page proves ownership and must stay.
 - Alternatives considered: one page per edition (thin pages that compete with
   each other and go stale); keeping all editions on the main page (no size
   gain); removing every finished edition (a search for a series with nothing
   upcoming, such as ASRU, would find nothing).
+
+## ADR-071: Count Visits Without Cookies
+
+- Status: Accepted by the owner on 2026-12-24 ("Go for Cookie free version").
+- Date: 2026-12-24
+- Context: The Google tag (ADR-056) set analytics cookies without asking, and
+  the series pages (ADR-070) had no statistics while that was undecided.
+- Decision:
+  1. The Google tag is removed. Every page reports one page view to the owner's
+     GoatCounter site, `venue-radar.goatcounter.com`. GoatCounter states that it
+     stores no cookies or IP addresses and hosts in Finland and Germany.
+  2. `assets/visits.js` sends the request itself instead of loading
+     GoatCounter's `count.js`. That script sends the whole query string, which
+     here can hold a shared shortlist (`list`), a search (`q`) or a Giscus
+     sign-in code. Ours sends the page path and title, screen width, campaign
+     labels (`utm_source`, `ref` and similar) and the referring address without
+     its query. GoatCounter documents the request format as stable.
+  3. It runs only on the public host, after load, so local copies and tests are
+     not counted and an old link that redirects counts once.
+  4. Favourites, theme and view settings stay in the visitor's `localStorage`
+     and are never sent.
+- Consequences: No consent banner on the owner's reading of GoatCounter's own
+  guidance, which is not legal advice. Statistics start from zero; earlier data
+  stays in the owner's Google account. Returning visitors across days cannot be
+  told apart. Tests: `tests/test_analytics_tag.py`, `tests/visits.mjs`.
+- Alternatives considered: Google Analytics behind a consent banner (a pop-up
+  for everyone, no data from those who decline); Cloudflare Web Analytics
+  (reasonable fallback); Umami Cloud (free plan keeps six months).

@@ -47,7 +47,6 @@ additions, not from an older session entry or a filtered website screenshot.
   `sitemap.xml`; the catalogue is public as `conferences.json` (ADR-070,
   2026-12-23). The main page keeps current editions plus the latest edition of
   a series with nothing upcoming; old links to moved editions redirect.
-  Series pages carry no analytics tag until the owner decides on consent.
 - Search matches word starts, common abbreviations, plurals and map regions, and
   suggests the closest word when nothing matches. Deadline rows show the host
   city and meeting dates under the name (ADR-069, 2026-12-22).
@@ -113,9 +112,10 @@ additions, not from an older session entry or a filtered website screenshot.
   feeds in `docs/families/` with a "Deadlines in one field" picker
   (ADR-062). The browser suite also runs in CI as an advisory job
   (ADR-063). Wording approved by the owner on 2026-11-25.
-- Traffic statistics: the owner's Google Tag Manager container `GTM-MKS3WJCL`
-  loads first in `<head>` and sends GA4 page views (`G-QRXSH04HL6`); browser
-  checks block it (ADR-056). Consent settings live in the GTM/GA consoles.
+- Traffic statistics: every page reports one page view to the owner's
+  GoatCounter site (`venue-radar.goatcounter.com`) without cookies; shortlists,
+  searches and sign-in codes are never sent (ADR-071, 2026-12-24). The Google
+  tag is gone.
 - Giscus uses verified repository/category IDs and the stable discussion term;
   GitHub issue links work independently. Public README stays nontechnical,
   credits Gonzalo Uribarri and includes the personal-project clarification.

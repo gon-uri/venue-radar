@@ -284,7 +284,7 @@ def build_series(docs_dir: Path, only: set[str] | None = None, reference: date |
     static = docs_dir / "static"
     static.mkdir(parents=True, exist_ok=True)
     files = {"series.css": _stylesheet(),
-             "series.js": "\n".join((ASSETS_DIR / name).read_text(encoding="utf-8") for name in ("logic.js", "series.js")),
+             "series.js": "\n".join((ASSETS_DIR / name).read_text(encoding="utf-8") for name in ("visits.js", "logic.js", "series.js")),
              "FONT-LICENSES.txt": "\n\n".join((ASSETS_DIR / "vendor" / name).read_text(encoding="utf-8") for name in FONT_LICENSES)}
     outputs = []
     for name, text in files.items():

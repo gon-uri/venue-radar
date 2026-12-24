@@ -332,12 +332,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MKS3WJCL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.dataset.theme = 'light'; try { if (localStorage.getItem('venue-radar:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (error) {}</script>
   <title>Venue Radar: ML, AI &amp; Neuroscience Conference Deadlines</title>
@@ -3997,6 +3991,38 @@ function syncCityIndexLabel() {
 })();
 </script>
   <script type="application/json" id="venue-config">{"submissionTypes":["abstract","discussion_paper","extended_abstract","full_paper","journal_paper","late_abstract","poster","regular_paper","resource_paper","short_paper","special_session_paper","workshop_paper"],"planBTypes":["full_paper","journal_paper","regular_paper","resource_paper","short_paper","special_session_paper","workshop_paper"],"movedEditions":{"neurips-2026":"neurips","icml-2026":"icml","uai-2026":"uai","ecml-pkdd-2026":"ecml-pkdd","kdd-2026":"kdd","icdm-2026":"icdm","sdm-2026":"sdm","dsaa-2026":"dsaa","mlhc-2026":"mlhc","chil-2026":"chil","ml4h-2026":"ml4h","ts4h-2025":"ts4h","miccai-2026":"miccai","midl-2026":"midl","ieee-embc-2026":"ieee-embc","ieee-mlsp-2026":"ieee-mlsp","ccn-2026":"ccn","bernstein-conference-2026":"bernstein-conference","cns-2026":"cns","biomag-2026":"biomag","aies-2026":"aies","acml-2026":"acml","cikm-2026":"cikm","ieee-bigdata-2026":"ieee-bigdata","discovery-science-2026":"discovery-science","ida-2026":"ida","adma-2026":"adma","icann-2026":"icann","icpr-2026":"icpr","ssspr-2026":"s-sspr","ieee-icmla-2026":"ieee-icmla","ideal-2026":"ideal","lod-2026":"lod","eusipco-2026":"eusipco","aaltd-2026":"aaltd","ieee-cdc-2026":"ieee-cdc","nolta-2026":"nolta","ccs-2026":"ccs","log-2026":"log","corl-2026":"corl","acm-mm-2026":"acm-mm","bmvc-2026":"bmvc","eccv-2026":"eccv","euvip-2026":"euvip","emnlp-2026":"emnlp","conll-2026":"conll","lrec-2026":"lrec","colm-2026":"colm","iswc-2026":"iswc","smc-2026":"smc","complex-networks-2026":"complex-networks","alife-2026":"alife","sab-2026":"sab","ieee-biocas-2026":"ieee-biocas","areadne-2026":"areadne","sfn-neuroscience-2026":"sfn-neuroscience","dynamics-days-europe-2026":"dynamics-days-europe","dynamics-days-lac-2026":"dynamics-days-lac","accv-2026":"accv","amia-2026":"amia","biosig-2026":"biosig","icons-2026":"icons","icwsm-2026":"icwsm","inlg-2026":"inlg","iva-2026":"iva","mtns-2026":"mtns","ppsn-2026":"ppsn","rlc-2026":"rlc","sigdial-2026":"sigdial","waspaa-2025":"waspaa","eaamo-2026":"eaamo","siam-mds-2026":"siam-mds"}}</script>
+  <script>// Counts one visit per page view with GoatCounter, without cookies or storage
+// (ADR-071). Our own few lines instead of GoatCounter's count.js, which sends the
+// whole query string: here that can hold a shared shortlist, a search or a Giscus
+// sign-in code. Only campaign labels and a bare referring address leave the page.
+(() => {
+  const COUNTER = "https://venue-radar.goatcounter.com/count";
+  const CAMPAIGN = /^(utm_campaign|utm_source|campaign|ref|src|source)$/;
+  // Local copies, forks and embedded frames are not visits.
+  if (location.hostname !== "gon-uri.github.io" || window.top !== window) return;
+
+  const send = () => {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const visit = new URLSearchParams({
+      p: canonical ? new URL(canonical.href).pathname : location.pathname,
+      t: document.title,
+      s: screen.width,
+    });
+    const labels = new URLSearchParams([...new URLSearchParams(location.search)].filter(([name]) => CAMPAIGN.test(name))).toString();
+    if (labels) visit.set("q", `?${labels}`);
+    const referrer = document.referrer.split(/[?#]/)[0];
+    if (referrer && !referrer.startsWith(`${location.origin}/`)) visit.set("r", referrer);
+    if (navigator.webdriver) visit.set("b", "153");
+    fetch(`${COUNTER}?${visit}`, {mode: "no-cors", credentials: "omit", keepalive: true}).catch(() => { /* blocked: nothing to do */ });
+  };
+
+  // After load, so an old link that redirects to a series page counts once.
+  window.addEventListener("load", () => {
+    if (document.visibilityState === "visible") send();
+    else document.addEventListener("visibilitychange", send, {once: true});
+  });
+})();
+</script>
   <script>// Pure Venue Radar logic: no DOM access, so it can be unit-tested in Node
 // (tests/js/logic.test.mjs). Loaded before core.js; functions are global.
 

@@ -25,9 +25,9 @@ reviewed YAML + local assets
 Organizer pages are reviewed by maintainers, not fetched by the website.
 No map tiles, geocoder or organizer API is called at runtime. The optional,
 lazily loaded Giscus client uses public GitHub Discussions; it is not a project
-backend. No calendar/ranking/filter feature depends on it. The owner's Google
-Tag Manager container (ADR-056) loads first in `<head>` to count visits; it is
-not a dependency either, and blocking it changes nothing on the page.
+backend. No calendar/ranking/filter feature depends on it. Each page also
+reports one cookie-free page view to the owner's GoatCounter site (ADR-071);
+it is not a dependency either, and blocking it changes nothing on the page.
 
 ## Source Ownership
 
@@ -71,6 +71,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, offline map (token colours), optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
+| `assets/visits.js` | The cookie-free visit counter on every page (ADR-071). |
 | `assets/base.css`, `assets/site.css` | Base tokens and layout, then brand/mobile/feature styling; embedded in that order. |
 | `scripts/build_series.py`, `assets/series.css`, `assets/series.js` | One static page per series, shared `docs/static/` files and `sitemap.xml` (ADR-070). Colours come from the tokens in `base.css`; the countdown comes from `logic.js`. |
 | `scripts/build_data.py` | The public data file; fields are listed in [public data](public_data.md). |

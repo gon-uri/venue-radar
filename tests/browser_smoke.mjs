@@ -69,7 +69,6 @@ async function openPage() {
   // Local checks do not authenticate, create Discussions, or exercise Giscus.
   await opened.route('https://giscus.app/**', route => route.abort());
   // Nor do they send traffic statistics to Google Tag Manager.
-  await opened.route('https://www.googletagmanager.com/**', route => route.abort());
   return opened;
 }
 const page = await openPage();

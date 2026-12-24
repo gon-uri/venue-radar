@@ -152,7 +152,9 @@ class SiteAssetTests(unittest.TestCase):
         page = PageElements()
         page.feed(html)
         inputs = {attrs.get("id"): attrs for tag, attrs in page.elements if tag == "input"}
-        self.assertIn("checked", inputs["open-only"])
+        # ADR-073: "Show N closed" replaced the checkbox; the script lists open editions first.
+        self.assertNotIn("open-only", inputs)
+        self.assertIn("let openOnly = true;", html)
         details = next(attrs for tag, attrs in page.elements
                        if tag == "details" and attrs.get("id") == "filter-details")
         # ADR-049: More filters starts collapsed at every width; search and the

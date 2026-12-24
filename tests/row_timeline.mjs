@@ -20,7 +20,7 @@ export async function checkRowTimeline(page, url) {
   assert.equal(await page.locator('#panel-deadlines th.toggle-col').textContent(), 'Details');
 
   // The collapsed milestone cell shows one milestone with a short label.
-  const summary = ncm.locator('[data-next-summary]');
+  const summary = ncm.locator('.next-summary');
   assert.match(await summary.innerText(), /December 3, 2026/);
   assert.match(await summary.innerText(), /Individual oral abstracts/);
   assert(!(await summary.innerText()).includes('members only'), 'Long qualifiers wait for the opened schedule');
@@ -97,7 +97,7 @@ export async function checkRowTimeline(page, url) {
   assert(phoneDots.every((dot, index) => index === 0 || dot.y > phoneDots[index - 1].y));
   const [schedulePhone, topics] = await Promise.all([ncm.locator('.row-detail').boundingBox(), ncm.locator('td[data-label="Topics"]').boundingBox()]);
   assert(schedulePhone.y < topics.y, 'The schedule comes first in the open card');
-  assert(!(await ncm.locator('[data-next-summary]').isVisible()), 'Phones keep the next step under the status');
+  assert(!(await ncm.locator('.next-summary').isVisible()), 'An open card shows the step in its schedule only');
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   await page.setViewportSize({width: 1440, height: 1000});
   console.log('Row timeline passed: leading chevron, short summary, whole-row click, full-width panel, horizontal and phone timelines, keyboard.');

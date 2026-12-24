@@ -21,8 +21,8 @@ async function check([width, height]) {
   const rows = page.locator('[data-deadline-group]:visible');
   const count = await rows.count();
   assert(count > 0, `Open deadlines are listed ${at}`);
-  assert((await page.locator('#result-count').innerText()).startsWith(`${count} of `), `The count matches the rows ${at}`);
-  assert(await rows.evaluateAll(items => items.every(row => row.querySelector('[data-submission-status]').textContent !== 'Checking...'
+  assert(await page.locator('#result-count').innerText() === `${count} open`, `The count matches the rows ${at}`);
+  assert(await rows.evaluateAll(items => items.every(row => row.querySelector('[data-submission-status]').dataset.kind
     && row.querySelector('.where').textContent.trim() && row.querySelector('.when').textContent.trim())), `Every row has a status, place and dates ${at}`);
   assert(await fits(), `Deadlines fit ${at}`);
   // Next steps are in time order.

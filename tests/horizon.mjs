@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {clearFilters} from './ui.mjs';
 
 // Regressions for ADR-051: "Due within" time-range buttons on Upcoming Deadlines.
 export async function checkHorizon(page, url) {
@@ -39,7 +40,7 @@ export async function checkHorizon(page, url) {
   await freeze();
   assert.equal(await button(30).getAttribute('aria-pressed'), 'true');
   assert.equal(await count(), sizes[30]);
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert.equal(await button(0).getAttribute('aria-pressed'), 'true');
   assert(!(await page.evaluate(() => location.search.includes('within'))));
   for (const value of ['7', '090', '%2B90', '0x1e', '%2030']) {

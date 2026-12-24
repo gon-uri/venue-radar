@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {clearFilters} from './ui.mjs';
 
 // Regressions for ADR-049: an always-visible bar (search, family chips,
 // archival chip) above a collapsed "More filters" panel, and compact phone cards.
@@ -54,7 +55,7 @@ export async function checkFilterBar(page, url) {
   assert(await details.evaluate(element => element.open), 'A link using a hidden filter opens More filters');
   assert.equal(await chip('neuroscience').getAttribute('aria-pressed'), 'mixed');
   assert.equal(await page.locator('#filter-count').innerText(), '1 active');
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert.equal(await chip('neuroscience').getAttribute('aria-pressed'), 'false');
   assert(await page.evaluate(() => document.activeElement.id === 'search'), 'Clear filters returns focus to search');
 
@@ -69,9 +70,12 @@ export async function checkFilterBar(page, url) {
     assert(box.width >= 44 && box.height >= 44, `${name} keeps a 44px target`);
   }
   const card = page.locator('[data-deadline-group]:visible').first();
-  const [status, tag] = await Promise.all([card.locator('[data-submission-status]').boundingBox(),
-    card.locator('td[data-label="Submission status"] .archival-tag').boundingBox()]);
-  assert(Math.abs(status.y + status.height / 2 - (tag.y + tag.height / 2)) < 6, 'The archival tag sits beside the status');
+  // ADR-073: a known rank or rate shows on the collapsed card; an unknown one does not.
+  assert(await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.every(row =>
+    ['ICORE / CCF', 'Accept. rate'].every(label => {
+      const cell = row.querySelector(`td[data-label="${label}"]`);
+      return (cell.offsetParent !== null) === cell.classList.contains('mobile-glance');
+    }))), 'Cards show known ranks and rates only');
   const toggle = card.locator('.mobile-info-toggle');
   const toggleBox = await toggle.boundingBox();
   assert(toggleBox.width >= 44 && toggleBox.height >= 44 && toggleBox.width < 60, 'More info is a 44px chevron');
@@ -138,7 +142,7 @@ export async function checkFilterBar(page, url) {
   await page.goto(`${base}?match=all&families=neuroscience,healthcare`);
   await freeze();
   assert.equal(await page.locator('#filter-count').innerText(), '1 active');
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   console.log('Filter bar passed: content first at 1280x720, bar below 1200px, chips mirror families and archival, mixed state, badge, link auto-open, phone cards and header.');
 }

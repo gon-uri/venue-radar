@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {clearFilters} from './ui.mjs';
 
 // Regressions for ADR-047: archival tags on rows, one filter kept in the link
 // as archival=1, and series without a researched value hidden but counted as
@@ -11,31 +12,36 @@ export async function checkArchivalOption(page, url) {
   await page.goto(base);
   await freeze();
 
-  // The Conference cell holds only the name and star (owner, 2026-11-05); the
-  // tag sits under the submission status, or under the dates in Conferences.
-  const tag = id => row(id).locator('td[data-label="Submission status"] .archival-tag');
+  // The Conference cell never holds the tag (owner, 2026-11-05). Deadline rows
+  // tag only non-archival venues, beside the milestone (ADR-073); Conferences
+  // tags both kinds under the dates.
+  const tag = id => row(id).locator('td[data-label="Next milestone"] .archival-tag');
   assert.equal(await page.locator('[data-filter-row] td[data-label="Conference"] .archival-tag').count(), 0);
-  assert.equal(await tag('neurips-2027').textContent(), 'Archival option (est.)');
-  assert.equal(await tag('aaai-2027').textContent(), 'Archival option');
+  assert.equal(await tag('neurips-2027').count(), 0);
+  assert.match(await row('neurips-2027').locator('.about-archival').textContent(), /^Archival track:/);
+  const meeting = id => page.locator(`#conference-${id} td[data-label="Dates"] .archival-tag`);
+  assert.equal(await meeting('neurips-2027').textContent(), 'Archival option (est.)');
   assert.equal(await tag('cosyne-2027').textContent(), 'Non-archival');
   assert.equal(await page.locator('#conference-aaai-2027 td[data-label="Dates"] .archival-tag').textContent(), 'Archival option');
   assert.equal(await page.locator('[data-filter-row][data-archival=""] .archival-tag').count(), 0, 'No tag when not checked yet');
-  assert.equal(await page.locator('#panel-deadlines th:not(.toggle-col)').count(), 8, 'No new data column (the ADR-068 chevron column holds no data)');
+  assert.equal(await page.locator('#panel-deadlines th:not(.toggle-col)').count(), 7, 'No status or archival column (the ADR-068 chevron column holds no data)');
 
   // Instant tooltip on hover and keyboard focus, never a native title.
   assert.equal(await page.locator('.archival-tag[title]').count(), 0);
-  await tag('cvpr-2027').hover();
+  await page.locator('#tab-conferences').click();
+  await meeting('cvpr-2027').hover();
   const bubble = page.locator('#tip-bubble');
   assert(await bubble.isVisible(), 'Hover opens the tip at once');
   assert.match(await bubble.textContent(), /may need to choose it/);
-  await tag('neurips-2027').hover();
+  await meeting('neurips-2027').hover();
   assert.match(await bubble.textContent(), /\(est\.\) means it is based on the previous edition/);
   await page.mouse.move(5, 5);
   assert(!(await bubble.isVisible()), 'Leaving closes it');
-  await tag('cvpr-2027').focus();
+  await meeting('cvpr-2027').focus();
   assert.match(await bubble.textContent(), /Check which track/);
   await page.keyboard.press('Escape');
   assert(!(await bubble.isVisible()));
+  await page.locator('#tab-deadlines').click();
 
   // The filter keeps Yes and Yes (est.), hides No, and is shared in the link.
   // ADR-058: at 1440px the rail shows the archival box the ADR-049 chip mirrors.
@@ -52,7 +58,7 @@ export async function checkArchivalOption(page, url) {
   assert.equal(await page.locator('[data-conference-row][data-archival="0"]:visible').count(), 0);
 
   // Clear filters removes it; the note stays readable on a phone.
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert(!(await page.locator('[data-filter-group="archival"]').isChecked()));
   await page.setViewportSize({width: 390, height: 900});
   await page.goto(base);
@@ -62,11 +68,12 @@ export async function checkArchivalOption(page, url) {
   await page.evaluate(() => { document.querySelector('#filter-details').open = false; });  // ADR-059: close the phone sheet
   // On a phone the tag shows on the collapsed card, and a tap opens the tip on screen.
   await freeze();
-  const value = tag('cvpr-2027');
+  await page.locator('#tab-conferences').click();
+  const value = meeting('cvpr-2027');
   await value.scrollIntoViewIfNeeded();
   assert(await value.isVisible(), 'Visible without expanding the card');
   await value.click();
   const box = await page.locator('#tip-bubble').boundingBox();
   assert(box && box.x >= 0 && box.x + box.width <= 390, 'The tapped tip fits a phone screen');
-  console.log('Archival option passed: tag under status or dates, instant tips (hover, focus, tap), filter, archival=1 link, not-checked count, clear and phone layout.');
+  console.log('Archival option passed: tags beside the milestone or dates, instant tips (hover, focus, tap), filter, archival=1 link, not-checked count, clear and phone layout.');
 }

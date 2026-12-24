@@ -101,10 +101,10 @@ def _attr(value: Any) -> str:
 
 
 def _topic_labels(topics: list[str]) -> str:
-    # Small tablets show two tags plus "+N" (ADR-066); every tag stays in the markup.
+    # Closed deadline rows show two tags plus "+N" (ADR-073); every tag stays in the markup.
     more = f' data-more="+{len(topics) - 2}"' if len(topics) > 2 else ""
     return f'<div class="topic-tags"{more}>' + " ".join(
-        f'<span class="tag" title="{_attr(topic)}">{escape(TOPIC_CATALOG["labels"].get(topic, topic))}</span>'
+        f'<span class="tag" data-topic="{_attr(_topic_slugs([topic]))}" title="{_attr(topic)}">{escape(TOPIC_CATALOG["labels"].get(topic, topic))}</span>'
         for topic in topics
     ) + '</div>'
 
@@ -245,8 +245,13 @@ def _where_when(conference: dict[str, Any]) -> str:
     estimate = ""
     if conference["confidence"] in {"estimated", "not_yet_announced", "stale"}:
         estimate = ' <span class="milestone-estimate" title="Conference dates estimated">(est.)</span>'
+    dates = _short_dates(conference["conference_start"], conference["conference_end"])
+    # The name above already gives the year of nearly every edition (ADR-073).
+    years = set(re.findall(r"\b\d{4}\b", dates))
+    if len(years) == 1 and years <= set(re.findall(r"\d{4}", conference["short_title"])):
+        dates = re.sub(r", \d{4}$", "", dates)
     # Month and day stay together; narrow columns may break before the year.
-    dates = re.sub(r"([A-Z][a-z]{2}) ", "\\1&nbsp;", escape(_short_dates(conference["conference_start"], conference["conference_end"])))
+    dates = re.sub(r"([A-Z][a-z]{2}) ", "\\1&nbsp;", escape(dates))
     return (f'<span class="where-when"><span class="visually-hidden">Meeting: </span>'
             f'<span class="where">{escape(location)}</span> <span class="when">{dates}{estimate}</span></span>')
 
@@ -337,7 +342,8 @@ def _ranking_cell(
 def _acceptance_cell(conference: dict[str, Any], rates: dict[str, Any]) -> str:
     entry = rates.get(conference["series"])
     if entry is None:
-        return '<span class="rate-unknown" title="No defensible historical rate is available">Unknown</span>'
+        return ('<span class="rate-unknown" title="No defensible historical rate is available">'
+                '<span aria-hidden="true">&ndash;</span><span class="visually-hidden">Unknown</span></span>')
     percent = entry.get("percent")
     band = acceptance_band(percent) if percent is not None else entry["band"]
     detail = (
@@ -428,9 +434,9 @@ def _star_button(conference: dict[str, Any]) -> str:
 
 
 def _archival_tag(conference: dict[str, Any]) -> str:
-    """Series-level archival option (ADR-047) as a small tag under the status
-    (Upcoming Deadlines) or the dates (Conferences); nothing when not checked
-    yet. The tip uses the instant data-tip bubble, not a native `title`."""
+    """Series-level archival option (ADR-047) as a small tag beside the date
+    (Upcoming Deadlines, non-archival only since ADR-073) or under the dates
+    (Conferences); nothing when not checked yet. The tip uses the instant data-tip bubble, not a native `title`."""
     value = conference.get("_archival")
     label = archival_label(value)
     if not label:
@@ -779,17 +785,18 @@ def _short_label(label: str) -> str:
     return short or label
 
 
-def _next_summary(milestones: list[dict[str, Any]]) -> str:
-    """The milestone cell of a collapsed row: one milestone, short label. The
-    first milestone is the static fallback; core.js shows the current one."""
-    if not milestones:
-        return ""
+def _next_summary(milestones: list[dict[str, Any]], tags: str = "") -> str:
+    """The milestone cell of a collapsed row: one milestone, short label, and
+    the tags that qualify it (ADR-073). The first milestone is the static
+    fallback; core.js shows the current one."""
     first = milestones[0]
     when = escape(_display_deadline_datetime(first["datetime"]))
     clock = f' <span class="deadline-clock">{escape(_clock_label(first["datetime"]))}</span>' if _shows_clock(first) else ""
     estimate = ' <span class="milestone-estimate">(est.)</span>' if first["estimated"] else ""
-    return (f'<div class="next-summary" data-next-summary><strong class="next-when">{when}{clock}</strong>'
-            f'<span class="next-what">{estimate}{escape(_short_label(first["label"]))}</span></div>')
+    return (f'<div class="next-summary"><div class="next-line"><strong class="next-when" data-next-when>{when}{clock}</strong>'
+            f'<span class="status-tag" data-submission-status hidden></span></div>'
+            f'<div class="next-line"><span class="next-what" data-next-what>{estimate}{escape(_short_label(first["label"]))}</span>{tags}</div>'
+            '<div class="next-rest" data-next-rest></div></div>')
 
 
 def _cutoff_notes(milestones: list[dict[str, Any]]) -> str:
@@ -812,6 +819,11 @@ def _mobile_row_disclosure(title: str, columns: int = 8) -> str:
         '<span data-mobile-info-label>More info</span>'
         f'<span aria-hidden="true">{icon}</span></button></td>'
     )
+
+
+def glance(known: bool) -> str:
+    """Class for a rank or rate that collapsed phone cards show (ADR-073)."""
+    return " mobile-glance" if known else ""
 
 
 def _deadline_group_rows(
@@ -849,6 +861,10 @@ def _deadline_group_rows(
             "<span class=\"expand-icon\" aria-hidden=\"true\"></span>"
             "</button></td>"
         )
+        # ADR-073: tags mark exceptions only. The archival track of the other
+        # venues is in the opened row. Phones show known ranks and rates on the card.
+        archival = _archival_tag(conference) if conference.get("_archival") and not conference["_archival"]["archival"] else ""
+        ranked = conference["series"] in icore or conference["series"] in ccf
         successor_html = ""
         following = successors.get(conference["id"])
         if following:
@@ -864,25 +880,21 @@ def _deadline_group_rows(
             f'data-deadline-group="{_attr(group_id)}" data-expanded="false">'
             f"{toggle_html}"
             f"<td data-label=\"Conference\"><a href=\"{_attr(conference['website'])}\">{escape(conference['short_title'])}</a>{_star_button(conference)}{_where_when(conference)}</td>"
-            '<td data-label="Submission status"><div class="status-cell">'
-            '<span class="submission-status" data-submission-status>Checking...</span>'
-            '<span class="next-step" data-next-step hidden></span>'
-            f'{successor_html}{_archival_tag(conference)}</div></td>'
             '<td data-label="Time left"><div class="time-left-cell">'
             '<span class="time-left" data-time-left aria-hidden="true">&mdash;</span>'
             '<span class="visually-hidden" data-time-left-sr></span>'
             f'<span class="time-estimate" data-time-estimate hidden title="{_attr(TIME_ESTIMATE_TOOLTIP)}">(time est.)</span>'
             '</div></td>'
-            f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones)}</td>'
+            f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones, archival)}{successor_html}</td>'
+            f'<td class="mobile-detail{glance(ranked)}" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
+            f'<td class="mobile-detail{glance(conference["series"] in rates)}" data-label="Accept. rate">{_acceptance_cell(conference, rates)}</td>'
             f"<td class=\"mobile-detail\" data-label=\"Topics\">{_topic_labels(conference.get('topics', []))}</td>"
-            f'<td class="mobile-detail" data-label="Accept. rate">{_acceptance_cell(conference, rates)}</td>'
-            f'<td class="mobile-detail" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
             f"<td class=\"mobile-detail\" data-label=\"Size\">{_metadata_label(conference.get('size', ''))}</td>"
-            f'<td class="row-detail mobile-detail" id="{_attr(detail_id)}" colspan="9" data-label="Schedule">'
+            f'<td class="row-detail mobile-detail" id="{_attr(detail_id)}" colspan="8" data-label="Schedule">'
             f'<div class="row-detail-inner"><div class="detail-schedule">'
             f'{_deadline_grid_rows(milestones, grid_id, conference["id"])}{_cutoff_notes(milestones)}</div>'
-            f'<div class="detail-facts">{_about_venue(conference)}{_evidence_line(conference)}</div></div></td>'
-            f"{_mobile_row_disclosure(conference['short_title'], 9)}"
+            f'<div class="detail-facts"><p class="submission-facts" data-submission-facts hidden></p>{_about_venue(conference)}{_evidence_line(conference)}</div></div></td>'
+            f"{_mobile_row_disclosure(conference['short_title'], 8)}"
             "</tr>"
         )
     return "\n".join(rows)
@@ -1229,14 +1241,13 @@ def build_site(
     .evidence-line {{ display: flex !important; }}
     .about-venue, .deadline-basis, .cutoff-notes {{ display: block !important; }}
     .status-guide-live {{ display: none !important; }}
-    .table-tabs, .open-toggle, .horizon, .toolbar-actions, .filter-section, .map-section,
+    .table-tabs, .horizon, .toolbar-actions, .filter-section, .map-section,
     .deadline-toggle, .calendar-menu > .calendar-panel .feed-picker, [data-copy-feed] {{ display: none !important; }}
-    #panel-deadlines th:nth-child(-n+4):not(:nth-child(2)), #panel-deadlines th:nth-child(5),
-    #panel-deadlines td.row-toggle-cell, #panel-deadlines td.deadline-combined-cell,
-    #panel-deadlines td[data-label="Submission status"], #panel-deadlines td[data-label="Time left"] {{ display: none !important; }}
+    #panel-deadlines th:nth-child(-n+4):not(:nth-child(2)),
+    #panel-deadlines td.row-toggle-cell, #panel-deadlines td.deadline-combined-cell, #panel-deadlines td[data-label="Time left"] {{ display: none !important; }}
     /* ADR-068: the opened panel (schedule and sources) shows under every row. */
     #panel-deadlines .row-detail {{ display: block !important; }}
-    @media (min-width: 761px) {{ #panel-deadlines tr {{ grid-template-columns: minmax(0, 14fr) minmax(0, 18fr) minmax(0, 9fr) minmax(0, 8fr) minmax(0, 5fr) !important; }} }}
+    @media (min-width: 761px) {{ #panel-deadlines tr {{ grid-template-columns: minmax(0, 14fr) minmax(0, 8fr) minmax(0, 9fr) minmax(0, 18fr) minmax(0, 5fr) !important; }} }}
     .noscript-note {{ display: block !important; }}
     /* ADR-058: no rail without scripts, so the tables use the full width. */
     .app-body > .tab-shell {{ grid-column: 1 / -1 !important; }}
@@ -1259,7 +1270,7 @@ def build_site(
         <a class="header-button star-button" href="https://github.com/gon-uri/venue-radar" target="_blank" rel="noopener noreferrer" title="Open Venue Radar on GitHub to star the repository">{star_icon}<span class="header-label">Star the repo</span></a>
         <div class="calendar-action">
           {calendar_menu}
-          <span class="calendar-caption">Auto-updating .ics feeds</span>
+          <span class="calendar-caption">Auto-updating .ics feeds &middot; <a href="changes/">Recent deadline changes</a></span>
         </div>
       </div>
     </header>
@@ -1297,7 +1308,6 @@ def build_site(
           <button class="tab-button" id="tab-deadlines" type="button" role="tab" aria-selected="true" aria-controls="panel-deadlines" data-tab-target="deadlines">Upcoming Deadlines</button>
           <button class="tab-button" id="tab-conferences" type="button" role="tab" aria-selected="false" aria-controls="panel-conferences" data-tab-target="conferences" tabindex="-1">Conferences &amp; Map</button>
         </div>
-        <label class="open-toggle"><input id="open-only" type="checkbox" checked>Show submission options only</label>
         <div class="horizon" role="group" aria-label="Next submission step due within">
           <span class="horizon-label" aria-hidden="true">Due within</span>
           <button type="button" data-within="30" aria-pressed="false">30 days</button>
@@ -1305,11 +1315,12 @@ def build_site(
           <button type="button" data-within="180" aria-pressed="false">6 months</button>
           <button type="button" data-within="0" aria-pressed="true">Any</button>
         </div>
-        <label class="starred-toggle" hidden><input id="starred-only" type="checkbox">Starred only <span data-starred-count></span></label>
+        <div class="view-switch" role="group" aria-label="Deadline layout"><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="agenda" aria-pressed="false">Agenda</button></div>
+        <label class="starred-toggle" hidden><input id="starred-only" type="checkbox"><span>Starred<span class="starred-word"> only</span> <span data-starred-count></span></span></label>
         <button class="link-button share-starred" id="share-starred" type="button" hidden title="Copy a link that shows your starred series to anyone">Share starred</button>
         <div class="toolbar-actions">
           <span id="result-count" aria-live="polite"></span>
-          <button class="link-button" id="show-hidden" type="button" hidden></button>
+          <button class="link-button" id="show-hidden" type="button" title="Conferences whose submission routes have closed, or whose deadline is not announced yet" hidden></button>
         </div>
       </div>
 
@@ -1319,37 +1330,20 @@ def build_site(
       </div>
 
       <div class="tab-panel" id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines" data-tab-panel="deadlines">
-        <div class="view-switch" role="group" aria-label="Deadline layout"><span class="view-label" aria-hidden="true">View</span><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="agenda" aria-pressed="false">Agenda</button></div>
-        <a class="changes-link" href="changes/">Recent deadline changes</a>
-        <details class="status-guide">
-          <summary>What do the statuses mean?</summary>
-          <dl>
-            <div class="status-guide-live"><dt><span class="submission-status status-open">Open paper submissions</span></dt><dd>The submission site is confirmed open.</dd></div>
-            <div class="status-guide-live"><dt><span class="submission-status status-scheduled">Scheduled submission</span></dt><dd>The deadline and the opening time are announced.</dd></div>
-            <div class="status-guide-live"><dt><span class="submission-status status-opportunity">Submission opportunity</span></dt><dd>The deadline is confirmed; the opening is not verified.</dd></div>
-            <div class="status-guide-live"><dt><span class="submission-status status-estimated">Submission opportunity (estimated)</span></dt><dd>Projected from the previous edition or not yet confirmed by the organizers.</dd></div>
-            <div class="status-guide-live"><dt><span class="submission-status status-closed">Closed to new submissions</span></dt><dd>Every route for new work has passed (production steps may remain).</dd></div>
-            <div class="status-guide-live"><dt><span class="submission-status status-unknown">Deadline unannounced</span></dt><dd>The meeting is known but no call is published yet.</dd></div>
-            <div class="status-guide-live"><dt>~3 weeks · (est.)</dt><dd>Estimated countdown or date.</dd></div>
-            <div><dt>(time est.)</dt><dd>Official day; the cutoff hour is not announced.</dd></div>
-            <div><dt>*</dt><dd>Official sources disagree on the cutoff; the earliest stated time is shown, with the note below it.</dd></div>
-          </dl>
-        </details>
         <div class="empty-state" id="deadlines-empty" hidden></div>
         <div class="table-wrap">
           <table>
             <caption class="visually-hidden">Upcoming submission deadlines, ordered by the next required action</caption>
-            {_colgroup(["3%", "12%", "14%", "7%", "27%", "15%", "9%", "9%", "4%"])}
+            {_colgroup(["3%", "22%", "11%", "24%", "9%", "9%", "17%", "5%"])}
             <thead>
               <tr>
                 <th scope="col" class="toggle-col"><span class="visually-hidden">Details</span></th>
                 <th scope="col">Conference</th>
-                <th scope="col">Submission status</th>
                 <th scope="col">Time left</th>
                 <th scope="col">Next milestone</th>
-                <th scope="col">Topics</th>
-                <th scope="col">Accept. rate</th>
                 <th scope="col">ICORE / CCF</th>
+                <th scope="col">Accept. rate</th>
+                <th scope="col">Topics</th>
                 <th scope="col">Size</th>
               </tr>
             </thead>
@@ -1358,6 +1352,19 @@ def build_site(
             </tbody>
           </table>
         </div>
+        <details class="status-guide">
+          <summary>What do the tags mean?</summary>
+          <dl>
+            <div class="status-guide-live"><dt><span class="status-tag" data-kind="estimated">Estimated</span></dt><dd>Projected from the previous edition or not yet confirmed by the organizers. Dates without this tag are confirmed.</dd></div>
+            <div class="status-guide-live"><dt><span class="status-tag" data-kind="open">Open now</span></dt><dd>The submission site is confirmed open.</dd></div>
+            <div class="status-guide-live"><dt><span class="status-tag" data-kind="scheduled">Opens Jan 5</span></dt><dd>The organizers announced when submissions open.</dd></div>
+            <div class="status-guide-live"><dt><span class="status-tag" data-kind="unknown">Deadline unannounced</span></dt><dd>The meeting is known but no call is published yet.</dd></div>
+            <div><dt><span class="archival-tag archival-tag-no">Non-archival</span></dt><dd>Accepted work is not published in proceedings.</dd></div>
+            <div class="status-guide-live"><dt>~3 weeks</dt><dd>Estimated countdown.</dd></div>
+            <div><dt>(time est.)</dt><dd>Official day; the cutoff hour is not announced.</dd></div>
+            <div><dt>*</dt><dd>Official sources disagree on the cutoff; the earliest stated time is shown, with the note in the opened row.</dd></div>
+          </dl>
+        </details>
       </div>
 
       <div class="tab-panel" id="panel-conferences" role="tabpanel" aria-labelledby="tab-conferences" data-tab-panel="conferences" hidden>

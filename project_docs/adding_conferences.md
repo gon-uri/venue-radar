@@ -110,7 +110,7 @@ append this example to the catalog.
 
 The mandatory abstract gate closes the route to fresh submissions after
 November 20, even though its paper date is later. No opening is asserted here;
-with a future confirmed gate the existing fallback is Submission opportunity.
+with a future confirmed gate the row simply shows no status tag.
 An independent talk abstract would omit `gate_for` and describe that route.
 
 The companion family mapping would use the same exact series key:

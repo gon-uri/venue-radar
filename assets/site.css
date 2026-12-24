@@ -29,8 +29,8 @@ h1 { font-family: var(--font-brand); font-size: 1.75rem; font-weight: 600; font-
 .filter-group legend a { text-underline-offset: 3px; }
 .filter-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 7px; }
 .tab-toolbar { align-items: center; justify-content: flex-start; gap: 18px; }
-.tab-toolbar .open-toggle, .tab-toolbar .starred-toggle { font-size: 1rem; gap: 9px; padding: 0; line-height: 1.4; }
-.tab-toolbar .open-toggle input, .tab-toolbar .starred-toggle input { width: 19px; height: 19px; flex: 0 0 19px; }
+.tab-toolbar .starred-toggle { font-size: 1rem; gap: 9px; padding: 0; line-height: 1.4; }
+.tab-toolbar .starred-toggle input { width: 19px; height: 19px; flex: 0 0 19px; }
 .toolbar-actions { margin-left: auto; }
 .clear-filters { grid-area: 1 / 1; align-self: start; justify-self: end; min-height: 44px; font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; }
 .check-list { border: 0; padding: 0; max-height: none; gap: 7px; }
@@ -160,8 +160,6 @@ footer { font-size: .75rem; line-height: 1.65; padding-top: 18px; }
 .deadline-basis a { color: inherit; text-underline-offset: 2px; }
 .deadline-clock { flex: 0 0 auto; color: var(--text); font-size: .75rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .deadline-clock::before { content: "\00b7"; margin-right: 5px; color: var(--muted); font-weight: 400; }
-.next-step { display: none; }
-.status-cell { min-width: 0; }
 .successor-link { display: block; margin-top: 6px; font-size: .75rem; font-weight: 600; text-underline-offset: 3px; }
 .deadline-group-row.is-linked > td { background: var(--linked-bg); }
 
@@ -224,9 +222,6 @@ input[type="search"], select { border-color: var(--control-border); }
 }
 
 @media (max-width: 760px) {
-  .next-step:not([hidden]) { display: grid; gap: 1px; margin-top: 5px; color: var(--text); font-size: .75rem; font-weight: 400; line-height: 1.35; }
-  .next-step strong { color: var(--text); font-weight: 650; }
-  .next-step-local { color: var(--muted); font-size: .75rem; }
   header { position: relative; }
   .calendar-action { position: static; }
   .calendar-panel { left: 0; right: 0; width: auto; top: auto; margin-top: 6px; }
@@ -251,19 +246,18 @@ input[type="search"], select { border-color: var(--control-border); }
 @media (max-width: 760px) {
   .mobile-cards-ready tr[data-filter-row] { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .mobile-cards-ready tr[data-filter-row] > td { grid-column: 1 / -1; }
-  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Conference"], [data-label="Time left"], [data-label="Submission status"], [data-label="Dates"], [data-label="Location"]) { display: block; border-bottom: 0; background: var(--raised); }
-  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Conference"], [data-label="Time left"], [data-label="Submission status"], [data-label="Dates"], [data-label="Location"])::before { content: none; }
+  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Conference"], [data-label="Time left"], [data-label="Next milestone"], [data-label="Dates"], [data-label="Location"]) { display: block; border-bottom: 0; background: var(--raised); }
+  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Conference"], [data-label="Time left"], [data-label="Next milestone"], [data-label="Dates"], [data-label="Location"])::before { content: none; }
   .mobile-cards-ready tr[data-filter-row].is-linked > td { background: var(--linked-bg); }
   .mobile-cards-ready tr[data-filter-row] .successor-link { color: var(--accent-dark); }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Conference"] { grid-column: 1; grid-row: 1; padding: 10px 12px 4px; border-radius: 7px 0 0 0; font-size: 1rem; }
   .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Time left"], [data-label="Dates"]) { grid-column: 2; grid-row: 1; padding: 10px 12px 4px; border-radius: 0 7px 0 0; text-align: right; }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Time left"] .time-left { font-size: 1rem; }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Dates"] { max-width: 48vw; font-size: .8125rem; }
-  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Submission status"], [data-label="Location"]) { grid-row: 2; padding: 2px 12px 10px; }
+  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Next milestone"], [data-label="Location"]) { grid-row: 2; padding: 2px 12px 10px; }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Location"] { color: var(--muted); font-size: .8125rem; }
   .mobile-cards-ready tr[data-filter-row] > .mobile-row-disclosure { border-top: 1px solid var(--line); }
   .mobile-cards-ready tr[data-filter-row][data-mobile-expanded="true"] > .mobile-detail { border-top: 1px solid var(--line); }
-  .status-cell .next-step:not([hidden]) { margin-top: 6px; }
 }
 
 /* ADR-040: evidence line (sources, review date, copy link, correction form).
@@ -350,11 +344,6 @@ svg.lucide { fill: none; }
   .header-actions .header-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* Compact cards: the archival tag sits beside the status, and More info is a
      44px chevron in the card corner instead of a full-width bar. */
-  .status-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-  .status-cell .submission-status { order: 0; }
-  .status-cell .archival-tag { order: 1; margin-top: 0; }
-  .status-cell .next-step { order: 2; flex-basis: 100%; }
-  .status-cell .successor-link { order: 3; flex-basis: 100%; }
   tr[data-filter-row] { position: relative; }
   .mobile-cards-ready .mobile-row-disclosure { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; background: transparent; }
   .mobile-info-toggle { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 8px; background: transparent; }
@@ -368,7 +357,7 @@ svg.lucide { fill: none; }
    rules' specificity so they win by source order. The second row reserves
    the chevron's width and height, so it never reaches the name/dates row. */
 @media (max-width: 760px) {
-  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Submission status"], [data-label="Location"]) { min-height: 48px; padding-right: 50px; }
+  .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Next milestone"], [data-label="Location"]) { min-height: 48px; padding-right: 50px; }
   .mobile-cards-ready tr[data-filter-row][data-mobile-expanded="true"] > td.mobile-detail:nth-last-child(2) { min-height: 48px; padding-right: 50px; }
   .mobile-cards-ready tr[data-filter-row] > .mobile-row-disclosure { border-top: 0; }
   /* The chip row scrolls sideways, which clips an outside focus ring. */
@@ -438,19 +427,13 @@ td[data-label="Conference"] > a { text-decoration: none; }
 td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-visible { text-decoration: underline; }
 
 /* Status: label + shape + colour; never hue alone. */
-.submission-status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; border: 1px solid transparent; border-radius: 4px; font-size: .75rem; font-weight: 600; line-height: 1.35; }
-.submission-status::before { content: ""; flex: 0 0 8px; width: 8px; height: 8px; box-sizing: border-box; border-radius: 50%; }
-.status-open { background: var(--open-bg); color: var(--open); }
-.status-open::before { background: var(--open-dot); }
-.status-scheduled, .status-opportunity { background: transparent; color: var(--open); border-color: var(--open); }
-.status-scheduled::before { border: 1.5px solid currentColor; }
-.status-opportunity::before { border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
-.status-estimated { background: transparent; color: var(--open); border: 1px dashed var(--open); }
-.status-estimated::before { border: 1.5px dashed currentColor; }
-.status-closed, .status-ongoing { background: var(--closed-bg); color: var(--closed); }
-.status-closed::before, .status-ongoing::before { height: 2px; border-radius: 1px; background: currentColor; }
-.status-past, .status-unknown { background: transparent; color: var(--closed); border-color: var(--line-strong); }
-.status-past::before, .status-unknown::before { border: 1.5px dotted currentColor; }
+/* ADR-073: tags mark exceptions; a confirmed date with no known opening has none. */
+.status-tag { display: inline-block; padding: 1px 7px; border: 1px solid transparent; border-radius: 999px; font-size: .6875rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.status-tag[hidden] { display: none; }
+.status-tag[data-kind="estimated"] { background: var(--warn-bg); color: var(--warn); }
+.status-tag[data-kind="open"] { background: var(--open-bg); color: var(--open); }
+.status-tag[data-kind="scheduled"] { border-color: var(--open); color: var(--open); }
+.status-tag[data-kind="unknown"] { border-color: var(--line-strong); color: var(--closed); }
 
 /* Ranks: neutral badges; only A* is emphasised. */
 .rank-link, .rank-link-ccf { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--rank-bg); color: var(--rank-fg); font-size: .75rem; font-weight: 600; }
@@ -543,10 +526,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
    allows it, 14px on small tablets and the narrowest rail layout (was 13px). */
 @media (min-width: 761px) { td[data-label="Time left"] .time-left { font-size: 1rem; letter-spacing: -.02em; } }
 @media (min-width: 800px) { td[data-label="Time left"] .time-left { white-space: nowrap; } }
-@media (min-width: 761px) and (max-width: 1049px), (min-width: 1200px) and (max-width: 1279px) { td[data-label="Time left"] .time-left { font-size: .875rem; } }
-/* Small tablets (761-899px): tighter status pills so the shape icon and the
-   longest word ("Submission") fit the narrow status column. */
-@media (min-width: 761px) and (max-width: 899px) { .submission-status { gap: 4px; padding: 2px 5px; font-size: .6875rem; } }
+@media (min-width: 761px) and (max-width: 1049px), (min-width: 1200px) and (max-width: 1399px) { td[data-label="Time left"] .time-left { font-size: .875rem; } }
 /* Phones: "About this venue" and the archival line show as soon as the card's
    More info is open, as ADR-050 specifies; they no longer also need the inner
    schedule toggle (ADR-059). */
@@ -615,7 +595,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
    same rows and cells: a date margin, then name, status and next milestone,
    facts (ranks, rate, size) and the countdown on the right. */
 .view-switch { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; padding: 3px; border-radius: 8px; background: var(--surface-strong); font-size: .8125rem; }
-.view-switch .view-label { padding: 0 6px 0 4px; color: var(--muted); }
 .view-switch button { min-height: 28px; padding: 3px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .view-switch button[aria-pressed="true"] { border-color: var(--line-strong); background: var(--raised); color: var(--text); }
 .view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -631,14 +610,11 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
     padding: 12px 4px; border-bottom: 1px solid var(--line); background: var(--raised); }
   .agenda-view tr[data-deadline-group] > td { display: block; padding: 0; border: 0; }
   .agenda-view tr[data-deadline-group] > td.mobile-row-disclosure { display: none; }
-  .agenda-view tr[data-deadline-group]::before { content: attr(data-agenda-day) "\A" attr(data-agenda-month); white-space: pre; grid-column: 1; grid-row: 1 / span 4;
+  .agenda-view tr[data-deadline-group]::before { content: attr(data-agenda-day) "\A" attr(data-agenda-month); white-space: pre; grid-column: 1; grid-row: 1 / span 3;
     color: var(--text); font: 600 1.25rem/1.1 var(--font-mono); text-transform: uppercase; }
   .agenda-view td[data-label="Conference"] { grid-column: 2; grid-row: 1; font-size: .875rem; }
-  .agenda-view td[data-label="Submission status"] { grid-column: 2; grid-row: 2; padding-top: 4px; }
-  .agenda-view td[data-label="Submission status"] .status-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-  .agenda-view td[data-label="Submission status"] .archival-tag { margin-top: 0; }
-  .agenda-view td[data-label="Next milestone"] { grid-column: 2; grid-row: 3; padding-top: 6px; }
-  .agenda-view td[data-label="Topics"] { grid-column: 2; grid-row: 4; padding-top: 4px; color: var(--muted); }
+  .agenda-view td[data-label="Next milestone"] { grid-column: 2; grid-row: 2; padding-top: 6px; }
+  .agenda-view td[data-label="Topics"] { grid-column: 2; grid-row: 3; padding-top: 4px; color: var(--muted); }
   .agenda-view td[data-label="ICORE / CCF"] { grid-column: 3; grid-row: 1; }
   .agenda-view td[data-label="Accept. rate"] { grid-column: 3; grid-row: 2; padding-top: 4px; }
   .agenda-view td[data-label="Size"] { grid-column: 3; grid-row: 3; padding-top: 4px; }
@@ -757,25 +733,23 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 /* 9. The "/" hint gets its own space in the search box. */
 @media (hover: hover) and (min-width: 761px) { .qb-search input { padding-right: 34px; } }
 /* 6. Agenda: facts sit beside the rows they match in height (ranks by the name,
-   size by the status, rate by the milestone) as label/value pairs, so no row
+   rate by the milestone, size by the topics) as label/value pairs, so no row
    is stretched by a taller fact. */
 @media (min-width: 761px) {
   .agenda-view tr[data-deadline-group]:not([hidden]) { grid-template-columns: 64px minmax(0, 1fr) 196px 128px; align-content: start; row-gap: 0; }
   .agenda-view td[data-label="ICORE / CCF"] { grid-column: 3; grid-row: 1; }
-  .agenda-view td[data-label="Size"] { grid-column: 3; grid-row: 2; padding-top: 4px; }
-  .agenda-view td[data-label="Accept. rate"] { grid-column: 3; grid-row: 3; padding-top: 6px; }
+  .agenda-view td[data-label="Accept. rate"] { grid-column: 3; grid-row: 2; padding-top: 6px; }
+  .agenda-view td[data-label="Size"] { grid-column: 3; grid-row: 3; padding-top: 4px; }
   .agenda-view tr[data-deadline-group] > td:is([data-label="ICORE / CCF"], [data-label="Accept. rate"], [data-label="Size"]) { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: baseline; column-gap: 8px; align-self: start; }
   .agenda-view td:is([data-label="ICORE / CCF"], [data-label="Accept. rate"], [data-label="Size"])::before { white-space: nowrap; }
   .agenda-view td[data-label="Accept. rate"] > * { grid-column: 2; }
   .agenda-view td > .meta-pill { justify-self: start; }
-  .agenda-view td[data-label="Next milestone"] { padding-top: 8px; }
   .agenda-view .rank-pair .rank-separator { display: inline; }
   .agenda-view .rank-pair { flex-direction: row; align-items: center; }
 }
 /* 5. Expanded phone cards: the full schedule replaces the summary's next step,
    so the milestone is not repeated; no inner toggle; size chip at its width. */
 @media (max-width: 760px) {
-  .mobile-cards-ready tr[data-mobile-expanded="true"] .status-cell .next-step { display: none; }
   .mobile-cards-ready tr[data-filter-row] .deadline-toggle { display: none; }
   .mobile-cards-ready tr[data-mobile-expanded="true"].deadline-group-row td[data-label="Next milestone"]:has(.deadline-toggle)::before { content: "Schedule"; }
   .mobile-cards-ready tr[data-filter-row] td > .meta-pill { justify-self: start; width: fit-content; }
@@ -846,20 +820,19 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 @media (min-width: 761px) {
   /* The deadlines table becomes one grid per row so the panel can span every
      column; header and rows share the same template. */
-  #panel-deadlines { --dl-cols: 36px minmax(0, 13fr) minmax(0, 15fr) minmax(0, 9fr) minmax(0, 20fr) minmax(0, 15fr) minmax(0, 9fr) minmax(0, 9fr) minmax(0, 5fr); --dl-gap: 14px; }
+  #panel-deadlines { --dl-cols: 36px minmax(0, 21fr) minmax(0, 11fr) minmax(0, 25fr) minmax(0, 11fr) minmax(0, 11fr) minmax(0, 20fr) minmax(0, 5fr); --dl-gap: 14px; }
   #panel-deadlines:not(.agenda-view) :is(table, thead, tbody) { display: block; }
   #panel-deadlines:not(.agenda-view) colgroup { display: none; }
   #panel-deadlines:not(.agenda-view) tr { display: grid; grid-template-columns: var(--dl-cols); column-gap: var(--dl-gap); padding-right: 12px; border-bottom: 1px solid var(--line); }
   #panel-deadlines:not(.agenda-view) tbody tr:last-child { border-bottom: 0; }
-  #panel-deadlines:not(.agenda-view) :is(th, td) { padding: 12px 0; border-bottom: 0; }
+  #panel-deadlines:not(.agenda-view) :is(th, td) { padding: 10px 0; border-bottom: 0; }
   #panel-deadlines:not(.agenda-view) thead { position: sticky; top: 0; z-index: 3; border-radius: 7px 7px 0 0; background: var(--surface-strong); box-shadow: inset 0 -1px 0 var(--line-strong); }
   #panel-deadlines:not(.agenda-view) thead tr { border-bottom: 0; }
   #panel-deadlines:not(.agenda-view) thead th { position: static; padding: 9px 0; background: transparent; box-shadow: none; }
-  #panel-deadlines .row-toggle-cell { display: block; padding: 9px 0 0 8px; }
+  #panel-deadlines .row-toggle-cell { display: block; padding: 7px 0 0 8px; }
   #panel-deadlines .deadline-toggle { width: 28px; height: 28px; flex-basis: 28px; border-color: var(--line); background: var(--raised); color: var(--muted); }
   #panel-deadlines .deadline-toggle .expand-icon { transform: none; }
   #panel-deadlines .deadline-toggle[aria-expanded="true"] .expand-icon { transform: rotate(180deg); }
-  .submission-status { max-width: 100%; }
 
   .row-detail { display: none; }
   .deadline-group-row.is-expanded > .row-detail { display: block; }
@@ -903,7 +876,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .detail-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; padding: 12px 0 0; border-right: 0; border-top: 1px solid var(--line); }
   .detail-facts .about-venue + .evidence-line { padding-top: 0; border-top: 0; }
   #panel-deadlines:not(.agenda-view) .row-detail { padding-left: 24px; }
-  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 13fr) minmax(0, 14fr) minmax(0, 9fr) minmax(0, 20fr) minmax(0, 13fr) minmax(0, 11fr) minmax(0, 8fr) minmax(0, 5fr); }
+  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 19fr) minmax(0, 12fr) minmax(0, 23fr) minmax(0, 11fr) minmax(0, 12fr) minmax(0, 17fr) minmax(0, 6fr); }
   #panel-deadlines .row-toggle-cell { padding-left: 4px; }
   .row-detail .deadline-grid { grid-auto-columns: minmax(140px, 1fr); }
 }
@@ -911,7 +884,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 /* Phones: the card keeps its layout; the open card shows the schedule with a
    quiet vertical line, then the venue facts, then topics and ranks. */
 @media (max-width: 760px) {
-  .deadline-combined-cell { display: none !important; }
   .mobile-cards-ready tr.deadline-group-row[data-filter-row][data-mobile-expanded] > td.row-detail.mobile-detail { order: 1; grid-column: 1 / -1; display: block; min-height: 0; padding: 10px 12px 12px; }
   .mobile-cards-ready tr.deadline-group-row[data-filter-row][data-mobile-expanded="false"] > td.row-detail.mobile-detail { display: none; }
   .mobile-cards-ready tr.deadline-group-row > td:is([data-label="Topics"], [data-label="Accept. rate"], [data-label="ICORE / CCF"], [data-label="Size"]) { order: 2; grid-column: 1 / -1; }
@@ -931,17 +903,16 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 @media (min-width: 761px) {
   .agenda-view tr[data-deadline-group] > td.row-toggle-cell { grid-column: 4; grid-row: 3; justify-self: end; padding: 4px 0 0; }
   .agenda-view tr[data-deadline-group]:not(.is-expanded) > td.row-detail { display: none; }
-  .agenda-view tr[data-deadline-group] > td.row-detail { grid-column: 1 / -1; grid-row: 5; margin-top: 10px; padding: 14px 16px; border-radius: 8px; background: var(--surface); }
+  .agenda-view tr[data-deadline-group] > td.row-detail { grid-column: 1 / -1; grid-row: 4; margin-top: 10px; padding: 14px 16px; border-radius: 8px; background: var(--surface); }
 }
 
 /* ADR-069: host city and meeting dates under the name on Upcoming Deadlines. */
-.where-when { display: grid; gap: 0; margin-top: 3px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.4; }
+.where-when { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.4; }
 /* The narrowest table columns must still fit "Massachusetts,". */
 @media (min-width: 761px) and (max-width: 850px) { .where-when { font-size: .7rem; } }
-.agenda-view .where-when { display: flex; flex-wrap: wrap; column-gap: 8px; }
-@media (max-width: 760px) {
-  .where-when { display: flex; flex-wrap: wrap; column-gap: 8px; margin-top: 1px; }
-}
+/* ADR-073: place and dates share a line; the dot stays with the place. */
+.where::after { content: " \00b7"; }
+.when { white-space: nowrap; }
 
 /* ADR-070: link to the series page in the Calendar column of Conferences & Map. */
 td[data-label="Calendar"] .series-page-link { display: block; width: fit-content; margin-top: 6px; font-size: .75rem; white-space: nowrap; }
@@ -950,4 +921,85 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 /* ADR-072: a published deadline the organizers changed. */
 .moved-note { color: var(--warn); font-size: .75rem; font-weight: 600; }
 [data-moved] { color: var(--warn); }
-.changes-link { display: inline-block; margin: 0 0 10px 14px; padding: 6px 0; font-size: .8125rem; font-weight: 600; vertical-align: top; }
+.calendar-caption a { color: inherit; text-underline-offset: 2px; }
+
+/* ADR-073: compact deadline rows. The answer comes first (name, time left, what
+   is due), tags sit beside the date they qualify, and one toolbar line holds
+   the tabs, the range, the layout and the count. */
+.next-line { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 7px; }
+.next-line .archival-tag { margin-top: 0; padding: 1px 7px; border-radius: 999px; }
+.next-line .archival-tag[hidden] { display: none; }
+.agenda-view td[data-label="Next milestone"] > .next-summary, .agenda-view td[data-label="Topics"] > .topic-tags { margin-top: 6px; }
+.next-rest { display: grid; gap: 1px; }
+.next-rest:empty { display: none; }
+.submission-facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .75rem; }
+.submission-facts[hidden] { display: none; }
+.view-switch { margin: 0; }
+.view-switch[hidden] { display: none; }
+.status-guide { margin: 14px 0 0; }
+.status-guide .archival-tag { margin-top: 0; }
+.tab-toolbar { margin-bottom: 12px; }
+#result-count, .toolbar-actions .link-button { font-size: .8125rem; }
+@media (min-width: 761px) {
+  header { align-items: center; margin-bottom: 14px; padding-bottom: 14px; }
+  .header-actions { margin-top: 0; }
+  .subhead { margin-top: 4px; }
+  .table-tabs { flex-wrap: nowrap; border-bottom: 1px solid var(--line); border-radius: 8px; }
+  .tab-toolbar { gap: 8px 14px; }
+  .tab-button { padding: 7px 12px; font-size: .875rem; white-space: nowrap; }
+  .tab-toolbar .starred-toggle { font-size: .8125rem; gap: 6px; white-space: nowrap; }
+  .tab-toolbar .starred-toggle input { width: 16px; height: 16px; flex-basis: 16px; }
+  .horizon { flex-wrap: nowrap; font-size: .75rem; }
+  .horizon button { min-height: 28px; padding: 2px 9px; }
+  .view-switch { gap: 2px; font-size: .75rem; }
+  .view-switch button { min-height: 26px; padding: 2px 9px; }
+  .toolbar-actions { flex-flow: row nowrap; align-items: center; gap: 10px; }
+  .tab-toolbar:has(.horizon[hidden]) #show-hidden[hidden] { display: none !important; }  /* Conferences tab: no range to choose, so no space is kept */
+  /* A closed row shows two topics and "+N"; opening it shows them all. */
+  #panel-deadlines:not(.agenda-view) tr:not(.is-expanded) .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #panel-deadlines:not(.agenda-view) tr:not(.is-expanded) .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
+}
+@media (min-width: 761px) and (max-width: 899px) { #panel-deadlines .topic-tags .tag { overflow-wrap: anywhere; } }
+/* With starred series the line also holds their controls, so labels shorten. */
+@media (min-width: 1360px) {
+  .tab-toolbar:has(.starred-toggle:not([hidden])) { gap: 8px 7px; }
+  .tab-toolbar:has(.starred-toggle:not([hidden])) .tab-button { padding: 7px 8px; }
+  .tab-toolbar:has(.starred-toggle:not([hidden])) .horizon button { padding: 2px 7px; }
+  .tab-toolbar:has(.starred-toggle:not([hidden])) :is(.horizon-label, .starred-word) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .tab-toolbar.tab-toolbar { gap: 8px 7px; }
+  .tab-toolbar .tab-button { padding: 7px 8px; }
+  .tab-toolbar .horizon button { padding: 2px 8px; }
+}
+/* The narrowest rail layout: the range buttons drop their visible label. */
+@media (min-width: 1200px) and (max-width: 1359px) {
+  #panel-deadlines { --dl-gap: 10px; }
+  @media (max-width: 1239px) { #panel-deadlines { --dl-gap: 8px; --dl-cols: 32px minmax(0, 20fr) minmax(0, 12fr) minmax(0, 24fr) minmax(0, 12fr) minmax(0, 11fr) minmax(0, 18fr) minmax(0, 6fr); } }
+  .tab-toolbar { gap: 8px 10px; }
+  .tab-button { padding: 7px 10px; }
+  .horizon-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (max-width: 760px) {
+  /* The card shows the milestone, then known ranks and rates, without opening. */
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"]:not([hidden]) { display: flex; flex-wrap: wrap; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td:not(.mobile-row-disclosure) { width: 100%; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td[data-label="Conference"] { flex: 1 1 0; width: auto; min-width: 0; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td[data-label="Time left"] { width: auto; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td.mobile-glance { display: flex; align-items: center; gap: 6px; width: auto; min-height: 34px; margin-top: -4px; padding: 0 0 8px 12px; border: 0; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td.mobile-glance::before { font-size: .75rem; font-weight: 400; }
+  /* Keep the corner chevron's 44px clear; a rate that does not fit moves to its own line. */
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td.mobile-glance[data-label="Accept. rate"] { padding-right: 44px; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td.mobile-glance[data-label="Accept. rate"]::before { content: "Accept."; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"] > td.mobile-glance .acceptance-cell strong { display: none; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="false"]:has(.mobile-glance) > td[data-label="Next milestone"] { min-height: 0; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="true"] .next-summary { display: none; }
+  .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="true"] > td[data-label="Next milestone"] { min-height: 0; }
+  .subhead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .calendar-caption { display: none; }
+  .tab-shell { margin-top: 12px; }
+  .tab-toolbar { gap: 8px; margin-bottom: 10px; }
+  .horizon { flex-wrap: nowrap; gap: 5px; }
+  .horizon-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .toolbar-actions { margin-left: auto; gap: 10px; }
+}

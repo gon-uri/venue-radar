@@ -138,15 +138,17 @@ Put opening evidence on that action, not only on its eventual paper deadline.
 ## Public Status Contract
 
 Status, countdown and collapsed milestone use the same next eligible route
-and required author action. See ADR-032 and the browser route fixtures.
+and required author action. See ADR-032 and the browser route fixtures. A row
+shows a tag only for exceptions (ADR-073); the opened row states whether the
+deadline is confirmed and whether the submission site is open.
 
-| Evidence | Public state | In submission-options filter? |
+| Evidence | Tag in the row | Listed by default? |
 | --- | --- | --- |
-| Confirmed future action, opening verified | Green `Open ... submissions` | Yes |
-| Confirmed action, explicit future opening | Green `Scheduled submission` | Yes |
-| Confirmed action, opening unverified | Green `Submission opportunity` | Yes |
-| Estimated action or mandatory eligibility | Yellow `Submission opportunity (estimated)` | Yes |
-| Only expired/blocked supported routes | Red `Closed to new submissions`; Time left says `Closed` | No |
+| Confirmed future action, opening verified | Green `Open now` | Yes |
+| Confirmed action, explicit future opening | Green `Opens <date>` | Yes |
+| Confirmed action, opening unverified | No tag | Yes |
+| Estimated action or mandatory eligibility | Yellow `Estimated` | Yes |
+| Only expired/blocked supported routes | No tag; Time left says `Closed` | No |
 | No supported submission deadline recorded | Grey `Deadline unannounced`; no submission countdown | No |
 
 Opening dates, organizer proposals and production deadlines remain expanded

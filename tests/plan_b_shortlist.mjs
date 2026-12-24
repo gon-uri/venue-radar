@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {clearFilters} from './ui.mjs';
 
 // Regressions for ADR-064 (Plan B after a rejection) and ADR-065 (shareable
 // shortlist link). Both are focus views: one banner, a URL parameter, and a
@@ -64,7 +65,7 @@ export async function checkPlanBAndShortlist(page, url) {
   await page.locator('#tab-conferences').click();
   assert(await page.$$eval('[data-conference-row]:not([hidden])', items => items.every(row => ['pakdd', 'neurips'].includes(row.dataset.seriesSlug))));
   await page.locator('#tab-deadlines').click();
-  await page.locator('#clear-filters').click();
+  await clearFilters(page);
   assert(await banner.isHidden(), 'Clear filters ends the focus view');
   assert.doesNotMatch(page.url(), /list=/);
 

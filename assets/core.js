@@ -5,7 +5,8 @@
 const search = document.querySelector("#search");
 const filters = [...document.querySelectorAll("[data-filter-group]")];
 const rows = [...document.querySelectorAll("[data-filter-row]")];
-const openOnly = document.querySelector("#open-only");
+// Rows without a submission option stay hidden until "Show N closed" (ADR-073).
+let openOnly = true;
 const resultCount = document.querySelector("#result-count");
 const showHidden = document.querySelector("#show-hidden");
 const filterCount = document.querySelector("#filter-count");
@@ -144,7 +145,7 @@ function passesWithin(row, context) {
 }
 
 function passesOpenOnly(row) {
-  return !row.hasAttribute("data-deadline-group") || !openOnly.checked
+  return !row.hasAttribute("data-deadline-group") || !openOnly
     || eligibleKinds.includes(stateByRow.get(row)?.kind);
 }
 
@@ -167,12 +168,45 @@ function submissionState(row, now) {
 }
 
 function updateStatus(row, state) {
-  const label = row.querySelector("[data-submission-status]");
-  if (!label) return;
-  const className = `submission-status status-${state.kind}`;
-  if (label.textContent !== state.label) label.textContent = state.label;
-  if (label.className !== className) label.className = className;
-  if (label.title !== (state.description || "")) label.title = state.description || "";
+  const tag = row.querySelector("[data-submission-status]");
+  if (!tag) return;
+  const text = submissionTag(state);
+  if (tag.textContent !== text) tag.textContent = text;
+  if (tag.dataset.kind !== state.kind) tag.dataset.kind = state.kind;
+  tag.hidden = !text;
+  // The archival tag describes the submission, so a closed row keeps it for the opened facts.
+  const archival = row.querySelector("[data-next-what] + .archival-tag");
+  if (archival) archival.hidden = !state.action;
+  if (text && state.description) {
+    if (tag.dataset.tip !== state.description) tag.dataset.tip = state.description;
+    tag.tabIndex = 0;
+  } else {
+    delete tag.dataset.tip;
+    tag.removeAttribute("tabindex");
+  }
+  const facts = row.querySelector("[data-submission-facts]");
+  const items = submissionFacts(state);
+  const key = items.flat().join("|");
+  facts.hidden = !items.length;
+  if (facts.dataset.key === key) return;
+  facts.dataset.key = key;
+  facts.replaceChildren(...items.map(([name, value]) => {
+    const item = document.createElement("span");
+    const label = document.createElement("b");
+    label.textContent = `${name}:`;
+    item.append(label, ` ${value}`);
+    return item;
+  }));
+}
+
+// A chosen topic is always one of the two shown on a closed row (ADR-073).
+function orderTopics(row, context) {
+  const box = row.querySelector(".topic-tags[data-more]");
+  if (!box) return;
+  const chosen = new Set(context.topics.entries.flatMap((entry) => entry.leaves));
+  if (!row.topicTags) row.topicTags = [...box.children];
+  const order = [...row.topicTags].sort((a, b) => chosen.has(b.dataset.topic) - chosen.has(a.dataset.topic));
+  if (order.some((tag, index) => tag !== box.children[index])) box.replaceChildren(...order.flatMap((tag) => [tag, " "]));
 }
 
 // Moves only rows that are out of place, so a focused control is never
@@ -192,95 +226,42 @@ function placeRows(body, orderedRows) {
   }
 }
 
-// Mobile cards show the counted-down action under Time left, because the
-// Next milestone column is behind "More info" there.
-function renderNextStep(group, state, summaryDetail) {
-  const nextStep = group.querySelector("[data-next-step]");
-  if (!nextStep) return;
-  if (!state.action || !summaryDetail) {
-    nextStep.hidden = true;
-    return;
-  }
-  const when = summaryDetail.querySelector("time").textContent;
-  const clock = summaryDetail.querySelector(".deadline-clock")?.textContent;
-  const local = summaryDetail.querySelector("[data-local-time]");
-  const label = shortLabel(summaryDetail);
-  // The collapsed card keeps only the asterisk; the note shows when opened.
-  const conflict = Boolean(summaryDetail.querySelector(".cutoff-note-mark"));
-  const parts = [`${clock ? `${when}, ${clock}` : when}${conflict ? "*" : ""}`, state.action.estimated ? "(est.)" : "", label,
-    local && !local.hidden ? local.textContent : "", summaryDetail.querySelector("[data-moved]")?.textContent || ""];
-  const key = parts.join("|");
-  if (nextStep.dataset.key !== key) {
-    nextStep.dataset.key = key;
-    const date = document.createElement("strong");
-    date.textContent = parts[0];
-    const what = document.createElement("span");
-    what.textContent = `${parts[1] ? parts[1] + " " : ""}${label}`;
-    nextStep.replaceChildren(date, what);
-    if (parts[4]) nextStep.append(movedNote(parts[4]));
-    if (parts[3]) {
-      const yours = document.createElement("span");
-      yours.className = "next-step-local";
-      yours.textContent = parts[3];
-      nextStep.append(yours);
-    }
-  }
-  nextStep.hidden = false;
-}
-
-// ADR-072: the organizers changed this date after publishing it.
-function movedNote(text) {
-  const note = document.createElement("span");
-  note.className = "moved-note";
-  note.textContent = text;
-  return note;
-}
-
 function shortLabel(detail) {
   const label = detail.querySelector(".deadline-milestone");
   return label.dataset.short || label.textContent;
 }
 
-// ADR-068: a collapsed desktop row shows one milestone with a short label;
-// the opened timeline keeps the full wording.
-function renderSummary(group, summaryDetail) {
-  const box = group.querySelector("[data-next-summary]");
-  if (!box || !summaryDetail) return;
+// ADR-068: a collapsed row or phone card shows one milestone with a short
+// label; the opened timeline keeps the full wording.
+function renderSummary(group, state, summaryDetail) {
+  const date = group.querySelector("[data-next-when]");
+  if (!summaryDetail) return;
   const when = summaryDetail.querySelector("time").textContent;
   const clock = summaryDetail.querySelector(".deadline-clock")?.textContent || "";
-  const mark = summaryDetail.querySelector(".cutoff-note-mark") ? "*" : "";
-  const estimate = summaryDetail.querySelector(".milestone-estimate") ? "(est.) " : "";
+  const mark = summaryDetail.querySelector(".cutoff-note-mark");
+  // The Estimated tag already says it for the submission step.
+  const estimate = state.kind !== "estimated" && summaryDetail.querySelector(".milestone-estimate") ? "(est.) " : "";
   const local = summaryDetail.querySelector("[data-local-time]");
   const yours = local && !local.hidden ? local.textContent : "";
   const label = shortLabel(summaryDetail);
   const moved = summaryDetail.querySelector("[data-moved]")?.textContent || "";
-  const key = [when, clock, mark, estimate, label, yours, moved].join("|");
-  if (box.dataset.key === key) return;
-  box.dataset.key = key;
-  const date = document.createElement("strong");
-  date.className = "next-when";
-  date.append(when);
-  if (clock) {
-    const time = document.createElement("span");
-    time.className = "deadline-clock";
-    time.textContent = clock;
-    date.append(" ", time);
-  }
-  if (mark) {
-    const star = summaryDetail.querySelector(".cutoff-note-mark").cloneNode(true);
-    date.append(star);
-  }
-  const what = document.createElement("span");
-  what.className = "next-what";
-  what.textContent = `${estimate}${label}`;
-  box.replaceChildren(date, what);
-  if (moved) box.append(movedNote(moved));
-  if (yours) {
-    const local = document.createElement("span");
-    local.className = "next-local";
-    local.textContent = yours;
-    box.append(local);
-  }
+  const key = [when, clock, Boolean(mark), estimate, label, yours, moved].join("|");
+  if (date.dataset.key === key) return;
+  date.dataset.key = key;
+  date.replaceChildren(when);
+  const line = (className, text) => {
+    const node = document.createElement("span");
+    node.className = className;
+    node.textContent = text;
+    return node;
+  };
+  if (clock) date.append(" ", line("deadline-clock", clock));
+  if (mark) date.append(mark.cloneNode(true));
+  group.querySelector("[data-next-what]").textContent = `${estimate}${label}`;
+  const rest = [];
+  if (moved) rest.push(line("moved-note", moved));  // ADR-072
+  if (yours) rest.push(line("next-local", yours));
+  group.querySelector("[data-next-rest]").replaceChildren(...rest);
 }
 
 // A closed or unannounced edition points to the next tracked edition's call.
@@ -350,8 +331,7 @@ function renderDeadlineGroups(now) {
       const marker = detail.querySelector("[data-deadline-passed]");
       if (marker.textContent !== (passed ? "Passed" : "")) marker.textContent = passed ? "Passed" : "";
     });
-    renderNextStep(group, state, summaryDetail);
-    renderSummary(group, summaryDetail);
+    renderSummary(group, state, summaryDetail);
     renderSuccessor(group, state);
     if (!group.hidden) {
       blocks.push({
@@ -380,10 +360,10 @@ function actionButton(text, handler) {
   return button;
 }
 
-function showClosedAndUnannounced() {
-  openOnly.checked = false;
+function setOpenOnly(value) {
+  openOnly = value;
   applyFilters();
-  openOnly.focus();
+  showHidden.focus();
 }
 
 // Words of the series names, preferred when correcting a misspelt search.
@@ -424,7 +404,7 @@ function renderEmptyState(container, show, hiddenCount) {
       search.focus();
     }));
   }
-  if (hiddenCount) actions.append(actionButton(hiddenCount === 1 ? "Show it" : "Show them", showClosedAndUnannounced));
+  if (hiddenCount) actions.append(actionButton(hiddenCount === 1 ? "Show it" : "Show them", () => setOpenOnly(false)));
   actions.append(actionButton("Clear filters", () => clearFilters.click()));
   const request = document.createElement("a");
   request.href = "https://github.com/gon-uri/venue-radar/issues/new?template=conference-request.yml";
@@ -456,15 +436,15 @@ function updateResultCount() {
     ? deadlineGroups.filter((row) => stateByRow.get(row)?.milestone).length
     : conferenceRows.length;
   const unchecked = uncheckedArchivalCount(onDeadlines);
-  const text = `${visible} of ${total} conferences`
+  const text = (onDeadlines && openOnly ? `${visible} open` : `${visible} of ${total}${onDeadlines ? "" : " conferences"}`)
     + (unchecked ? ` · ${unchecked} conference${unchecked === 1 ? "" : "s"} not checked yet ${unchecked === 1 ? "is" : "are"} hidden` : "");
   if (resultCount.textContent !== text) resultCount.textContent = text;
-  const hiddenByOpenOnly = onDeadlines && openOnly.checked ? deadlineGroups.filter((row) => {
+  const hiddenByOpenOnly = onDeadlines && openOnly ? deadlineGroups.filter((row) => {
     const state = stateByRow.get(row);
     return baseMatchByRow.get(row) && state?.milestone && state.kind !== "past" && !passesOpenOnly(row);
   }).length : 0;
-  showHidden.hidden = hiddenByOpenOnly === 0;
-  const hiddenText = `Show ${hiddenByOpenOnly} closed or unannounced`;
+  showHidden.hidden = !onDeadlines || (openOnly ? hiddenByOpenOnly === 0 : withinDays > 0);
+  const hiddenText = openOnly ? `Show ${hiddenByOpenOnly} closed` : "Hide closed";
   if (showHidden.textContent !== hiddenText) showHidden.textContent = hiddenText;
   renderEmptyState(deadlinesEmpty, onDeadlines && visible === 0, hiddenByOpenOnly);
   renderEmptyState(conferencesEmpty, !onDeadlines && visible === 0, 0);
@@ -517,6 +497,7 @@ function applyFilters() {
     const state = submissionState(row, now);
     stateByRow.set(row, state);
     updateStatus(row, state);
+    if (row.dataset.deadlineGroup) orderTopics(row, context);
     const base = rowMatchesFilters(row, context);
     baseMatchByRow.set(row, base);
     row.dataset.filterMatch = String(base && passesOpenOnly(row));
@@ -550,7 +531,7 @@ function activateTab(tabId) {
     panel.hidden = panel.dataset.tabPanel !== tabId;
   });
   updateResultCount();
-  openOnly.closest("label").hidden = tabId !== "deadlines";
+  document.querySelector(".view-switch").hidden = tabId !== "deadlines";
   document.querySelector(".horizon").hidden = tabId !== "deadlines";
   updateConferenceMap();
   if (typeof writeUrlState === "function") writeUrlState();
@@ -744,7 +725,7 @@ function readUrlState(force = false) {
     input.checked = families.has(input.dataset.topicFamily) || topics.has(input.value);
   });
   document.querySelector("#topic-match").value = params.get("match") === "all" ? "all" : "any";
-  openOnly.checked = params.get("all") !== "1";
+  openOnly = params.get("all") !== "1";
   // Stars live in this browser; a shared ?starred=1 would otherwise show nothing.
   starredOnly.checked = params.get("starred") === "1" && starred.size > 0;
   // Only the exact link values count; anything else (090, +90, 0x1e) means Any.
@@ -777,7 +758,7 @@ function writeUrlState() {
     if (values.length) params.set(key, values.join(","));
   });
   if (document.querySelector("#topic-match").value === "all") params.set("match", "all");
-  if (!openOnly.checked) params.set("all", "1");
+  if (!openOnly) params.set("all", "1");
   if (document.querySelector("#starred-only")?.checked) params.set("starred", "1");
   if (withinDays) params.set("within", String(withinDays));
   if (focus?.kind === "list") params.set("list", [...focus.series].sort().join(","));
@@ -867,7 +848,7 @@ function followHash() {
     starredOnly.checked = false;
     focus = null;
     setWithin(0);
-    if (onDeadlines && !eligibleKinds.includes(stateByRow.get(target)?.kind)) openOnly.checked = false;
+    if (onDeadlines && !eligibleKinds.includes(stateByRow.get(target)?.kind)) openOnly = false;
     renderStars();
     applyFilters();
   }
@@ -951,8 +932,7 @@ document.querySelectorAll("[data-family-toggle]").forEach((input) => input.addEv
   applyFilters();
 }));
 document.querySelector("#topic-match").addEventListener("change", applyFilters);
-openOnly.addEventListener("change", applyFilters);
-showHidden.addEventListener("click", showClosedAndUnannounced);
+showHidden.addEventListener("click", () => setOpenOnly(!openOnly));
 withinButtons.forEach((button) => button.addEventListener("click", () => {
   setWithin(Number(button.dataset.within));
   applyFilters();
@@ -961,7 +941,7 @@ clearFilters.addEventListener("click", () => {
   setWithin(0);
   search.value = "";
   filters.forEach((input) => { input.checked = false; });
-  openOnly.checked = false;
+  openOnly = true;
   starredOnly.checked = false;
   focus = null;
   document.querySelector("#topic-match").value = "any";

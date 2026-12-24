@@ -223,8 +223,8 @@ opening evidence are independent. In particular:
   which evidence was used.
 - Mandatory abstract/registration gates close fresh submission routes when
   they pass. Independent abstracts do not gate unrelated papers.
-- Open/Scheduled/Submission opportunity are evidenced green states; unknown
-  opening is the honest Submission opportunity fallback, not an Open claim.
+- "Open now" and "Opens <date>" need evidence. An unknown opening shows no tag,
+  and the opened row says "opening not verified" (ADR-073).
 - Workshop proposals, commitments, revisions and camera-ready dates remain
   schedule details, not fresh research-contribution countdowns.
 - Record the main track's decision date as a `notification` milestone

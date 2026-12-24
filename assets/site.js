@@ -573,7 +573,7 @@ document.addEventListener('keydown', (event) => {
     const rows = [...body.querySelectorAll('[data-deadline-group]')];
     const seen = new Set();
     rows.forEach((row) => {
-      const time = row.querySelector('[data-next-summary] .next-when') || row.querySelector('[data-deadline-row] time');
+      const time = row.querySelector('[data-next-when]') || row.querySelector('[data-deadline-row] time');
       const [month = '', day = ''] = (time?.textContent || '').replace(',', '').split(' ');
       row.dataset.agendaDay = day;
       row.dataset.agendaMonth = month.slice(0, 3);
@@ -585,7 +585,7 @@ document.addEventListener('keydown', (event) => {
       seen.add(key);
       const heading = document.createElement('tr');
       heading.className = 'agenda-group';
-      heading.innerHTML = '<th colspan="9" scope="colgroup"></th>';
+      heading.innerHTML = '<th colspan="8" scope="colgroup"></th>';
       heading.firstChild.textContent = label;
       body.insertBefore(heading, row);
     });

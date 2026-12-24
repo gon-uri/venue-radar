@@ -1,26 +1,24 @@
-import sys
+import re
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
-
-from build_site import GTM_CONTAINER_ID
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
 
 
-class AnalyticsTagTests(unittest.TestCase):
-    """ADR-056: the owner's Google Tag Manager container loads once, early in <head>."""
+class VisitCounterTests(unittest.TestCase):
+    """ADR-071: a cookie-free counter on every page, and no Google tag on any."""
 
-    def test_published_page_loads_the_container_once_in_the_head(self):
-        html = (ROOT / 'docs' / 'index.html').read_text(encoding='utf-8')
-        head = html.split('</head>', 1)[0]
-        source = f'https://www.googletagmanager.com/gtm.js?id={GTM_CONTAINER_ID}'
-        self.assertEqual(GTM_CONTAINER_ID, 'GTM-MKS3WJCL')
-        self.assertEqual(html.count(source), 1)
-        self.assertIn(f'<script async src="{source}"></script>', head)
-        self.assertIn("gtag('js', new Date());", head)
-        # It precedes the page's own scripts and styles so early visits are counted.
-        self.assertLess(head.index(source), head.index('<style>'))
+    def test_no_page_loads_a_google_tag(self):
+        for path in [DOCS / 'index.html', *DOCS.glob('series/*/index.html'), DOCS / 'static/series.js']:
+            with self.subTest(path=path.relative_to(DOCS)):
+                self.assertNotRegex(path.read_text(encoding='utf-8'), r'googletagmanager|google-analytics|gtag\(|GTM-')
+
+    def test_every_page_counts_visits_once(self):
+        address = 'https://venue-radar.goatcounter.com/count'
+        self.assertEqual((DOCS / 'index.html').read_text(encoding='utf-8').count(address), 1)
+        self.assertEqual((DOCS / 'static/series.js').read_text(encoding='utf-8').count(address), 1)
+        for path in DOCS.glob('series/*/index.html'):
+            self.assertEqual(len(re.findall(r'static/series[.]js', path.read_text(encoding='utf-8'))), 1, path)
 
 
 if __name__ == '__main__':

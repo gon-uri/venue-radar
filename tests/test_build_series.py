@@ -94,10 +94,6 @@ class SeriesPageTests(unittest.TestCase):
         urls = [node.text for node in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
         self.assertCountEqual(urls, [SITE_URL, *(f"{SITE_URL}series/{slug}/" for slug in self.groups)])
 
-    def test_pages_send_no_statistics(self) -> None:
-        # The owner has not decided on analytics consent; new pages stay without it.
-        self.assertFalse([slug for slug, text in self.pages.items() if "googletagmanager" in text])
-
     def test_a_replaced_series_links_to_its_successor(self) -> None:
         self.assertRegex(self.pages["asru"], r'It continues as <a href="../[a-z-]+/">ASLI 2027</a>')
 

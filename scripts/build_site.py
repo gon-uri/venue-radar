@@ -71,8 +71,6 @@ PAGE_DESCRIPTION = (
 )
 # Pages serves only docs/ (generated output), so the card is served from the repository.
 SOCIAL_CARD_URL = "https://raw.githubusercontent.com/gon-uri/venue-radar/main/assets/branding/social-card.png"
-# Owner-supplied Google Tag Manager container for traffic statistics (ADR-056).
-GTM_CONTAINER_ID = "GTM-MKS3WJCL"
 # Proves ownership in Google Search Console. Public, and must stay: Google rechecks it.
 GOOGLE_SITE_VERIFICATION = "PGd9dIW_XbiBZH85QKT3Rygb9Qgsj9HOiVwk-INsvPQ"
 SHARE_TEXT = (
@@ -1147,6 +1145,7 @@ def build_site(
     # Core client logic lives in assets/ (pure helpers first) instead of this template.
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
     core_js = (ASSETS_DIR / 'core.js').read_text(encoding='utf-8')
+    visits_js = (ASSETS_DIR / 'visits.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
                                'planBTypes': sorted(PLAN_B_TYPES),
                                'movedEditions': moved}, separators=(',', ':')).replace('</', '<\\/')
@@ -1179,12 +1178,6 @@ def build_site(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script async src="https://www.googletagmanager.com/gtm.js?id={GTM_CONTAINER_ID}"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
-    gtag('js', new Date());
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.dataset.theme = 'light'; try {{ if (localStorage.getItem('venue-radar:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; }} catch (error) {{}}</script>
   <title>{escape(PAGE_TITLE)}</title>
@@ -1433,6 +1426,7 @@ def build_site(
   <script>const venueMapData = {map_data};
   {custom_js}</script>
   <script type="application/json" id="venue-config">{venue_config}</script>
+  <script>{visits_js}</script>
   <script>{logic_js}
 {core_js}</script>
   <script>{leaflet_js}

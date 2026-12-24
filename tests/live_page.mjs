@@ -14,7 +14,7 @@ async function check([width, height]) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.route(/giscus[.]app|googletagmanager[.]com/, route => route.abort());
+  await page.route(/giscus[.]app|goatcounter[.]com/, route => route.abort());
   await page.goto(url);
   const at = `at ${width}px`;
   const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);

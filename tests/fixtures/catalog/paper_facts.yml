@@ -1,0 +1,9 @@
+# Made-up rules for the browser suite (ADR-075); not taken from any call.
+facts:
+  icml-2027:
+    applies_to: Main track papers
+    checked: '2026-10-06'
+    length: {value: "8 pages + references", source_url: "https://example.org/rules"}
+    review: {value: double-blind, source_url: "https://example.org/rules"}
+    preprints: {value: "allowed, with limits", note: "don't advertise during review", source_url: "https://example.org/preprints"}
+    dual: {value: not allowed, source_url: "https://example.org/rules"}

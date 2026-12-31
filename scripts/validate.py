@@ -573,6 +573,7 @@ def main() -> int:
     from conference_scopes import load_scopes, validate_scopes
     from deadline_changes import load_changes, validate_changes
     from archival_options import load_archival_options, validate_archival_options
+    from paper_facts import load_paper_facts, validate_paper_facts
 
     try:
         conferences = load_conferences()
@@ -585,6 +586,7 @@ def main() -> int:
         cities = load_mapping(CITIES_PATH)
         scopes = load_scopes()
         archival_options = load_archival_options()
+        paper_facts = load_paper_facts()
     except (OSError, ValueError, yaml.YAMLError) as exc:
         print(f"Validation failed: {exc}", file=sys.stderr)
         return 1
@@ -598,6 +600,7 @@ def main() -> int:
     errors.extend(validate_scopes(conferences, scopes, controlled_topics or set()))
     errors.extend(validate_changes(load_changes(), conferences))
     errors.extend(validate_archival_options(conferences, archival_options))
+    errors.extend(validate_paper_facts(conferences, paper_facts))
     if errors:
         print("Validation failed:", file=sys.stderr)
         for error in errors:

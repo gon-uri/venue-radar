@@ -78,8 +78,8 @@ class DynamicsNeuroscienceAdditionTests(unittest.TestCase):
         self.assertEqual(bio['datetime'][:10], '2027-05-07')
 
     def test_confirmed_meetings_do_not_confirm_proxy_deadlines(self):
-        # sfn-neuroscience-2027 now has a published, confirmed call (2026-12-06).
-        for key in ['alife-2027', 'areadne-2028']:
+        # sfn-neuroscience-2027 (2026-12-06) and alife-2027 (2026-12-31) now have published calls.
+        for key in ['areadne-2028']:
             c = self.records[key]
             self.assertEqual(c['confidence'], 'confirmed')
             self.assertTrue(all(d['confidence'] == 'estimated' for d in c['deadlines']))

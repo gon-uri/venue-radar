@@ -43,6 +43,7 @@ it is not a dependency either, and blocking it changes nothing on the page.
 | `data/ccf_rankings.yml` | Direct series ranks, PDF/page evidence and separate navigation webpage. |
 | `data/acceptance_rates.yml` | Historical track/year/percentage or sourced qualitative-only bands. |
 | `data/archival_options.yml` | One sourced archival-option value per exact series (ADR-047). |
+| `data/paper_facts.yml` | Sourced submission rules per edition ID (ADR-075). |
 | `data/metadata.yml` | Published dataset review date. |
 | `data/retired_identities.yml` | Reviewed list of intentionally retired edition IDs or event UIDs (normally empty). |
 | `assets/` | Embedded site CSS/JS, the SVG mark and favicon, fonts, map geometry, link-preview card and vendor notices. |
@@ -64,6 +65,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | --- | --- |
 | `scripts/validate.py` | Edition/rank/rate validation, date parsing (review days such as `last_checked` may not be in the future), slugs, supported submission types and acceptance bands. Its CLI also validates families/cities/scopes. |
 | `scripts/catalog_metadata.py` | Family/city and complete series-family validation; confirmed-city event payload; `successor_map` shared by the site's "Next:" links and the review queue (ADR-046/048). |
+| `scripts/paper_facts.py` | Submission-rules loading, validation and HTML block (ADR-075). |
 | `scripts/archival_options.py` | Archival-option loading, validation, per-row value and "(est.)" rule, tag and feed labels (ADR-047). |
 | `scripts/conference_scopes.py` | Profile validation, deduplicated topic union and missing/stale/prior-edition scope queue. |
 | `scripts/build_ics.py` | Escaped/folded VCALENDAR output, stable ordering/UIDs, exact and all-day deadline events. |

@@ -20,6 +20,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 from archival_options import archival_label, load_archival_options, with_archival
+from paper_facts import load_paper_facts, paper_rules_html, with_paper_facts
 from build_changes import changes_feed, changes_page
 from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
 from build_site import (
@@ -177,7 +178,7 @@ def _edition(conference: dict[str, Any], previous: dict[tuple[str, str], dict[st
         f'<h2>{heading}</h2>'
         f'<p class="meeting">{escape(_location(conference))} · {escape(dates)}{" (est.)" if estimated else ""}</p>'
         f'{note}{"<p class=next hidden></p>" if featured else ""}'
-        f'{_schedule(conference, previous, past)}{_links(conference, past)}'
+        f'{_schedule(conference, previous, past)}{'' if past else paper_rules_html(conference)}{_links(conference, past)}'
         f'<p class="checked">Last checked on {MONTHS[checked.month - 1]} {checked.day}, {checked.year}.</p></section>')
 
 
@@ -283,6 +284,7 @@ def sitemap(groups: dict[str, dict[str, Any]], changed: str = "") -> str:
 
 def build_series(docs_dir: Path, only: set[str] | None = None, reference: date | None = None) -> list[Path]:
     conferences = with_archival(with_scopes(load_conferences(), load_scopes()), load_archival_options())
+    conferences = with_paper_facts(conferences, load_paper_facts())
     groups = series_groups(conferences)
     unknown = (only or set()) - set(groups)
     if unknown:

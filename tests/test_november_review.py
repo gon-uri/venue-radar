@@ -19,27 +19,28 @@ class NovemberReviewTests(unittest.TestCase):
         self.assertEqual((item['conference_start'], item['conference_end']),
                          ('2027-07-31', '2027-08-06'))
         self.assertEqual(item['confidence'], 'confirmed')
-        # The 2027 call (read 2026-11-14) confirms the paper routes; the workshop
-        # call is still pending, so its proxy stays estimated.
+        # The 2027 calls confirm the paper routes (read 2026-11-14) and the
+        # workshop applications (read 2026-12-31).
         deadlines = {d['type']: d for d in item['deadlines']}
         self.assertEqual(deadlines['abstract']['datetime'], '2027-01-14T23:59:00-12:00')
         self.assertEqual(deadlines['full_paper']['datetime'], '2027-01-22T23:59:00-12:00')
         for kind in ('abstract', 'full_paper'):
             self.assertEqual(deadlines[kind].get('confidence', item['confidence']), 'confirmed')
-        # The decision date is on the 2027 Dates page (read 2026-11-18); other proxies stay estimated.
+        # The decision date is on the 2027 Dates page (read 2026-11-18).
         self.assertEqual(deadlines['notification']['datetime'][:10], '2027-05-03')
         self.assertNotIn('confidence', deadlines['notification'])
-        others = [d for d in item['deadlines'] if d['type'] not in ('abstract', 'full_paper', 'notification')]
-        self.assertTrue(others and all(d['confidence'] == 'estimated' for d in others))
+        self.assertEqual(deadlines['workshop']['datetime'], '2027-01-29T23:59:00-12:00')
+        self.assertIn('2027/CallForWorkshops', deadlines['workshop']['source_url'])
 
-    def test_ner_uses_current_days_without_the_stale_template_clock(self):
+    def test_ner_uses_the_submission_forms_clock_not_the_stale_template(self):
         deadlines = {d['type']: d for d in self.records['ieee-ner-2027']['deadlines']}
-        for kind, day in [('full_paper', '2027-03-15'), ('abstract', '2027-06-02')]:
+        # The official OpenReview forms (read 2026-12-31) state UTC cutoffs.
+        for kind, cutoff in [('full_paper', '2027-03-15T23:59:00Z'), ('abstract', '2027-06-02T21:59:00Z')]:
             deadline = deadlines[kind]
-            self.assertEqual(deadline['datetime'], f'{day}T23:59:00-12:00')
-            self.assertEqual(deadline['time_precision'], 'date')
+            self.assertEqual(deadline['datetime'], cutoff)
+            self.assertNotIn('time_precision', deadline)
             self.assertNotIn('confidence', deadline)
-            self.assertEqual(deadline['source_url'], 'https://neuro.embs.org/2027/')
+            self.assertIn('openreview.net/group?id=IEEE.org/EMBS/NER/2027', deadline['source_url'])
         self.assertNotIn('gate_for', deadlines['abstract'])
 
     def test_industry_papers_are_independent_of_expired_arr_submissions(self):
@@ -56,7 +57,7 @@ class NovemberReviewTests(unittest.TestCase):
             self.assertNotIn('opens_at', industry)
             self.assertNotIn('open_observed_on', industry)
 
-    def test_sigir_final_dates_do_not_claim_a_known_clock_or_opening(self):
+    def test_sigir_final_dates_follow_the_policies_page_and_open_form(self):
         item = self.records['sigir-2027']
         deadlines = {d['type']: d for d in item['deadlines']}
         self.assertEqual(deadlines['abstract']['gate_for'], 'full_paper')
@@ -65,9 +66,10 @@ class NovemberReviewTests(unittest.TestCase):
             deadline = deadlines[kind]
             self.assertEqual(deadline['datetime'][:10], day)
             self.assertEqual(deadline['confidence'], 'confirmed')
-            self.assertEqual(deadline['time_precision'], 'date')
             self.assertNotIn('Proposed', deadline['label'])
-            self.assertNotIn('opens_at', deadline)
+            # 11:59 pm AoE and the form's opening were published by 2026-12-31.
+            self.assertEqual('opens_at' in deadline, kind != 'camera_ready')
+            self.assertEqual(deadline['datetime'][10:], 'T23:59:00-12:00')
             self.assertNotIn('open_observed_on', deadline)
 
 

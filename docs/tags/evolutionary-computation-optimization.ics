@@ -35,7 +35,7 @@ DTEND:20261125T125900Z
 SUMMARY:GECCO 2027 · Tutorial proposal deadline
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 2-22\nFormat: Paper-based / poster papers\; Archival option: Yes\nOfficia
+ 2-31\nFormat: Paper-based / poster papers\; Archival option: Yes\nOfficia
  l source: https://gecco-2027.sigevo.org/Tutorial+Proposals\nVenue Radar: 
  https://gon-uri.github.io/venue-radar/#gecco-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Complex
@@ -52,7 +52,7 @@ SUMMARY:IEEE CEC 2027 · Special session and workshop proposal deadline (ex
  tended)
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://confcats-si
@@ -70,7 +70,7 @@ DTEND;VALUE=DATE:20261216
 SUMMARY:IEEE CEC 2027 · Competition and tutorial proposal deadline
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -78,6 +78,22 @@ DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25
  ue-radar/#ieee-cec-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning
 URL:https://ieeecec.org/2027/authors/call-for-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-workshop-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270111T115900Z
+DTEND:20270111T125900Z
+SUMMARY:ALIFE 2027 · Workshop\, tutorial and special session proposals
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/calls/call-workshops
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/calls/call-workshops
 END:VEVENT
 BEGIN:VEVENT
 UID:eurogp-2027-deadline-notification@scientific-conference-calendar
@@ -103,7 +119,7 @@ DTEND;VALUE=DATE:20270119
 SUMMARY:GECCO 2027 · Mandatory abstract registration for full papers
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 2-22\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-31\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -135,7 +151,7 @@ DTEND;VALUE=DATE:20270126
 SUMMARY:GECCO 2027 · Full paper submission deadline (non-extensible)
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 2-22\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-31\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -152,13 +168,46 @@ SUMMARY:GECCO 2027 · Poster-only paper submission deadline (non-extensible
  )
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 2-22\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-31\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Call+for+P
  apers\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Complex
   Systems & Network Science
 URL:https://gecco-2027.sigevo.org/Call+for+Papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-extended-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270222T115900Z
+DTEND:20270222T125900Z
+SUMMARY:ALIFE 2027 · Research summary submission (2 pages\; not in the pro
+ ceedings)
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/call-papers\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270222T115900Z
+DTEND:20270222T125900Z
+SUMMARY:ALIFE 2027 · Full paper submission deadline
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/call-papers\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-full-paper@scientific-conference-calendar
@@ -169,7 +218,7 @@ SUMMARY:IEEE CEC 2027 · Full paper submission\, 8 pages incl. special-sess
  ion papers (no extension)
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -188,7 +237,7 @@ SUMMARY:IEEE CEC 2027 · Graduate Student Symposium research proposal (enro
  lled Master's/doctoral students\; proposal not published)
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -206,7 +255,7 @@ SUMMARY:IEEE CEC 2027 · Journal-to-Conference presentation application (pu
  blished IEEE CIS journal papers only)
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -224,7 +273,7 @@ SUMMARY:IEEE CEC 2027 · Short paper submission\, 4 pages\, Companion Proce
  edings (no extension)
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Paper-based / IEEE Xplore proceedings (8-page full pap
+ 026-12-31\nFormat: Paper-based / IEEE Xplore proceedings (8-page full pap
  ers)\; 4-page short papers in a separate Companion Proceedings\; Archival
   option: Yes\nOfficial source: https://ieeecec.org/2027/call-for-short-pa
  pers\nVenue Radar: https://gon-uri.github.io/venue-radar/#ieee-cec-2027
@@ -239,7 +288,7 @@ DTEND;VALUE=DATE:20270320
 SUMMARY:GECCO 2027 · Paper and poster acceptance notification
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 2-22\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-31\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Important+
  Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -271,23 +320,6 @@ URL:https://www.evostar.org/2027/
 LOCATION:Mainz\, Germany
 END:VEVENT
 BEGIN:VEVENT
-UID:alife-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270331T115900Z
-DTEND:20270331T125900Z
-SUMMARY:ALIFE 2027 (est.) · Full-paper submission deadline
-DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
- 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: estimated\, checked 20
- 26-11-14. Check the organizer's call before relying on it.\nFormat: Full 
- papers + non-archival abstracts\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://2026.alife.org/call-for-papers/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#alife-2027
-CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
- ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
- ional Cognition
-URL:https://2026.alife.org/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270407
@@ -295,7 +327,7 @@ DTEND;VALUE=DATE:20270408
 SUMMARY:IEEE CEC 2027 · Full paper acceptance notification
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -312,7 +344,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:GECCO 2027 · Camera-ready deadline
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nMeeting: 2027-
  07-12 to 2027-07-16\, Krakow\, Poland\nStatus: confirmed\, checked 2026-1
- 2-22\nCutoff time unannounced: official deadline day only. Verify the org
+ 2-31\nCutoff time unannounced: official deadline day only. Verify the org
  anizer's submission portal.\nFormat: Paper-based / poster papers\; Archiv
  al option: Yes\nOfficial source: https://gecco-2027.sigevo.org/Important+
  Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027
@@ -329,7 +361,7 @@ DTEND;VALUE=DATE:20270415
 SUMMARY:IEEE CEC 2027 · Short paper acceptance notification
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -398,7 +430,7 @@ SUMMARY:IEEE CEC 2027 · Final paper submission and early/author registrati
  on deadline
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25 
  to 2027-07-28\, Edinburgh\, United Kingdom\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based / IEEE Xplore proce
  edings (8-page full papers)\; 4-page short papers in a separate Companion
   Proceedings\; Archival option: Yes\nOfficial source: https://ieeecec.org
@@ -406,6 +438,24 @@ DESCRIPTION:IEEE Congress on Evolutionary Computation\nMeeting: 2027-07-25
  ue-radar/#ieee-cec-2027
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning
 URL:https://ieeecec.org/2027/authors/call-for-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:ALIFE 2027 · Notification of acceptance (by this date)
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Full papers + non-archival abstr
+ acts\; Archival option: Yes (est.)\nOfficial source: https://alife.vscht.
+ cz/call-papers\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife
+ -2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
 END:VEVENT
 BEGIN:VEVENT
 UID:automl-2027-deadline-full-paper@scientific-conference-calendar
@@ -424,6 +474,24 @@ CATEGORIES:Machine Learning,Evolutionary Computation & Optimization,Deep Re
 URL:https://2026.automl.cc/dates/
 END:VEVENT
 BEGIN:VEVENT
+UID:alife-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:ALIFE 2027 · Camera-ready deadline
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Full papers + non-archival abstr
+ acts\; Archival option: Yes (est.)\nOfficial source: https://alife.vscht.
+ cz/call-papers\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife
+ -2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
 UID:ais-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270601
@@ -439,24 +507,6 @@ DESCRIPTION:Artificial Intelligence Symposium (formerly LOD)\nMeeting: 2027
 CATEGORIES:Machine Learning,Data Mining & Data Science,Learning Theory & St
  atistical Foundations,Time Series & Sequential Data
 URL:https://ais2027.icas.events/deadlines/
-END:VEVENT
-BEGIN:VEVENT
-UID:alife-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270607
-DTEND;VALUE=DATE:20270608
-SUMMARY:ALIFE 2027 (est.) · Full paper notification
-DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
- 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: estimated\, checked 20
- 26-11-14. Check the organizer's call before relying on it.\nEstimated day
-  only\; no cutoff hour stored. Check the organizer's call for the real da
- te and time.\nFormat: Full papers + non-archival abstracts\; Archival opt
- ion: Yes (est.)\nPrevious edition's page: https://2026.alife.org/call-for
- -papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife-2027
-CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
- ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
- ional Cognition
-URL:https://2026.alife.org/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:automl-2027-deadline-notification@scientific-conference-calendar
@@ -517,7 +567,7 @@ DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270717
 SUMMARY:GECCO 2027 · Conference
 DESCRIPTION:Genetic and Evolutionary Computation Conference\nStatus: confir
- med\, checked 2026-12-22\nOfficial source: https://gecco-2027.sigevo.org/
+ med\, checked 2026-12-31\nOfficial source: https://gecco-2027.sigevo.org/
  HomePage\nVenue Radar: https://gon-uri.github.io/venue-radar/#gecco-2027\
  nNotes: Official 2027 CFP confirms Krakow\, Jul 12-16\, in person only\, 
  with a mandatory full-paper abstract by Jan 18 and non-extensible Jan 25 
@@ -536,13 +586,14 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ALIFE 2027 · Conference
 DESCRIPTION:International Conference on Artificial Life\nStatus: confirmed\
- , checked 2026-11-14\nOfficial source: https://alife.vscht.cz/\nVenue Rad
+ , checked 2026-12-31\nOfficial source: https://alife.vscht.cz/\nVenue Rad
  ar: https://gon-uri.github.io/venue-radar/#alife-2027\nNotes: Organizer s
  ite (2027.alife.org redirects there) confirms July 19-23 at the Dejvice C
- ampus\, Prague\; as of 2026-10-28 no 2027 call or deadlines are published
-  and the program is in early planning. The full-paper cutoff is a one-yea
- r proxy from the original 2026 March 30 deadline\, not its extension\; no
-  late-breaking abstract proxy is copied. Size is an editorial estimate.
+ ampus\, Prague\; a hybrid meeting. The call (published Dec 10\, read 2026
+ -12-31) sets full papers and 2-page research summaries for Feb 21\, 2027\
+ , 23:59 AoE\; submission opens Jan 18 (day only) and decisions come by Ma
+ y 10. A separate late-breaking abstract call opens in May\, with no date 
+ yet. Size is an editorial estimate.
 CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
  ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
  ional Cognition
@@ -573,7 +624,7 @@ DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270729
 SUMMARY:IEEE CEC 2027 · Conference
 DESCRIPTION:IEEE Congress on Evolutionary Computation\nStatus: confirmed\, 
- checked 2026-11-14\nOfficial source: https://ieeecec.org/2027\nVenue Rada
+ checked 2026-12-31\nOfficial source: https://ieeecec.org/2027\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#ieee-cec-2027\nNotes: Official 
  CEC 2027 pages (checked 2026-10-31) confirm the EICC\, Edinburgh\, Jul 25
  -28. Full papers (8 pages\, double-anonymous\, incl. special-session pape

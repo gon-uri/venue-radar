@@ -11,14 +11,14 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:ijcnn-2027-deadline-workshop-proposal@scientific-conference-calendar
+UID:ijcnn-2027-deadline-tutorial-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261115
-DTEND;VALUE=DATE:20261116
-SUMMARY:IJCNN 2027 · Special session and workshop proposal deadline
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:IJCNN 2027 · Competition and tutorial proposal deadline
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -27,14 +27,15 @@ CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory &
 URL:https://ijcnn.org/2027/authors/call-for-papers
 END:VEVENT
 BEGIN:VEVENT
-UID:ijcnn-2027-deadline-tutorial-proposal@scientific-conference-calendar
+UID:ijcnn-2027-deadline-workshop-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
-SUMMARY:IJCNN 2027 · Competition and tutorial proposal deadline
+SUMMARY:IJCNN 2027 · Special session and workshop proposal deadline (exten
+ ded)
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -50,7 +51,7 @@ DTEND:20261202T125900Z
 SUMMARY:NICE 2027 · Regular research paper submission deadline (extended)
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027/\nV
  enue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -66,7 +67,7 @@ SUMMARY:NICE 2027 (est.) · Regular paper acceptance notification (early Ja
  nuary)
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: estimated\, che
- cked 2026-12-06. Check the organizer's call before relying on it.\nEstima
+ cked 2026-12-31. Check the organizer's call before relying on it.\nEstima
  ted day only\; no cutoff hour stored. Check the organizer's call for the 
  real date and time.\nFormat: Research papers + late-breaking abstracts\; 
  Archival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027
@@ -83,7 +84,7 @@ DTEND;VALUE=DATE:20270201
 SUMMARY:IJCNN 2027 · Regular paper submission deadline
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -99,7 +100,7 @@ DTEND:20270202T125900Z
 SUMMARY:NICE 2027 · Late-breaking abstract submission deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -114,7 +115,7 @@ DTEND:20270310T125900Z
 SUMMARY:NICE 2027 · Camera-ready research paper deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -129,7 +130,7 @@ DTEND;VALUE=DATE:20270316
 SUMMARY:IJCNN 2027 · Regular paper acceptance notification
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -145,7 +146,7 @@ DTEND:20270317T125900Z
 SUMMARY:ICANN 2027 · Full paper and abstract submission deadline
 DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
  : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: confirmed\, che
- cked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffic
+ cked 2026-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOffic
  ial source: https://e-nns.org/icann2027/call-for-papers/\nVenue Radar: ht
  tps://gon-uri.github.io/venue-radar/#icann-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
@@ -159,7 +160,7 @@ DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270409
 SUMMARY:NICE 2027 · Conference
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nStatus: confi
- rmed\, checked 2026-12-06\nOfficial source: https://niceworkshop.org/nice
+ rmed\, checked 2026-12-31\nOfficial source: https://niceworkshop.org/nice
  -2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#nice-2027\nNo
  tes: Reviewed 2026-12-06: the organizer homepage extends papers from Nov 
  11 to Dec 1 and marks them closed\; the older EasyChair CFP still lists N
@@ -219,7 +220,7 @@ SUMMARY:IJCNN 2027 · Camera-ready submission and registration fee payment
  (all tracks)
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial sou
+ cked 2026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial sou
  rce: https://ijcnn.org/2027/authors/initial-author-instructions\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
@@ -252,7 +253,7 @@ DTEND;VALUE=DATE:20270603
 SUMMARY:ICANN 2027 · Notification of acceptance or rejection
 DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
  : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: confirmed\, che
- cked 2026-12-22\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes (est.)\nOfficial source: https://e-nns.org/icann2027/call-for-p
  apers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icann-2027
@@ -302,7 +303,7 @@ DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270619
 SUMMARY:IJCNN 2027 · Conference
 DESCRIPTION:International Joint Conference on Neural Networks\nStatus: conf
- irmed\, checked 2026-10-28\nOfficial source: https://ijcnn.org/2027\nVenu
+ irmed\, checked 2026-12-31\nOfficial source: https://ijcnn.org/2027\nVenu
  e Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027\nNotes: Offici
  al IJCNN 2027 pages (checked 2026-10-28) list Cape Town (CTICC)\, Jun 14-
  18\, and the Jan 31\, 2027 regular-paper deadline with no cutoff hour (pr
@@ -322,7 +323,7 @@ DTEND:20270624T125900Z
 SUMMARY:ICANN 2027 · Camera-ready paper upload and author registration
 DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
  : 2027-08-24 to 2027-08-27\, Linköping\, Sweden\nStatus: confirmed\, che
- cked 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOffic
+ cked 2026-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOffic
  ial source: https://e-nns.org/icann2027/call-for-papers/\nVenue Radar: ht
  tps://gon-uri.github.io/venue-radar/#icann-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
@@ -435,7 +436,7 @@ DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270828
 SUMMARY:ICANN 2027 · Conference
 DESCRIPTION:International Conference on Artificial Neural Networks\nStatus:
-  confirmed\, checked 2026-12-22\nOfficial source: https://e-nns.org/icann
+  confirmed\, checked 2026-12-31\nOfficial source: https://e-nns.org/icann
  2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icann-2027\nNo
  tes: The official ICANN 2027 page (2026-11-18) announces August 24-27\, 2
  027\, at Collegium\, Linköping Science Park\, Sweden. The official 2027 

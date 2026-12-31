@@ -113,6 +113,12 @@ additions, not from an older session entry or a filtered website screenshot.
   (ADR-063). Wording approved by the owner on 2026-11-25.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
+- Submission rules (ADR-075, 2026-12-31): 51 of the 59 editions due within 90
+  days show length, review, preprint and dual-submission rules where stated. No
+  2027 call yet: ACM MM, AMIA, COLM, IROS, IVA, ProbML. ESWC and FG have only
+  closed main routes. The same pass rechecked dates (AMIA's pages were blocked):
+  ALIFE paper Feb 21, ICML workshop proposals Jan 29, NER cutoffs in UTC, IVA
+  Sep 12-15, COLM abstract estimate moved earlier.
 - Reader corrections (issues 19 and 20) checked against the official pages on
   2026-12-31: ICME 2027 moved regular papers to Jan 10, 2027 (no hour given);
   ECAI 2027's call sets a mandatory abstract on Apr 26 and papers on Apr 30.

@@ -853,7 +853,7 @@
        "source_url": "https://2027.aclweb.org/calls/main/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/acl-2027.ics"
     }
    ]
@@ -1057,7 +1057,7 @@
        "source_url": "https://2026.acmmm.org/site/important-dates.html"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/acm-mm-2027.ics"
     }
    ]
@@ -1093,7 +1093,7 @@
      "deadlines": [
       {
        "type": "abstract",
-       "label": "Technical-paper submission form and conflicts deadline",
+       "label": "Technical-paper submission form deadline",
        "date": "2027-01-21",
        "datetime": "2027-01-21T22:00:00+00:00",
        "confirmed": true,
@@ -1113,7 +1113,7 @@
       },
       {
        "type": "paper_update",
-       "label": "Technical-paper upload deadline",
+       "label": "Technical-paper upload and conflicts deadline",
        "date": "2027-01-29",
        "datetime": "2027-01-29T22:00:00+00:00",
        "confirmed": true,
@@ -1132,7 +1132,7 @@
        "source_url": "https://s2027.siggraph.org/program/technical-papers/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/acm-siggraph-2027.ics"
     }
    ]
@@ -1763,7 +1763,7 @@
        "source_url": "https://aime27.aimedicine.info/call-for-papers/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/aime-2027.ics"
     }
    ]
@@ -1935,35 +1935,65 @@
      "year": 2027,
      "short_title": "ALIFE 2027",
      "website": "https://alife.vscht.cz/",
-     "call_url": "https://alife.org/conference/alife-2027/",
+     "call_url": "https://alife.vscht.cz/call-papers",
      "location": "Prague, Czech Republic",
-     "mode": "in-person",
+     "mode": "hybrid",
      "start": "2027-07-19",
      "end": "2027-07-23",
      "dates_confirmed": true,
      "deadlines": [
       {
-       "type": "full_paper",
-       "label": "Estimated full-paper submission deadline",
-       "date": "2027-03-30",
-       "datetime": null,
-       "confirmed": false,
+       "type": "workshop_proposal",
+       "label": "Workshop, tutorial and special session proposals",
+       "date": "2027-01-10",
+       "datetime": "2027-01-10T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://2026.alife.org/call-for-papers/"
+       "source_url": "https://alife.vscht.cz/calls/call-workshops"
+      },
+      {
+       "type": "full_paper",
+       "label": "Full paper submission deadline",
+       "date": "2027-02-21",
+       "datetime": "2027-02-21T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://alife.vscht.cz/call-papers"
+      },
+      {
+       "type": "extended_abstract",
+       "label": "Research summary submission (2 pages; not in the proceedings)",
+       "date": "2027-02-21",
+       "datetime": "2027-02-21T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://alife.vscht.cz/call-papers"
       },
       {
        "type": "notification",
-       "label": "Estimated full paper notification",
-       "date": "2027-06-07",
+       "label": "Notification of acceptance (by this date)",
+       "date": "2027-05-10",
        "datetime": null,
-       "confirmed": false,
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://2026.alife.org/call-for-papers/"
+       "source_url": "https://alife.vscht.cz/call-papers"
+      },
+      {
+       "type": "camera_ready",
+       "label": "Camera-ready deadline",
+       "date": "2027-05-23",
+       "datetime": null,
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://alife.vscht.cz/call-papers"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/alife-2027.ics"
     }
    ]
@@ -3080,7 +3110,7 @@
      "year": 2027,
      "short_title": "CCN 2027",
      "website": "https://2027.ccneuro.org/",
-     "call_url": "https://2027.ccneuro.org/",
+     "call_url": "https://www.ccneuro.org/call-for-papers/",
      "location": "Edinburgh, United Kingdom",
      "mode": "in-person",
      "start": "2027-07-26",
@@ -3116,9 +3146,19 @@
        "required_for": null,
        "opens_at": null,
        "source_url": "https://2027.ccneuro.org/"
+      },
+      {
+       "type": "notification",
+       "label": "8-page proceedings notification",
+       "date": "2027-05-03",
+       "datetime": null,
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://www.ccneuro.org/dates-and-deadlines/"
       }
      ],
-     "last_checked": "2026-10-28",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ccn-2027.ics"
     }
    ]
@@ -3290,7 +3330,7 @@
        "source_url": "https://chi2027.acm.org/authors/interactive-demos/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/chi-2027.ics"
     }
    ]
@@ -3568,7 +3608,7 @@
        "source_url": "https://chil.ahli.cc/submit/call-for-papers/"
       }
      ],
-     "last_checked": "2026-12-06",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/chil-2027.ics"
     }
    ]
@@ -3822,7 +3862,7 @@
        "source_url": "https://www.cnsorg.org/cns-2027-dates"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/cns-2027.ics"
     }
    ]
@@ -3897,7 +3937,7 @@
        "source_url": "https://www.cogneurosociety.org/submit-a-poster/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/cns-cogneuro-2027.ics"
     }
    ]
@@ -3953,7 +3993,7 @@
        "source_url": "https://web.archive.org/web/20250125185155/https://cognitivesciencesociety.org/submissions/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/cogsci-2027.ics"
     }
    ]
@@ -4103,7 +4143,7 @@
       {
        "type": "abstract",
        "label": "Estimated mandatory abstract deadline",
-       "date": "2027-03-26",
+       "date": "2027-03-10",
        "datetime": null,
        "confirmed": false,
        "required_for": "full_paper",
@@ -4131,7 +4171,7 @@
        "source_url": "https://colm.cc/Conferences/2026/CallForPapers"
       }
      ],
-     "last_checked": "2026-10-28",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/colm-2027.ics"
     }
    ]
@@ -4201,7 +4241,7 @@
        "source_url": "https://learningtheory.org/colt2026/workshops.html"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/colt-2027.ics"
     }
    ]
@@ -4536,7 +4576,7 @@
        "source_url": "https://www.conll.org/2027"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/conll-2027.ics"
     }
    ]
@@ -5715,7 +5755,7 @@
        "source_url": "https://2027.ecafconference.org/callForPapers"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ecaf-2027.ics"
     }
    ]
@@ -6365,7 +6405,7 @@
        "source_url": "https://ecmlpkdd.org/2027/submissions-research-track/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ecml-pkdd-2027.ics"
     }
    ]
@@ -6528,7 +6568,7 @@
        "source_url": "https://enoc2027.com/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/enoc-2027.ics"
     }
    ]
@@ -6720,7 +6760,7 @@
        "source_url": "https://2027.eswc-conferences.org/calls/industry-track/"
       }
      ],
-     "last_checked": "2026-11-25",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/eswc-2027.ics"
     }
    ]
@@ -6893,7 +6933,7 @@
        "source_url": "https://eusipco2026.org/submissions/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/eusipco-2027.ics"
     }
    ]
@@ -7126,7 +7166,7 @@
        "source_url": "https://fg2027.ieee-biometrics.org/dates/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/fg-2027.ics"
     }
    ]
@@ -7263,7 +7303,7 @@
        "source_url": "https://responsiblecomputing.org/forc-2027-call-for-papers/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/forc-2027.ics"
     }
    ]
@@ -7364,7 +7404,7 @@
        "source_url": "https://gecco-2027.sigevo.org/Important+Dates"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/gecco-2027.ics"
     }
    ]
@@ -7456,7 +7496,7 @@
        "source_url": "https://e-nns.org/icann2027/call-for-papers/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icann-2027.ics"
     }
    ]
@@ -7776,7 +7816,7 @@
        "source_url": "https://iccp2027.iccp-conference.org/#callforpapers"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/iccp-2027.ics"
     }
    ]
@@ -7857,7 +7897,7 @@
        "source_url": "https://iccv.thecvf.com/Conferences/2027/Dates"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/iccv-2027.ics"
     }
    ]
@@ -7922,7 +7962,7 @@
        "source_url": "https://attend.ieee.org/icdl-2027/call-for-papers/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icdl-2027.ics"
     }
    ]
@@ -8448,12 +8488,12 @@
       {
        "type": "workshop",
        "label": "Workshop application deadline",
-       "date": "2027-02-13",
-       "datetime": null,
-       "confirmed": false,
+       "date": "2027-01-29",
+       "datetime": "2027-01-29T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://icml.cc/Conferences/2026/Dates"
+       "source_url": "https://icml.cc/Conferences/2027/CallForWorkshops"
       },
       {
        "type": "notification",
@@ -8466,7 +8506,7 @@
        "source_url": "https://icml.cc/Conferences/2027/Dates"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icml-2027.ics"
     }
    ]
@@ -8520,7 +8560,7 @@
        "source_url": "https://listserver.vu.nl/pipermail/icmns-beta/2026-December/000080.html"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icmns-2027.ics"
     }
    ]
@@ -8596,7 +8636,7 @@
        "source_url": "https://www.icmr2027.org/date"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icmr-2027.ics"
     }
    ]
@@ -9200,7 +9240,7 @@
        "source_url": "https://www.icwsm.org/2027/submit/"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icwsm-2027.ics"
     }
    ]
@@ -9782,7 +9822,7 @@
        "source_url": "https://cdc2027.ieeecss.org/authors/call-for-papers"
       }
      ],
-     "last_checked": "2026-10-28",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ieee-cdc-2027.ics"
     }
    ]
@@ -9906,7 +9946,7 @@
        "source_url": "https://ieeecec.org/2027/authors/call-for-papers"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ieee-cec-2027.ics"
     }
    ]
@@ -10008,7 +10048,7 @@
        "source_url": "https://embc.embs.org/2027/papers/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ieee-embc-2027.ics"
     }
    ]
@@ -10208,17 +10248,17 @@
      "deadlines": [
       {
        "type": "full_paper",
-       "label": "6-page paper submission deadline",
+       "label": "Full paper submission deadline",
        "date": "2027-03-15",
-       "datetime": null,
+       "datetime": "2027-03-15T23:59:00Z",
        "confirmed": true,
        "required_for": null,
-       "opens_at": null,
-       "source_url": "https://neuro.embs.org/2027/"
+       "opens_at": "2026-12-07T06:00:00Z",
+       "source_url": "https://openreview.net/group?id=IEEE.org/EMBS/NER/2027/Conference"
       },
       {
        "type": "notification",
-       "label": "6-page paper acceptance/rejection notification",
+       "label": "Full paper acceptance/rejection notification",
        "date": "2027-05-15",
        "datetime": null,
        "confirmed": true,
@@ -10230,14 +10270,14 @@
        "type": "abstract",
        "label": "1-page abstract submission deadline",
        "date": "2027-06-02",
-       "datetime": null,
+       "datetime": "2027-06-02T21:59:00Z",
        "confirmed": true,
        "required_for": null,
-       "opens_at": null,
-       "source_url": "https://neuro.embs.org/2027/"
+       "opens_at": "2026-12-07T06:00:00Z",
+       "source_url": "https://openreview.net/group?id=IEEE.org/EMBS/NER/2027/Abstracts"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ieee-ner-2027.ics"
     }
    ]
@@ -10389,7 +10429,7 @@
        "source_url": "https://ssp27.ieeesps.org/submit-paper/"
       }
      ],
-     "last_checked": "2026-10-28",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ieee-ssp-2027.ics"
     }
    ]
@@ -10475,7 +10515,7 @@
        "source_url": "https://conferences.ifac-control.org/sysid2027/participate/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ifac-sysid-2027.ics"
     }
    ]
@@ -10618,7 +10658,7 @@
        "source_url": "https://2027.ijcai.org/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ijcai-2027.ics"
     }
    ]
@@ -10853,8 +10893,8 @@
      "deadlines": [
       {
        "type": "workshop_proposal",
-       "label": "Special session and workshop proposal deadline",
-       "date": "2026-11-15",
+       "label": "Special session and workshop proposal deadline (extended)",
+       "date": "2026-11-30",
        "datetime": null,
        "confirmed": true,
        "required_for": null,
@@ -10902,7 +10942,7 @@
        "source_url": "https://ijcnn.org/2027/authors/initial-author-instructions"
       }
      ],
-     "last_checked": "2026-10-28",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ijcnn-2027.ics"
     }
    ]
@@ -11123,7 +11163,7 @@
        "source_url": "https://bcisociety.org/bci-meeting/abstract-submission/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/international-bci-meeting-2027.ics"
     }
    ]
@@ -11225,7 +11265,7 @@
        "source_url": "https://interspeech2027.org/calls/call_show_and_tell/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/interspeech-2027.ics"
     }
    ]
@@ -11347,7 +11387,7 @@
        "source_url": "https://sites.google.com/view/ipcai2027"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ipcai-2027.ics"
     }
    ]
@@ -11480,7 +11520,7 @@
        "source_url": "https://2026.ieee-iros.org/contribute/call-for-papers/"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/iros-2027.ics"
     }
    ]
@@ -11566,7 +11606,7 @@
        "source_url": "https://biomedicalimaging.org/2027/"
       }
      ],
-     "last_checked": "2026-12-06",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/isbi-2027.ics"
     }
    ]
@@ -11651,7 +11691,7 @@
        "source_url": "https://isf.forecasters.org/abstracts/"
       }
      ],
-     "last_checked": "2026-10-31",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/isf-2027.ics"
     }
    ]
@@ -11825,7 +11865,7 @@
        "source_url": "https://itise.ugr.es/index.html"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/itise-2027.ics"
     }
    ]
@@ -12099,13 +12139,13 @@
      "id": "iva-2027",
      "year": 2027,
      "short_title": "IVA 2027",
-     "website": "https://iva.acm.org/",
+     "website": "https://iva.acm.org/2027/",
      "call_url": null,
      "location": "Reykjavik, Iceland",
      "mode": "in-person",
-     "start": "2027-09-07",
-     "end": "2027-09-11",
-     "dates_confirmed": false,
+     "start": "2027-09-12",
+     "end": "2027-09-15",
+     "dates_confirmed": true,
      "deadlines": [
       {
        "type": "abstract",
@@ -12148,7 +12188,7 @@
        "source_url": "https://iva.acm.org/2026/call-for-poster/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/iva-2027.ics"
     }
    ]
@@ -12266,7 +12306,7 @@
        "source_url": "https://kdd2027.kdd.org/research-track-call-for-papers/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/kdd-2027.ics"
     }
    ]
@@ -12851,7 +12891,7 @@
        "source_url": "https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html"
       }
      ],
-     "last_checked": "2026-11-25",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/miccai-2027.ics"
     }
    ]
@@ -13545,7 +13585,7 @@
        "source_url": "https://ncm-society.org/submission/"
       }
      ],
-     "last_checked": "2026-11-30",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ncm-2027.ics"
     }
    ]
@@ -13750,7 +13790,7 @@
        "source_url": "https://www.nans.org/neural-interfaces/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/neural-interfaces-2027.ics"
     }
    ]
@@ -13944,7 +13984,7 @@
        "source_url": "https://easychair.org/cfp/nice2027"
       }
      ],
-     "last_checked": "2026-12-06",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/nice-2027.ics"
     }
    ]
@@ -14406,7 +14446,7 @@
        "source_url": "https://probml.cc/call/"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/probml-2027.ics"
     }
    ]
@@ -14588,7 +14628,7 @@
        "source_url": "https://rl-conference.cc/2027/index.html"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/rlc-2027.ics"
     }
    ]
@@ -14653,7 +14693,7 @@
        "source_url": "https://rldm.org/call-for-abstracts-2027/"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/rldm-2027.ics"
     }
    ]
@@ -15612,20 +15652,20 @@
        "type": "abstract",
        "label": "Full-paper abstract deadline",
        "date": "2027-01-14",
-       "datetime": null,
+       "datetime": "2027-01-14T23:59:00-12:00",
        "confirmed": true,
        "required_for": "full_paper",
-       "opens_at": null,
+       "opens_at": "2026-12-15T11:00:00Z",
        "source_url": "https://sigir2027.org/pages/submit-full.html"
       },
       {
        "type": "full_paper",
        "label": "Full paper submission deadline",
        "date": "2027-01-21",
-       "datetime": null,
+       "datetime": "2027-01-21T23:59:00-12:00",
        "confirmed": true,
        "required_for": null,
-       "opens_at": null,
+       "opens_at": "2026-12-15T11:00:00Z",
        "source_url": "https://sigir2027.org/pages/submit-full.html"
       },
       {
@@ -15649,7 +15689,7 @@
        "source_url": "https://sigir2027.org/pages/submit-full.html"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/sigir-2027.ics"
     }
    ]
@@ -16110,7 +16150,7 @@
        "source_url": "https://www.auai.org/uai2027/important_dates"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/uai-2027.ics"
     }
    ]
@@ -16241,7 +16281,7 @@
        "source_url": "https://um.org/umap2027/call-for-full-and-short-paper/"
       }
      ],
-     "last_checked": "2026-12-23",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/umap-2027.ics"
     }
    ]

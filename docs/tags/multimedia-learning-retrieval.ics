@@ -322,7 +322,7 @@ DTEND:20261216T125959Z
 SUMMARY:ICMR 2027 · Workshop proposal deadline
 DESCRIPTION:ACM SIGMM International Conference on Multimedia Retrieval\nMee
  ting: 2027-06-07 to 2027-06-10\, Singapore\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Full and short papers / multimedia retrieval\; Archiva
+ 026-12-31\nFormat: Full and short papers / multimedia retrieval\; Archiva
  l option: Yes\nOfficial source: https://www.icmr2027.org/date\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#icmr-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
@@ -387,16 +387,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sigir-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
+DTSTART:20270115T115900Z
+DTEND:20270115T125900Z
 SUMMARY:SIGIR 2027 · Full-paper abstract deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
- ed: official deadline day only. Verify the organizer's submission portal.
- \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
- gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
- o/venue-radar/#sigir-2027
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based\;
+  Archival option: Yes\nOfficial source: https://sigir2027.org/pages/submi
+ t-full.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#sigir-20
+ 27
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/pages/submit-full.html
@@ -404,16 +403,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sigir-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
+DTSTART:20270122T115900Z
+DTEND:20270122T125900Z
 SUMMARY:SIGIR 2027 · Full paper submission deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
- ed: official deadline day only. Verify the organizer's submission portal.
- \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
- gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
- o/venue-radar/#sigir-2027
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based\;
+  Archival option: Yes\nOfficial source: https://sigir2027.org/pages/submi
+ t-full.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#sigir-20
+ 27
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/pages/submit-full.html
@@ -426,7 +424,7 @@ DTEND:20270201T125959Z
 SUMMARY:ICMR 2027 · Regular full and short paper submission deadline
 DESCRIPTION:ACM SIGMM International Conference on Multimedia Retrieval\nMee
  ting: 2027-06-07 to 2027-06-10\, Singapore\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Full and short papers / multimedia retrieval\; Archiva
+ 026-12-31\nFormat: Full and short papers / multimedia retrieval\; Archiva
  l option: Yes\nOfficial source: https://www.icmr2027.org/date\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#icmr-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
@@ -458,12 +456,28 @@ DTEND:20270305T125900Z
 SUMMARY:ICCV 2027 · Paper enrollment deadline
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
  2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
-  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+  2026-12-31\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
  .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
  e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://iccv.thecvf.com/Conferences/2027/Dates
+END:VEVENT
+BEGIN:VEVENT
+UID:colm-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270311T115900Z
+DTEND:20270311T125900Z
+SUMMARY:COLM 2027 (est.) · Mandatory abstract deadline
+DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
+ -09 (est.)\, To be announced\nStatus: estimated\, checked 2026-12-31. Che
+ ck the organizer's call before relying on it.\nFormat: Paper-based\; Arch
+ ival option: Yes (est.)\nPrevious edition's page: https://colm.cc/Confere
+ nces/2026/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-rad
+ ar/#colm-2027
+CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
+ LLM Agents & Tool Use,Information Retrieval & Search
+URL:https://colm.cc/Conferences/2026/CallForPapers
 END:VEVENT
 BEGIN:VEVENT
 UID:iccv-2027-deadline-full-paper@scientific-conference-calendar
@@ -473,7 +487,7 @@ DTEND:20270312T125900Z
 SUMMARY:ICCV 2027 · Paper submission deadline
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
  2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
-  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+  2026-12-31\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
  .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
  e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
@@ -488,7 +502,7 @@ DTEND:20270319T125900Z
 SUMMARY:CoNLL 2027 · Direct paper submission deadline
 DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
   2027-08-18 to 2027-08-19\, Kyoto\, Japan\nStatus: confirmed\, checked 20
- 26-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial sou
+ 26-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial sou
  rce: https://www.conll.org/2027\nVenue Radar: https://gon-uri.github.io/v
  enue-radar/#conll-2027
 CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
@@ -541,8 +555,8 @@ DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:ACM MM 2027 (est.) · Main-track contribution registration deadline
 DESCRIPTION:ACM International Conference on Multimedia\nMeeting: 2027-11-08
-  to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-11-1
- 4. Check the organizer's call before relying on it.\nEstimated day only\;
+  to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-12-3
+ 1. Check the organizer's call before relying on it.\nEstimated day only\;
   no cutoff hour stored. Check the organizer's call for the real date and 
  time.\nFormat: Paper-based / multimedia research\; Archival option: Yes (
  est.)\nPrevious edition's page: https://2026.acmmm.org/site/important-dat
@@ -552,29 +566,13 @@ CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
 URL:https://2026.acmmm.org/site/important-dates.html
 END:VEVENT
 BEGIN:VEVENT
-UID:colm-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270327T115900Z
-DTEND:20270327T125900Z
-SUMMARY:COLM 2027 (est.) · Mandatory abstract deadline
-DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
- -09 (est.)\, To be announced\nStatus: estimated\, checked 2026-10-28. Che
- ck the organizer's call before relying on it.\nFormat: Paper-based\; Arch
- ival option: Yes (est.)\nPrevious edition's page: https://colm.cc/Confere
- nces/2026/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-rad
- ar/#colm-2027
-CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
- LLM Agents & Tool Use,Information Retrieval & Search
-URL:https://colm.cc/Conferences/2026/CallForPapers
-END:VEVENT
-BEGIN:VEVENT
 UID:colm-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270401T115900Z
 DTEND:20270401T125900Z
 SUMMARY:COLM 2027 (est.) · Paper submission deadline
 DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
- -09 (est.)\, To be announced\nStatus: estimated\, checked 2026-10-28. Che
+ -09 (est.)\, To be announced\nStatus: estimated\, checked 2026-12-31. Che
  ck the organizer's call before relying on it.\nFormat: Paper-based\; Arch
  ival option: Yes (est.)\nPrevious edition's page: https://colm.cc/Confere
  nces/2026/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-rad
@@ -590,8 +588,8 @@ DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:ACM MM 2027 (est.) · Main-track paper submission deadline
 DESCRIPTION:ACM International Conference on Multimedia\nMeeting: 2027-11-08
-  to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-11-1
- 4. Check the organizer's call before relying on it.\nEstimated day only\;
+  to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-12-3
+ 1. Check the organizer's call before relying on it.\nEstimated day only\;
   no cutoff hour stored. Check the organizer's call for the real date and 
  time.\nFormat: Paper-based / multimedia research\; Archival option: Yes (
  est.)\nPrevious edition's page: https://2026.acmmm.org/site/important-dat
@@ -608,7 +606,7 @@ DTEND;VALUE=DATE:20270402
 SUMMARY:ICMR 2027 · Paper acceptance notification
 DESCRIPTION:ACM SIGMM International Conference on Multimedia Retrieval\nMee
  ting: 2027-06-07 to 2027-06-10\, Singapore\nStatus: confirmed\, checked 2
- 026-11-14\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Full and short papers / multime
  dia retrieval\; Archival option: Yes\nOfficial source: https://www.icmr20
  27.org/date\nVenue Radar: https://gon-uri.github.io/venue-radar/#icmr-202
@@ -625,7 +623,7 @@ DTEND;VALUE=DATE:20270406
 SUMMARY:SIGIR 2027 · Full paper notification
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -659,7 +657,7 @@ DTEND:20270411T125959Z
 SUMMARY:ICMR 2027 · Camera-ready and author registration deadline
 DESCRIPTION:ACM SIGMM International Conference on Multimedia Retrieval\nMee
  ting: 2027-06-07 to 2027-06-10\, Singapore\nStatus: confirmed\, checked 2
- 026-11-14\nFormat: Full and short papers / multimedia retrieval\; Archiva
+ 026-12-31\nFormat: Full and short papers / multimedia retrieval\; Archiva
  l option: Yes\nOfficial source: https://www.icmr2027.org/date\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#icmr-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
@@ -743,7 +741,7 @@ DTEND;VALUE=DATE:20270501
 SUMMARY:SIGIR 2027 · Camera-ready deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -778,7 +776,7 @@ DTEND;VALUE=DATE:20270521
 SUMMARY:CoNLL 2027 · Notification of acceptance
 DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
   2027-08-18 to 2027-08-19\, Kyoto\, Japan\nStatus: confirmed\, checked 20
- 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based\; Archival option: Y
  es (est.)\nOfficial source: https://www.conll.org/2027\nVenue Radar: http
  s://gon-uri.github.io/venue-radar/#conll-2027
@@ -794,13 +792,13 @@ DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270611
 SUMMARY:ICMR 2027 · Conference
 DESCRIPTION:ACM SIGMM International Conference on Multimedia Retrieval\nSta
- tus: confirmed\, checked 2026-11-14\nOfficial source: https://www.icmr202
+ tus: confirmed\, checked 2026-12-31\nOfficial source: https://www.icmr202
  7.org/date\nVenue Radar: https://gon-uri.github.io/venue-radar/#icmr-2027
  \nNotes: Official dates explicitly use 23:59:59 AoE and confirm Singapore
  \, June 7-10. Full/short and Brave New Ideas papers share January 31\; se
  parate reproducibility/demo dates are not generalized to unrestricted mai
- n papers. The regular-paper submission portal is not yet announced. M is 
- an editorial size estimate.
+ n papers. The call links the CMT portal for regular papers (2026-12-31). 
+ M is an editorial size estimate.
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Machine Learning,Deep Representation Learning
 URL:https://www.icmr2027.org/date
@@ -814,7 +812,7 @@ DTEND;VALUE=DATE:20270610
 SUMMARY:ICCV 2027 · Main conference paper decisions
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
  2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
-  2026-12-22\nCutoff time unannounced: official deadline day only. Verify 
+  2026-12-31\nCutoff time unannounced: official deadline day only. Verify 
  the organizer's submission portal.\nFormat: Paper-based / OpenReview\; Ar
  chival option: Yes (est.)\nOfficial source: https://iccv.thecvf.com/Confe
  rences/2027/Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#ic
@@ -831,7 +829,7 @@ DTEND:20270613T125900Z
 SUMMARY:CoNLL 2027 · Camera-ready deadline
 DESCRIPTION:Conference on Computational Natural Language Learning\nMeeting:
   2027-08-18 to 2027-08-19\, Kyoto\, Japan\nStatus: confirmed\, checked 20
- 26-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial sou
+ 26-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial sou
  rce: https://www.conll.org/2027\nVenue Radar: https://gon-uri.github.io/v
  enue-radar/#conll-2027
 CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
@@ -955,7 +953,7 @@ DTSTART;VALUE=DATE:20270708
 DTEND;VALUE=DATE:20270709
 SUMMARY:COLM 2027 (est.) · Decision notification
 DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
- -09 (est.)\, To be announced\nStatus: estimated\, checked 2026-10-28. Che
+ -09 (est.)\, To be announced\nStatus: estimated\, checked 2026-12-31. Che
  ck the organizer's call before relying on it.\nEstimated day only\; no cu
  toff hour stored. Check the organizer's call for the real date and time.\
  nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious edition's pa
@@ -972,8 +970,8 @@ DTSTART;VALUE=DATE:20270709
 DTEND;VALUE=DATE:20270710
 SUMMARY:ACM MM 2027 (est.) · Main-track author notification
 DESCRIPTION:ACM International Conference on Multimedia\nMeeting: 2027-11-08
-  to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-11-1
- 4. Check the organizer's call before relying on it.\nEstimated day only\;
+  to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-12-3
+ 1. Check the organizer's call before relying on it.\nEstimated day only\;
   no cutoff hour stored. Check the organizer's call for the real date and 
  time.\nFormat: Paper-based / multimedia research\; Archival option: Yes (
  est.)\nPrevious edition's page: https://2026.acmmm.org/site/important-dat
@@ -990,7 +988,7 @@ DTEND:20270710T125900Z
 SUMMARY:ICCV 2027 · Camera-ready deadline
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nMeeting: 
  2027-10-03 to 2027-10-07\, Hong Kong\, China\nStatus: confirmed\, checked
-  2026-12-22\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
+  2026-12-31\nFormat: Paper-based / OpenReview\; Archival option: Yes (est
  .)\nOfficial source: https://iccv.thecvf.com/Conferences/2027/Dates\nVenu
  e Radar: https://gon-uri.github.io/venue-radar/#iccv-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
@@ -1063,16 +1061,15 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270725
 SUMMARY:SIGIR 2027 · Conference
 DESCRIPTION:ACM International Conference on Research and Development in Inf
- ormation Retrieval\nStatus: confirmed\, checked 2026-12-22\nOfficial sour
+ ormation Retrieval\nStatus: confirmed\, checked 2026-12-31\nOfficial sour
  ce: https://sigir2027.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#sigir-2027\nNotes: Official site now consistently gives July 19-24
   (main conference Jul 20-22\, ICTIR Jul 24) at Signia by Hilton San Jose\
  ; CFP says in-person. The current full-paper call no longer labels its da
  tes PROPOSED (mandatory abstract Jan 14\, paper Jan 21\, camera-ready Apr
-  30). The header specifies AoE but no clock\, so date-only precision is r
- etained. The submission link is still to come\; a finalized CFP is not pr
- oof of an open portal. Other tracks need their own final calls. Size is a
- n editorial estimate.
+  30). The policies page sets 11:59 pm AoE for all deadlines\, and the Ope
+ nReview form opened Dec 15\, 2026 (both read 2026-12-31). Other tracks ne
+ ed their own final calls. Size is an editorial estimate.
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/
@@ -1183,7 +1180,7 @@ DTSTART;VALUE=DATE:20270818
 DTEND;VALUE=DATE:20270820
 SUMMARY:CoNLL 2027 · Conference
 DESCRIPTION:Conference on Computational Natural Language Learning\nStatus: 
- confirmed\, checked 2026-12-22\nOfficial source: https://www.conll.org/\n
+ confirmed\, checked 2026-12-31\nOfficial source: https://www.conll.org/\n
  Venue Radar: https://gon-uri.github.io/venue-radar/#conll-2027\nNotes: Th
  e first call on conll.org/2027 (read 2026-12-22) gives direct submissions
   only\, via OpenReview\, with archival and non-archival papers both due M
@@ -1300,7 +1297,7 @@ DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271008
 SUMMARY:ICCV 2027 · Conference
 DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nStatus: c
- onfirmed\, checked 2026-12-22\nOfficial source: https://iccv.thecvf.com/C
+ onfirmed\, checked 2026-12-31\nOfficial source: https://iccv.thecvf.com/C
  onferences/2027\nVenue Radar: https://gon-uri.github.io/venue-radar/#iccv
  -2027\nNotes: As of 2026-10-28 the 2027 homepage header and Dates page gi
  ve Sun Oct 3 to Thu Oct 7 (workshops/tutorials Oct 3-4\, main conference 
@@ -1308,9 +1305,10 @@ DESCRIPTION:IEEE/CVF International Conference on Computer Vision\nStatus: c
  ge venue paragraph conflicts\, still saying Oct 2-8. The 2027 Dates page 
  (read 2026-12-22) gives paper enrollment Mar 4\, submission Mar 11\, fina
  l decisions Jun 9 and camera-ready Jul 9\, 2027\, each marked Anywhere on
-  Earth\; the page's countdowns end at 23:59:59 AoE. No 2027 Call for Pape
- rs page exists yet\, so treating enrollment as the mandatory gate follows
-  the ICCV 2025 registration rule. XXL is an editorial estimate.
+  Earth\; the page's countdowns end at 23:59:59 AoE. The 2027 call (posted
+  Dec 26\, read 2026-12-31) has no author guidelines yet\, so treating enr
+ ollment as the mandatory gate follows the ICCV 2025 registration rule. XX
+ L is an editorial estimate.
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://iccv.thecvf.com/Conferences/2027
@@ -1323,12 +1321,16 @@ DTSTART;VALUE=DATE:20271006
 DTEND;VALUE=DATE:20271010
 SUMMARY:COLM 2027 (est.) · Conference
 DESCRIPTION:Conference on Language Modeling\nStatus: estimated\, checked 20
- 26-10-28. Check the organizer's call before relying on it.\nOfficial sour
+ 26-12-31. Check the organizer's call before relying on it.\nOfficial sour
  ce: https://colm.cc/\nVenue Radar: https://gon-uri.github.io/venue-radar/
  #colm-2027\nNotes: As of 2026-10-28 colm.cc announces no 2027 dates\, hos
  t or call (no 2027 pages). Annual 2024-2026 history supports a provisiona
- l row\; meeting dates and the mandatory abstract/paper cutoffs (23:59 AoE
-  in 2026) are one-year proxies from 2026. Size is an editorial estimate.
+ l row\; meeting dates and the paper cutoff (23:59 AoE in 2026) are one-ye
+ ar proxies from 2026. The official blog (2026-12-16) says 2027 abstracts 
+ are due several weeks before the paper\, so the abstract estimate is thre
+ e weeks ahead of it\, not five days as in 2026. The post also announces a
+ dmission to review after the abstract\, five submissions per author at mo
+ st\, and submission fees. Size is an editorial estimate.
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://colm.cc/
@@ -1397,7 +1399,7 @@ DTSTART;VALUE=DATE:20271108
 DTEND;VALUE=DATE:20271113
 SUMMARY:ACM MM 2027 · Conference
 DESCRIPTION:ACM International Conference on Multimedia\nStatus: confirmed\,
-  checked 2026-11-14\nOfficial source: https://2027.acmmm.org/\nVenue Rada
+  checked 2026-12-31\nOfficial source: https://2027.acmmm.org/\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#acm-mm-2027\nNotes: 35th editio
  n. As of 2026-11-14 2027.acmmm.org confirms 8-12 November 2027 at AsiaWor
  ld-Expo\, Hong Kong (the steering site still says dates TBA). No call or 

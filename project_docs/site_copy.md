@@ -134,6 +134,11 @@ Approved with ADR-040:
 
 - Archival line in expanded rows: "Archival track: <track> · <venue>" or
   "Non-archival: <track>", plus "(est., from the <year> call)" for estimates.
+- Submission rules (ADR-075, approved 2026-12-31), also on series pages:
+  "Submission rules (<submission>)", then "Length:", "Review:" (Double-blind,
+  Single-blind, Anonymity optional, Open), "Preprints:" and "Under review
+  elsewhere:" (Allowed; Allowed, with limits: <limits>; Not allowed). Links:
+  "Rules source", then "Source 2".
 - Disclosure label: "About this venue" with a right-side chevron that turns
   when open (ADR-057; it was +/−). It holds the sourced scope summary, plus
   "(from the <year> call)" when the profile comes from an earlier edition.

@@ -276,7 +276,7 @@
       datetime: "2027-05-06T23:59:00-12:00"
       source_url: "https://learningtheory.org/colt2026/workshops.html"
       confidence: "estimated"
-  last_checked: "2026-11-14"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official COLT 2027 pages (checked 2026-11-14) confirm Tokyo, Jun 28-Jul 2, 2027, a Jan 29, 2027 AoE submission deadline (no abstract registration step), rebuttal Mar 29-Apr 2 and notification by May 3. Submission instructions are still marked coming soon. The proposal deadline is a proxy from COLT 2026's May 7 AoE call; colt2027/workshops.html returns 404, so no 2027 call is published yet."
 
@@ -549,7 +549,7 @@
       label: "Camera-ready submission deadline"
       datetime: "2027-05-02T23:59:00-12:00"
       source_url: "https://aime27.aimedicine.info/call-for-papers/"
-  last_checked: "2026-11-14"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official AIME 2027 pages (checked 2026-11-14) confirm Amsterdam (KIT Royal Tropical Institute), Jul 5-8 (main conference Jul 6-7, workshops Jul 8), and the abstract, paper and camera-ready dates, all AoE. The CFP says the submission system opened Nov 2, 2026 (day only, portal not verified), and notification is Apr 19. The workshop proposal deadline is Feb 28 AoE (tutorials Mar 15)."
 
@@ -813,7 +813,7 @@
       label: "Four-page final paper submission"
       datetime: "2027-01-26T23:59:00-05:00"
       source_url: "https://biomedicalimaging.org/2027/"
-  last_checked: "2026-12-06"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official ISBI 2027 homepage and workshop list reviewed 2026-12-06 confirm Lausanne, May 25-28. All listed cutoffs are 23:59 USA Eastern Time: four-page papers closed Nov 2, decisions Jan 12 and final papers Jan 26; workshop papers Jan 26; independent one-page abstracts Feb 1. Workshops have their own scope and eligibility; consult the individual call. Workshop paper submissions are not organizer proposals or camera-ready uploads, despite sharing the Jan 26 date with final main-track papers. The Oct 6 open observation applies only to main papers."
 
@@ -1171,23 +1171,23 @@
   relevance: "high"
   deadlines:
     - type: "full_paper"
-      label: "6-page paper submission deadline"
-      datetime: "2027-03-15T23:59:00-12:00"
-      time_precision: "date"
-      source_url: "https://neuro.embs.org/2027/"
+      label: "Full paper submission deadline"
+      datetime: "2027-03-15T23:59:00Z"
+      opens_at: "2026-12-07T06:00:00Z"
+      source_url: "https://openreview.net/group?id=IEEE.org/EMBS/NER/2027/Conference"
     - type: "notification"
-      label: "6-page paper acceptance/rejection notification"
+      label: "Full paper acceptance/rejection notification"
       datetime: "2027-05-15T23:59:00-12:00"
       time_precision: "date"
       source_url: "https://neuro.embs.org/2027/"
     - type: "abstract"
       label: "1-page abstract submission deadline"
-      datetime: "2027-06-02T23:59:00-12:00"
-      time_precision: "date"
-      source_url: "https://neuro.embs.org/2027/"
-  last_checked: "2026-11-14"
+      datetime: "2027-06-02T21:59:00Z"
+      opens_at: "2026-12-07T06:00:00Z"
+      source_url: "https://openreview.net/group?id=IEEE.org/EMBS/NER/2027/Abstracts"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
-  notes: "The official NER 2027 schedule confirms Milan, Sep 7-10, 2027, with 6-page papers due Mar 15 and independent 1-page abstracts due Jun 2. The 2027 schedule also lists submission-system and online-registration opening Nov 30, 2026 (day only; no opens_at recorded), paper decisions May 15, final papers Jun 2 and abstract decisions Jun 18. No cutoff hour is attached to the 2027 block; the page's repeated 2022 template dates and PST statements are not evidence for a 2027 clock. Both tracked cutoffs are date-only; no portal opening is inferred. The 2027 call page says full papers (4-7 pages incl. references, fees above 4 pages) are eligible for IEEE Xplore and that one-page poster abstracts are not; its own deadline list is still 'Coming soon'."
+  notes: "The official NER 2027 schedule confirms Milan, Sep 7-10, 2027, with 6-page papers due Mar 15 and independent 1-page abstracts due Jun 2. The 2027 schedule also lists submission-system and online-registration opening Nov 30, 2026, paper decisions May 15, final papers Jun 2 and abstract decisions Jun 18. No cutoff hour is attached to the 2027 block, so both cutoffs follow the official OpenReview forms (read 2026-12-31): papers close Mar 15, 23:59 UTC and abstracts Jun 2, 21:59 UTC; both forms opened Dec 7; the page's repeated 2022 template dates and PST statements are not evidence for a 2027 clock. The 2027 call page says full papers (4-7 pages incl. references, fees above 4 pages) are eligible for IEEE Xplore and that one-page poster abstracts are not; its own deadline list is still 'Coming soon'."
 
 - id: "international-bci-meeting-2027"
   series: "International BCI Meeting"
@@ -1229,7 +1229,7 @@
       datetime: "2027-03-03T23:59:00-12:00"
       source_url: "https://bcisociety.org/bci-meeting/abstract-submission/"
       time_precision: "date"
-  last_checked: "2026-12-22"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official BCI Society pages confirm the 12th International BCI Meeting, June 7-10, 2027, Convention Centre Sibenik. One-page poster/oral abstracts (public abstract book) are due Jan 15, 2027; the abstract call opened Nov 16, 2026. No cutoff hour is stated; the meeting page says dates are venue local time unless specified, so T23:59 AoE is provisional; the society says exact dates are subject to change."
 
@@ -1399,7 +1399,7 @@
       label: "Interactive demos submission deadline"
       datetime: "2027-01-21T23:59:00-12:00"
       source_url: "https://chi2027.acm.org/authors/interactive-demos/"
-  last_checked: "2026-12-22"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official CHI 2027 pages (all deadlines AoE) confirm Pittsburgh, May 10-14 at the David L. Lawrence Convention Center. Papers closed Sep 10 with no abstract deadline. Posters, interactive demos and SRC are due Jan 21, 2027 and journal presentations Jan 14; several track pages note a 24-hour edit grace period that is not an extension."
 
@@ -1479,7 +1479,7 @@
       datetime: "2027-04-21T23:59:00-12:00"
       time_precision: "date"
       source_url: "https://2027.ijcai.org/"
-  last_checked: "2026-12-22"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official IJCAI 2027 site confirms the Kyoto main meeting Aug 7-13 and Jan 4 abstract/Jan 11 paper deadlines, all 23:59 AoE. A separate Hengqin satellite event is not duplicated as a main conference."
 
@@ -1962,8 +1962,8 @@
   relevance: "high"
   deadlines:
     - type: "workshop_proposal"
-      label: "Special session and workshop proposal deadline"
-      datetime: "2026-11-15T23:59:00-12:00"
+      label: "Special session and workshop proposal deadline (extended)"
+      datetime: "2026-11-30T23:59:00-12:00"
       time_precision: "date"
       source_url: "https://ijcnn.org/2027/authors/call-for-papers"
     - type: "tutorial_proposal"
@@ -1985,7 +1985,7 @@
       label: "Camera-ready submission and registration fee payment (all tracks)"
       datetime: "2027-04-12T23:59:00-12:00"
       source_url: "https://ijcnn.org/2027/authors/initial-author-instructions"
-  last_checked: "2026-10-28"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official IJCNN 2027 pages (checked 2026-10-28) list Cape Town (CTICC), Jun 14-18, and the Jan 31, 2027 regular-paper deadline with no cutoff hour (provisional AoE end of day). CMT paper submissions are announced to open Dec 1, 2026. Camera-ready and registration payment are due Apr 12, 2027, 23:59 AoE."
 
@@ -2484,7 +2484,7 @@
       label: "Camera-ready and author registration deadline"
       datetime: "2027-04-30T23:59:00-12:00"
       source_url: "https://ssp27.ieeesps.org/submit-paper/"
-  last_checked: "2026-10-28"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official SSP 2027 pages confirm the 24th edition at Centre de Congres Imperial, Annecy, Jun 28-Jul 1, 2027. The author page states deadlines are 23:59 AoE (UTC-12); regular and special-session papers share the Feb 7 deadline and one submission system. The Dec 7 proposal cutoff hour is unstated."
 
@@ -2572,7 +2572,7 @@
       datetime: "2027-02-09T23:59:00+00:00"
       time_precision: "date"
       source_url: "https://itise.ugr.es/index.html"
-  last_checked: "2026-12-22"
+  last_checked: '2026-12-31'
   confidence: "confirmed"
   notes: "Official ITISE 2027 page lists the 13th edition at Hotel Lopesan Villa del Conde, Meloneras, Gran Canaria, Jul 14-16, with Jan 15 paper/abstract submission and states deadlines can be extended. Cutoff hour/timezone is unannounced; 23:59 Canary time (UTC+0) is a calendar proxy. EasyChair accepted new submissions on 2026-10-28."
 
@@ -2634,7 +2634,7 @@
   - https://icml.cc/Conferences/2027/Dates
   - https://icml.cc/Conferences/2027/CallForPapers
   - https://icml.cc/Conferences/FutureMeetings
-  - https://icml.cc/Conferences/2026/Dates
+  - https://icml.cc/Conferences/2027/CallForWorkshops
   location: Rio de Janeiro, Brazil
   mode: in-person
   conference_start: '2027-07-31'
@@ -2660,15 +2660,14 @@
     source_url: https://icml.cc/Conferences/2027/CallForPapers
   - type: workshop
     label: Workshop application deadline
-    datetime: '2027-02-13T23:59:00-12:00'
-    source_url: https://icml.cc/Conferences/2026/Dates
-    confidence: estimated
+    datetime: '2027-01-29T23:59:00-12:00'
+    source_url: https://icml.cc/Conferences/2027/CallForWorkshops
   - type: notification
     label: Author notification (final decisions)
     datetime: '2027-05-03T23:59:00-12:00'
     time_precision: date
     source_url: https://icml.cc/Conferences/2027/Dates
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The new official ICML 2027 site and Dates page confirm Riocentro, Rio de
     Janeiro, July 31-August 6 (Expo July 31, tutorials August 1, main conference August
@@ -2680,8 +2679,8 @@
     through the main track by selecting the 'Position Paper' contribution type. A USD 20
     fee per submitted paper must be paid by January 28, 2027 AoE unless a waiver is
     granted, or the paper is desk rejected (CFP read 2026-12-22).
-    The Call for Workshops still says it will be posted soon, so the Feb 13 workshop
-    date remains an estimated ICML 2026 proxy.
+    The Call for Workshops (read 2026-12-31) sets workshop applications for Jan 29, 2027,
+    11:59 PM AoE, with notification on Feb 26.
 - id: uai-2027
   series: UAI
   year: 2027
@@ -2724,7 +2723,7 @@
     datetime: '2027-07-08T23:59:00-12:00'
     source_url: https://www.auai.org/uai2027/important_dates
     confidence: confirmed
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The official UAI 2027 site (read 2026-12-22) publishes the call - OpenReview
     submission opens Jan 25 and closes Feb 26, 2027, author notification Jun 1 and
@@ -2784,7 +2783,7 @@
     - {type: discussion_paper, label: Discussion papers (non-archival), datetime: '2027-01-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
     - {type: dissemination, label: Published IFAC journal presentations, datetime: '2027-01-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
     - {type: notification, label: Acceptance notification, datetime: '2027-02-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Triennial TC 1.1 symposium. On 2026-10-29 the participate page strikes out Nov 2 and gives Nov 15, 2026 for conference papers (Oct 1 to Oct 11 for joint journal papers). The submission system opened 1 June 2026 (day only, no time). Deadline days are official; cutoff hours use provisional end-of-day AoE. Size is an editorial category.
 
@@ -2901,7 +2900,7 @@
     - {type: journal_paper, label: Joint L-CSS and CDC submission, datetime: '2027-03-17T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
     - {type: workshop, label: Workshop proposals, datetime: '2027-04-30T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
     - {type: notification, label: Acceptance notification, datetime: '2027-07-15T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
-  last_checked: '2026-10-28'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official future edition at the Lisbon Congress Centre, Dec 14-17, 2027; the main meeting excludes the December 13 workshops. Deadline days are published without hours, so cutoffs use a provisional end-of-day AoE. The submission site opens Jan 8, 2027 (day only, no time). Size is an editorial category.
 
@@ -3102,7 +3101,7 @@
     label: Camera-ready deadline
     datetime: '2027-06-17T23:59:00-12:00'
     source_url: https://ecmlpkdd.org/2027/submissions-research-track/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official 2027 page confirms Eindhoven and Aug 30-Sep 3. The 2027 research-track
     call (read 2026-12-22) gives abstract Mar 5, paper Mar 12 and camera-ready Jun 17
@@ -3157,7 +3156,7 @@
     label: Camera-ready deadline
     datetime: '2027-05-17T23:59:00-12:00'
     source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official site confirms San Jose McEnery Convention Center, Aug 1-5. Cycle 1
     closed July 2026 (notification Nov 14, 2026). The official Cycle 2 call (checked
@@ -3247,7 +3246,7 @@
     time_precision: date
     source_url: https://chil.ahli.cc/submit/call-for-papers/
     confidence: confirmed
-  last_checked: '2026-12-06'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official homepage and call reviewed 2026-12-06 confirm Chicago, IL
     (venue TBA), Jun 28-30, 2027, no longer marked tentative. Papers are due Feb 3
@@ -3299,7 +3298,7 @@
     time_precision: date
     source_url: https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html
     confidence: confirmed
-  last_checked: '2026-11-25'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The MICCAI 2027 site gives Sep 27-Oct 1 at the NZ International Convention
     Centre, Auckland (also the Society's Feb 18, 2026 announcement); the Society
@@ -3397,7 +3396,7 @@
     datetime: '2027-04-23T23:59:00-12:00'
     source_url: https://embc.embs.org/2027/papers/
     confidence: confirmed
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Organizer confirms Singapore (ICC, Suntec Singapore), Jul 11-15, and Jan
     24 full-paper/Apr 23 poster deadlines; the papers page states all deadlines are
@@ -3450,9 +3449,11 @@
   title: Conference on Cognitive Computational Neuroscience
   short_title: CCN 2027
   website: https://2027.ccneuro.org/
-  cfp_url: https://2027.ccneuro.org/
+  cfp_url: https://www.ccneuro.org/call-for-papers/
   source_urls:
   - https://2027.ccneuro.org/
+  - https://www.ccneuro.org/dates-and-deadlines/
+  - https://www.ccneuro.org/call-for-papers/
   location: Edinburgh, United Kingdom
   mode: in-person
   conference_start: '2027-07-26'
@@ -3480,12 +3481,18 @@
     label: 2-page extended abstract submission deadline
     datetime: '2027-04-01T23:59:00-12:00'
     source_url: https://2027.ccneuro.org/
-  last_checked: '2026-10-28'
+  - type: notification
+    label: 8-page proceedings notification
+    datetime: '2027-05-03T23:59:00-12:00'
+    time_precision: date
+    source_url: https://www.ccneuro.org/dates-and-deadlines/
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The official CCN 2027 site (2027.ccneuro.org, redirecting to ccneuro.org on 2026-10-28) confirms
     the Edinburgh International Conference Centre, Jul 26-29, with end-of-day AoE deadlines for the
     8-page abstract (Feb 1), full paper (Feb 4) and 2-page extended abstract (Apr 1). Event proposals
-    (GACs, community events) are due Mar 18; a fuller dates page is pending.
+    (GACs, community events) are due Mar 18. The dates page (read 2026-12-31)
+    opens 8-page submissions Jan 4, notifies them May 3 and gives 2-page conditional acceptances Apr 16.
 - id: bernstein-conference-2027
   series: Bernstein Conference
   year: 2027
@@ -3561,7 +3568,7 @@
     time_precision: date
     source_url: https://www.cnsorg.org/cns-2027-dates
     confidence: estimated
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: OCNS confirms CNS*2027 in Gran Canaria, Jul 10-14 (no venue or city named). The 2027 abstract
     page (read 2026-12-22) gives Mar 11, 2027, 11 PM Pacific; the 2027 dates page calls all dates tentative
@@ -3603,7 +3610,7 @@
     label: Camera-ready paper upload and author registration
     datetime: '2027-06-23T23:59:00-12:00'
     source_url: https://e-nns.org/icann2027/call-for-papers/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The official ICANN 2027 page (2026-11-18) announces August 24-27, 2027, at Collegium, Linköping Science Park, Sweden. The official 2027 call (read 2026-12-22) gives full paper and abstract submission March 16, 2027, notification June 2 and camera-ready upload with author registration June 23; deadlines are AoE. ICANN 2026 extended its paper deadline from March 9 to March 30.
 - id: eusipco-2027
@@ -3653,7 +3660,7 @@
     time_precision: date
     source_url: https://eusipco2026.org/submissions/
     confidence: estimated
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: EUSIPCO 2027 (checked 2026-11-14) confirms the darmstadtium conference center,
     Darmstadt, Aug 30-Sep 3, and a Feb 6 paper deadline. The cutoff hour and time
@@ -3988,7 +3995,7 @@
       datetime: '2027-04-09T23:59:00-12:00'
       source_url: https://gecco-2027.sigevo.org/Important+Dates
       time_precision: date
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official 2027 CFP confirms Krakow, Jul 12-16, in person only, with a
     mandatory full-paper abstract by Jan 18 and non-extensible Jan 25 full and
@@ -4086,7 +4093,7 @@
       time_precision: date
       source_url: https://probml.cc/call/
       confidence: estimated
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: estimated
   notes: Formerly AABI. As of 2026-10-28 probml.cc still shows ProbML 2026 and no
     2027 schedule is published. Meeting and submission dates project ProbML 2026
@@ -4227,7 +4234,7 @@
     time_precision: date
     source_url: https://web.archive.org/web/20250125185155/https://cognitivesciencesociety.org/submissions/
     confidence: estimated
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Society confirms Bilbao, Euskalduna Convention Centre, Jul 28-31. The 2027
     call (read 2026-11-14) opens Nov 20, 2026 (day only) and closes Feb 1, 2027, at
@@ -4356,7 +4363,7 @@
       label: Show & Tell camera-ready paper and video deadline
       datetime: '2027-06-09T23:59:00-12:00'
       source_url: https://interspeech2027.org/calls/call_show_and_tell/
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Organizer and ISCA confirm Sao Paulo, Aug 29-Sep 2. Regular paper,
     update, and camera-ready days are announced without an exact cutoff; AoE is
@@ -4629,7 +4636,7 @@
     time_precision: date
     source_url: https://2026.acmmm.org/site/important-dates.html
     confidence: estimated
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 35th edition. As of 2026-11-14 2027.acmmm.org confirms 8-12 November 2027
     at AsiaWorld-Expo, Hong Kong (the steering site still says dates TBA). No call
@@ -4661,7 +4668,7 @@
   relevance: high
   deadlines:
     - type: abstract
-      label: Technical-paper submission form and conflicts deadline
+      label: Technical-paper submission form deadline
       datetime: '2027-01-21T22:00:00+00:00'
       gate_for: full_paper
       source_url: https://s2027.siggraph.org/program/technical-papers/
@@ -4670,7 +4677,7 @@
       datetime: '2027-01-28T22:00:00+00:00'
       source_url: https://s2027.siggraph.org/program/technical-papers/
     - type: paper_update
-      label: Technical-paper upload deadline
+      label: Technical-paper upload and conflicts deadline
       datetime: '2027-01-29T22:00:00+00:00'
       source_url: https://s2027.siggraph.org/program/technical-papers/
     - type: notification
@@ -4678,7 +4685,7 @@
       datetime: '2027-04-05T23:59:00+00:00'
       time_precision: date
       source_url: https://s2027.siggraph.org/program/technical-papers/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The 2027 site confirms the Anaheim Convention Center, Aug 8-12, 2027. Its
     Technical Papers page (updated 2026-09-30) gives Jan 21/28/29, 2027 at 22:00 UTC
@@ -4992,7 +4999,7 @@
       label: Main conference camera-ready deadline
       datetime: '2027-01-26T23:59:00-12:00'
       source_url: https://fg2027.ieee-biometrics.org/dates/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'Official CFP and dates pages, rechecked 2026-10-30, keep the abstract and paper deadlines extended to October 23 and 30 (from October 9 and 16); cutoffs are AoE. Workshop and tutorial proposals were extended from October 20 to November 14, with notification moved to November 18. The full event includes April 26/30 workshops; main sessions are April 27-29. Demo (January 4), Doctoral Consortium (February 15) and competition steps are not tracked. CMT opening was announced for September 25 without an exact hour; no portal-open observation is fabricated. M is an editorial estimate.'
 
@@ -5036,16 +5043,16 @@
       label: Camera-ready deadline
       datetime: '2027-07-09T23:59:00-12:00'
       source_url: https://iccv.thecvf.com/Conferences/2027/Dates
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: As of 2026-10-28 the 2027 homepage header and Dates page give Sun Oct 3 to
     Thu Oct 7 (workshops/tutorials Oct 3-4, main conference Oct 5-7) at the Hong
     Kong Convention and Expo Center (HKCEC); the homepage venue paragraph conflicts,
     still saying Oct 2-8. The 2027 Dates page (read 2026-12-22) gives paper enrollment
     Mar 4, submission Mar 11, final decisions Jun 9 and camera-ready Jul 9, 2027, each
-    marked Anywhere on Earth; the page's countdowns end at 23:59:59 AoE. No 2027 Call
-    for Papers page exists yet, so treating enrollment as the mandatory gate follows
-    the ICCV 2025 registration rule. XXL is an editorial estimate.
+    marked Anywhere on Earth; the page's countdowns end at 23:59:59 AoE. The
+    2027 call (posted Dec 26, read 2026-12-31) has no author guidelines yet, so treating
+    enrollment as the mandatory gate follows the ICCV 2025 registration rule. XXL is an editorial estimate.
 
 - id: icmr-2027
   series: ICMR
@@ -5084,12 +5091,12 @@
       label: Camera-ready and author registration deadline
       datetime: '2027-04-10T23:59:59-12:00'
       source_url: https://www.icmr2027.org/date
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official dates explicitly use 23:59:59 AoE and confirm Singapore,
     June 7-10. Full/short and Brave New Ideas papers share January 31; separate
     reproducibility/demo dates are not generalized to unrestricted main papers.
-    The regular-paper submission portal is not yet announced. M is an
+    The call links the CMT portal for regular papers (2026-12-31). M is an
     editorial size estimate.
 
 - id: ijcb-2027
@@ -5225,7 +5232,7 @@
     datetime: '2027-05-07T23:59:00-12:00'
     time_precision: date
     source_url: https://2027.aclweb.org/calls/main/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official site confirms Kyoto, August 17-22 and January 4 ARR cutoff at 23:59 AoE. Main
     sessions August 20-22; tutorials/workshops earlier. Commitment of ARR-reviewed papers closes
@@ -5484,7 +5491,7 @@
     datetime: '2027-06-12T23:59:00-12:00'
     source_url: https://www.conll.org/2027
     confidence: confirmed
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The first call on conll.org/2027 (read 2026-12-22) gives direct submissions only, via
     OpenReview, with archival and non-archival papers both due Mar 18, 2027, notification May 20
@@ -5639,13 +5646,13 @@
     source_url: https://sigir2027.org/pages/submit-full.html
     gate_for: full_paper
     confidence: confirmed
-    time_precision: date
+    opens_at: '2026-12-15T11:00:00Z'
   - type: full_paper
     label: Full paper submission deadline
     datetime: '2027-01-21T23:59:00-12:00'
     source_url: https://sigir2027.org/pages/submit-full.html
     confidence: confirmed
-    time_precision: date
+    opens_at: '2026-12-15T11:00:00Z'
   - type: notification
     label: Full paper notification
     datetime: '2027-04-05T23:59:00-12:00'
@@ -5657,13 +5664,13 @@
     source_url: https://sigir2027.org/pages/submit-full.html
     confidence: confirmed
     time_precision: date
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official site now consistently gives July 19-24 (main conference Jul 20-22, ICTIR Jul 24)
     at Signia by Hilton San Jose; CFP says in-person. The current full-paper call no longer
     labels its dates PROPOSED (mandatory abstract Jan 14, paper Jan 21, camera-ready Apr 30).
-    The header specifies AoE but no clock, so date-only precision is retained. The
-    submission link is still to come; a finalized CFP is not proof of an open portal.
+    The policies page sets 11:59 pm AoE for all deadlines, and the OpenReview form opened
+    Dec 15, 2026 (both read 2026-12-31).
     Other tracks need their own final calls. Size is an editorial estimate.
 - id: ecir-2027
   series: ECIR
@@ -5886,6 +5893,7 @@
   cfp_url: https://colm.cc/Conferences/2026/CallForPapers
   source_urls:
   - https://colm.cc/
+  - https://colmweb.org/colm-blog/2026/12/16/reviewing-admission-policy-2027/
   - https://colm.cc/Conferences/2026/CallForPapers
   location: To be announced
   mode: in-person
@@ -5903,7 +5911,7 @@
   deadlines:
   - type: abstract
     label: Estimated mandatory abstract deadline
-    datetime: '2027-03-26T23:59:00-12:00'
+    datetime: '2027-03-10T23:59:00-12:00'
     source_url: https://colm.cc/Conferences/2026/CallForPapers
     gate_for: full_paper
     confidence: estimated
@@ -5918,11 +5926,13 @@
     time_precision: date
     source_url: https://colm.cc/Conferences/2026/CallForPapers
     confidence: estimated
-  last_checked: '2026-10-28'
+  last_checked: '2026-12-31'
   confidence: estimated
   notes: As of 2026-10-28 colm.cc announces no 2027 dates, host or call (no 2027 pages). Annual
-    2024-2026 history supports a provisional row; meeting dates and the mandatory abstract/paper
-    cutoffs (23:59 AoE in 2026) are one-year proxies from 2026. Size is an editorial estimate.
+    2024-2026 history supports a provisional row; meeting dates and the paper cutoff (23:59 AoE
+    in 2026) are one-year proxies from 2026. The official blog (2026-12-16) says 2027 abstracts are due several
+    weeks before the paper, so the abstract estimate is three weeks ahead of it, not five days as in 2026. The post
+    also announces admission to review after the abstract, five submissions per author at most, and submission fees. Size is an editorial estimate.
 - id: iswc-2026
   series: ISWC
   year: 2026
@@ -6330,14 +6340,15 @@
   title: International Conference on Artificial Life
   short_title: ALIFE 2027
   website: https://alife.vscht.cz/
-  cfp_url: https://alife.org/conference/alife-2027/
+  cfp_url: https://alife.vscht.cz/call-papers
   source_urls:
   - https://alife.vscht.cz/
   - https://alife.vscht.cz/venue
   - https://alife.org/conference/alife-2027/
-  - https://2026.alife.org/call-for-papers/
+  - https://alife.vscht.cz/call-papers
+  - https://alife.vscht.cz/calls/call-workshops
   location: Prague, Czech Republic
-  mode: in-person
+  mode: hybrid
   conference_start: '2027-07-19'
   conference_end: '2027-07-23'
   timezone: Europe/Prague
@@ -6350,23 +6361,34 @@
   submission_type: Full papers + non-archival abstracts
   relevance: high
   deadlines:
+  - type: workshop_proposal
+    label: Workshop, tutorial and special session proposals
+    datetime: '2027-01-10T23:59:00-12:00'
+    source_url: https://alife.vscht.cz/calls/call-workshops
   - type: full_paper
-    label: Estimated full-paper submission deadline
-    datetime: '2027-03-30T23:59:00-12:00'
-    source_url: https://2026.alife.org/call-for-papers/
-    confidence: estimated
+    label: Full paper submission deadline
+    datetime: '2027-02-21T23:59:00-12:00'
+    source_url: https://alife.vscht.cz/call-papers
+  - type: extended_abstract
+    label: Research summary submission (2 pages; not in the proceedings)
+    datetime: '2027-02-21T23:59:00-12:00'
+    source_url: https://alife.vscht.cz/call-papers
   - type: notification
-    label: Estimated full paper notification
-    datetime: '2027-06-07T23:59:00-12:00'
+    label: Notification of acceptance (by this date)
+    datetime: '2027-05-10T23:59:00-12:00'
     time_precision: date
-    source_url: https://2026.alife.org/call-for-papers/
-    confidence: estimated
-  last_checked: '2026-11-14'
+    source_url: https://alife.vscht.cz/call-papers
+  - type: camera_ready
+    label: Camera-ready deadline
+    datetime: '2027-05-23T23:59:00-12:00'
+    time_precision: date
+    source_url: https://alife.vscht.cz/call-papers
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Organizer site (2027.alife.org redirects there) confirms July 19-23 at the Dejvice Campus,
-    Prague; as of 2026-10-28 no 2027 call or deadlines are published and the program is in early planning.
-    The full-paper cutoff is a one-year proxy from the original 2026 March 30 deadline, not its extension;
-    no late-breaking abstract proxy is copied. Size is an editorial estimate.
+    Prague; a hybrid meeting. The call (published Dec 10, read 2026-12-31) sets full papers and 2-page research
+    summaries for Feb 21, 2027, 23:59 AoE; submission opens Jan 18 (day only) and decisions come by May 10. A
+    separate late-breaking abstract call opens in May, with no date yet. Size is an editorial estimate.
 - id: nodycon-2026
   series: NODYCON
   year: 2026
@@ -6454,7 +6476,7 @@
     label: Camera-ready research paper deadline
     datetime: '2027-03-09T23:59:00-12:00'
     source_url: https://easychair.org/cfp/nice2027
-  last_checked: '2026-12-06'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'Reviewed 2026-12-06: the organizer homepage extends papers from Nov 11 to Dec 1 and marks them closed; the older EasyChair CFP still lists Nov 11. The CFP supplies the AoE policy, Feb 1 late-breaking deadline and Mar 9 camera-ready date. The homepage replaces the old Dec 20 decision with early January, without a day; Jan 9 is an estimated proxy shifting the original paper/decision pair by the 20-day extension, not a published date. Main conference Apr 6-8; tutorials Apr 9. Accepted research papers may enter IEEE proceedings (authors may opt out); late-breaking abstracts are non-archival. The Oct 30 open observation applies only to regular papers, not late-breaking abstracts. Size is an editorial estimate.'
 - id: sab-2026
@@ -9326,7 +9348,7 @@
     label: Late-breaking poster abstract submission (current CNS members only)
     datetime: '2027-01-19T23:59:00-12:00'
     source_url: https://www.cogneurosociety.org/submit-a-poster/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: '34th annual meeting of the Cognitive Neuroscience Society (not the OCNS
     CNS* meeting), in person at the Boston Marriott Copley Place. Only current CNS
@@ -9426,7 +9448,7 @@
     time_precision: date
     source_url: https://enoc2027.com/
     confidence: confirmed
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 12th ENOC (EUROMECH ENOCC series, triennial per ENOC 2024), July 19-23, 2027, P&J Live, Aberdeen, per enoc2027.com
     and EUROMECH. Only 2-page extended abstracts in 21 mini-symposia; no full papers; at most two presentations
@@ -9512,7 +9534,7 @@
     label: Industry track extended abstracts (4 pages; at least one non-academic author required)
     datetime: '2027-03-18T23:59:00-12:00'
     source_url: https://2027.eswc-conferences.org/calls/industry-track/
-  last_checked: '2026-11-25'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'Official site: 24th ESWC, May 23-27, 2027, St. Raphael Resort & Marina, Limassol; workshops/tutorials
     May 23-24. All deadlines 23:59 AoE. Research, Resources and In-Use tracks share a mandatory Dec 10 abstract
@@ -9614,7 +9636,7 @@
     datetime: '2027-03-31T23:59:00-12:00'
     time_precision: date
     source_url: https://responsiblecomputing.org/forc-2027-call-for-papers/
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 8th annual FORC (annual since 2020; LIPIcs proceedings). The 2027 CFP confirms Stanford University, June
     2-4, 2027, and two archival paper cycles due Nov 11, 2026 and Feb 17, 2027 AoE; cycle-1 rejects should resubmit
@@ -9664,7 +9686,7 @@
     label: Camera-ready (shepherded revision) deadline
     datetime: '2027-06-22T17:00:00-07:00'
     source_url: https://iccp2027.iccp-conference.org/#callforpapers
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'The official 2027 site says ICCP is held in person at the University of Maryland, College Park, Aug 2-4,
     2027 (summer school Jul 31-Aug 1). Papers are due Mar 16, 2027 at 5:00 PM Pacific (PDT) on OpenReview, which
@@ -9712,7 +9734,7 @@
     label: Late-breaking result submission (1-2 pages, poster; not in IEEE Xplore)
     datetime: '2027-06-11T23:59:00-12:00'
     source_url: https://attend.ieee.org/icdl-2027/call-for-papers/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: The official ICDL 2027 site and call (read 2026-12-22) give Unicamp, Campinas, Brazil, Sep 21-24, 2027;
     full papers Mar 1 (notification May 21) and late-breaking results Jun 11 (notification Jun 25), cutoffs 23:59
@@ -9838,7 +9860,7 @@
     time_precision: date
     confidence: confirmed
     source_url: https://listserver.vu.nl/pipermail/icmns-beta/2026-December/000080.html
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: icmns.org, the ICMNS'27 site and the organisers' Sep 17, 2026 announcement
     confirm the 12th edition in Montpellier, June 1-4, 2027 (venue unnamed). The
@@ -10112,7 +10134,7 @@
     time_precision: date
     source_url: https://www.icwsm.org/2027/submit/
     confidence: confirmed
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: estimated
   notes: 21st ICWSM (AAAI). On 2026-10-31 the official site and AAAI page confirm Edinburgh but give no dates or
     format; May 26-29, 2027 and in-person are one-year proxies from ICWSM 2026. On 2026-12-22
@@ -10203,7 +10225,7 @@
     datetime: '2027-05-01T23:59:00-12:00'
     time_precision: date
     source_url: https://ieeecec.org/2027/authors/call-for-papers
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'Official CEC 2027 pages (checked 2026-10-31) confirm the EICC, Edinburgh,
     Jul 25-28. Full papers (8 pages, double-anonymous, incl. special-session papers)
@@ -10385,7 +10407,7 @@
     label: Presenting-author registration deadline (registration via the CARS website)
     datetime: '2027-03-03T23:59:00-08:00'
     source_url: https://sites.google.com/view/ipcai2027
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 18th annual IPCAI (since 2010), held with CARS 2027 (Jun 28-Jul 1) at Langenbeck-Virchow-Haus, Berlin;
     no remote option is announced (2022-24 were hybrid). All cutoffs are 23:59 PT. Regular papers needed the Oct
@@ -10476,7 +10498,7 @@
     time_precision: date
     source_url: https://2026.ieee-iros.org/contribute/call-for-papers/
     confidence: estimated
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'The official 2027 site and IEEE RAS venues page confirm Fortezza da Basso,
     Florence, Sep 27-Oct 1, 2027 (annual since 1988). As of 2026-11-14 no 2027 call
@@ -10547,7 +10569,7 @@
     datetime: '2027-04-25T23:59:00-12:00'
     time_precision: date
     source_url: https://isf.forecasters.org/abstracts/
-  last_checked: '2026-10-31'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official IIF pages give the 47th ISF as Jun 20-23, 2027 at Coral Beach Hotel near Paphos, in person only
     (Jun 20 workshops, Jun 21-23 sessions; Women in Forecasting Jun 19). Deadlines print no year; 2027 follows from
@@ -10720,8 +10742,9 @@
   year: 2027
   title: ACM International Conference on Intelligent Virtual Agents
   short_title: IVA 2027
-  website: https://iva.acm.org/
+  website: https://iva.acm.org/2027/
   source_urls:
+  - https://iva.acm.org/2027/
   - https://iva.acm.org/
   - https://web.archive.org/web/20260203041035/https://iva.acm.org/2026/
   - https://iva.acm.org/2026/
@@ -10731,8 +10754,8 @@
   - https://iva.acm.org/2024/
   location: Reykjavik, Iceland
   mode: in-person
-  conference_start: '2027-09-07'
-  conference_end: '2027-09-11'
+  conference_start: '2027-09-12'
+  conference_end: '2027-09-15'
   timezone: Atlantic/Reykjavik
   topics:
   - Autonomous Agents & Multiagent Systems
@@ -10763,11 +10786,10 @@
     datetime: '2027-06-22T23:59:59-12:00'
     source_url: https://iva.acm.org/2026/call-for-poster/
     confidence: estimated
-  last_checked: '2026-11-14'
-  confidence: estimated
-  notes: As of 2026-10-31 iva.acm.org announces IVA 2027 in Reykjavik, Iceland, in September 2027, with no exact
-    dates, edition site or call (iva.acm.org/2027/ returns 404). Meeting days Sep 7-11 are a one-year proxy from
-    IVA 2026. Deadlines are proxies from the first-announced IVA 2026 dates (abstract Mar 28, paper Apr 4, later
+  last_checked: '2026-12-31'
+  confidence: confirmed
+  notes: The IVA 2027 site (read 2026-12-31, still 'Coming Soon') confirms Reykjavik, Iceland, Sep 12-15, 2027. No
+    call or deadlines are published. Deadlines are proxies from the first-announced IVA 2026 dates (abstract Mar 28, paper Apr 4, later
     extended to Apr 3/Apr 10; independent poster route June 22). First-announced paper deadlines were Apr 4-11 in
     2024-2026 and were extended each year. Publication format follows 2026. Demo and doctoral-consortium tracks
     are not tracked as routes. Size is an editorial estimate.
@@ -10974,7 +10996,7 @@
     label: Poster abstracts (NCM members only)
     datetime: '2027-02-22T23:59:00-08:00'
     source_url: https://ncm-society.org/submission/
-  last_checked: '2026-11-30'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: '36th annual meeting, April 26-30, 2027 at the Melia Sevilla, as the home and 2027 pages state: a cerebellar
     satellite and welcome reception on Monday April 26 (also misdated April 24), then the annual conference April
@@ -11081,7 +11103,7 @@
       PDF says 1:00 PM Central Time, which is CST (UTC-6) on that date. Earliest (CDT)
       instant stored.
     source_url: https://www.nans.org/neural-interfaces/
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: NANS's official pages confirm Neural Interfaces 2027 on May 20-22, 2027 in
     Arlington, Virginia (venue not named). Original research abstracts (max 400 words,
@@ -11270,7 +11292,7 @@
     datetime: '2027-05-01T23:59:00-12:00'
     source_url: https://rl-conference.cc/2027/index.html
     time_precision: date
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: 'The official RLC 2027 page (fourth RLC) confirms two sites: Brown University,
     Providence, RI, Aug 9-13 (Aug 2-6 until the page changed, seen 2026-12-22), and Nyborg,
@@ -11321,7 +11343,7 @@
     label: Decisions announced
     datetime: '2027-03-05T23:59:00-12:00'
     source_url: https://rldm.org/call-for-abstracts-2027/
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official rldm.org pages give July 6-9, 2027 at Maison de la Chimie, Paris
     (seventh meeting after 2013-2025). As of 2026-12-22 submissions are due January 27,
@@ -11638,7 +11660,7 @@
     label: Long and short paper camera-ready
     datetime: '2027-04-02T23:59:00-12:00'
     source_url: https://um.org/umap2027/call-for-full-and-short-paper/
-  last_checked: '2026-12-23'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official UMAP 2027 pages confirm the 35th edition, fully in person at Conviser Law Center, Chicago, June
     9-12, 2027 (workshops and tutorials June 9; Doctoral Consortium for selected students June 8). All dates are
@@ -11923,7 +11945,7 @@
     datetime: '2027-05-05T23:59:00-12:00'
     time_precision: date
     source_url: https://2027.ecafconference.org/callForPapers
-  last_checked: '2026-11-14'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Sixth edition (EWAF until 2025), run annually by the European Association
     for Algorithmic Fairness. On 2026-11-14 the official site confirms Vilnius University

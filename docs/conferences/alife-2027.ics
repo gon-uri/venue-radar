@@ -10,39 +10,89 @@ X-WR-CALDESC:Venue Radar (https://gon-uri.github.io/venue-radar/): reviewed
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:alife-2027-deadline-full-paper@scientific-conference-calendar
+UID:alife-2027-deadline-workshop-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270331T115900Z
-DTEND:20270331T125900Z
-SUMMARY:ALIFE 2027 (est.) · Full-paper submission deadline
+DTSTART:20270111T115900Z
+DTEND:20270111T125900Z
+SUMMARY:ALIFE 2027 · Workshop\, tutorial and special session proposals
 DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
- 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: estimated\, checked 20
- 26-11-14. Check the organizer's call before relying on it.\nFormat: Full 
- papers + non-archival abstracts\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://2026.alife.org/call-for-papers/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#alife-2027
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/calls/call-workshops
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#alife-2027
 CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
  ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
  ional Cognition
-URL:https://2026.alife.org/call-for-papers/
+URL:https://alife.vscht.cz/calls/call-workshops
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-extended-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270222T115900Z
+DTEND:20270222T125900Z
+SUMMARY:ALIFE 2027 · Research summary submission (2 pages\; not in the pro
+ ceedings)
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/call-papers\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270222T115900Z
+DTEND:20270222T125900Z
+SUMMARY:ALIFE 2027 · Full paper submission deadline
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/call-papers\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
 END:VEVENT
 BEGIN:VEVENT
 UID:alife-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270607
-DTEND;VALUE=DATE:20270608
-SUMMARY:ALIFE 2027 (est.) · Full paper notification
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:ALIFE 2027 · Notification of acceptance (by this date)
 DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
- 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: estimated\, checked 20
- 26-11-14. Check the organizer's call before relying on it.\nEstimated day
-  only\; no cutoff hour stored. Check the organizer's call for the real da
- te and time.\nFormat: Full papers + non-archival abstracts\; Archival opt
- ion: Yes (est.)\nPrevious edition's page: https://2026.alife.org/call-for
- -papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife-2027
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Full papers + non-archival abstr
+ acts\; Archival option: Yes (est.)\nOfficial source: https://alife.vscht.
+ cz/call-papers\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife
+ -2027
 CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
  ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
  ional Cognition
-URL:https://2026.alife.org/call-for-papers/
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:ALIFE 2027 · Camera-ready deadline
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Full papers + non-archival abstr
+ acts\; Archival option: Yes (est.)\nOfficial source: https://alife.vscht.
+ cz/call-papers\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife
+ -2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
 END:VEVENT
 BEGIN:VEVENT
 UID:alife-2027-conference@scientific-conference-calendar
@@ -51,13 +101,14 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ALIFE 2027 · Conference
 DESCRIPTION:International Conference on Artificial Life\nStatus: confirmed\
- , checked 2026-11-14\nOfficial source: https://alife.vscht.cz/\nVenue Rad
+ , checked 2026-12-31\nOfficial source: https://alife.vscht.cz/\nVenue Rad
  ar: https://gon-uri.github.io/venue-radar/#alife-2027\nNotes: Organizer s
  ite (2027.alife.org redirects there) confirms July 19-23 at the Dejvice C
- ampus\, Prague\; as of 2026-10-28 no 2027 call or deadlines are published
-  and the program is in early planning. The full-paper cutoff is a one-yea
- r proxy from the original 2026 March 30 deadline\, not its extension\; no
-  late-breaking abstract proxy is copied. Size is an editorial estimate.
+ ampus\, Prague\; a hybrid meeting. The call (published Dec 10\, read 2026
+ -12-31) sets full papers and 2-page research summaries for Feb 21\, 2027\
+ , 23:59 AoE\; submission opens Jan 18 (day only) and decisions come by Ma
+ y 10. A separate late-breaking abstract call opens in May\, with no date 
+ yet. Size is an editorial estimate.
 CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
  ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
  ional Cognition

@@ -14,6 +14,7 @@ import yaml
 from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
 from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, city_region, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
 from archival_options import ARCHIVAL_PATH, archival_label, load_archival_options, validate_archival_options, with_archival
+from paper_facts import load_paper_facts, paper_rules_html, validate_paper_facts, with_paper_facts
 from conference_scopes import SCOPES_PATH, all_topics, load_scopes, validate_scopes, with_scopes
 from deadline_changes import load_changes, moved_from
 
@@ -451,7 +452,8 @@ def _archival_tag(conference: dict[str, Any]) -> str:
 
 def _about_venue(conference: dict[str, Any]) -> str:
     """Expanded-row venue facts (ADR-050): the archival track stays visible;
-    the sourced scope summary sits behind a closed "About this venue" toggle."""
+    then this edition's paper rules (ADR-075); the sourced scope summary sits
+    behind a closed "About this venue" toggle."""
     parts = []
     value, entry = conference.get("_archival"), conference.get("_archival_entry")
     if value and entry:
@@ -463,13 +465,14 @@ def _about_venue(conference: dict[str, Any]) -> str:
         else:
             parts.append(f'<p class="about-archival"><b>Non-archival:</b> {escape(entry["track"])}'
                          f'<span class="about-year">{escape(source)}</span></p>')
+    parts.append(paper_rules_html(conference))
     scope = conference.get("scope") or {}
     if scope.get("scope_summary"):
         year = (f' <span class="about-year">(from the {scope["source_year"]} call)</span>'
                 if scope.get("source_year") and scope["source_year"] < conference["year"] else "")
         parts.append('<details class="about-details"><summary>About this venue</summary>'
                      f'<p>{escape(scope["scope_summary"])}{year}</p></details>')
-    return f'<div class="about-venue">{"".join(parts)}</div>' if parts else ""
+    return f'<div class="about-venue">{"".join(parts)}</div>' if any(parts) else ""
 
 
 def _quick_bar() -> str:
@@ -1136,9 +1139,12 @@ def build_site(
     errors.extend(validate_scopes(conferences, scopes, load_controlled_topics() or set()))
     archival = load_archival_options(archival_path)
     errors.extend(validate_archival_options(conferences, archival))
+    paper_facts = load_paper_facts()
+    if data_path == DATA_PATH:
+        errors.extend(validate_paper_facts(conferences, paper_facts))
     if errors:
         raise ValueError("conference data is invalid; run scripts/validate.py")
-    conferences = with_archival(with_scopes(conferences, scopes), archival)
+    conferences = with_paper_facts(with_archival(with_scopes(conferences, scopes), archival), paper_facts)
     # Finished editions live on their series page (ADR-070); old links to them
     # (#icml-2026) are sent there by core.js.
     listed = listed_editions(conferences, reference or feed_reference_date())

@@ -63,13 +63,13 @@ class NovemberEighteenReviewTests(unittest.TestCase):
 
     def test_decision_dates_cover_open_main_paper_editions(self):
         confirmed = {'icml-2027': '2027-05-03', 'sigir-2027': '2027-04-05', 'interspeech-2027': '2027-06-02',
-                     'rss-2027': '2027-04-30', 'ieee-icmla-2027': '2027-06-15'}
+                     'rss-2027': '2027-04-30', 'ieee-icmla-2027': '2027-06-15', 'alife-2027': '2027-05-10'}
         for edition, day in confirmed.items():
             decision = self.kinds(edition)['notification']
             self.assertEqual(decision['datetime'][:10], day, edition)
             self.assertEqual(decision.get('confidence', self.records[edition]['confidence']), 'confirmed', edition)
         # Projections start from the previous edition's original (pre-extension) pair.
-        for edition, day in {'neurips-2027': '2027-09-24', 'alife-2027': '2027-06-07', 'iva-2027': '2027-06-15',
+        for edition, day in {'neurips-2027': '2027-09-24', 'iva-2027': '2027-06-15',
                              'eusipco-2027': '2027-05-12', 'adma-2027': '2027-08-21'}.items():
             decision = self.kinds(edition)['notification']
             self.assertEqual((decision['datetime'][:10], decision['confidence']), (day, 'estimated'), edition)

@@ -21,6 +21,7 @@ import {checkReviewFixes} from './review_fixes.mjs';
 import {checkRowTimeline} from './row_timeline.mjs';
 import {checkSearch} from './search.mjs';
 import {checkMovedEditions} from './moved_editions.mjs';
+import {checkStarredTimeline} from './starred_timeline.mjs';
 import {clearFilters, onlyOpen, showClosed, tokenColor} from './ui.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
@@ -85,7 +86,7 @@ async function lane(...checks) {
 try {
   const lanes = Promise.all([
     lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue),
-    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions),
+    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline),
     lane(checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
   ]);
   lanes.catch(() => {});  // reported by the await below

@@ -8,8 +8,8 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), 'utf8');
 const context = vm.createContext({Intl, Date});
-vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction};`, context);
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction} = context.api;
+vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels} = context.api;
 const TYPES = new Set(['abstract', 'discussion_paper', 'extended_abstract', 'full_paper', 'journal_paper',
   'late_abstract', 'poster', 'regular_paper', 'resource_paper', 'short_paper', 'special_session_paper', 'workshop_paper']);
 
@@ -188,4 +188,48 @@ test('horizon bar: share of a 90-day window left, clamped', () => {
   assert.equal(horizonFraction(now + 200 * day, now), 1);
   assert.equal(horizonFraction(now - day, now), 0);
   assert.equal(horizonFraction(NaN, now), 0);
+});
+
+test('timeline: the paper route ahead, then a sent paper, then other submissions (ADR-074)', () => {
+  const now = Date.UTC(2026, 11, 24);
+  const at = (month, day) => Date.UTC(2027, month - 1, day);
+  const past = Date.UTC(2026, 10, 1);
+  const papers = new Set(['full_paper', 'regular_paper', 'short_paper']);
+  const dates = (details, start = '2027-07-01', confidence = 'confirmed') => timelineDates(details, start, confidence, now, TYPES, papers);
+  const type = (item) => item && item.type;
+  // The main paper wins over an earlier short one, with its own gate and the decision after it.
+  const full = dates([{type: 'short_paper', time: at(1, 5)}, {type: 'full_paper', time: at(2, 1)},
+    {type: 'abstract', time: at(1, 25), gate_for: 'full_paper'}, {type: 'notification', time: at(1, 20)}, {type: 'notification', time: at(4, 1)}]);
+  assert.deepEqual([type(full.submission), type(full.first), full.decision.time], ['full_paper', 'abstract', at(4, 1)]);
+  // Second round: the first round's decision is not the answer to it.
+  const rounds = dates([{type: 'full_paper', time: past}, {type: 'notification', time: now - 1},
+    {type: 'regular_paper', time: at(2, 18)}, {type: 'second_cycle_notification', time: at(4, 1)}]);
+  assert.deepEqual([type(rounds.submission), type(rounds.decision)], ['regular_paper', 'second_cycle_notification']);
+  // A sent paper outranks a poster call; without a decision date it does not.
+  const poster = {type: 'poster', time: at(3, 1)};
+  assert.equal(dates([{type: 'full_paper', time: past}, {type: 'notification', time: at(1, 13)}, poster]).submission.time, past);
+  assert.equal(type(dates([{type: 'full_paper', time: past}, poster]).submission), 'poster');
+  assert.equal(dates([{type: 'full_paper', time: past}]).submission, null);
+  assert.equal(dates([], '2027-07-01', 'estimated').conference.estimated, true);
+  assert.equal(dates([], '2026-12-24'), null, 'a meeting that has started is left out');
+});
+
+test('timeline: one line per edition to submit to or waiting for (ADR-074)', () => {
+  const now = 100;
+  const edition = (id, submission, conference) => ({id, dates: {submission: submission && {time: submission}, conference: {time: conference}}});
+  const ids = (list) => [...timelineEditions(list, now)].map((item) => item.id).join();
+  assert.equal(ids([edition('b', 400, 500), edition('a', 50, 200), edition('c', 700, 800)]), 'a,b');
+  assert.equal(ids([edition('b', null, 500), edition('a', null, 200)]), 'a', 'no submission at all: the next meeting');
+  assert.equal(ids([{id: 'x', dates: null}]), '');
+});
+
+test('timeline: month marks thin out and labels never touch (ADR-074)', () => {
+  const start = Date.UTC(2026, 11, 24);
+  const end = Date.UTC(2027, 8, 27);
+  const months = (width) => [...monthTicks(start, end, width)].map((time) => new Date(time).getUTCMonth() + 1);
+  assert.deepEqual(months(900), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  assert.deepEqual(months(340), [1, 3, 5, 7, 9]);
+  assert.deepEqual([...spreadLabels([50, 150], [40, 40], 200)], [30, 130], 'centred when there is room');
+  assert.deepEqual([...spreadLabels([50, 60, 195], [40, 40, 40], 200)], [30, 76, 160]);
+  assert.deepEqual([...spreadLabels([190, 195], [40, 40], 200)], [114, 160], 'pushed back from the edge');
 });

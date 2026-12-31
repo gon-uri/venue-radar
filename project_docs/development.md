@@ -93,7 +93,8 @@ city-index (`tests/city_index.mjs`, ADR-061) and review-fix
 1440/1051/1050/768/390/320px, route/countdown/gate transitions, independent card
 expansion, filters/scope matching, maps, branding, light and dark schemes,
 accessibility and overflow.
-It also covers search and the place/date lines (`tests/search.mjs`, ADR-069).
+It also covers search and the place/date lines (`tests/search.mjs`, ADR-069)
+and the starred timeline (`tests/starred_timeline.mjs`, ADR-074).
 Independent checks run side by side, each in its own browser context.
 
 The suite tests a page built from the frozen catalogue in

@@ -390,7 +390,9 @@ function initializeTips() {
     const height = bubble.offsetHeight;
     const left = Math.min(Math.max(margin, box.left + box.width / 2 - width / 2), window.innerWidth - width - margin);
     const below = box.bottom + 6;
-    const top = below + height + margin > window.innerHeight && box.top - height - 6 > margin ? box.top - height - 6 : below;
+    const above = box.top - height - 6;
+    // Timeline marks ask for "above": the lines below are the ones compared (ADR-074).
+    const top = (owner.dataset.tipSide === 'above' || below + height + margin > window.innerHeight) && above > margin ? above : below;
     bubble.style.left = `${left}px`;
     bubble.style.top = `${top}px`;
   };

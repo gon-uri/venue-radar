@@ -33,6 +33,7 @@ explicit refinements take precedence. Current rules live in
 | Traffic statistics (GoatCounter, no cookies) | ADR-071 (replaces ADR-056's Google tag) |
 | Deadline-change log, page and feed | ADR-072 |
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
+| Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -1968,3 +1969,37 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: keeping the status column with shorter labels (still
   a column of mostly equal values); hiding Topics or Size (both are used to
   scan).
+
+## ADR-074: Starred Venues On One Timeline
+
+- Status: Built on 2026-12-24 from the owner-chosen mock-up ("Build the
+  timeline"); the owner approved the result and wording on 2026-12-31.
+- Date: 2026-12-24
+- Context: Planning a second submission means knowing which deadlines fall
+  before another venue's decision. The list shows one next step per venue, so
+  the comparison had to be done by hand.
+- Decision:
+  1. From two starred series on, Upcoming Deadlines shows a panel above the
+     list: one line per edition with what is due, the decision and the meeting
+     on a shared month scale that starts today.
+  2. It follows the stars, never the filters. "Share starred" is unchanged.
+  3. Lines (`timelineDates`, `timelineEditions` in `logic.js`): the next edition
+     to submit to, plus editions whose decision is still ahead; with neither,
+     the next meeting. Main papers come before other paper tracks, a sent paper
+     before posters and abstracts. The decision is the first one after that
+     submission, so a second round never shows the first round's decision.
+  4. A mandatory first step is a small dot; if it has closed, the deadline's
+     tip says so. Estimated dates carry "~", a dashed ring and "(estimated)".
+     Dates use the deadline's own offset, as in the list.
+  5. Six lines, then "Show all N". The panel folds; it starts folded on phones,
+     and the choice is remembered (localStorage `venue-radar:timeline`).
+  6. Starring keeps the clicked row in place while the panel comes and goes.
+  7. The drawing is hidden from screen readers, which get each line as a
+     sentence.
+- Consequences: The timeline can name another date than the list, because the
+  list counts down to any open route (for example a poster call or a journal
+  track). Editions without a stored decision date show none. Tests:
+  `tests/starred_timeline.mjs`, `tests/js/logic.test.mjs`.
+- Alternatives considered: a third layout beside Table and Agenda (the toolbar
+  has no room, and the list should stay visible); showing every route of an
+  edition (unreadable from two venues on).

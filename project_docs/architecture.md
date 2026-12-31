@@ -131,7 +131,9 @@ for the aggregate, topic and series feeds (ADR-039).
 
 All recorded milestones can enter ICS even if they are not fresh-submission
 opportunities. The website's opportunities checkbox does not rewrite downloads.
-Date-only cutoffs export all-day events. A `cutoff_note` is added to the event
+A timed milestone exports the last hour before its cutoff, so the event ends at
+the deadline, and its description states the cutoff (ADR-076). Date-only cutoffs
+export all-day events. A `cutoff_note` is added to the event
 description. Event titles are `<short title> (est.) · <label>`; descriptions
 carry status, submission format, the source and a link to the edition row;
 an edition's Notes appear once, on its meeting event (ADR-045). The four

@@ -6,7 +6,8 @@ export const onlyOpen = (page) => page.evaluate(() => openOnly);
 
 // Clear every filter, then list closed editions too: most suites check both.
 export async function clearFilters(page) {
-  await page.locator('#clear-filters').click();
+  // The button is disabled while there is nothing to clear (ADR-076).
+  if (await page.locator('#clear-filters').isEnabled()) await page.locator('#clear-filters').click();
   await showClosed(page, true);
 }
 

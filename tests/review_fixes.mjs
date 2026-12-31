@@ -53,4 +53,78 @@ export async function checkReviewFixes(page, url) {
   assert(chip.width < 60, 'The size chip keeps its own width');
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   console.log('Review fixes passed: rail/footer, top-aligned rows, ranks, tablet topics, topic chevrons, community buttons, giscus theme, phone cards.');
+
+  // ADR-076: small finishes.
+  // Clear filters is disabled until there is something to clear.
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto(base);
+  const clear = page.locator('#clear-filters');
+  assert(await clear.isDisabled(), 'Nothing to clear on the default list');
+  for (const act of [
+    () => page.locator('#search').fill('vision'),
+    () => page.locator('[data-within="90"]').click(),
+    () => page.locator('[data-family-toggle="neuroscience"]').check(),
+    () => page.locator('#show-hidden').click(),
+    () => page.locator('#topic-match').selectOption('all'),
+  ]) {
+    await act();
+    assert(await clear.isEnabled(), 'Any change can be cleared');
+    await clear.click();
+    assert(await clear.isDisabled(), 'Clearing returns to the default list');
+  }
+  // The empty view still clears.
+  await page.locator('#search').fill('zzzz');
+  await page.locator('#deadlines-empty button', {hasText: 'Clear filters'}).click();
+  assert.equal(await page.locator('#search').inputValue(), '');
+
+  // The count ends at the right edge, with or without "Show N closed".
+  const rightGap = async (id) => {
+    const bar = await page.locator('.tab-toolbar').boundingBox();
+    const box = await page.locator(id).boundingBox();
+    return Math.abs(bar.x + bar.width - box.x - box.width);
+  };
+  assert(await rightGap('#show-hidden') < 2);
+  await page.locator('#search').fill('zzzz');
+  assert(await rightGap('#result-count') < 2, 'No gap where the hidden button was');
+  await clear.click();
+
+  // One line holds both counts on Conferences & Map; Upcoming Deadlines has one.
+  assert(await page.locator('#map-count').isHidden());
+  await page.locator('#tab-conferences').click();
+  assert.match(await page.locator('#map-count').innerText(), /^\d+ confirmed on the map$/);
+  assert(Math.abs((await page.locator('#map-count').boundingBox()).y - (await page.locator('#result-count').boundingBox()).y) < 2);
+  await page.locator('#tab-deadlines').click();
+
+  // Subscribe menu: nothing preselected, buttons appear with a choice.
+  await page.locator('#calendar-menu > summary').click();
+  for (const id of ['feed-family', 'feed-topic', 'feed-series']) {
+    const select = page.locator(`#${id}`);
+    const actions = select.locator('xpath=..').locator('[data-feed-actions]');
+    assert.equal(await select.inputValue(), '');
+    assert(await actions.isHidden(), `${id}: no buttons before a choice`);
+    await select.selectOption({index: 2});
+    assert(await actions.isVisible());
+    assert.equal(await actions.locator('[data-feed-download]').getAttribute('href'), await select.inputValue());
+    await select.selectOption('');
+    assert(await actions.isHidden());
+  }
+  await page.keyboard.press('Escape');
+
+  // Phone sheet: Clear filters beside "Show N conferences"; the sheet stays open.
+  for (const width of [390, 320]) {
+    await page.setViewportSize({width, height: 844});
+    await page.goto(base);
+    await page.locator('#filter-details > summary').click();
+    const sheetClear = page.locator('[data-sheet-clear]');
+    assert(await sheetClear.isDisabled());
+    await page.locator('[data-filter-group="size"][value="l"]').check();
+    const a = await sheetClear.boundingBox(), b = await page.locator('.sheet-apply').boundingBox();
+    assert(a.x + a.width <= b.x && Math.abs(a.y - b.y) < 2 && a.height >= 44 && b.height < 52, `One line of actions at ${width}px`);
+    await sheetClear.click();
+    assert(!(await page.locator('[data-filter-group="size"][value="l"]').isChecked()));
+    assert(await page.locator('#filter-details').evaluate(node => node.open), 'The sheet stays open');
+    assert(await page.locator('.sheet-apply').evaluate(node => document.activeElement === node), 'Focus stays in the sheet');
+    await page.keyboard.press('Tab');
+    assert(await page.locator('.sheet-close').evaluate(node => document.activeElement === node), 'Tab wraps inside the sheet');
+  }
 }

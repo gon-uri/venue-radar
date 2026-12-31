@@ -101,6 +101,22 @@ class CatalogMetadataTests(unittest.TestCase):
         self.assertIn('l4dc-2027: last_checked 2026-11-01 is in the future', errors)
         self.assertTrue(any('open_observed_on is in the future' in error for error in errors), errors)
 
+    def test_timed_event_ends_at_the_cutoff_and_names_it(self):
+        """ADR-076: the event is the last hour before the deadline."""
+        item = deepcopy(next(item for item in self.conferences if item['id'] == 'l4dc-2027'))
+        for kind, stated, start, end, line in (
+            ('full_paper', '2027-01-14T23:59:00-12:00', '20270115T105900Z', '20270115T115900Z',
+             'Deadline: January 14, 2027 23:59 AoE, when this event ends'),
+            ('abstract', '2027-03-01T00:30:00+02:00', '20270228T213000Z', '20270228T223000Z',
+             'Deadline: March 1, 2027 00:30 UTC+2, when this event ends'),
+            ('notification', '2027-05-03T20:00:00Z', '20270503T190000Z', '20270503T200000Z',
+             'Expected by: May 3, 2027 20:00 UTC, when this event ends'),
+        ):
+            event = _deadline_event(item, {'type': kind, 'label': 'Step', 'datetime': stated})
+            text = '\r\n'.join(event).replace('\r\n ', '')
+            self.assertIn(f'DTSTART:{start}\r\nDTEND:{end}\r\n', text)
+            self.assertIn(line.replace(',', '\\,'), text)
+
     def test_date_only_cutoff_is_all_day_but_uid_stays_stable(self):
         item = next(item for item in self.conferences if item['id'] == 'l4dc-2027')
         deadline = deepcopy(item['deadlines'][0])

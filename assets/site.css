@@ -70,8 +70,6 @@ td[data-label="Conference"] > a { font-weight: 600; }
 .deadline-toggle { flex: 0 0 20px; }
 .acceptance-cell { font-size: .75rem; }
 .map-section { margin: 8px 0 24px; }
-.map-heading { display: flex; justify-content: flex-end; margin-bottom: 10px; }
-.map-heading span { color: var(--muted); font-size: .75rem; }
 #conference-map { height: 350px; width: 100%; border: 1px solid var(--line); border-radius: 4px; background: var(--map-water); box-sizing: border-box; }
 .leaflet-container { font: inherit; z-index: 0; }
 .leaflet-control-attribution { font-size: 10px; }
@@ -594,9 +592,9 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .sheet-title { font-weight: 600; font-size: 1rem; }
   .sheet-close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
   .sheet-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  .filter-details[open] .sheet-foot { display: block; position: sticky; bottom: 0; z-index: 2; margin: 16px -16px 0;
+  .filter-details[open] .sheet-foot { display: flex; align-items: center; gap: 12px; position: sticky; bottom: 0; z-index: 2; margin: 16px -16px 0;
     padding: 10px 16px max(12px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--bg); }
-  .sheet-apply { width: 100%; min-height: 48px; border: 1px solid var(--accent-dark); border-radius: 8px; background: var(--accent-dark); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .sheet-apply { flex: 1 1 auto; min-width: 0; min-height: 48px; border: 1px solid var(--accent-dark); border-radius: 8px; background: var(--accent-dark); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
 }
 
 /* ADR-059: Table | Agenda switch and the agenda layout. The agenda keeps the
@@ -962,7 +960,6 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .view-switch { gap: 2px; font-size: .75rem; }
   .view-switch button { min-height: 26px; padding: 2px 9px; }
   .toolbar-actions { flex-flow: row nowrap; align-items: center; gap: 10px; }
-  .tab-toolbar:has(.horizon[hidden]) #show-hidden[hidden] { display: none !important; }  /* Conferences tab: no range to choose, so no space is kept */
   /* A closed row shows two topics and "+N"; opening it shows them all. */
   #panel-deadlines:not(.agenda-view) tr:not(.is-expanded) .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #panel-deadlines:not(.agenda-view) tr:not(.is-expanded) .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
@@ -1061,4 +1058,23 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .tl-row { grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
   .tl-name { justify-self: start; padding: 6px 0 2px; }
   .tl-foot .link-button { min-height: 36px; }
+}
+
+/* ADR-076: small finishes. The count always ends at the right edge: the space
+   kept for a hidden "Show N closed" moves to its left. */
+#show-hidden[hidden] { order: -1; }
+.tab-toolbar:has(.horizon[hidden]) #show-hidden[hidden] { display: none !important; }  /* Conferences tab: no range to choose, so no space is kept */
+.counts { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 16px; }
+#map-count { color: var(--muted); font-size: .8125rem; white-space: nowrap; }
+/* Nothing to clear yet. */
+.clear-filters:disabled, .sheet-clear:disabled { color: var(--muted); font-weight: 400; text-decoration: none; cursor: default; }
+@media (max-width: 760px) {
+  .filter-content .check-list { background: none; }
+  .sheet-clear { flex: none; min-height: 48px; padding: 0 8px; border: 0; background: none; color: var(--accent-dark); font: inherit; font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .sheet-clear:focus-visible, .sheet-apply:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+@media (max-width: 360px) {
+  .filter-details[open] .sheet-foot { gap: 8px; }
+  .sheet-clear { padding: 0 2px; }
+  .sheet-apply { font-size: .875rem; }
 }

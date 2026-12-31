@@ -1168,6 +1168,7 @@ def build_site(
     custom_js = (ASSETS_DIR / 'site.js').read_text(encoding='utf-8')
     # Core client logic lives in assets/ (pure helpers first) instead of this template.
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
+    timeline_js = (ASSETS_DIR / 'timeline.js').read_text(encoding='utf-8')
     core_js = (ASSETS_DIR / 'core.js').read_text(encoding='utf-8')
     visits_js = (ASSETS_DIR / 'visits.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
@@ -1330,6 +1331,10 @@ def build_site(
       </div>
 
       <div class="tab-panel" id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines" data-tab-panel="deadlines">
+        <details class="starred-timeline" id="starred-timeline" open hidden>
+          <summary><h2>Timeline of your starred venues</h2></summary>
+          <div data-timeline-body></div>
+        </details>
         <div class="empty-state" id="deadlines-empty" hidden></div>
         <div class="table-wrap">
           <table>
@@ -1448,6 +1453,7 @@ def build_site(
   <script type="application/json" id="venue-config">{venue_config}</script>
   <script>{visits_js}</script>
   <script>{logic_js}
+{timeline_js}
 {core_js}</script>
   <script>{leaflet_js}
   updateConferenceMap();</script>

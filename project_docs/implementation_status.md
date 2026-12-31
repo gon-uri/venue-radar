@@ -117,6 +117,9 @@ additions, not from an older session entry or a filtered website screenshot.
   the name, one toolbar line from 1280px, 8 full rows on a 1440x900 screen
   (5 before), rank and rate on phone cards. Wording and layout approved
   by the owner.
+- Timeline of starred venues (ADR-074, 2026-12-24): from two starred series, a
+  panel above the deadline list compares submission, decision and meeting dates
+  on one scale. Layout and wording approved by the owner on 2026-12-31.
 - Every ICORE A*/A series has a sourced historical acceptance rate except ICDM
   and ICWSM (no edition-specific organizer figure found) and ACM SIGGRAPH (only
   a rounded total and a conditional list), reviewed 2026-12-24.

@@ -267,3 +267,16 @@ Approved by the owner on 2026-12-24:
   confirmed."; "The submission site is confirmed open."; "The organizers
   announced when submissions open."; "The meeting is known but no call is
   published yet."; "Accepted work is not published in proceedings."
+
+## Timeline Of Starred Venues (ADR-074)
+
+Approved by the owner on 2026-12-31:
+
+- Title: "Timeline of your starred venues". Scale: "Today", then months.
+- Key: "Submission due", "First required step", "Decision", "Conference
+  starts", "~ Estimated".
+- Tips and screen-reader text: "Submission due Jan 22, 2027", "Submission
+  closed Nov 11, 2026", "First required step Jan 14, 2027", "First required
+  step closed Jan 14, 2027", "Decision May 3, 2027", "Conference starts Jul 31,
+  2027", plus "(estimated)".
+- Below: "Show all 12" / "Show fewer"; "No upcoming dates: <names>."

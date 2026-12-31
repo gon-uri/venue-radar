@@ -518,6 +518,7 @@ function applyFilters() {
   updateConferenceMap();
   renderFocus();
   renderPlanBButtons(now);
+  renderTimeline(now);
   writeUrlState();
 }
 
@@ -892,10 +893,14 @@ window.addEventListener("popstate", () => {
 document.querySelectorAll("[data-star]").forEach((button) => {
   button.addEventListener("click", () => {
     const slug = button.dataset.star;
+    const top = button.getBoundingClientRect().top;
     if (starred.has(slug)) starred.delete(slug); else starred.add(slug);
     saveStarred();
     renderStars();
     applyFilters();
+    // The toolbar controls and the timeline above come and go with the stars;
+    // the row just clicked stays under the pointer (ADR-074).
+    if (button.offsetParent) scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
   });
 });
 starredOnly.addEventListener("change", applyFilters);
@@ -958,6 +963,8 @@ renderLocalTimes();
 readUrlState();
 renderStars();
 applyFilters();
+// Opening the timeline, returning to its tab or resizing gives it a new width.
+new ResizeObserver(() => renderTimeline()).observe(timelineBody);
 followHash();
 // Re-render on each wall-clock minute, so "43 min" never lags, and as soon as
 // a tab is shown again (background tabs throttle or suspend timers).

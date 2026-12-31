@@ -298,6 +298,73 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
   };
 }
 
+// ---- Starred venues on one timeline (ADR-074).
+// The dates one edition contributes: what is due, the decision that follows it
+// and the meeting. A paper route ahead comes first, main papers before other
+// tracks; then a paper already sent whose decision is ahead; then any other
+// submission. Null once the meeting has started.
+const MAIN_PAPER_TYPES = ["full_paper", "regular_paper"];
+function timelineDates(details, conferenceStart, confidence, now, submissionTypes, paperTypes) {
+  const start = Date.parse(`${conferenceStart}T00:00:00Z`);
+  if (!(start > now)) return null;
+  const byTime = (a, b) => a.time - b.time;
+  const routes = details.filter((item) => submissionTypes.has(item.type) && !item.gate_for).sort(byTime);
+  const papers = routes.filter((item) => paperTypes.has(item.type));
+  const decisionAfter = (route) => details
+    .filter((item) => /(^|_)notification$/.test(item.type) && item.time > route.time).sort(byTime)[0] || null;
+  const ahead = (list) => list.filter((item) => item.time > now);
+  const awaiting = (list) => list.filter((item) => item.time <= now && decisionAfter(item)?.time > now).at(-1);
+  const submission = ahead(papers).find((item) => MAIN_PAPER_TYPES.includes(item.type)) || ahead(papers)[0]
+    || awaiting(papers) || ahead(routes)[0] || awaiting(routes) || null;
+  const gate = submission && details.filter((item) => item.gate_for === submission.type).sort(byTime)[0];
+  return {
+    submission,
+    first: gate && gate.time < submission.time ? gate : null,
+    decision: submission && decisionAfter(submission),
+    conference: {
+      type: "conference_start", time: start,
+      estimated: ["estimated", "not_yet_announced", "stale"].includes(confidence),
+    },
+  };
+}
+
+// The editions of one series worth a line: the next one to submit to and any
+// whose decision is still ahead; otherwise the next meeting.
+function timelineEditions(editions, now) {
+  const listed = editions.filter((item) => item.dates).sort((a, b) => a.dates.conference.time - b.dates.conference.time);
+  const next = listed.filter((item) => item.dates.submission?.time > now)
+    .sort((a, b) => a.dates.submission.time - b.dates.submission.time)[0];
+  const chosen = listed.filter((item) => item === next || (item.dates.submission && item.dates.submission.time <= now));
+  return chosen.length ? chosen : listed.slice(0, 1);
+}
+
+// Month marks between two instants, thinned until their labels fit.
+function monthTicks(start, end, width, minGap = 64) {
+  const perMonth = width / ((end - start) / (30.44 * DAY_MS));
+  const step = [1, 2, 3, 6, 12].find((months) => months * perMonth >= minGap) || 12;
+  const first = new Date(start);
+  const ticks = [];
+  for (let month = first.getUTCMonth() + 1; ; month += 1) {
+    const time = Date.UTC(first.getUTCFullYear(), month, 1);
+    if (time > end) return ticks;
+    if (new Date(time).getUTCMonth() % step === 0) ticks.push(time);
+  }
+}
+
+// Left edges for labels centred on their marks, pushed apart where they would
+// touch and kept inside the track.
+function spreadLabels(centers, widths, total, gap = 6) {
+  const lefts = [];
+  centers.forEach((center, i) => {
+    lefts[i] = Math.max(0, center - widths[i] / 2, i ? lefts[i - 1] + widths[i - 1] + gap : 0);
+  });
+  for (let i = lefts.length - 1, limit = total; i >= 0; i -= 1) {
+    lefts[i] = Math.max(0, Math.min(lefts[i], limit - widths[i]));
+    limit = lefts[i] - gap;
+  }
+  return lefts;
+}
+
 // Series pages (ADR-070): marks passed steps, highlights the next one and adds
 // its countdown. The page is complete without this. Loaded after logic.js.
 document.querySelectorAll(".schedule").forEach((table) => {

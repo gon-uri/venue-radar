@@ -70,6 +70,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/build_site.py` | HTML/table/milestone generation, head metadata, icon sprite, evidence lines and host-zone cutoff instants. Embeds the assets below and a small JSON config. |
 | `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
+| `assets/timeline.js` | The timeline of starred venues above the list (ADR-074). Its date rules, month marks and label placing are in `logic.js`. |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, offline map (token colours), optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
 | `data/deadline_changes.yml`, `scripts/deadline_changes.py`, `scripts/record_changes.py`, `scripts/build_changes.py` | The deadline-change log, its checks, and its page and feed (ADR-072). |
 | `assets/visits.js` | The cookie-free visit counter on every page (ADR-071). |
@@ -93,9 +94,9 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
 in `logic.js` with a unit test; code that reads or changes the page goes in
-`core.js` or `site.js`. The generator emits markup, the `#venue-config` JSON and
-the asset contents in this order: map data and site.js, config, logic.js and
-core.js, then Leaflet. Prefer these boundaries; a documentation cleanup is not a
+`core.js`, `timeline.js` or `site.js`. The generator emits markup, the `#venue-config` JSON and
+the asset contents in this order: map data and site.js, config, logic.js,
+timeline.js and core.js, then Leaflet. Prefer these boundaries; a documentation cleanup is not a
 reason to move behavior.
 
 ## Generated Outputs And Identity
@@ -194,7 +195,8 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   Filters, search, match mode, tab and toggles live in the query string; a
   followed hash is dropped once the visitor changes the view. Series
   can be starred per browser (localStorage `venue-radar:starred`), with a
-  Starred only filter and feed shortcuts. Expanded schedules and mobile More
+  Starred only filter, feed shortcuts and, from two on, a shared timeline
+  (ADR-074). Expanded schedules and mobile More
   info show an evidence line: sources, review date, Copy link and a prefilled
   correction form.
 

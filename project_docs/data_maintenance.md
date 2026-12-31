@@ -279,6 +279,15 @@ A sourced qualitative-only entry needs `band` and `basis` and displays
 `(estimated)`. Otherwise leave the series absent/Unknown. Do not derive rates
 from rankings, the retired Difficulty field, reputation or accepted-only lists.
 
+### Submission Rules (ADR-075)
+
+When you review a call, add or correct its entry in `data/paper_facts.yml`:
+length, review, preprints and dual submission, for the main paper route (or the
+abstract, where only abstracts are taken). Read this edition's own pages, or a
+standing policy they link as applying; never last year's call. Leave out a rule
+the call does not state. Set `checked` to the review day. A new edition starts
+without rules.
+
 ### Archival Option Values (ADR-047)
 
 Work through the "Archival option" backlog in the weekly report. For each

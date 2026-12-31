@@ -59,7 +59,9 @@ class DecemberReviewTests(unittest.TestCase):
     def test_confirmed_meetings_enter_map_but_unknown_days_do_not(self):
         mapped = {item["id"] for item in map_events(self.conferences, load_mapping(CITIES_PATH))}
         self.assertTrue({"chil-2027", "biosig-2027"} <= mapped)
-        self.assertNotIn("iva-2027", mapped)
+        # IVA 2027 published its days (read 2026-12-31).
+        self.assertIn("iva-2027", mapped)
+        self.assertNotIn("dynamics-days-europe-2027", mapped)
         self.assertEqual(self.records["biosig-2027"]["location"], "Darmstadt, Germany")
         self.assertEqual(self.deadlines("chil-2027")["doctoral_symposium"]["confidence"], "estimated")
 

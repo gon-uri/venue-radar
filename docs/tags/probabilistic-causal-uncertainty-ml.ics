@@ -152,22 +152,6 @@ URL:https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-blue-sky-ide
  as/
 END:VEVENT
 BEGIN:VEVENT
-UID:ijcnn-2027-deadline-workshop-proposal@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20261115
-DTEND;VALUE=DATE:20261116
-SUMMARY:IJCNN 2027 · Special session and workshop proposal deadline
-DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
- 7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
- ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
- tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
- s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
-CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
- Statistical Foundations,Signal Processing
-URL:https://ijcnn.org/2027/authors/call-for-papers
-END:VEVENT
-BEGIN:VEVENT
 UID:clear-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20261117T115900Z
@@ -209,7 +193,24 @@ DTEND;VALUE=DATE:20261201
 SUMMARY:IJCNN 2027 · Competition and tutorial proposal deadline
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
+ ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
+ tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
+ s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Signal Processing
+URL:https://ijcnn.org/2027/authors/call-for-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:ijcnn-2027-deadline-workshop-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:IJCNN 2027 · Special session and workshop proposal deadline (exten
+ ded)
+DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
+ 7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -305,7 +306,7 @@ DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:IEEE SSP 2027 · Special session and tutorial proposals due
 DESCRIPTION:IEEE Statistical Signal Processing Workshop\nMeeting: 2027-06-2
- 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-10-28
+ 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-12-31
  \nCutoff time unannounced: official deadline day only. Verify the organiz
  er's submission portal.\nFormat: Paper-based / specialist workshop\; Arch
  ival option: Yes\nOfficial source: https://ssp27.ieeesps.org/call-for-pap
@@ -403,7 +404,7 @@ DTEND:20270115T125900Z
 SUMMARY:ICML 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-12-23\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -434,7 +435,7 @@ DTEND:20270123T125900Z
 SUMMARY:ICML 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-12-23\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -464,12 +465,27 @@ DTSTART:20270130T115900Z
 DTEND:20270130T125900Z
 SUMMARY:COLT 2027 · Submission deadline
 DESCRIPTION:Conference on Learning Theory\nMeeting: 2027-06-28 to 2027-07-0
- 2\, Tokyo\, Japan\nStatus: confirmed\, checked 2026-11-14\nFormat: Paper-
+ 2\, Tokyo\, Japan\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-
  based / theory-focused\; Archival option: Yes\nOfficial source: https://l
  earningtheory.org/colt2027/cfp.html\nVenue Radar: https://gon-uri.github.
  io/venue-radar/#colt-2027
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://learningtheory.org/colt2027/cfp.html
+END:VEVENT
+BEGIN:VEVENT
+UID:icml-2027-deadline-workshop@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270130T115900Z
+DTEND:20270130T125900Z
+SUMMARY:ICML 2027 · Workshop application deadline
+DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
+ 31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
+ 026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ ttps://icml.cc/Conferences/2027/CallForWorkshops\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#icml-2027
+CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
+ Representation Learning,Time Series & Sequential Data
+URL:https://icml.cc/Conferences/2027/CallForWorkshops
 END:VEVENT
 BEGIN:VEVENT
 UID:aime-2027-deadline-abstract@scientific-conference-calendar
@@ -479,7 +495,7 @@ DTEND:20270201T125900Z
 SUMMARY:AIME 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
  \nMeeting: 2027-07-05 to 2027-07-08\, Amsterdam\, Netherlands\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / clinical AI\; Archiva
+ nfirmed\, checked 2026-12-31\nFormat: Paper-based / clinical AI\; Archiva
  l option: Yes\nOfficial source: https://aime27.aimedicine.info/call-for-p
  apers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#aime-2027
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Biomedical Imaging,Pro
@@ -494,7 +510,7 @@ DTEND;VALUE=DATE:20270201
 SUMMARY:IJCNN 2027 · Regular paper submission deadline
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -527,7 +543,7 @@ DTEND;VALUE=DATE:20270204
 SUMMARY:CHIL 2027 · Submissions due
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
  06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: confirmed\, check
- ed 2026-12-06\nCutoff time unannounced: official deadline day only. Verif
+ ed 2026-12-31\nCutoff time unannounced: official deadline day only. Verif
  y the organizer's submission portal.\nFormat: Paper-based\; Archival opti
  on: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-papers/\nV
  enue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
@@ -543,7 +559,7 @@ DTEND:20270208T125900Z
 SUMMARY:AIME 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
  \nMeeting: 2027-07-05 to 2027-07-08\, Amsterdam\, Netherlands\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / clinical AI\; Archiva
+ nfirmed\, checked 2026-12-31\nFormat: Paper-based / clinical AI\; Archiva
  l option: Yes\nOfficial source: https://aime27.aimedicine.info/call-for-p
  apers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#aime-2027
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Biomedical Imaging,Pro
@@ -557,7 +573,7 @@ DTSTART:20270208T115900Z
 DTEND:20270208T125900Z
 SUMMARY:IEEE SSP 2027 · Paper submission deadline
 DESCRIPTION:IEEE Statistical Signal Processing Workshop\nMeeting: 2027-06-2
- 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-10-28
+ 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-12-31
  \nFormat: Paper-based / specialist workshop\; Archival option: Yes\nOffic
  ial source: https://ssp27.ieeesps.org/submit-paper/\nVenue Radar: https:/
  /gon-uri.github.io/venue-radar/#ieee-ssp-2027
@@ -613,22 +629,6 @@ DESCRIPTION:International Symposium on Intelligent Data Analysis\nMeeting:
 CATEGORIES:Data Mining & Data Science,Machine Learning,Probabilistic\, Caus
  al & Uncertainty ML,Time Series & Sequential Data
 URL:https://ida2027.eu/phd-forum/
-END:VEVENT
-BEGIN:VEVENT
-UID:icml-2027-deadline-workshop@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270214T115900Z
-DTEND:20270214T125900Z
-SUMMARY:ICML 2027 (est.) · Workshop application deadline
-DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
- 31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: estimated\, checked 2
- 026-12-23. Check the organizer's call before relying on it.\nFormat: Pape
- r-based\; Archival option: Yes\nPrevious edition's page: https://icml.cc/
- Conferences/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-rada
- r/#icml-2027
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
- Representation Learning,Time Series & Sequential Data
-URL:https://icml.cc/Conferences/2026/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:ecai-2027-deadline-tutorial-proposal@scientific-conference-calendar
@@ -688,7 +688,7 @@ DTEND;VALUE=DATE:20270222
 SUMMARY:ISF 2027 · Invited session proposals (3-4 committed talks\, emaile
  d to the organizers)
 DESCRIPTION:International Symposium on Forecasting\nMeeting: 2027-06-20 to 
- 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-10-31\nCut
+ 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-12-31\nCut
  off time unannounced: official deadline day only. Verify the organizer's 
  submission portal.\nFormat: Abstract-based / non-archival (accepted 350-w
  ord abstracts published as entered\; no full-paper proceedings)\; Archiva
@@ -706,7 +706,7 @@ DTEND;VALUE=DATE:20270222
 SUMMARY:ISF 2027 · IIF travel award applications (funding\, mainly for stu
  dents\; full paper plus separate abstract)
 DESCRIPTION:International Symposium on Forecasting\nMeeting: 2027-06-20 to 
- 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-10-31\nCut
+ 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-12-31\nCut
  off time unannounced: official deadline day only. Verify the organizer's 
  submission portal.\nFormat: Abstract-based / non-archival (accepted 350-w
  ord abstracts published as entered\; no full-paper proceedings)\; Archiva
@@ -758,7 +758,7 @@ DTEND:20270227T125900Z
 SUMMARY:UAI 2027 · Paper submission deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
  2027-08-16 to 2027-08-20\, Toronto\, Canada\nStatus: confirmed\, checked 
- 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial s
+ 2026-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial s
  ource: https://www.auai.org/uai2027/call_for_papers\nVenue Radar: https:/
  /gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
@@ -773,7 +773,7 @@ DTEND;VALUE=DATE:20270301
 SUMMARY:AIME 2027 · Workshop proposal deadline
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
  \nMeeting: 2027-07-05 to 2027-07-08\, Amsterdam\, Netherlands\nStatus: co
- nfirmed\, checked 2026-11-14\nCutoff time unannounced: official deadline 
+ nfirmed\, checked 2026-12-31\nCutoff time unannounced: official deadline 
  day only. Verify the organizer's submission portal.\nFormat: Paper-based 
  / clinical AI\; Archival option: Yes\nOfficial source: https://aime27.aim
  edicine.info/call-for-workshops-tutorials/\nVenue Radar: https://gon-uri.
@@ -790,7 +790,7 @@ DTEND;VALUE=DATE:20270308
 SUMMARY:ISF 2027 · Abstract submission (350 words\; one talk per presenter
  \; regular or invited-session track)
 DESCRIPTION:International Symposium on Forecasting\nMeeting: 2027-06-20 to 
- 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-10-31\nCut
+ 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-12-31\nCut
  off time unannounced: official deadline day only. Verify the organizer's 
  submission portal.\nFormat: Abstract-based / non-archival (accepted 350-w
  ord abstracts published as entered\; no full-paper proceedings)\; Archiva
@@ -845,7 +845,7 @@ DTEND:20270314T125900Z
 SUMMARY:CHIL 2027 (est.) · Doctoral symposium application
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
  06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: estimated\, check
- ed 2026-12-06. Check the organizer's call before relying on it.\nFormat: 
+ ed 2026-12-31. Check the organizer's call before relying on it.\nFormat: 
  Paper-based\; Archival option: Yes\nOfficial source: https://chil.ahli.cc
  /submit/doctoral-symposium/\nVenue Radar: https://gon-uri.github.io/venue
  -radar/#chil-2027
@@ -861,7 +861,7 @@ DTEND;VALUE=DATE:20270316
 SUMMARY:AIME 2027 · Tutorial proposal deadline
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
  \nMeeting: 2027-07-05 to 2027-07-08\, Amsterdam\, Netherlands\nStatus: co
- nfirmed\, checked 2026-11-14\nCutoff time unannounced: official deadline 
+ nfirmed\, checked 2026-12-31\nCutoff time unannounced: official deadline 
  day only. Verify the organizer's submission portal.\nFormat: Paper-based 
  / clinical AI\; Archival option: Yes\nOfficial source: https://aime27.aim
  edicine.info/call-for-workshops-tutorials/\nVenue Radar: https://gon-uri.
@@ -878,7 +878,7 @@ DTEND;VALUE=DATE:20270316
 SUMMARY:IJCNN 2027 · Regular paper acceptance notification
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nCutoff time unannounced: official deadline day only. Ver
+ cked 2026-12-31\nCutoff time unannounced: official deadline day only. Ver
  ify the organizer's submission portal.\nFormat: Paper-based\; Archival op
  tion: Yes\nOfficial source: https://ijcnn.org/2027/authors/call-for-paper
  s\nVenue Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
@@ -894,7 +894,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Non-archival workshop submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-12-23. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-31. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -910,7 +910,7 @@ DTEND:20270321T125900Z
 SUMMARY:ProbML 2027 (est.) · Proceedings paper submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-12-23. Check the organizer's call before relying on it.\nFormat: Paper-
+ 6-12-31. Check the organizer's call before relying on it.\nFormat: Paper-
  based / non-archival extended abstracts\; Archival option: Yes (est.)\nOf
  ficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.gith
  ub.io/venue-radar/#probml-2027
@@ -925,7 +925,7 @@ DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:ISF 2027 · Notification of abstract acceptance or rejection
 DESCRIPTION:International Symposium on Forecasting\nMeeting: 2027-06-20 to 
- 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-10-31\nCut
+ 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-12-31\nCut
  off time unannounced: official deadline day only. Verify the organizer's 
  submission portal.\nFormat: Abstract-based / non-archival (accepted 350-w
  ord abstracts published as entered\; no full-paper proceedings)\; Archiva
@@ -975,7 +975,7 @@ DTEND;VALUE=DATE:20270413
 SUMMARY:CHIL 2027 · Author notification
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nMeeting: 2027-
  06-28 to 2027-06-30\, Chicago\, Illinois\, USA\nStatus: confirmed\, check
- ed 2026-12-06\nCutoff time unannounced: official deadline day only. Verif
+ ed 2026-12-31\nCutoff time unannounced: official deadline day only. Verif
  y the organizer's submission portal.\nFormat: Paper-based\; Archival opti
  on: Yes\nOfficial source: https://chil.ahli.cc/submit/call-for-papers/\nV
  enue Radar: https://gon-uri.github.io/venue-radar/#chil-2027
@@ -992,7 +992,7 @@ SUMMARY:IJCNN 2027 · Camera-ready submission and registration fee payment
  (all tracks)
 DESCRIPTION:International Joint Conference on Neural Networks\nMeeting: 202
  7-06-14 to 2027-06-18\, Cape Town\, South Africa\nStatus: confirmed\, che
- cked 2026-10-28\nFormat: Paper-based\; Archival option: Yes\nOfficial sou
+ cked 2026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial sou
  rce: https://ijcnn.org/2027/authors/initial-author-instructions\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ijcnn-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
@@ -1006,7 +1006,7 @@ DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:IEEE SSP 2027 · Notification of acceptance
 DESCRIPTION:IEEE Statistical Signal Processing Workshop\nMeeting: 2027-06-2
- 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-10-28
+ 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-12-31
  \nCutoff time unannounced: official deadline day only. Verify the organiz
  er's submission portal.\nFormat: Paper-based / specialist workshop\; Arch
  ival option: Yes\nOfficial source: https://ssp27.ieeesps.org/submit-paper
@@ -1054,7 +1054,7 @@ DTEND;VALUE=DATE:20270420
 SUMMARY:AIME 2027 · Paper acceptance notification
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
  \nMeeting: 2027-07-05 to 2027-07-08\, Amsterdam\, Netherlands\nStatus: co
- nfirmed\, checked 2026-11-14\nCutoff time unannounced: official deadline 
+ nfirmed\, checked 2026-12-31\nCutoff time unannounced: official deadline 
  day only. Verify the organizer's submission portal.\nFormat: Paper-based 
  / clinical AI\; Archival option: Yes\nOfficial source: https://aime27.aim
  edicine.info/call-for-papers/\nVenue Radar: https://gon-uri.github.io/ven
@@ -1126,7 +1126,7 @@ DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:ISF 2027 · Registration deadline for accepted abstracts
 DESCRIPTION:International Symposium on Forecasting\nMeeting: 2027-06-20 to 
- 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-10-31\nCut
+ 2027-06-23\, Paphos\, Cyprus\nStatus: confirmed\, checked 2026-12-31\nCut
  off time unannounced: official deadline day only. Verify the organizer's 
  submission portal.\nFormat: Abstract-based / non-archival (accepted 350-w
  ord abstracts published as entered\; no full-paper proceedings)\; Archiva
@@ -1205,7 +1205,7 @@ DTSTART:20270501T115900Z
 DTEND:20270501T125900Z
 SUMMARY:IEEE SSP 2027 · Camera-ready and author registration deadline
 DESCRIPTION:IEEE Statistical Signal Processing Workshop\nMeeting: 2027-06-2
- 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-10-28
+ 8 to 2027-07-01\, Annecy\, France\nStatus: confirmed\, checked 2026-12-31
  \nFormat: Paper-based / specialist workshop\; Archival option: Yes\nOffic
  ial source: https://ssp27.ieeesps.org/submit-paper/\nVenue Radar: https:/
  /gon-uri.github.io/venue-radar/#ieee-ssp-2027
@@ -1321,7 +1321,7 @@ DTEND:20270503T125900Z
 SUMMARY:AIME 2027 · Camera-ready submission deadline
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
  \nMeeting: 2027-07-05 to 2027-07-08\, Amsterdam\, Netherlands\nStatus: co
- nfirmed\, checked 2026-11-14\nFormat: Paper-based / clinical AI\; Archiva
+ nfirmed\, checked 2026-12-31\nFormat: Paper-based / clinical AI\; Archiva
  l option: Yes\nOfficial source: https://aime27.aimedicine.info/call-for-p
  apers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#aime-2027
 CATEGORIES:Healthcare & Clinical AI,Machine Learning,Biomedical Imaging,Pro
@@ -1335,7 +1335,7 @@ DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270504
 SUMMARY:COLT 2027 · Author notification
 DESCRIPTION:Conference on Learning Theory\nMeeting: 2027-06-28 to 2027-07-0
- 2\, Tokyo\, Japan\nStatus: confirmed\, checked 2026-11-14\nCutoff time un
+ 2\, Tokyo\, Japan\nStatus: confirmed\, checked 2026-12-31\nCutoff time un
  announced: official deadline day only. Verify the organizer's submission 
  portal.\nFormat: Paper-based / theory-focused\; Archival option: Yes\nOff
  icial source: https://learningtheory.org/colt2027/\nVenue Radar: https://
@@ -1351,7 +1351,7 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:ICML 2027 · Author notification (final decisions)
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-12-23\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based\; Archival option: 
  Yes\nOfficial source: https://icml.cc/Conferences/2027/Dates\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#icml-2027
@@ -1382,7 +1382,7 @@ DTSTART:20270507T115900Z
 DTEND:20270507T125900Z
 SUMMARY:COLT 2027 (est.) · Workshop/tutorial/community proposal deadline
 DESCRIPTION:Conference on Learning Theory\nMeeting: 2027-06-28 to 2027-07-0
- 2\, Tokyo\, Japan\nStatus: estimated\, checked 2026-11-14. Check the orga
+ 2\, Tokyo\, Japan\nStatus: estimated\, checked 2026-12-31. Check the orga
  nizer's call before relying on it.\nFormat: Paper-based / theory-focused\
  ; Archival option: Yes\nPrevious edition's page: https://learningtheory.o
  rg/colt2026/workshops.html\nVenue Radar: https://gon-uri.github.io/venue-
@@ -1431,7 +1431,7 @@ DTEND;VALUE=DATE:20270509
 SUMMARY:ProbML 2027 (est.) · Proceedings acceptance notification
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-12-23. Check the organizer's call before relying on it.\nEstimated day 
+ 6-12-31. Check the organizer's call before relying on it.\nEstimated day 
  only\; no cutoff hour stored. Check the organizer's call for the real dat
  e and time.\nFormat: Paper-based / non-archival extended abstracts\; Arch
  ival option: Yes (est.)\nOfficial source: https://probml.cc/call/\nVenue 
@@ -1531,7 +1531,7 @@ DTEND:20270602T125900Z
 SUMMARY:UAI 2027 · Author notification
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
  2027-08-16 to 2027-08-20\, Toronto\, Canada\nStatus: confirmed\, checked 
- 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial s
+ 2026-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial s
  ource: https://www.auai.org/uai2027/important_dates\nVenue Radar: https:/
  /gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
@@ -1581,7 +1581,7 @@ DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270619
 SUMMARY:IJCNN 2027 · Conference
 DESCRIPTION:International Joint Conference on Neural Networks\nStatus: conf
- irmed\, checked 2026-10-28\nOfficial source: https://ijcnn.org/2027\nVenu
+ irmed\, checked 2026-12-31\nOfficial source: https://ijcnn.org/2027\nVenu
  e Radar: https://gon-uri.github.io/venue-radar/#ijcnn-2027\nNotes: Offici
  al IJCNN 2027 pages (checked 2026-10-28) list Cape Town (CTICC)\, Jun 14-
  18\, and the Jan 31\, 2027 regular-paper deadline with no cutoff hour (pr
@@ -1617,7 +1617,7 @@ DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270624
 SUMMARY:ISF 2027 · Conference
 DESCRIPTION:International Symposium on Forecasting\nStatus: confirmed\, che
- cked 2026-10-31\nOfficial source: https://isf.forecasters.org/\nVenue Rad
+ cked 2026-12-31\nOfficial source: https://isf.forecasters.org/\nVenue Rad
  ar: https://gon-uri.github.io/venue-radar/#isf-2027\nNotes: Official IIF 
  pages give the 47th ISF as Jun 20-23\, 2027 at Coral Beach Hotel near Pap
  hos\, in person only (Jun 20 workshops\, Jun 21-23 sessions\; Women in Fo
@@ -1732,7 +1732,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
 SUMMARY:CHIL 2027 · Conference
 DESCRIPTION:Conference on Health\, Inference\, and Learning\nStatus: confir
- med\, checked 2026-12-06\nOfficial source: https://chil.ahli.cc/\nVenue R
+ med\, checked 2026-12-31\nOfficial source: https://chil.ahli.cc/\nVenue R
  adar: https://gon-uri.github.io/venue-radar/#chil-2027\nNotes: Official h
  omepage and call reviewed 2026-12-06 confirm Chicago\, IL (venue TBA)\, J
  un 28-30\, 2027\, no longer marked tentative. Papers are due Feb 3 via Op
@@ -1753,7 +1753,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270703
 SUMMARY:COLT 2027 · Conference
 DESCRIPTION:Conference on Learning Theory\nStatus: confirmed\, checked 2026
- -11-14\nOfficial source: https://learningtheory.org/colt2027/\nVenue Rada
+ -12-31\nOfficial source: https://learningtheory.org/colt2027/\nVenue Rada
  r: https://gon-uri.github.io/venue-radar/#colt-2027\nNotes: Official COLT
   2027 pages (checked 2026-11-14) confirm Tokyo\, Jun 28-Jul 2\, 2027\, a 
  Jan 29\, 2027 AoE submission deadline (no abstract registration step)\, r
@@ -1772,7 +1772,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270702
 SUMMARY:IEEE SSP 2027 · Conference
 DESCRIPTION:IEEE Statistical Signal Processing Workshop\nStatus: confirmed\
- , checked 2026-10-28\nOfficial source: https://ssp27.ieeesps.org/\nVenue 
+ , checked 2026-12-31\nOfficial source: https://ssp27.ieeesps.org/\nVenue 
  Radar: https://gon-uri.github.io/venue-radar/#ieee-ssp-2027\nNotes: Offic
  ial SSP 2027 pages confirm the 24th edition at Centre de Congres Imperial
  \, Annecy\, Jun 28-Jul 1\, 2027. The author page states deadlines are 23:
@@ -1826,7 +1826,7 @@ DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270709
 SUMMARY:AIME 2027 · Conference
 DESCRIPTION:International Conference on Artificial Intelligence in Medicine
- \nStatus: confirmed\, checked 2026-11-14\nOfficial source: https://aime27
+ \nStatus: confirmed\, checked 2026-12-31\nOfficial source: https://aime27
  .aimedicine.info/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ai
  me-2027\nNotes: Official AIME 2027 pages (checked 2026-11-14) confirm Ams
  terdam (KIT Royal Tropical Institute)\, Jul 5-8 (main conference Jul 6-7\
@@ -1846,7 +1846,7 @@ DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:ProbML 2027 (est.) · Conference
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nStatus: estimated\
- , checked 2026-12-23. Check the organizer's call before relying on it.\nO
+ , checked 2026-12-31. Check the organizer's call before relying on it.\nO
  fficial source: https://probml.cc/\nVenue Radar: https://gon-uri.github.i
  o/venue-radar/#probml-2027\nNotes: Formerly AABI. As of 2026-10-28 probml
  .cc still shows ProbML 2026 and no 2027 schedule is published. Meeting an
@@ -1886,7 +1886,7 @@ DTEND:20270709T125900Z
 SUMMARY:UAI 2027 · Camera-ready deadline
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nMeeting: 
  2027-08-16 to 2027-08-20\, Toronto\, Canada\nStatus: confirmed\, checked 
- 2026-12-22\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial s
+ 2026-12-31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial s
  ource: https://www.auai.org/uai2027/important_dates\nVenue Radar: https:/
  /gon-uri.github.io/venue-radar/#uai-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Machine Learning,Learnin
@@ -1991,7 +1991,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-12-23\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-31\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -2004,8 +2004,8 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
   track by selecting the 'Position Paper' contribution type. A USD 20 fee 
  per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
   is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
- ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
- op date remains an estimated ICML 2026 proxy.
+ ll for Workshops (read 2026-12-31) sets workshop applications for Jan 29\
+ , 2027\, 11:59 PM AoE\, with notification on Feb 26.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -2086,7 +2086,7 @@ DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270821
 SUMMARY:UAI 2027 · Conference
 DESCRIPTION:Conference on Uncertainty in Artificial Intelligence\nStatus: c
- onfirmed\, checked 2026-12-22\nOfficial source: https://www.auai.org/uai2
+ onfirmed\, checked 2026-12-31\nOfficial source: https://www.auai.org/uai2
  027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#uai-2027\nNotes
  : The official UAI 2027 site (read 2026-12-22) publishes the call - OpenR
  eview submission opens Jan 25 and closes Feb 26\, 2027\, author notificat

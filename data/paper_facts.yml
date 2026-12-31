@@ -1,0 +1,584 @@
+# Submission rules per edition ID (ADR-075), read on that edition's own pages
+# or a standing policy they link as applying. A rule the call does not state is
+# left out. Rules never carry over to another year.
+facts:
+  acl-2027:
+    applies_to: Long papers (via ARR)
+    checked: '2026-12-31'
+    length:
+      value: '8 pages + references (short papers: 4)'
+      source_url: https://aclrollingreview.org/cfp
+    review:
+      value: double-blind
+      source_url: https://2027.aclweb.org/calls/main/
+    preprints:
+      value: allowed
+      source_url: https://aclrollingreview.org/cfp
+    dual:
+      value: not allowed
+      source_url: https://2027.aclweb.org/calls/main/
+  acm-siggraph-2027:
+    applies_to: Technical Papers
+    checked: '2026-12-31'
+    length:
+      value: No page limit; max 9 pages + references for conference papers
+      source_url: https://s2027.siggraph.org/program/technical-papers/
+    review:
+      value: double-blind
+      source_url: https://s2027.siggraph.org/program/technical-papers/
+    preprints:
+      value: allowed, with limits
+      note: no publicity or web listing from 14 Jan until decision; don't say it is under review
+      source_url: https://s2027.siggraph.org/anonymity-policy/
+    dual:
+      value: not allowed
+      source_url: https://s2027.siggraph.org/program/technical-papers/
+  aime-2027:
+    applies_to: Full-length research papers
+    checked: '2026-12-31'
+    length:
+      value: 10 pages including references
+      source_url: https://aime27.aimedicine.info/call-for-papers/
+  alife-2027:
+    applies_to: Full research papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages + references
+      source_url: https://alife.vscht.cz/call-papers
+    review:
+      value: double-blind
+      source_url: https://alife.vscht.cz/call-papers
+  ccn-2027:
+    applies_to: 8-page proceedings papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages + references
+      source_url: https://cogcompneuro.github.io/docs/2027/Proceedings/Submission%20guidelines/
+    review:
+      value: double-blind
+      source_url: https://cogcompneuro.github.io/docs/2027/Proceedings/Submission%20guidelines/
+    preprints:
+      value: allowed, with limits
+      note: don't publicize it (e.g. social media) until decisions on May 3, 2027
+      source_url: https://cogcompneuro.github.io/docs/2027/Proceedings/Submission%20guidelines/
+    dual:
+      value: not allowed
+      source_url: https://cogcompneuro.github.io/docs/2027/Proceedings/Submission%20guidelines/
+  chi-2027:
+    applies_to: Posters
+    checked: '2026-12-31'
+    length:
+      value: 4 pages + references, single column
+      source_url: https://chi2027.acm.org/authors/posters/
+    review:
+      value: double-blind
+      source_url: https://chi2027.acm.org/authors/posters/
+    preprints:
+      value: allowed
+      source_url: https://chi2027.acm.org/chi-anonymization-policy/
+  chil-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 8-10 pages, references and appendix extra
+      source_url: https://chil.ahli.cc/submit/call-for-papers/
+    review:
+      value: double-blind
+      source_url: https://chil.ahli.cc/submit/call-for-papers/
+    preprints:
+      value: allowed
+      source_url: https://chil.ahli.cc/submit/call-for-papers/
+    dual:
+      value: not allowed
+      source_url: https://chil.ahli.cc/submit/call-for-papers/
+  cns-2027:
+    applies_to: Abstracts
+    checked: '2026-12-31'
+    length:
+      value: 4 sections, up to 750 characters each
+      source_url: https://www.cnsorg.org/cns-2027-abstract-submission
+  cns-cogneuro-2027:
+    applies_to: Poster abstracts
+    checked: '2026-12-31'
+    length:
+      value: 250 words
+      source_url: https://www.cogneurosociety.org/submit-a-poster/
+  cogsci-2027:
+    applies_to: 6-page research papers
+    checked: '2026-12-31'
+    length:
+      value: 6 pages + references
+      source_url: https://cognitivesciencesociety.org/submissions/
+    review:
+      value: double-blind
+      source_url: https://cognitivesciencesociety.org/submissions/
+    preprints:
+      value: allowed, with limits
+      note: don't advertise broadly between the February deadline and April decisions
+      source_url: https://cognitivesciencesociety.org/submissions/
+    dual:
+      value: allowed, with limits
+      note: other conferences only; if both accept, withdraw from one proceedings
+      source_url: https://cognitivesciencesociety.org/submissions-faq/
+  colt-2027:
+    applies_to: Main track papers
+    checked: '2026-12-31'
+    length:
+      value: 12 pages + references and appendices
+      source_url: https://learningtheory.org/colt2027/cfp.html
+    review:
+      value: double-blind
+      source_url: https://learningtheory.org/colt2027/cfp.html
+    dual:
+      value: allowed, with limits
+      note: only for papers under review at STOC'27; no other conference or journal
+      source_url: https://learningtheory.org/colt2027/cfp.html
+  conll-2027:
+    applies_to: Archival papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages + references
+      source_url: https://www.conll.org/2027
+    review:
+      value: double-blind
+      source_url: https://www.conll.org/2027
+  ecaf-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 15 pages + references
+      source_url: https://2027.ecafconference.org/callForPapers
+    review:
+      value: double-blind
+      source_url: https://2027.ecafconference.org/callForPapers
+    dual:
+      value: not allowed
+      source_url: https://2027.ecafconference.org/callForPapers
+  ecml-pkdd-2027:
+    applies_to: Research Track papers
+    checked: '2026-12-31'
+    length:
+      value: 16 pages, including references
+      source_url: https://ecmlpkdd.org/2027/submissions-research-track/
+    review:
+      value: double-blind
+      source_url: https://ecmlpkdd.org/2027/submissions-research-track/
+    preprints:
+      value: allowed
+      source_url: https://ecmlpkdd.org/2027/submissions-research-track/
+    dual:
+      value: not allowed
+      source_url: https://ecmlpkdd.org/2027/submissions-research-track/
+  enoc-2027:
+    applies_to: Extended abstracts
+    checked: '2026-12-31'
+    length:
+      value: 2-page abstract
+      source_url: https://enoc2027.com/author/submission-guidance
+  eusipco-2027:
+    applies_to: Conference papers
+    checked: '2026-12-31'
+    length:
+      value: 5 pages, references and appendices included
+      source_url: https://eusipco2027.de/conference-papers/
+    review:
+      value: single-blind
+      source_url: https://eusipco2027.de/conference-papers/
+  forc-2027:
+    applies_to: Archival papers (both cycles)
+    checked: '2026-12-31'
+    length:
+      value: No limit; reviewers must read only 10 pages + references
+      source_url: https://responsiblecomputing.org/forc-2027-call-for-papers/
+    review:
+      value: single-blind
+      source_url: https://responsiblecomputing.org/forc-2027-call-for-papers/
+    preprints:
+      value: allowed
+      source_url: https://responsiblecomputing.org/forc-2027-call-for-papers/
+    dual:
+      value: not allowed
+      source_url: https://responsiblecomputing.org/forc-2027-call-for-papers/
+  gecco-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages + references
+      source_url: https://gecco-2027.sigevo.org/Call+for+Papers
+    review:
+      value: double-blind
+      source_url: https://gecco-2027.sigevo.org/Call+for+Papers
+    preprints:
+      value: allowed
+      source_url: https://gecco-2027.sigevo.org/Call+for+Papers
+    dual:
+      value: not allowed
+      source_url: https://gecco-2027.sigevo.org/Call+for+Papers
+  icann-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 12 pages, references included
+      source_url: https://e-nns.org/icann2027/call-for-papers/
+  iccp-2027:
+    applies_to: Papers (TPAMI issue or ICCP proceedings)
+    checked: '2026-12-31'
+    length:
+      value: No strict limit; over 8 pages + refs must be justified
+      source_url: https://iccp2027.iccp-conference.org/pages/callforpapers.html
+    review:
+      value: double-blind
+      source_url: https://iccp2027.iccp-conference.org/pages/callforpapers.html
+    preprints:
+      value: allowed
+      source_url: https://iccp2027.iccp-conference.org/pages/callforpapers.html
+    dual:
+      value: not allowed
+      source_url: https://iccp2027.iccp-conference.org/pages/callforpapers.html
+  iccv-2027:
+    applies_to: Main conference papers
+    checked: '2026-12-31'
+    dual:
+      value: not allowed
+      source_url: https://iccv.thecvf.com/Conferences/2027/CallForPapers
+  icdl-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 6 pages including references; up to 2 extra paid pages
+      source_url: https://attend.ieee.org/icdl-2027/call-for-papers/
+    review:
+      value: single-blind
+      source_url: https://attend.ieee.org/icdl-2027/call-for-papers/
+    dual:
+      value: not allowed
+      source_url: https://attend.ieee.org/icdl-2027/call-for-papers/
+  icme-2027:
+    applies_to: Regular and special-session papers
+    checked: '2026-12-31'
+    length:
+      value: 6 pages, references included
+      source_url: https://2027.ieeeicme.org/authors/initial-author-instructions
+    review:
+      value: double-blind
+      source_url: https://2027.ieeeicme.org/authors/initial-author-instructions
+    dual:
+      value: not allowed
+      source_url: https://2027.ieeeicme.org/authors/initial-author-instructions
+  icml-2027:
+    applies_to: Main track papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages; references, impact statement, appendices extra
+      source_url: https://icml.cc/Conferences/2027/CallForPapers
+    review:
+      value: double-blind
+      source_url: https://icml.cc/Conferences/2027/CallForPapers
+    preprints:
+      value: allowed, with limits
+      note: don't advertise it as an ICML submission during review
+      source_url: https://icml.cc/Conferences/2027/CallForPapers
+    dual:
+      value: not allowed
+      source_url: https://icml.cc/Conferences/2027/CallForPapers
+  icmns-2027:
+    applies_to: Abstracts
+    checked: '2026-12-31'
+    length:
+      value: 500 characters
+      source_url: https://docs.google.com/forms/d/e/1FAIpQLSdB68Eeo-GbIbUtyRgW1OwvQBuY9uNf7KTpW2pC2l6Ue-Ynpg/viewform
+  icmr-2027:
+    applies_to: Full (long) papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages + up to 2 pages of references
+      source_url: https://www.icmr2027.org/cfc
+    review:
+      value: double-blind
+      source_url: https://www.icmr2027.org/cfc
+    preprints:
+      value: allowed
+      source_url: https://www.icmr2027.org/cfc
+    dual:
+      value: not allowed
+      source_url: https://www.icmr2027.org/cfc
+  icwsm-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 11 pages including references (8 recommended); appendix extra
+      source_url: https://www.icwsm.org/2027/submit/
+    review:
+      value: double-blind
+      source_url: https://www.icwsm.org/2027/submit/
+    preprints:
+      value: allowed
+      source_url: https://www.icwsm.org/2027/submit/
+    dual:
+      value: not allowed
+      source_url: https://www.icwsm.org/2027/submit/
+  ieee-cdc-2027:
+    applies_to: Regular and invited papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages total (6 if submitted jointly with L-CSS)
+      source_url: https://cdc2027.ieeecss.org/authors/initial-author-instructions
+    preprints:
+      value: allowed, with limits
+      note: arXiv, TechRxiv or own site, with the IEEE submission notice on the first screen
+      source_url: https://cdc2027.ieeecss.org/authors/initial-author-instructions
+  ieee-cec-2027:
+    applies_to: Full papers, incl. special sessions
+    checked: '2026-12-31'
+    length:
+      value: 8 pages, including references
+      source_url: https://ieeecec.org/2027/initial-paper-submission-instructions
+    review:
+      value: double-blind
+      source_url: https://ieeecec.org/2027/initial-paper-submission-instructions
+    preprints:
+      value: allowed, with limits
+      note: arXiv, TechRxiv, own or employer site, with the IEEE submission notice
+      source_url: https://ieeecec.org/2027/initial-paper-submission-instructions
+    dual:
+      value: not allowed
+      source_url: https://ieeecec.org/2027/initial-paper-submission-instructions
+  ieee-embc-2027:
+    applies_to: Full contributed papers
+    checked: '2026-12-31'
+    length:
+      value: 4 pages + 1 page for references and acknowledgments
+      source_url: https://embc.embs.org/2027/author-guidelines/
+    preprints:
+      value: allowed, with limits
+      note: on acceptance, say so on the preprint; it must differ from the final EMBC paper
+      source_url: https://embc.embs.org/2027/author-guidelines/
+    dual:
+      value: not allowed
+      source_url: https://embc.embs.org/2027/author-guidelines/
+  ieee-ner-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 4-7 pages incl. references; fees above 4 pages
+      source_url: https://neuro.embs.org/2027/author-instruction/
+    review:
+      value: double-blind
+      source_url: https://neuro.embs.org/2027/author-instruction/
+  ieee-ssp-2027:
+    applies_to: Regular and special-session papers
+    checked: '2026-12-31'
+    length:
+      value: 4 pages + 1 page for references only
+      source_url: https://ssp27.ieeesps.org/call-for-papers/
+    preprints:
+      value: allowed
+      source_url: https://ssp27.ieeesps.org/ieee-policies/
+  ifac-sysid-2027:
+    applies_to: Discussion papers
+    checked: '2026-12-31'
+    length:
+      value: 1-4 pages
+      source_url: https://conferences.ifac-control.org/sysid2027/participate/
+  ijcai-2027:
+    applies_to: Main track papers
+    checked: '2026-12-31'
+    length:
+      value: 7 pages + up to 2 pages for references (9 in total)
+      source_url: https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/
+    review:
+      value: double-blind
+      source_url: https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/
+    preprints:
+      value: allowed
+      source_url: https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/
+    dual:
+      value: not allowed
+      source_url: https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/
+  ijcnn-2027:
+    applies_to: Regular papers
+    checked: '2026-12-31'
+    length:
+      value: 6 pages incl. references; up to 4 extra at $100 each
+      source_url: https://ijcnn.org/2027/authors/initial-author-instructions
+    review:
+      value: double-blind
+      source_url: https://ijcnn.org/2027/authors/initial-author-instructions
+    preprints:
+      value: allowed
+      source_url: https://ijcnn.org/2027/authors/initial-author-instructions
+    dual:
+      value: not allowed
+      source_url: https://ijcnn.org/2027/authors/initial-author-instructions
+  international-bci-meeting-2027:
+    applies_to: Abstracts
+    checked: '2026-12-31'
+    length:
+      value: 1-page abstract, figure and references included
+      source_url: https://bcisociety.org/bci-meeting/abstract-submission/
+  interspeech-2027:
+    applies_to: Regular papers
+    checked: '2026-12-31'
+    length:
+      value: '4 pages + 2 for references and AI-use note (long papers: 8 + 2)'
+      source_url: https://interspeech2027.org/calls/call_for_papers/
+    review:
+      value: double-blind
+      source_url: https://interspeech2027.org/for_authors/submission-policy/
+    preprints:
+      value: allowed, with limits
+      note: the posted version should note it is submitted to Interspeech
+      source_url: https://interspeech2027.org/for_authors/submission-policy/
+    dual:
+      value: not allowed
+      source_url: https://interspeech2027.org/for_authors/submission-policy/
+  ipcai-2027:
+    applies_to: Long abstracts (both tracks)
+    checked: '2026-12-31'
+    length:
+      value: 4 pages
+      source_url: https://sites.google.com/view/ipcai2027/call-for-papers-and-long-abstracts
+    review:
+      value: single-blind
+      source_url: https://sites.google.com/view/ipcai2027/call-for-papers-and-long-abstracts
+  isbi-2027:
+    applies_to: 1-page abstracts (posters)
+    checked: '2026-12-31'
+    length:
+      value: 1 page
+      source_url: https://biomedicalimaging.org/2027/papers/
+  isf-2027:
+    applies_to: Abstracts
+    checked: '2026-12-31'
+    length:
+      value: 350 words
+      source_url: https://isf.forecasters.org/abstracts/
+  itise-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: '5-10 pages, MDPI template (abstracts: about 2 pages)'
+      source_url: https://itise.ugr.es/submission.html
+  kdd-2027:
+    applies_to: Research track papers (Cycle 2)
+    checked: '2026-12-31'
+    length:
+      value: 8 pages; references and appendix extra
+      source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    review:
+      value: double-blind
+      source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    preprints:
+      value: allowed
+      source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+    dual:
+      value: not allowed
+      source_url: https://kdd2027.kdd.org/research-track-call-for-papers/
+  miccai-2027:
+    applies_to: Main conference papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages + up to 2 pages of references
+      source_url: https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html
+    review:
+      value: double-blind
+      source_url: https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html
+    preprints:
+      value: allowed
+      source_url: https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html
+    dual:
+      value: not allowed
+      source_url: https://conferences.miccai.org/2027/en/PAPER-SUBMISSION-GUIDELINES.html
+  ncm-2027:
+    applies_to: Individual oral and poster abstracts
+    checked: '2026-12-31'
+    length:
+      value: 3000 characters (about 500 words)
+      source_url: https://ncm-society.org/submission/
+  neural-interfaces-2027:
+    applies_to: Abstracts
+    checked: '2026-12-31'
+    length:
+      value: 400 words
+      source_url: https://www.nans.org/wp-content/uploads/ni-2027-call-for-abstracts-guidelines.pdf
+    preprints:
+      value: allowed
+      source_url: https://www.nans.org/wp-content/uploads/ni-2027-call-for-abstracts-guidelines.pdf
+  nice-2027:
+    applies_to: Late-breaking abstracts
+    checked: '2026-12-31'
+    length:
+      value: 1-2 pages
+      source_url: https://easychair.org/cfp/nice2027
+  rlc-2027:
+    applies_to: RLJ papers (route to RLC 2027)
+    checked: '2026-12-31'
+    length:
+      value: 8 pages recommended, 12 max; references and cover page extra
+      source_url: https://rlj.org/authors-guide
+    review:
+      value: double-blind
+      source_url: https://rlj.org/submit
+    preprints:
+      value: allowed
+      source_url: https://rlj.org/submit
+    dual:
+      value: not allowed
+      source_url: https://rlj.org/submit
+  rldm-2027:
+    applies_to: Extended abstracts
+    checked: '2026-12-31'
+    length:
+      value: 1-4 pages with references, plus 2000-character summary
+      source_url: https://rldm.org/call-for-abstracts-2027/
+    review:
+      value: single-blind
+      source_url: https://rldm.org/call-for-abstracts-2027/
+    dual:
+      value: allowed
+      source_url: https://rldm.org/call-for-abstracts-2027/
+  sigir-2027:
+    applies_to: Full papers
+    checked: '2026-12-31'
+    length:
+      value: 9 pages incl. appendices, references extra
+      source_url: https://sigir2027.org/pages/submit-full.html
+    review:
+      value: double-blind
+      source_url: https://sigir2027.org/pages/submit-full.html
+    preprints:
+      value: allowed
+      source_url: https://sigir2027.org/pages/policies.html
+    dual:
+      value: not allowed
+      source_url: https://sigir2027.org/pages/policies.html
+  uai-2027:
+    applies_to: Main conference papers
+    checked: '2026-12-31'
+    length:
+      value: 8 pages, references and appendix extra
+      source_url: https://www.auai.org/uai2027/submission_instructions
+    review:
+      value: double-blind
+      source_url: https://www.auai.org/uai2027/submission_instructions
+    preprints:
+      value: allowed
+      source_url: https://www.auai.org/uai2027/submission_instructions
+    dual:
+      value: not allowed
+      source_url: https://www.auai.org/uai2027/submission_instructions
+  umap-2027:
+    applies_to: Long and short papers
+    checked: '2026-12-31'
+    length:
+      value: Long 8, short 4 pages; up to 2 more pages for references
+      source_url: https://um.org/umap2027/call-for-full-and-short-paper/
+    review:
+      value: double-blind
+      source_url: https://um.org/umap2027/call-for-full-and-short-paper/
+    preprints:
+      value: allowed
+      source_url: https://um.org/umap2027/call-for-full-and-short-paper/
+    dual:
+      value: not allowed
+      source_url: https://um.org/umap2027/call-for-full-and-short-paper/

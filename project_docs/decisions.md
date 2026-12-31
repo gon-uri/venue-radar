@@ -34,6 +34,7 @@ explicit refinements take precedence. Current rules live in
 | Deadline-change log, page and feed | ADR-072 |
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
+| Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -2003,3 +2004,25 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: a third layout beside Table and Agenda (the toolbar
   has no room, and the list should stay visible); showing every route of an
   edition (unreadable from two venues on).
+
+## ADR-075: Submission Rules Per Edition
+
+- Status: Built on 2026-12-31 (owner: "Start them"); the owner approved the
+  result and wording on 2026-12-31.
+- Date: 2026-12-31
+- Context: Choosing a venue also depends on length, anonymity, preprints and
+  whether the work may be under review elsewhere. Readers had to open each call.
+- Decision:
+  1. `data/paper_facts.yml` stores up to four rules per edition ID, each with
+     the organizer's page it was read on, for one named submission type.
+  2. Rules belong to that edition only. They never carry over to the next year,
+     not even as an estimate, because they change without notice.
+  3. A rule the call does not state is left out. "Original and unpublished"
+     alone settles neither preprints nor concurrent review.
+  4. The opened row and the series page show them as "Submission rules". There
+     is no column, tag or filter, and the calendar feeds do not carry them.
+  5. Start with venues due within 90 days; add rules when a call is reviewed.
+- Consequences: Most rows show nothing yet, which means "not recorded", never
+  "no rule". Tests: `tests/test_paper_facts.py`, `tests/about_venue.mjs`.
+- Alternatives considered: series-level rules like the archival option (stale
+  by default); a filter for double-blind venues (too few values so far).

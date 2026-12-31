@@ -96,7 +96,7 @@ DTEND:20261202T125900Z
 SUMMARY:NICE 2027 · Regular research paper submission deadline (extended)
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027/\nV
  enue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -128,7 +128,7 @@ SUMMARY:NICE 2027 (est.) · Regular paper acceptance notification (early Ja
  nuary)
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: estimated\, che
- cked 2026-12-06. Check the organizer's call before relying on it.\nEstima
+ cked 2026-12-31. Check the organizer's call before relying on it.\nEstima
  ted day only\; no cutoff hour stored. Check the organizer's call for the 
  real date and time.\nFormat: Research papers + late-breaking abstracts\; 
  Archival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027
@@ -145,7 +145,7 @@ DTEND:20270115T125900Z
 SUMMARY:ICML 2027 · Abstract submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-12-23\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -155,16 +155,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sigir-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270114
-DTEND;VALUE=DATE:20270115
+DTSTART:20270115T115900Z
+DTEND:20270115T125900Z
 SUMMARY:SIGIR 2027 · Full-paper abstract deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
- ed: official deadline day only. Verify the organizer's submission portal.
- \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
- gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
- o/venue-radar/#sigir-2027
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based\;
+  Archival option: Yes\nOfficial source: https://sigir2027.org/pages/submi
+ t-full.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#sigir-20
+ 27
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/pages/submit-full.html
@@ -177,7 +176,7 @@ DTEND:20270119T125900Z
 SUMMARY:KDD 2027 · Abstract submission deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
  eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
- onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ onfirmed\, checked 2026-12-31\nFormat: Paper-based / mixed tracks\; Archi
  val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
  call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
  -2027
@@ -204,16 +203,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sigir-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270121
-DTEND;VALUE=DATE:20270122
+DTSTART:20270122T115900Z
+DTEND:20270122T125900Z
 SUMMARY:SIGIR 2027 · Full paper submission deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
- ed: official deadline day only. Verify the organizer's submission portal.
- \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
- gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
- o/venue-radar/#sigir-2027
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based\;
+  Archival option: Yes\nOfficial source: https://sigir2027.org/pages/submi
+ t-full.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#sigir-20
+ 27
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/pages/submit-full.html
@@ -226,7 +224,7 @@ DTEND:20270123T125900Z
 SUMMARY:ICML 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-12-23\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ 026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
  ttps://icml.cc/Conferences/2027/CallForPapers\nVenue Radar: https://gon-u
  ri.github.io/venue-radar/#icml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
@@ -241,13 +239,28 @@ DTEND:20270126T125900Z
 SUMMARY:KDD 2027 · Paper submission deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
  eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
- onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ onfirmed\, checked 2026-12-31\nFormat: Paper-based / mixed tracks\; Archi
  val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
  call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
  -2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
 URL:https://kdd2027.kdd.org/research-track-call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:icml-2027-deadline-workshop@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270130T115900Z
+DTEND:20270130T125900Z
+SUMMARY:ICML 2027 · Workshop application deadline
+DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
+ 31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
+ 026-12-31\nFormat: Paper-based\; Archival option: Yes\nOfficial source: h
+ ttps://icml.cc/Conferences/2027/CallForWorkshops\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#icml-2027
+CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
+ Representation Learning,Time Series & Sequential Data
+URL:https://icml.cc/Conferences/2027/CallForWorkshops
 END:VEVENT
 BEGIN:VEVENT
 UID:nice-2027-deadline-late-abstract@scientific-conference-calendar
@@ -257,28 +270,12 @@ DTEND:20270202T125900Z
 SUMMARY:NICE 2027 · Late-breaking abstract submission deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
  ce,Machine Learning,BCI & Neurotechnology
 URL:https://easychair.org/cfp/nice2027
-END:VEVENT
-BEGIN:VEVENT
-UID:icml-2027-deadline-workshop@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270214T115900Z
-DTEND:20270214T125900Z
-SUMMARY:ICML 2027 (est.) · Workshop application deadline
-DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
- 31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: estimated\, checked 2
- 026-12-23. Check the organizer's call before relying on it.\nFormat: Pape
- r-based\; Archival option: Yes\nPrevious edition's page: https://icml.cc/
- Conferences/2026/Dates\nVenue Radar: https://gon-uri.github.io/venue-rada
- r/#icml-2027
-CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
- Representation Learning,Time Series & Sequential Data
-URL:https://icml.cc/Conferences/2026/Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:nice-2027-deadline-camera-ready@scientific-conference-calendar
@@ -288,7 +285,7 @@ DTEND:20270310T125900Z
 SUMMARY:NICE 2027 · Camera-ready research paper deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -302,7 +299,7 @@ DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270409
 SUMMARY:NICE 2027 · Conference
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nStatus: confi
- rmed\, checked 2026-12-06\nOfficial source: https://niceworkshop.org/nice
+ rmed\, checked 2026-12-31\nOfficial source: https://niceworkshop.org/nice
  -2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#nice-2027\nNo
  tes: Reviewed 2026-12-06: the organizer homepage extends papers from Nov 
  11 to Dec 1 and marks them closed\; the older EasyChair CFP still lists N
@@ -327,7 +324,7 @@ DTEND;VALUE=DATE:20270406
 SUMMARY:SIGIR 2027 · Full paper notification
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -397,7 +394,7 @@ DTEND;VALUE=DATE:20270501
 SUMMARY:SIGIR 2027 · Camera-ready deadline
 DESCRIPTION:ACM International Conference on Research and Development in Inf
  ormation Retrieval\nMeeting: 2027-07-19 to 2027-07-24\, San Jose\, Califo
- rnia\, USA\nStatus: confirmed\, checked 2026-12-22\nCutoff time unannounc
+ rnia\, USA\nStatus: confirmed\, checked 2026-12-31\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes\nOfficial source: https://si
  gir2027.org/pages/submit-full.html\nVenue Radar: https://gon-uri.github.i
@@ -433,7 +430,7 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:ICML 2027 · Author notification (final decisions)
 DESCRIPTION:International Conference on Machine Learning\nMeeting: 2027-07-
  31 to 2027-08-06\, Rio de Janeiro\, Brazil\nStatus: confirmed\, checked 2
- 026-12-23\nCutoff time unannounced: official deadline day only. Verify th
+ 026-12-31\nCutoff time unannounced: official deadline day only. Verify th
  e organizer's submission portal.\nFormat: Paper-based\; Archival option: 
  Yes\nOfficial source: https://icml.cc/Conferences/2027/Dates\nVenue Radar
  : https://gon-uri.github.io/venue-radar/#icml-2027
@@ -449,7 +446,7 @@ DTEND;VALUE=DATE:20270504
 SUMMARY:KDD 2027 · Cycle 2 paper notification
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
  eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
- onfirmed\, checked 2026-12-22\nCutoff time unannounced: official deadline
+ onfirmed\, checked 2026-12-31\nCutoff time unannounced: official deadline
   day only. Verify the organizer's submission portal.\nFormat: Paper-based
   / mixed tracks\; Archival option: Yes\nOfficial source: https://kdd2027.
  kdd.org/research-track-call-for-papers/\nVenue Radar: https://gon-uri.git
@@ -516,7 +513,7 @@ DTEND:20270518T125900Z
 SUMMARY:KDD 2027 · Camera-ready deadline
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
  eeting: 2027-08-01 to 2027-08-05\, San Jose\, California\, USA\nStatus: c
- onfirmed\, checked 2026-12-22\nFormat: Paper-based / mixed tracks\; Archi
+ onfirmed\, checked 2026-12-31\nFormat: Paper-based / mixed tracks\; Archi
  val option: Yes\nOfficial source: https://kdd2027.kdd.org/research-track-
  call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd
  -2027
@@ -625,16 +622,15 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270725
 SUMMARY:SIGIR 2027 · Conference
 DESCRIPTION:ACM International Conference on Research and Development in Inf
- ormation Retrieval\nStatus: confirmed\, checked 2026-12-22\nOfficial sour
+ ormation Retrieval\nStatus: confirmed\, checked 2026-12-31\nOfficial sour
  ce: https://sigir2027.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#sigir-2027\nNotes: Official site now consistently gives July 19-24
   (main conference Jul 20-22\, ICTIR Jul 24) at Signia by Hilton San Jose\
  ; CFP says in-person. The current full-paper call no longer labels its da
  tes PROPOSED (mandatory abstract Jan 14\, paper Jan 21\, camera-ready Apr
-  30). The header specifies AoE but no clock\, so date-only precision is r
- etained. The submission link is still to come\; a finalized CFP is not pr
- oof of an open portal. Other tracks need their own final calls. Size is a
- n editorial estimate.
+  30). The policies page sets 11:59 pm AoE for all deadlines\, and the Ope
+ nReview form opened Dec 15\, 2026 (both read 2026-12-31). Other tracks ne
+ ed their own final calls. Size is an editorial estimate.
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/
@@ -663,7 +659,7 @@ DTSTART;VALUE=DATE:20270731
 DTEND;VALUE=DATE:20270807
 SUMMARY:ICML 2027 · Conference
 DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
- \, checked 2026-12-23\nOfficial source: https://icml.cc/Conferences/2027\
+ \, checked 2026-12-31\nOfficial source: https://icml.cc/Conferences/2027\
  nVenue Radar: https://gon-uri.github.io/venue-radar/#icml-2027\nNotes: Th
  e new official ICML 2027 site and Dates page confirm Riocentro\, Rio de J
  aneiro\, July 31-August 6 (Expo July 31\, tutorials August 1\, main confe
@@ -676,8 +672,8 @@ DESCRIPTION:International Conference on Machine Learning\nStatus: confirmed
   track by selecting the 'Position Paper' contribution type. A USD 20 fee 
  per submitted paper must be paid by January 28\, 2027 AoE unless a waiver
   is granted\, or the paper is desk rejected (CFP read 2026-12-22). The Ca
- ll for Workshops still says it will be posted soon\, so the Feb 13 worksh
- op date remains an estimated ICML 2026 proxy.
+ ll for Workshops (read 2026-12-31) sets workshop applications for Jan 29\
+ , 2027\, 11:59 PM AoE\, with notification on Feb 26.
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep 
  Representation Learning,Time Series & Sequential Data
 URL:https://icml.cc/Conferences/2027
@@ -690,7 +686,7 @@ DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270806
 SUMMARY:KDD 2027 · Conference
 DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nS
- tatus: confirmed\, checked 2026-12-22\nOfficial source: https://kdd2027.k
+ tatus: confirmed\, checked 2026-12-31\nOfficial source: https://kdd2027.k
  dd.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#kdd-2027\nNo
  tes: Official site confirms San Jose McEnery Convention Center\, Aug 1-5.
   Cycle 1 closed July 2026 (notification Nov 14\, 2026). The official Cycl

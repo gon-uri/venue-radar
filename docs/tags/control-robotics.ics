@@ -116,7 +116,7 @@ DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
 SUMMARY:IFAC SYSID 2027 · Joint journal/conference submission
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-31\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -150,7 +150,7 @@ SUMMARY:IPCAI 2027 · Regular-paper intention to submit (mandatory CMT regi
  stration of title\, structured abstract and authors\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -184,7 +184,7 @@ SUMMARY:IPCAI 2027 · Regular paper submission (up to 12 pages\, single-bli
  nd\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -318,7 +318,7 @@ DTSTART;VALUE=DATE:20261115
 DTEND;VALUE=DATE:20261116
 SUMMARY:IFAC SYSID 2027 · Conference paper submission (extended)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-31\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -352,7 +352,7 @@ DTEND:20261202T125900Z
 SUMMARY:NICE 2027 · Regular research paper submission deadline (extended)
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027/\nV
  enue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -368,7 +368,7 @@ SUMMARY:NCM 2027 · Individual oral abstracts (NCM members only\; team sess
  ion submissions close the same day)
 DESCRIPTION:Annual Meeting of the Society for the Neural Control of Movemen
  t\nMeeting: 2027-04-26 to 2027-04-30\, Seville\, Spain\nStatus: confirmed
- \, checked 2026-11-30\nFormat: Abstract-based / non-archival\; Archival o
+ \, checked 2026-12-31\nFormat: Abstract-based / non-archival\; Archival o
  ption: No\nOfficial source: https://ncm-society.org/submission/\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ncm-2027
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience
@@ -430,7 +430,7 @@ SUMMARY:IPCAI 2027 · Initial regular-paper decisions (accept\, reject or r
  evise)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -448,7 +448,7 @@ SUMMARY:NICE 2027 (est.) · Regular paper acceptance notification (early Ja
  nuary)
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: estimated\, che
- cked 2026-12-06. Check the organizer's call before relying on it.\nEstima
+ cked 2026-12-31. Check the organizer's call before relying on it.\nEstima
  ted day only\; no cutoff hour stored. Check the organizer's call for the 
  real date and time.\nFormat: Research papers + late-breaking abstracts\; 
  Archival option: Yes\nOfficial source: https://niceworkshop.org/nice-2027
@@ -458,6 +458,22 @@ CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
 URL:https://niceworkshop.org/nice-2027/
 END:VEVENT
 BEGIN:VEVENT
+UID:alife-2027-deadline-workshop-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270111T115900Z
+DTEND:20270111T125900Z
+SUMMARY:ALIFE 2027 · Workshop\, tutorial and special session proposals
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/calls/call-workshops
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/calls/call-workshops
+END:VEVENT
+BEGIN:VEVENT
 UID:ncm-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270111
@@ -465,7 +481,7 @@ DTEND;VALUE=DATE:20270112
 SUMMARY:NCM 2027 · Team and individual oral decisions
 DESCRIPTION:Annual Meeting of the Society for the Neural Control of Movemen
  t\nMeeting: 2027-04-26 to 2027-04-30\, Seville\, Spain\nStatus: confirmed
- \, checked 2026-11-30\nCutoff time unannounced: official deadline day onl
+ \, checked 2026-12-31\nCutoff time unannounced: official deadline day onl
  y. Verify the organizer's submission portal.\nFormat: Abstract-based / no
  n-archival\; Archival option: No\nOfficial source: https://ncm-society.or
  g/key-dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ncm-202
@@ -483,7 +499,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 2: presentation of a journal arti
  on)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -501,7 +517,7 @@ SUMMARY:IPCAI 2027 · Long abstract Track 1: late-breaking research (up to
  4 pages\, unpublished work\; no extension)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -519,7 +535,7 @@ SUMMARY:IPCAI 2027 · Regular-paper revisions due (invited revise decisions
   only)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -536,7 +552,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Discussion papers (non-archival)
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-31\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -552,7 +568,7 @@ DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:IFAC SYSID 2027 · Published IFAC journal presentations
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-31\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -700,7 +716,7 @@ DTEND;VALUE=DATE:20270201
 SUMMARY:ENOC 2027 · Two-page extended abstract submission deadline
 DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
  2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
- 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ 12-31\nCutoff time unannounced: official deadline day only. Verify the or
  ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
  stracts in a digital book of abstracts\; no full-paper submission\; Archi
  val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
@@ -717,7 +733,7 @@ DTEND:20270202T125900Z
 SUMMARY:NICE 2027 · Late-breaking abstract submission deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -732,7 +748,7 @@ DTEND:20270212T085900Z
 SUMMARY:MICCAI 2027 · Paper registration deadline
 DESCRIPTION:International Conference on Medical Image Computing and Compute
  r Assisted Intervention\nMeeting: 2027-09-27 to 2027-10-01\, Auckland\, N
- ew Zealand\nStatus: confirmed\, checked 2026-11-25\nFormat: Paper-based\;
+ ew Zealand\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based\;
   Archival option: Yes (est.)\nOfficial source: https://conferences.miccai
  .org/2027/en/IMPORTANT-DATES.html\nVenue Radar: https://gon-uri.github.io
  /venue-radar/#miccai-2027
@@ -785,7 +801,7 @@ DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
 SUMMARY:IFAC SYSID 2027 · Acceptance notification
 DESCRIPTION:IFAC Symposium on System Identification\nMeeting: 2027-07-07 to
-  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-22\nCuto
+  2027-07-09\, Lyon\, France\nStatus: confirmed\, checked 2026-12-31\nCuto
  ff time unannounced: official deadline day only. Verify the organizer's s
  ubmission portal.\nFormat: Paper-based\; Archival option: Yes\nOfficial s
  ource: https://conferences.ifac-control.org/sysid2027/participate/\nVenue
@@ -802,7 +818,7 @@ DTEND:20270217T085900Z
 SUMMARY:IPCAI 2027 · Final decisions released (all papers)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027/conference-timeline\nVenue Radar: ht
@@ -812,6 +828,39 @@ CATEGORIES:Healthcare & Clinical AI,Control & Robotics,Biomedical Imaging,C
 URL:https://sites.google.com/view/ipcai2027/conference-timeline
 END:VEVENT
 BEGIN:VEVENT
+UID:alife-2027-deadline-extended-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270222T115900Z
+DTEND:20270222T125900Z
+SUMMARY:ALIFE 2027 · Research summary submission (2 pages\; not in the pro
+ ceedings)
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/call-papers\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270222T115900Z
+DTEND:20270222T125900Z
+SUMMARY:ALIFE 2027 · Full paper submission deadline
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nFormat: Full papers + non-archival abstracts\; Archival option:
+  Yes (est.)\nOfficial source: https://alife.vscht.cz/call-papers\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#alife-2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
 UID:ncm-2027-deadline-poster@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270223T075900Z
@@ -819,7 +868,7 @@ DTEND:20270223T085900Z
 SUMMARY:NCM 2027 · Poster abstracts (NCM members only)
 DESCRIPTION:Annual Meeting of the Society for the Neural Control of Movemen
  t\nMeeting: 2027-04-26 to 2027-04-30\, Seville\, Spain\nStatus: confirmed
- \, checked 2026-11-30\nFormat: Abstract-based / non-archival\; Archival o
+ \, checked 2026-12-31\nFormat: Abstract-based / non-archival\; Archival o
  ption: No\nOfficial source: https://ncm-society.org/submission/\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ncm-2027
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience
@@ -833,7 +882,7 @@ DTEND:20270226T085900Z
 SUMMARY:MICCAI 2027 · Full paper submission deadline
 DESCRIPTION:International Conference on Medical Image Computing and Compute
  r Assisted Intervention\nMeeting: 2027-09-27 to 2027-10-01\, Auckland\, N
- ew Zealand\nStatus: confirmed\, checked 2026-11-25\nFormat: Paper-based\;
+ ew Zealand\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based\;
   Archival option: Yes (est.)\nOfficial source: https://conferences.miccai
  .org/2027/en/IMPORTANT-DATES.html\nVenue Radar: https://gon-uri.github.io
  /venue-radar/#miccai-2027
@@ -866,7 +915,7 @@ DTEND:20270302T125900Z
 SUMMARY:ICDL 2027 · Full-paper submission deadline (6 pages\, IEEE Xplore)
 DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
  ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
- ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ ecked 2026-12-31\nFormat: Full papers in IEEE Xplore + non-archival late-
  breaking results\; Archival option: Yes (est.)\nOfficial source: https://
  attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
  github.io/venue-radar/#icdl-2027
@@ -883,7 +932,7 @@ SUMMARY:IROS 2027 (est.) · Paper submission deadline (IEEE RAS calendar\;
  call not yet published)
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-12-23. Check the organizer's call before relying on i
+ ated\, checked 2026-12-31. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nOfficial source: https://www.ieee-ras.
@@ -904,7 +953,7 @@ SUMMARY:IPCAI 2027 · Presenting-author registration deadline (registration
   via the CARS website)
 DESCRIPTION:International Conference on Information Processing in Computer-
  Assisted Interventions\nMeeting: 2027-06-28 to 2027-06-30\, Berlin\, Germ
- any\nStatus: confirmed\, checked 2026-12-22\nFormat: Paper-based / IJCARS
+ any\nStatus: confirmed\, checked 2026-12-31\nFormat: Paper-based / IJCARS
   special-issue journal papers (Springer)\; 4-page long abstracts listed i
  n the IPCAI-CARS proceedings\; Archival option: Yes\nOfficial source: htt
  ps://sites.google.com/view/ipcai2027\nVenue Radar: https://gon-uri.github
@@ -937,7 +986,7 @@ DTEND:20270310T125900Z
 SUMMARY:NICE 2027 · Camera-ready research paper deadline
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nMeeting: 2027
  -04-06 to 2027-04-08\, Brighton\, United Kingdom\nStatus: confirmed\, che
- cked 2026-12-06\nFormat: Research papers + late-breaking abstracts\; Arch
+ cked 2026-12-31\nFormat: Research papers + late-breaking abstracts\; Arch
  ival option: Yes\nOfficial source: https://easychair.org/cfp/nice2027\nVe
  nue Radar: https://gon-uri.github.io/venue-radar/#nice-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
@@ -967,7 +1016,7 @@ DTSTART;VALUE=DATE:20270317
 DTEND;VALUE=DATE:20270318
 SUMMARY:IEEE CDC 2027 · Joint L-CSS and CDC submission
 DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2027-12-14 to
-  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-10-28\n
+  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-12-31\n
  Cutoff time unannounced: official deadline day only. Verify the organizer
  's submission portal.\nFormat: Paper-based\; Archival option: Yes (est.)\
  nOfficial source: https://cdc2027.ieeecss.org/authors/call-for-papers\nVe
@@ -977,23 +1026,6 @@ CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
 URL:https://cdc2027.ieeecss.org/authors/call-for-papers
 END:VEVENT
 BEGIN:VEVENT
-UID:alife-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270331T115900Z
-DTEND:20270331T125900Z
-SUMMARY:ALIFE 2027 (est.) · Full-paper submission deadline
-DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
- 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: estimated\, checked 20
- 26-11-14. Check the organizer's call before relying on it.\nFormat: Full 
- papers + non-archival abstracts\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://2026.alife.org/call-for-papers/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#alife-2027
-CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
- ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
- ional Cognition
-URL:https://2026.alife.org/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:enoc-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270331
@@ -1001,7 +1033,7 @@ DTEND;VALUE=DATE:20270401
 SUMMARY:ENOC 2027 · Notification of abstract acceptance
 DESCRIPTION:European Nonlinear Dynamics Conference\nMeeting: 2027-07-19 to 
  2027-07-23\, Aberdeen\, United Kingdom\nStatus: confirmed\, checked 2026-
- 12-22\nCutoff time unannounced: official deadline day only. Verify the or
+ 12-31\nCutoff time unannounced: official deadline day only. Verify the or
  ganizer's submission portal.\nFormat: Abstract-based / 2-page extended ab
  stracts in a digital book of abstracts\; no full-paper submission\; Archi
  val option: No\nOfficial source: https://enoc2027.com/\nVenue Radar: http
@@ -1017,7 +1049,7 @@ DTSTART;VALUE=DATE:20270331
 DTEND;VALUE=DATE:20270401
 SUMMARY:IEEE CDC 2027 · Regular paper submission
 DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2027-12-14 to
-  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-10-28\n
+  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-12-31\n
  Cutoff time unannounced: official deadline day only. Verify the organizer
  's submission portal.\nFormat: Paper-based\; Archival option: Yes (est.)\
  nOfficial source: https://cdc2027.ieeecss.org/authors/call-for-papers\nVe
@@ -1033,7 +1065,7 @@ DTSTART;VALUE=DATE:20270406
 DTEND;VALUE=DATE:20270409
 SUMMARY:NICE 2027 · Conference
 DESCRIPTION:Neuro Inspired Computational Elements Conference\nStatus: confi
- rmed\, checked 2026-12-06\nOfficial source: https://niceworkshop.org/nice
+ rmed\, checked 2026-12-31\nOfficial source: https://niceworkshop.org/nice
  -2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#nice-2027\nNo
  tes: Reviewed 2026-12-06: the organizer homepage extends papers from Nov 
  11 to Dec 1 and marks them closed\; the older EasyChair CFP still lists N
@@ -1120,7 +1152,7 @@ DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270501
 SUMMARY:NCM 2027 · Conference
 DESCRIPTION:Annual Meeting of the Society for the Neural Control of Movemen
- t\nStatus: confirmed\, checked 2026-11-30\nOfficial source: https://ncm-s
+ t\nStatus: confirmed\, checked 2026-12-31\nOfficial source: https://ncm-s
  ociety.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ncm-2027
  \nNotes: 36th annual meeting\, April 26-30\, 2027 at the Melia Sevilla\, 
  as the home and 2027 pages state: a cerebellar satellite and welcome rece
@@ -1179,7 +1211,7 @@ DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:IEEE CDC 2027 · Workshop proposals
 DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2027-12-14 to
-  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-10-28\n
+  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-12-31\n
  Cutoff time unannounced: official deadline day only. Verify the organizer
  's submission portal.\nFormat: Paper-based\; Archival option: Yes (est.)\
  nOfficial source: https://cdc2027.ieeecss.org/authors/call-for-papers\nVe
@@ -1246,6 +1278,24 @@ CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
 URL:https://www.ieeesmc2026.org/Important-Dates
 END:VEVENT
 BEGIN:VEVENT
+UID:alife-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:ALIFE 2027 · Notification of acceptance (by this date)
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Full papers + non-archival abstr
+ acts\; Archival option: Yes (est.)\nOfficial source: https://alife.vscht.
+ cz/call-papers\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife
+ -2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
+END:VEVENT
+BEGIN:VEVENT
 UID:rss-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270515T115900Z
@@ -1286,7 +1336,7 @@ DTEND;VALUE=DATE:20270522
 SUMMARY:ICDL 2027 · Full-paper acceptance notification
 DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
  ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
- ecked 2026-12-22\nCutoff time unannounced: official deadline day only. Ve
+ ecked 2026-12-31\nCutoff time unannounced: official deadline day only. Ve
  rify the organizer's submission portal.\nFormat: Full papers in IEEE Xplo
  re + non-archival late-breaking results\; Archival option: Yes (est.)\nOf
  ficial source: https://attend.ieee.org/icdl-2027/call-for-papers/\nVenue 
@@ -1312,6 +1362,24 @@ CATEGORIES:Control & Robotics,Reinforcement Learning,Computer Vision & Patt
  ern Recognition,System Identification & Data-driven Dynamics
 URL:https://2027.ieee-icra.org/
 LOCATION:Seoul\, South Korea
+END:VEVENT
+BEGIN:VEVENT
+UID:alife-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:ALIFE 2027 · Camera-ready deadline
+DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
+ 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Full papers + non-archival abstr
+ acts\; Archival option: Yes (est.)\nOfficial source: https://alife.vscht.
+ cz/call-papers\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife
+ -2027
+CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
+ ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
+ ional Cognition
+URL:https://alife.vscht.cz/call-papers
 END:VEVENT
 BEGIN:VEVENT
 UID:corl-2027-deadline-abstract@scientific-conference-calendar
@@ -1346,24 +1414,6 @@ CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
 END:VEVENT
 BEGIN:VEVENT
-UID:alife-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270607
-DTEND;VALUE=DATE:20270608
-SUMMARY:ALIFE 2027 (est.) · Full paper notification
-DESCRIPTION:International Conference on Artificial Life\nMeeting: 2027-07-1
- 9 to 2027-07-23\, Prague\, Czech Republic\nStatus: estimated\, checked 20
- 26-11-14. Check the organizer's call before relying on it.\nEstimated day
-  only\; no cutoff hour stored. Check the organizer's call for the real da
- te and time.\nFormat: Full papers + non-archival abstracts\; Archival opt
- ion: Yes (est.)\nPrevious edition's page: https://2026.alife.org/call-for
- -papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#alife-2027
-CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
- ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
- ional Cognition
-URL:https://2026.alife.org/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
 UID:miccai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270611
@@ -1371,7 +1421,7 @@ DTEND;VALUE=DATE:20270612
 SUMMARY:MICCAI 2027 · Notification of paper decisions
 DESCRIPTION:International Conference on Medical Image Computing and Compute
  r Assisted Intervention\nMeeting: 2027-09-27 to 2027-10-01\, Auckland\, N
- ew Zealand\nStatus: confirmed\, checked 2026-11-25\nCutoff time unannounc
+ ew Zealand\nStatus: confirmed\, checked 2026-12-31\nCutoff time unannounc
  ed: official deadline day only. Verify the organizer's submission portal.
  \nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial source: htt
  ps://conferences.miccai.org/2027/en/IMPORTANT-DATES.html\nVenue Radar: ht
@@ -1389,7 +1439,7 @@ SUMMARY:ICDL 2027 · Late-breaking result submission (1-2 pages\, poster\;
  not in IEEE Xplore)
 DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
  ing: 2027-09-21 to 2027-09-24\, Campinas\, Brazil\nStatus: confirmed\, ch
- ecked 2026-12-22\nFormat: Full papers in IEEE Xplore + non-archival late-
+ ecked 2026-12-31\nFormat: Full papers in IEEE Xplore + non-archival late-
  breaking results\; Archival option: Yes (est.)\nOfficial source: https://
  attend.ieee.org/icdl-2027/call-for-papers/\nVenue Radar: https://gon-uri.
  github.io/venue-radar/#icdl-2027
@@ -1427,7 +1477,7 @@ DTEND;VALUE=DATE:20270616
 SUMMARY:IROS 2027 (est.) · Notification of paper acceptance
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
- ated\, checked 2026-12-23. Check the organizer's call before relying on i
+ ated\, checked 2026-12-31. Check the organizer's call before relying on i
  t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
  l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
  ngs\; Archival option: Yes (est.)\nPrevious edition's page: https://2026.
@@ -1463,7 +1513,7 @@ DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270701
 SUMMARY:IPCAI 2027 · Conference
 DESCRIPTION:International Conference on Information Processing in Computer-
- Assisted Interventions\nStatus: confirmed\, checked 2026-12-22\nOfficial 
+ Assisted Interventions\nStatus: confirmed\, checked 2026-12-31\nOfficial 
  source: https://sites.google.com/view/ipcai2027\nVenue Radar: https://gon
  -uri.github.io/venue-radar/#ipcai-2027\nNotes: 18th annual IPCAI (since 2
  010)\, held with CARS 2027 (Jun 28-Jul 1) at Langenbeck-Virchow-Haus\, Be
@@ -1563,7 +1613,7 @@ DTSTART;VALUE=DATE:20270707
 DTEND;VALUE=DATE:20270710
 SUMMARY:IFAC SYSID 2027 · Conference
 DESCRIPTION:IFAC Symposium on System Identification\nStatus: confirmed\, ch
- ecked 2026-12-22\nOfficial source: https://conferences.ifac-control.org/s
+ ecked 2026-12-31\nOfficial source: https://conferences.ifac-control.org/s
  ysid2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ifac-sysid
  -2027\nNotes: Triennial TC 1.1 symposium. On 2026-10-29 the participate p
  age strikes out Nov 2 and gives Nov 15\, 2026 for conference papers (Oct 
@@ -1626,7 +1676,7 @@ DTSTART;VALUE=DATE:20270715
 DTEND;VALUE=DATE:20270716
 SUMMARY:IEEE CDC 2027 · Acceptance notification
 DESCRIPTION:IEEE Conference on Decision and Control\nMeeting: 2027-12-14 to
-  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-10-28\n
+  2027-12-17\, Lisbon\, Portugal\nStatus: confirmed\, checked 2026-12-31\n
  Cutoff time unannounced: official deadline day only. Verify the organizer
  's submission portal.\nFormat: Paper-based\; Archival option: Yes (est.)\
  nOfficial source: https://cdc2027.ieeecss.org/authors/call-for-papers\nVe
@@ -1642,13 +1692,14 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ALIFE 2027 · Conference
 DESCRIPTION:International Conference on Artificial Life\nStatus: confirmed\
- , checked 2026-11-14\nOfficial source: https://alife.vscht.cz/\nVenue Rad
+ , checked 2026-12-31\nOfficial source: https://alife.vscht.cz/\nVenue Rad
  ar: https://gon-uri.github.io/venue-radar/#alife-2027\nNotes: Organizer s
  ite (2027.alife.org redirects there) confirms July 19-23 at the Dejvice C
- ampus\, Prague\; as of 2026-10-28 no 2027 call or deadlines are published
-  and the program is in early planning. The full-paper cutoff is a one-yea
- r proxy from the original 2026 March 30 deadline\, not its extension\; no
-  late-breaking abstract proxy is copied. Size is an editorial estimate.
+ ampus\, Prague\; a hybrid meeting. The call (published Dec 10\, read 2026
+ -12-31) sets full papers and 2-page research summaries for Feb 21\, 2027\
+ , 23:59 AoE\; submission opens Jan 18 (day only) and decisions come by Ma
+ y 10. A separate late-breaking abstract call opens in May\, with no date 
+ yet. Size is an editorial estimate.
 CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
  ence,Evolutionary Computation & Optimization,Cognitive Science & Computat
  ional Cognition
@@ -1681,7 +1732,7 @@ DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270724
 SUMMARY:ENOC 2027 · Conference
 DESCRIPTION:European Nonlinear Dynamics Conference\nStatus: confirmed\, che
- cked 2026-12-22\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
+ cked 2026-12-31\nOfficial source: https://enoc2027.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#enoc-2027\nNotes: 12th ENOC (EUROMECH
   ENOCC series\, triennial per ENOC 2024)\, July 19-23\, 2027\, P&J Live\,
   Aberdeen\, per enoc2027.com and EUROMECH. Only 2-page extended abstracts
@@ -1757,7 +1808,7 @@ DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270925
 SUMMARY:ICDL 2027 · Conference
 DESCRIPTION:IEEE International Conference on Development and Learning\nStat
- us: confirmed\, checked 2026-12-22\nOfficial source: https://attend.ieee.
+ us: confirmed\, checked 2026-12-31\nOfficial source: https://attend.ieee.
  org/icdl-2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icdl-
  2027\nNotes: The official ICDL 2027 site and call (read 2026-12-22) give 
  Unicamp\, Campinas\, Brazil\, Sep 21-24\, 2027\; full papers Mar 1 (notif
@@ -1799,7 +1850,7 @@ DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20271002
 SUMMARY:IROS 2027 · Conference
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
- tems\nStatus: confirmed\, checked 2026-12-23\nOfficial source: https://20
+ tems\nStatus: confirmed\, checked 2026-12-31\nOfficial source: https://20
  27.ieee-iros.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ir
  os-2027\nNotes: The official 2027 site and IEEE RAS venues page confirm F
  ortezza da Basso\, Florence\, Sep 27-Oct 1\, 2027 (annual since 1988). As
@@ -1828,7 +1879,7 @@ DTSTART;VALUE=DATE:20270927
 DTEND;VALUE=DATE:20271002
 SUMMARY:MICCAI 2027 · Conference
 DESCRIPTION:International Conference on Medical Image Computing and Compute
- r Assisted Intervention\nStatus: confirmed\, checked 2026-11-25\nOfficial
+ r Assisted Intervention\nStatus: confirmed\, checked 2026-12-31\nOfficial
   source: https://conferences.miccai.org/2027/en/default.asp\nVenue Radar:
   https://gon-uri.github.io/venue-radar/#miccai-2027\nNotes: The MICCAI 20
  27 site gives Sep 27-Oct 1 at the NZ International Convention Centre\, Au
@@ -1967,7 +2018,7 @@ DTSTART;VALUE=DATE:20271214
 DTEND;VALUE=DATE:20271218
 SUMMARY:IEEE CDC 2027 · Conference
 DESCRIPTION:IEEE Conference on Decision and Control\nStatus: confirmed\, ch
- ecked 2026-10-28\nOfficial source: https://cdc2027.ieeecss.org/\nVenue Ra
+ ecked 2026-12-31\nOfficial source: https://cdc2027.ieeecss.org/\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ieee-cdc-2027\nNotes: Officia
  l future edition at the Lisbon Congress Centre\, Dec 14-17\, 2027\; the m
  ain meeting excludes the December 13 workshops. Deadline days are publish

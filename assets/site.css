@@ -373,6 +373,14 @@ svg.lucide { fill: none; }
 .about-archival { color: var(--text); }
 .about-year { color: var(--muted); }
 .about-details { margin-top: 2px; }
+/* Submission rules (ADR-075): one line per rule the call states. */
+.paper-rules { margin-top: 8px; }
+.paper-rules b, .paper-rules dd { color: var(--text); }
+.paper-rules dl { display: grid; gap: 1px; margin: 2px 0 0; }
+.paper-rules dt, .paper-rules dd { display: inline; margin: 0; }
+.paper-rules dt { color: var(--muted); }
+.paper-rules-source { margin-top: 1px; }
+.paper-rules-source a { color: var(--accent); }
 .about-details > summary { display: inline-flex; align-items: center; min-height: 28px; color: var(--accent-dark); font-weight: 650; cursor: pointer; }
 .about-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .about-details > p { max-width: 62ch; margin: 2px 0 4px; padding: 6px 10px; border-left: 3px solid var(--accent-border); border-radius: 0 6px 6px 0; background: var(--surface); color: var(--text); }

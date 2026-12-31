@@ -188,6 +188,14 @@ behavior without approval.
   Yes requires a fresh-submission track published in the conference's own
   proceedings or journal; citable abstract volumes do not count (owner,
   2026-11-05). Absent means Not checked yet, never No.
+- `paper_facts.yml` (ADR-075): under `facts`, one entry per edition ID with
+  `applies_to` (the submission it covers, at most 40 characters), `checked`,
+  and any of `length` (free text, at most 70 characters), `review`
+  (`double-blind`, `single-blind`, `author's choice`, `open`), `preprints` and
+  `dual` (`allowed`, `allowed, with limits`, `not allowed`). Each rule has a
+  `value` and an HTTPS `source_url`; "with limits" also needs a `note` (at most
+  90 characters). Use only that edition's pages or a policy they link as
+  applying. Leave out what is not stated.
 - `icore_rankings.yml`: release, review date, official source and exact-series
   `rank`/`portal_id` mapping. `ccf_rankings.yml` additionally separates catalog
   PDF/page evidence from its official navigation `page_url`.

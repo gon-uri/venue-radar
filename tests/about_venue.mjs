@@ -22,6 +22,13 @@ export async function checkAboutVenue(page, url) {
     }
     assert(await about.isVisible(), `Visible once expanded at ${width}px`);
     assert.match(await about.locator('.about-archival').innerText(), /^Archival track: Main track full papers · PMLR/);
+    // ADR-075: this edition's submission rules, each stated rule on one line.
+    const rules = about.locator('.paper-rules');
+    assert.match(await rules.locator('p').first().innerText(), /^Submission rules \(Main track papers\)$/);
+    assert.deepEqual((await rules.locator('dl > div').allInnerTexts()).map(text => text.replace(/\s+/g, ' ').trim()),
+      ['Length: 8 pages + references', 'Review: Double-blind',
+        "Preprints: Allowed, with limits: don't advertise during review", 'Under review elsewhere: Not allowed']);
+    assert.equal(await rules.locator('a').count(), 2, 'One link per source page');
     assert(!(await details.evaluate(element => element.open)), 'The scope summary starts closed');
     assert(!(await details.locator('p').isVisible()));
     await details.locator('summary').click();
@@ -30,6 +37,7 @@ export async function checkAboutVenue(page, url) {
     assert.match(await details.locator('p').innerText(), /\(from the 2026 call\)$/);
     assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `No overflow at ${width}px`);
   }
+  assert.equal(await page.locator('.paper-rules').count(), 1, 'Editions without an entry show no rules');
   // Keyboard: the toggle is a native disclosure.
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto(base);

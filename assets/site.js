@@ -96,7 +96,9 @@ function initializeCalendarMenu() {
   if (!menu) return;
   let opener = null;
   const syncPickers = () => menu.querySelectorAll('[data-feed-select]').forEach((select) => {
-    setFeedActions(select.closest('.feed-row').querySelector('[data-feed-actions]'), select.value);
+    const actions = select.closest('.feed-row').querySelector('[data-feed-actions]');
+    actions.hidden = !select.value;  // nothing to subscribe to until a choice is made (ADR-076)
+    if (select.value) setFeedActions(actions, select.value);
   });
   menu.querySelectorAll('[data-feed-select]').forEach((select) => {
     select.addEventListener('change', syncPickers);
@@ -320,7 +322,7 @@ function drawConferenceMap() {
   document.querySelector('#city-index-label').dataset.count = String(byCity.size);
   filterCityIndex();
   syncCityIndexLabel();
-  document.querySelector('#map-count').textContent = `${events.length} confirmed editions in ${byCity.size} cities`;
+  document.querySelector('#map-count').textContent = `${events.length} confirmed on the map`;
   document.querySelector('#map-empty').hidden = events.length > 0;
 }
 
@@ -543,11 +545,15 @@ document.addEventListener('keydown', (event) => {
     details.open = false;
     summary.focus();
   }));
+  sheet.querySelector('[data-sheet-clear]').addEventListener('click', () => {
+    resetFilters();
+    apply.focus();  // the sheet stays open; the cleared button is now disabled
+  });
   document.addEventListener('keydown', (event) => {
     if (!isSheet()) return;
     if (event.key === 'Escape') { details.open = false; summary.focus(); return; }
     if (event.key !== 'Tab') return;
-    const items = [...sheet.querySelectorAll('button, input, select, a[href], summary')].filter((item) => item.offsetParent !== null);
+    const items = [...sheet.querySelectorAll('button, input, select, a[href], summary')].filter((item) => item.offsetParent !== null && !item.disabled);
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }

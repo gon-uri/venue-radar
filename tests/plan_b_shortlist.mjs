@@ -76,7 +76,7 @@ export async function checkPlanBAndShortlist(page, url) {
   const actions = menu.locator('#feed-family').locator('xpath=..').locator('[data-feed-actions]');
   assert.equal(await actions.locator('[data-feed-webcal]').getAttribute('href'), 'webcal://gon-uri.github.io/venue-radar/families/neuroscience.ics');
   assert.equal(await actions.locator('[data-copy-feed]').getAttribute('data-copy-feed'), 'https://gon-uri.github.io/venue-radar/families/neuroscience.ics');
-  assert.equal(await menu.locator('#feed-family option').count(), 8);
+  assert.equal(await menu.locator('#feed-family option').count(), 9, 'Eight families after "Choose a field…"');
   await page.keyboard.press('Escape');
 
   // Phones: the banner wraps without horizontal overflow.

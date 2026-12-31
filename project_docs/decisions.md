@@ -35,6 +35,7 @@ explicit refinements take precedence. Current rules live in
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
+| Calendar event times; idle Clear filters, subscribe pickers, counts line | ADR-076 (refines ADR-044's events, ADR-039's pickers, ADR-059's phone sheet) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -2026,3 +2027,36 @@ explicit refinements take precedence. Current rules live in
   "no rule". Tests: `tests/test_paper_facts.py`, `tests/about_venue.mjs`.
 - Alternatives considered: series-level rules like the archival option (stale
   by default); a filter for double-blind venues (too few values so far).
+
+## ADR-076: Events End At The Deadline, And Small Finishes
+
+- Status: Built on 2026-12-31 (owner: "Start batch D"); the owner approved the
+  result and wording on 2026-12-31.
+- Date: 2026-12-31
+- Context: Timed calendar events started at the cutoff and ran one hour past it,
+  so they blocked time when it was already too late and default reminders came
+  minutes before the deadline. Five low-priority points from the November design
+  review were also open (ADR-066).
+- Decision:
+  1. A timed milestone exports the last hour before its cutoff: DTEND is the
+     stored instant. All-day events, titles and UIDs are unchanged.
+  2. Month views show only the start, one hour early, so the description states
+     the cutoff: "Deadline: January 14, 2027 23:59 AoE, when this event ends"
+     ("Expected by" for notifications).
+  3. Clear filters is disabled and muted while nothing would change. The phone
+     filter sheet has its own next to "Show N conferences"; it keeps the sheet
+     open. The white boxes behind the sheet's check lists are gone.
+  4. The field, topic and series pickers start at "Choose a ...", and their
+     buttons appear with a choice. Before, the first entry was preselected.
+  5. "N confirmed on the map" joins the count on the toolbar line. The city
+     count stays in the city list, which already showed it. The count keeps to
+     the right edge when "Show N closed" is hidden.
+- Not changed: the empty view already repeats the search (ADR-069). The toolbar
+  is one or two lines from 761px and three on phones, where a shorter one would
+  hide a control.
+- Consequences: Subscribed calendars move existing events one hour earlier at
+  their next refresh; downloaded files keep the old times. Tests:
+  `tests/test_catalog_metadata.py`, `tests/review_fixes.mjs`.
+- Alternatives considered: zero-length events (several apps draw them badly);
+  putting the hour in the title (long, and in the organizer's zone); greyed-out
+  subscribe buttons (the menu almost filled a laptop screen).

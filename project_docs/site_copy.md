@@ -285,3 +285,14 @@ Approved by the owner on 2026-12-31:
   step closed Jan 14, 2027", "Decision May 3, 2027", "Conference starts Jul 31,
   2027", plus "(estimated)".
 - Below: "Show all 12" / "Show fewer"; "No upcoming dates: <names>."
+
+## Small Finishes (ADR-076)
+
+Approved by the owner on 2026-12-31:
+
+- Calendar events: "Deadline: January 14, 2027 23:59 AoE, when this event ends";
+  for notifications "Expected by: ...".
+- Subscribe pickers: "Choose a field…", "Choose a topic…", "Choose a series…".
+- Conferences & Map: "125 confirmed on the map" (was "125 confirmed editions in
+  94 cities").
+- Phone filter sheet: "Clear filters" (existing words, second place).

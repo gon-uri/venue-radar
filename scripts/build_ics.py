@@ -92,6 +92,30 @@ def _format_datetime(value: datetime) -> str:
     return value.strftime("%Y%m%dT%H%M%S")
 
 
+def _offset_minutes(value: Any) -> int:
+    parsed = parse_datetime(value)
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return 0
+    return int(parsed.utcoffset().total_seconds() // 60)
+
+
+def _clock_label(value: Any) -> str:
+    """Cutoff in the stored offset: '23:59 AoE', '20:00 UTC' or '17:00 UTC-4'.
+
+    Zone abbreviations are never guessed; only the recorded offset is shown.
+    """
+    parsed = parse_datetime(value)
+    minutes = _offset_minutes(value)
+    if minutes == -12 * 60:
+        zone = "AoE"
+    elif minutes == 0:
+        zone = "UTC"
+    else:
+        hours, rest = divmod(abs(minutes), 60)
+        zone = f"UTC{'+' if minutes > 0 else '-'}{hours}" + (f":{rest:02d}" if rest else "")
+    return f"{parsed.hour:02d}:{parsed.minute:02d} {zone}"
+
+
 def _deadline_sort_datetime(deadline: dict[str, Any]) -> datetime:
     value = parse_datetime(deadline["datetime"])
     if value.tzinfo is not None and value.utcoffset() is not None:
@@ -186,18 +210,27 @@ def _description(
 
 
 def _deadline_event(conference: dict[str, Any], deadline: dict[str, Any]) -> list[str]:
-    start = parse_datetime(deadline["datetime"])
-    end = start + timedelta(hours=1)
+    """A timed event is the last hour before the cutoff, so it ends at the
+    deadline and default reminders come early (ADR-076). Its text names the
+    cutoff, because month views show only the start time."""
+    cutoff = parse_datetime(deadline["datetime"])
     deadline_key = stable_slug(deadline["type"])
     estimated = _deadline_estimated(conference, deadline)
     source_url = _deadline_source_url(conference, deadline)
     date_only = deadline.get("time_precision") == "date"
     timing = (
-        [f"DTSTART;VALUE=DATE:{start.strftime('%Y%m%d')}",
-         f"DTEND;VALUE=DATE:{(start + timedelta(days=1)).strftime('%Y%m%d')}"]
-        if date_only else [f"DTSTART:{_format_datetime(start)}", f"DTEND:{_format_datetime(end)}"]
+        [f"DTSTART;VALUE=DATE:{cutoff.strftime('%Y%m%d')}",
+         f"DTEND;VALUE=DATE:{(cutoff + timedelta(days=1)).strftime('%Y%m%d')}"]
+        if date_only else
+        [f"DTSTART:{_format_datetime(cutoff - timedelta(hours=1))}", f"DTEND:{_format_datetime(cutoff)}"]
     )
     details = []
+    if not date_only:
+        name = "Expected by" if "notification" in deadline["type"] else "Deadline"
+        details.append(
+            f"{name}: {cutoff.strftime('%B')} {cutoff.day}, {cutoff.year} "
+            f"{_clock_label(deadline['datetime'])}, when this event ends"
+        )
     if date_only:
         # The all-day event already shows that no hour is stored.
         details.append(

@@ -15,7 +15,7 @@ export async function checkCityIndex(page, url) {
   const order = ['Europe', 'North America', 'Asia', 'South America', 'Oceania', 'Africa'];
   const names = heads.map(text => text.replace(/\s+\d+$/, ''));
   assert.deepEqual(names, order.filter(name => names.includes(name)), 'Regions follow the fixed order');
-  const total = Number((await page.locator('#map-count').innerText()).match(/in (\d+) cit/)[1]);
+  const total = Number((await page.locator('#city-filter').getAttribute('placeholder')).match(/(\d+) cit/)[1]);
   assert.equal(await page.locator('.map-city-link').count(), total, 'One row per mapped city');
   assert.equal(heads.reduce((sum, text) => sum + Number(text.match(/(\d+)$/)[1]), 0), total);
   for (const group of await page.locator('.city-group').all()) {
@@ -41,7 +41,7 @@ export async function checkCityIndex(page, url) {
   // Page filters still drive the index.
   await page.goto(`${base}?tab=conferences&families=neuroscience`);
   await page.waitForFunction(() => document.querySelectorAll('.map-city-link').length > 0);
-  const filtered = Number((await page.locator('#map-count').innerText()).match(/in (\d+) cit/)[1]);
+  const filtered = Number((await page.locator('#city-filter').getAttribute('placeholder')).match(/(\d+) cit/)[1]);
   assert.equal(await page.locator('.map-city-link').count(), filtered);
   assert(filtered < total);
   // Phone: collapsed under the map, "Show N host cities".

@@ -405,7 +405,7 @@ function renderEmptyState(container, show, hiddenCount) {
     }));
   }
   if (hiddenCount) actions.append(actionButton(hiddenCount === 1 ? "Show it" : "Show them", () => setOpenOnly(false)));
-  actions.append(actionButton("Clear filters", () => clearFilters.click()));
+  actions.append(actionButton("Clear filters", clearAndSearch));
   const request = document.createElement("a");
   request.href = "https://github.com/gon-uri/venue-radar/issues/new?template=conference-request.yml";
   request.textContent = "Request a conference";
@@ -439,6 +439,7 @@ function updateResultCount() {
   const text = (onDeadlines && openOnly ? `${visible} open` : `${visible} of ${total}${onDeadlines ? "" : " conferences"}`)
     + (unchecked ? ` · ${unchecked} conference${unchecked === 1 ? "" : "s"} not checked yet ${unchecked === 1 ? "is" : "are"} hidden` : "");
   if (resultCount.textContent !== text) resultCount.textContent = text;
+  document.querySelector("#map-count").hidden = onDeadlines;
   const hiddenByOpenOnly = onDeadlines && openOnly ? deadlineGroups.filter((row) => {
     const state = stateByRow.get(row);
     return baseMatchByRow.get(row) && state?.milestone && state.kind !== "past" && !passesOpenOnly(row);
@@ -514,6 +515,7 @@ function applyFilters() {
   pastSection.hidden = ![...pastConferenceBody.children].some((row) => !row.hidden);
   updateResultCount();
   updateFilterCount();
+  updateClearButtons();
   syncChips();
   updateConferenceMap();
   renderFocus();
@@ -623,7 +625,7 @@ document.querySelectorAll("[data-successor-link]").forEach((link) => {
       search.value = target.querySelector('td[data-label="Conference"] a').textContent.trim();
       applyFilters();
       if (target.hidden) {
-        clearFilters.click();
+        clearAndSearch();
       }
     }
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -942,7 +944,18 @@ withinButtons.forEach((button) => button.addEventListener("click", () => {
   setWithin(Number(button.dataset.within));
   applyFilters();
 }));
-clearFilters.addEventListener("click", () => {
+// True while "Clear filters" would change something (ADR-076).
+function anyFilterActive() {
+  return withinDays > 0 || search.value.trim() !== "" || filters.some((input) => input.checked)
+    || !openOnly || starredOnly.checked || focus !== null || document.querySelector("#topic-match").value !== "any";
+}
+
+function updateClearButtons() {
+  const idle = !anyFilterActive();
+  [clearFilters, document.querySelector("[data-sheet-clear]")].forEach((button) => { button.disabled = idle; });
+}
+
+function resetFilters() {
   setWithin(0);
   search.value = "";
   filters.forEach((input) => { input.checked = false; });
@@ -954,8 +967,13 @@ clearFilters.addEventListener("click", () => {
     try { history.replaceState(history.state, "", location.pathname + location.search); } catch (error) { /* ignore */ }
   }
   applyFilters();
+}
+
+function clearAndSearch() {
+  resetFilters();
   search.focus();
-});
+}
+clearFilters.addEventListener("click", clearAndSearch);
 initializeMobileCards();
 initializeCalendarMenu();
 initializeTips();

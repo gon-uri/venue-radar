@@ -113,6 +113,10 @@ additions, not from an older session entry or a filtered website screenshot.
   (ADR-063). Wording approved by the owner on 2026-11-25.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
+- Small finishes (ADR-076, 2026-12-31): timed calendar events end at the
+  deadline instead of starting there and state it; Clear filters is disabled
+  while there is nothing to clear and also sits in the phone filter sheet; the
+  subscribe pickers start empty; both counts share the toolbar line.
 - Submission rules (ADR-075, 2026-12-31): 51 of the 59 editions due within 90
   days show length, review, preprint and dual-submission rules where stated. No
   2027 call yet: ACM MM, AMIA, COLM, IROS, IVA, ProbML. ESWC and FG have only

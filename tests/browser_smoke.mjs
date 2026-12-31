@@ -167,7 +167,10 @@ try {
   assert.equal(await page.getByRole('link', {name: 'University profile', exact: true}).getAttribute('href'), 'https://www.su.se/profiles/g/gour8957');
   assert.equal(await page.getByRole('heading', {name: 'On the map', exact: true}).count(), 0);
   assert.deepEqual((await page.locator('.header-actions > a, .calendar-menu > summary').allTextContents()).map(text => text.trim()), ['Share on X', 'Star the repo', 'Subscribe to calendar']);
-  assert(await page.locator('a[download]').evaluateAll(links => links.length > 0 && links.every(link => {
+  // The three pickers have no address until something is chosen (ADR-076).
+  assert.equal(await page.locator('a[download]:not([href])').count(), 3);
+  assert(await page.locator('a[download]:not([href])').evaluateAll(links => links.every(link => link.closest('[data-feed-actions]').hidden)));
+  assert(await page.locator('a[download][href]').evaluateAll(links => links.length > 0 && links.every(link => {
     const path = link.getAttribute('href');
     return path.endsWith('.ics') && !path.startsWith('/') && !path.includes(':');
   })), 'Calendar downloads must resolve relative to the renamed project site');
@@ -364,7 +367,7 @@ try {
 
   await page.locator('#tab-conferences').click();
   assert(!(await page.locator('#show-hidden').isVisible()));
-  assert.equal(await page.locator('#map-count').innerText(), '155 confirmed editions in 117 cities');  // 2026-11-14: ACM MM 2027 (Hong Kong), ISWC 2027 (new Montevideo marker) and ICMLA 2027 (new Miami marker) are confirmed.
+  assert.equal(await page.locator('#map-count').innerText(), '155 confirmed on the map');  // 2026-11-14: ACM MM 2027 (Hong Kong), ISWC 2027 (new Montevideo marker) and ICMLA 2027 (new Miami marker) are confirmed.
   assert.equal(await page.locator('.city-marker').count(), 117);
   assert.equal(await page.locator('#panel-conferences [data-submission-status]').count(), 0);
   await page.locator('#conference-map').scrollIntoViewIfNeeded();

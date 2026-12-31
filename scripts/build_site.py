@@ -11,7 +11,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import yaml
-from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
+from build_ics import SITE_URL, _clock_label, _offset_minutes, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
 from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, city_region, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
 from archival_options import ARCHIVAL_PATH, archival_label, load_archival_options, validate_archival_options, with_archival
 from paper_facts import load_paper_facts, paper_rules_html, validate_paper_facts, with_paper_facts
@@ -139,13 +139,6 @@ def _display_deadline_datetime(value: Any) -> str:
     return _format_date(parsed)
 
 
-def _offset_minutes(value: Any) -> int:
-    parsed = parse_datetime(value)
-    if parsed.tzinfo is None or parsed.utcoffset() is None:
-        return 0
-    return int(parsed.utcoffset().total_seconds() // 60)
-
-
 def _host_zone(conference: dict[str, Any]) -> str | None:
     """IANA zone of the confirmed host city, else a real edition zone (not Etc/*)."""
     for city in CITIES.values():
@@ -173,23 +166,6 @@ def _effective_cutoff(conference: dict[str, Any], deadline: dict[str, Any]) -> t
     day = parse_datetime(stored)
     local = datetime(day.year, day.month, day.day, 23, 59, tzinfo=ZoneInfo(zone))
     return local.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), zone
-
-
-def _clock_label(value: Any) -> str:
-    """Cutoff in the stored offset: '23:59 AoE', '20:00 UTC' or '17:00 UTC-4'.
-
-    Zone abbreviations are never guessed; only the recorded offset is shown.
-    """
-    parsed = parse_datetime(value)
-    minutes = _offset_minutes(value)
-    if minutes == -12 * 60:
-        zone = "AoE"
-    elif minutes == 0:
-        zone = "UTC"
-    else:
-        hours, rest = divmod(abs(minutes), 60)
-        zone = f"UTC{'+' if minutes > 0 else '-'}{hours}" + (f":{rest:02d}" if rest else "")
-    return f"{parsed.hour:02d}:{parsed.minute:02d} {zone}"
 
 
 def _display_deadline_label(label: str) -> str:
@@ -1017,19 +993,27 @@ FEED_ROWS = [
 ]
 
 
-def _feed_actions(path: str, name: str) -> str:
-    https_url = SITE_URL + path
-    webcal_url = "webcal://" + https_url.split("://", 1)[1]
-    google_url = "https://calendar.google.com/calendar/render?cid=" + webcal_url
+def _feed_actions(path: str | None, name: str) -> str:
+    """Subscribe buttons for one feed. A picker passes no path: its buttons stay
+    hidden, without addresses, until site.js sets them for the choice (ADR-076)."""
+    google = webcal = download = hidden = copy = ""
+    if path:
+        copy = SITE_URL + path
+        webcal_url = "webcal://" + copy.split("://", 1)[1]
+        google = f' href="{_attr("https://calendar.google.com/calendar/render?cid=" + webcal_url)}"'
+        webcal = f' href="{_attr(webcal_url)}"'
+        download = f' href="{_attr(path)}"'
+    else:
+        hidden = " hidden"
     return (
-        f'<div class="feed-actions" data-feed-actions data-feed-name="{_attr(name)}">'
-        f'<a class="feed-link" data-feed-google href="{_attr(google_url)}" target="_blank" '
+        f'<div class="feed-actions" data-feed-actions data-feed-name="{_attr(name)}"{hidden}>'
+        f'<a class="feed-link" data-feed-google{google} target="_blank" '
         f'rel="noopener noreferrer" title="Subscribe in Google Calendar">Google</a>'
-        f'<a class="feed-link" data-feed-webcal href="{_attr(webcal_url)}" '
+        f'<a class="feed-link" data-feed-webcal{webcal} '
         f'title="Subscribe in Apple Calendar or another app that opens webcal links">Apple</a>'
-        f'<button class="feed-link" type="button" data-copy-feed="{_attr(https_url)}" '
+        f'<button class="feed-link" type="button" data-copy-feed="{_attr(copy)}" '
         f'title="Copy the feed address to paste into Outlook or any calendar app">Copy link</button>'
-        f'<a class="feed-link" data-feed-download href="{_attr(path)}" download '
+        f'<a class="feed-link" data-feed-download{download} download '
         f'title="Download a one-time snapshot; it will not receive updates">Download</a>'
         '</div>'
     )
@@ -1057,29 +1041,26 @@ def _calendar_menu(conferences: list[dict[str, Any]], icon: str) -> str:
         f'{escape(series_display_name(group))}</option>'
         for slug, group in groups
     )
-    first_topic = f"tags/{stable_slug(topics[0])}.ics"
-    first_series = f"series/{groups[0][0]}.ics"
     families = TOPIC_CATALOG["families"]
     family_options = "".join(
         f'<option value="families/{_attr(family["id"])}.ics">{escape(family["label"])}</option>'
         for family in families
     )
-    first_family = f'families/{families[0]["id"]}.ics'
     pickers = (
         '<li class="feed-row feed-picker"><label class="feed-name" for="feed-family">'
         '<strong>Deadlines in one field</strong><span>Submission deadlines for one topic family</span></label>'
-        f'<select id="feed-family" data-feed-select>{family_options}</select>'
-        f'{_feed_actions(first_family, "Field deadlines feed")}</li>'
+        f'<select id="feed-family" data-feed-select><option value="">Choose a field…</option>{family_options}</select>'
+        f'{_feed_actions(None, "Field deadlines feed")}</li>'
         '<li class="feed-row feed-picker"><label class="feed-name" for="feed-topic">'
         '<strong>One topic</strong><span>All events for a subtopic</span></label>'
-        f'<select id="feed-topic" data-feed-select>{topic_options}</select>'
-        f'{_feed_actions(first_topic, "Topic feed")}</li>'
+        f'<select id="feed-topic" data-feed-select><option value="">Choose a topic…</option>{topic_options}</select>'
+        f'{_feed_actions(None, "Topic feed")}</li>'
         '<li class="feed-row" data-starred-feeds hidden><div class="feed-name"><strong>Your starred series</strong>'
         '<span>Pick one to subscribe to all its editions</span></div><div class="feed-actions" data-starred-list></div></li>'
         '<li class="feed-row feed-picker"><label class="feed-name" for="feed-series">'
         '<strong>One conference series</strong><span>Every edition, including future ones</span></label>'
-        f'<select id="feed-series" data-feed-select>{series_options}</select>'
-        f'{_feed_actions(first_series, "Series feed")}</li>'
+        f'<select id="feed-series" data-feed-select><option value="">Choose a series…</option>{series_options}</select>'
+        f'{_feed_actions(None, "Series feed")}</li>'
     )
     return (
         f'<details class="calendar-menu" id="calendar-menu" data-site-url="{_attr(SITE_URL)}">'
@@ -1302,10 +1283,10 @@ def build_site(
         <div class="filter-actions">
           <label class="topic-mode"><span>Match</span><select id="topic-match" aria-label="Topic family matching"><option value="any">Any selected family</option><option value="all">All selected families</option></select></label>
         </div>
-        <div class="sheet-foot"><button class="sheet-apply" type="button" data-sheet-close>Show results</button></div>
+        <div class="sheet-foot"><button class="sheet-clear" type="button" data-sheet-clear disabled>Clear filters</button><button class="sheet-apply" type="button" data-sheet-close>Show results</button></div>
       </div>
     </details>
-    <button class="clear-filters" id="clear-filters" type="button">Clear filters</button>
+    <button class="clear-filters" id="clear-filters" type="button" disabled>Clear filters</button>
     </section>
 
     <section class="tab-shell" id="tables" tabindex="-1" aria-label="Conference calendar tables">
@@ -1326,7 +1307,7 @@ def build_site(
         <label class="starred-toggle" hidden><input id="starred-only" type="checkbox"><span>Starred<span class="starred-word"> only</span> <span data-starred-count></span></span></label>
         <button class="link-button share-starred" id="share-starred" type="button" hidden title="Copy a link that shows your starred series to anyone">Share starred</button>
         <div class="toolbar-actions">
-          <span id="result-count" aria-live="polite"></span>
+          <span class="counts"><span id="result-count" aria-live="polite"></span><span id="map-count" hidden></span></span>
           <button class="link-button" id="show-hidden" type="button" title="Conferences whose submission routes have closed, or whose deadline is not announced yet" hidden></button>
         </div>
       </div>
@@ -1380,7 +1361,6 @@ def build_site(
 
       <div class="tab-panel" id="panel-conferences" role="tabpanel" aria-labelledby="tab-conferences" data-tab-panel="conferences" hidden>
         <section class="map-section" aria-label="Confirmed upcoming conference locations">
-          <div class="map-heading"><span id="map-count" aria-live="polite"></span></div>
           <div class="map-layout">
             <div id="conference-map" aria-label="World map of confirmed upcoming conferences"></div>
             <div class="city-index" id="city-index">

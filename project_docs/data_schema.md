@@ -83,7 +83,8 @@ different hours), store the earliest stated instant and explain the conflict in
    differs, including a confirmed call on an otherwise estimated meeting.
 3. Is its cutoff hour known? For a known day without an hour, use
    `time_precision: date` and a documented provisional end-of-day datetime.
-   The site shows `(time est.)`; ICS exports an all-day event. When that
+   The site shows `(time est.)`; ICS exports an all-day event (a known hour
+   exports the hour that ends at the cutoff, ADR-076). When that
    datetime is 23:59 AoE and the host city's `tz` (or a real edition
    `timezone`) is known, the countdown and closing use 23:59 in that zone on
    the same day, which is never later than AoE (ADR-040).

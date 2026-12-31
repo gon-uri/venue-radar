@@ -4,6 +4,26 @@
 # kind: moved (the organizers changed a published date), published (a real date
 # replaced our estimate, or a new route), or correction (our record was wrong;
 # kept here, never shown). History starts on 2026-11-14.
+- date: '2026-12-31'
+  edition: ecai-2027
+  type: abstract
+  label: Abstract registration (mandatory; author list final)
+  kind: published
+  to: '2027-04-26'
+- date: '2026-12-31'
+  edition: ecai-2027
+  type: full_paper
+  label: Full paper submission deadline
+  kind: moved
+  from: '2027-04-14'
+  to: '2027-04-30'
+- date: '2026-12-31'
+  edition: icme-2027
+  type: full_paper
+  label: Regular paper submission deadline (including special-session papers)
+  kind: moved
+  from: '2026-12-30'
+  to: '2027-01-10'
 - date: '2026-12-22'
   edition: ecml-pkdd-2027
   type: journal_paper

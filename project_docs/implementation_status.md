@@ -113,6 +113,9 @@ additions, not from an older session entry or a filtered website screenshot.
   (ADR-063). Wording approved by the owner on 2026-11-25.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
+- Reader corrections (issues 19 and 20) checked against the official pages on
+  2026-12-31: ICME 2027 moved regular papers to Jan 10, 2027 (no hour given);
+  ECAI 2027's call sets a mandatory abstract on Apr 26 and papers on Apr 30.
 - Denser deadline list (ADR-073, 2026-12-24): time left and next deadline follow
   the name, one toolbar line from 1280px, 8 full rows on a 1440x900 screen
   (5 before), rank and rate on phone cards. Wording and layout approved

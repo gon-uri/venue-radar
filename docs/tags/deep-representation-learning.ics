@@ -1609,6 +1609,38 @@ URL:https://aaai.org/conference/aaai/aaai-27/
 LOCATION:Montreal\, Canada
 END:VEVENT
 BEGIN:VEVENT
+UID:ecai-2027-deadline-tutorial-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:ECAI 2027 · Tutorial proposal deadline
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nCutoff time unannounced: official deadline day only. Verify the orga
+ nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
+ st.)\nOfficial source: https://ecai2027.org/calls/tutorials.html\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/tutorials.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ecai-2027-deadline-workshop-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:ECAI 2027 · Workshop proposal deadline
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nCutoff time unannounced: official deadline day only. Verify the orga
+ nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
+ st.)\nOfficial source: https://ecai2027.org/calls/workshops.html\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/workshops.html
+END:VEVENT
+BEGIN:VEVENT
 UID:ipmi-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270215
@@ -2459,22 +2491,6 @@ CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory &
 URL:https://ijcnn.org/2027/authors/initial-author-instructions
 END:VEVENT
 BEGIN:VEVENT
-UID:ecai-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270414
-DTEND;VALUE=DATE:20270415
-SUMMARY:ECAI 2027 · Full paper submission deadline
-DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
- 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-11
- -14\nCutoff time unannounced: official deadline day only. Verify the orga
- nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
- st.)\nOfficial source: https://ecai2027.org/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#ecai-2027
-CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
- Statistical Foundations,Fairness & Responsible AI
-URL:https://ecai2027.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-short-paper-notification@scientific-conference-c
  alendar
 DTSTAMP:19700101T000000Z
@@ -2708,6 +2724,21 @@ CATEGORIES:Time Series & Sequential Data,Probabilistic\, Causal & Uncertain
 URL:https://isf.forecasters.org/abstracts/
 END:VEVENT
 BEGIN:VEVENT
+UID:ecai-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270427T115900Z
+DTEND:20270427T125900Z
+SUMMARY:ECAI 2027 · Abstract registration (mandatory\; author list final)
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial source: 
+ https://ecai2027.org/calls/main-track.html\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/main-track.html
+END:VEVENT
+BEGIN:VEVENT
 UID:asli-2027-deadline-paper-update@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270429T115900Z
@@ -2739,6 +2770,21 @@ DESCRIPTION:International Symposium on Nonlinear Theory and Its Application
 CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Dee
  p Representation Learning,Control & Robotics
 URL:https://nolta2026.org/
+END:VEVENT
+BEGIN:VEVENT
+UID:ecai-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270501T115900Z
+DTEND:20270501T125900Z
+SUMMARY:ECAI 2027 · Full paper submission deadline
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial source: 
+ https://ecai2027.org/calls/main-track.html\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/main-track.html
 END:VEVENT
 BEGIN:VEVENT
 UID:rss-2027-deadline-notification@scientific-conference-calendar
@@ -4025,18 +4071,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ecai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270715
-DTEND;VALUE=DATE:20270716
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
 SUMMARY:ECAI 2027 · Author notification
 DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
- 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-11
- -14\nCutoff time unannounced: official deadline day only. Verify the orga
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nCutoff time unannounced: official deadline day only. Verify the orga
  nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
- st.)\nOfficial source: https://ecai2027.org/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#ecai-2027
+ st.)\nOfficial source: https://ecai2027.org/calls/main-track.html\nVenue 
+ Radar: https://gon-uri.github.io/venue-radar/#ecai-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
  Statistical Foundations,Fairness & Responsible AI
-URL:https://ecai2027.org/
+URL:https://ecai2027.org/calls/main-track.html
 END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-camera-ready@scientific-conference-calendar
@@ -5024,14 +5070,19 @@ DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271008
 SUMMARY:ECAI 2027 · Conference
 DESCRIPTION:European Conference on Artificial Intelligence\nStatus: confirm
- ed\, checked 2026-11-14\nOfficial source: https://ecai2027.org/\nVenue Ra
+ ed\, checked 2026-12-31\nOfficial source: https://ecai2027.org/\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ecai-2027\nNotes: Official EC
  AI 2027 site confirms Athens\, Oct 2-7 (Oct 2-3 workshops\, tutorials and
   Doctoral Consortium at NKUA\; main conference and PAIS Oct 4-7 at Megaro
- n Athens)\, an Apr 14 full-paper submission date\, Phase 1 notification M
- ay 15\, rebuttal Jun 15-18 and notification Jul 15. No call\, abstract de
- adline or cutoff hour/time zone is published yet (2026-11-14)\, so 23:59 
- AoE is an explicitly estimated placeholder.
+ n Athens)\, and the main-track call (checked 2026-12-31) sets a mandatory
+  abstract on Apr 26 and full papers on Apr 30\, both 23:59 AoE\; the site
+  listed full papers on Apr 14 before the call. The submission site opens 
+ Feb 14 (day only\; no opens_at recorded). Phase 1 notification is Jun 11\
+ , author response Jun 26-30 and final notification Jul 16. The author lis
+ t is final after the abstract deadline. PAIS has its own call with the sa
+ me abstract\, paper and final notification dates. Demo papers (proceeding
+ s short papers) are due May 20 with notification Jul 16 and stay in notes
+  per ADR-043. Workshop and tutorial proposals are due Feb 15\, AoE.
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
  Statistical Foundations,Fairness & Responsible AI
 URL:https://ecai2027.org/

@@ -1879,7 +1879,7 @@ SUMMARY:ICME 2027 · Special session proposal deadline (organizers\, by ema
  il)
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://2027.ieeeicme.org/authors/call-for-sp
  ecial-session-proposals\nVenue Radar: https://gon-uri.github.io/venue-rad
  ar/#icme-2027
@@ -1895,7 +1895,7 @@ DTEND;VALUE=DATE:20261128
 SUMMARY:ICME 2027 · Workshop proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -2159,7 +2159,7 @@ DTEND:20261205T125900Z
 SUMMARY:ICME 2027 · Tutorial proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
+ 26-12-31\nFormat: Paper-based / IEEE conference proceedings\; Archival op
  tion: Yes\nOfficial source: https://2027.ieeeicme.org/about/important-dat
  es\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
@@ -2597,7 +2597,7 @@ DTEND;VALUE=DATE:20261219
 SUMMARY:ICME 2027 · Grand challenge proposal deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -2720,24 +2720,6 @@ DESCRIPTION:Conference of the Nations of the Americas Chapter of the Associ
 CATEGORIES:Natural Language Processing & LLMs,LLM Agents & Tool Use,Informa
  tion Retrieval & Search,Deep Representation Learning
 URL:https://2027.naacl.org/calls/main_conference_papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:icme-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20261231T115900Z
-DTEND:20261231T125900Z
-SUMMARY:ICME 2027 · Regular paper submission deadline (including special-s
- ession papers)
-DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
- 2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nFormat: Paper-based / IEEE conference proceedings\; Archival op
- tion: Yes\nOfficial source: https://confcats-siteplex.s3.amazonaws.com/ic
- me/files/icme27-cfp_web-06.pdf\nVenue Radar: https://gon-uri.github.io/ve
- nue-radar/#icme-2027
-CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
- ition,Signal Processing
-URL:https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06
- .pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:bci-winter-2027-deadline-camera-ready@scientific-conference-calendar
@@ -2886,6 +2868,24 @@ DESCRIPTION:European Conference on Genetic Programming\nMeeting: 2027-03-31
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning,Explain
  ability & Interpretability
 URL:https://www.evostar.org/2027/important-dates/
+END:VEVENT
+BEGIN:VEVENT
+UID:icme-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:ICME 2027 · Regular paper submission deadline (including special-s
+ ession papers)
+DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
+ 2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
+ oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
+ org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
+ adar/#icme-2027
+CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
+ ition,Signal Processing
+URL:https://2027.ieeeicme.org/about/important-dates
 END:VEVENT
 BEGIN:VEVENT
 UID:fg-2027-deadline-workshop-paper@scientific-conference-calendar
@@ -4285,6 +4285,38 @@ CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Deep
 URL:https://icml.cc/Conferences/2026/Dates
 END:VEVENT
 BEGIN:VEVENT
+UID:ecai-2027-deadline-tutorial-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:ECAI 2027 · Tutorial proposal deadline
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nCutoff time unannounced: official deadline day only. Verify the orga
+ nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
+ st.)\nOfficial source: https://ecai2027.org/calls/tutorials.html\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/tutorials.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ecai-2027-deadline-workshop-proposal@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:ECAI 2027 · Workshop proposal deadline
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nCutoff time unannounced: official deadline day only. Verify the orga
+ nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
+ st.)\nOfficial source: https://ecai2027.org/calls/workshops.html\nVenue R
+ adar: https://gon-uri.github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/workshops.html
+END:VEVENT
+BEGIN:VEVENT
 UID:ifac-sysid-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270215
@@ -5401,7 +5433,7 @@ DTEND;VALUE=DATE:20270325
 SUMMARY:ICME 2027 · Regular paper acceptance notification
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -5940,7 +5972,7 @@ DTEND;VALUE=DATE:20270410
 SUMMARY:ICME 2027 · Workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -6043,22 +6075,6 @@ DESCRIPTION:Annual Meeting of the Special Interest Group on Discourse and D
  e/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sigdial-2027
 CATEGORIES:Natural Language Processing & LLMs,LLM Agents & Tool Use
 URL:https://2026.sigdial.org/calls/main_conference/
-END:VEVENT
-BEGIN:VEVENT
-UID:ecai-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270414
-DTEND;VALUE=DATE:20270415
-SUMMARY:ECAI 2027 · Full paper submission deadline
-DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
- 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-11
- -14\nCutoff time unannounced: official deadline day only. Verify the orga
- nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
- st.)\nOfficial source: https://ecai2027.org/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#ecai-2027
-CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
- Statistical Foundations,Fairness & Responsible AI
-URL:https://ecai2027.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-short-paper-notification@scientific-conference-c
@@ -6422,6 +6438,21 @@ CATEGORIES:Time Series & Sequential Data,Probabilistic\, Causal & Uncertain
 URL:https://isf.forecasters.org/abstracts/
 END:VEVENT
 BEGIN:VEVENT
+UID:ecai-2027-deadline-abstract@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270427T115900Z
+DTEND:20270427T125900Z
+SUMMARY:ECAI 2027 · Abstract registration (mandatory\; author list final)
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial source: 
+ https://ecai2027.org/calls/main-track.html\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/main-track.html
+END:VEVENT
+BEGIN:VEVENT
 UID:dynamics-days-europe-2027-deadline-abstract@scientific-conference-calen
  dar
 DTSTAMP:19700101T000000Z
@@ -6504,6 +6535,21 @@ DESCRIPTION:ACM Conference on Equity and Access in Algorithms\, Mechanisms\
  \nVenue Radar: https://gon-uri.github.io/venue-radar/#eaamo-2027
 CATEGORIES:Fairness & Responsible AI,Ethics & Governance,Machine Learning
 URL:https://conference2026.eaamo.org/cfp/
+END:VEVENT
+BEGIN:VEVENT
+UID:ecai-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270501T115900Z
+DTEND:20270501T125900Z
+SUMMARY:ECAI 2027 · Full paper submission deadline
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial source: 
+ https://ecai2027.org/calls/main-track.html\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/main-track.html
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-cdc-2027-deadline-workshop@scientific-conference-calendar
@@ -6906,7 +6952,7 @@ SUMMARY:ICME 2027 · Regular paper camera-ready and author registration dea
  dline
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nMeeting: 
  2027-07-13 to 2027-07-17\, Xiamen\, China\nStatus: confirmed\, checked 20
- 26-12-22\nCutoff time unannounced: official deadline day only. Verify the
+ 26-12-31\nCutoff time unannounced: official deadline day only. Verify the
   organizer's submission portal.\nFormat: Paper-based / IEEE conference pr
  oceedings\; Archival option: Yes\nOfficial source: https://2027.ieeeicme.
  org/about/important-dates\nVenue Radar: https://gon-uri.github.io/venue-r
@@ -8434,22 +8480,6 @@ CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
 URL:https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:ecai-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270715
-DTEND;VALUE=DATE:20270716
-SUMMARY:ECAI 2027 · Author notification
-DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
- 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-11
- -14\nCutoff time unannounced: official deadline day only. Verify the orga
- nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
- st.)\nOfficial source: https://ecai2027.org/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#ecai-2027
-CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
- Statistical Foundations,Fairness & Responsible AI
-URL:https://ecai2027.org/
-END:VEVENT
-BEGIN:VEVENT
 UID:ieee-cdc-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270715
@@ -8479,6 +8509,22 @@ DESCRIPTION:International Natural Language Generation Conference\nMeeting:
  Radar: https://gon-uri.github.io/venue-radar/#inlg-2027
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://2026.inlgmeeting.org/calls.html
+END:VEVENT
+BEGIN:VEVENT
+UID:ecai-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270717
+SUMMARY:ECAI 2027 · Author notification
+DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
+ 0-02 to 2027-10-07\, Athens\, Greece\nStatus: confirmed\, checked 2026-12
+ -31\nCutoff time unannounced: official deadline day only. Verify the orga
+ nizer's submission portal.\nFormat: Paper-based\; Archival option: Yes (e
+ st.)\nOfficial source: https://ecai2027.org/calls/main-track.html\nVenue 
+ Radar: https://gon-uri.github.io/venue-radar/#ecai-2027
+CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
+ Statistical Foundations,Fairness & Responsible AI
+URL:https://ecai2027.org/calls/main-track.html
 END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-camera-ready@scientific-conference-calendar

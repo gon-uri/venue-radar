@@ -1489,9 +1489,14 @@
   title: "European Conference on Artificial Intelligence"
   short_title: "ECAI 2027"
   website: "https://ecai2027.org/"
-  cfp_url: "https://ecai2027.org/"
+  cfp_url: "https://ecai2027.org/calls/main-track.html"
   source_urls:
     - "https://ecai2027.org/"
+    - "https://ecai2027.org/calls/main-track.html"
+    - "https://ecai2027.org/calls/pais-track.html"
+    - "https://ecai2027.org/calls/demos.html"
+    - "https://ecai2027.org/calls/workshops.html"
+    - "https://ecai2027.org/calls/tutorials.html"
     - "https://eurai.org/applications/Call_bids_host_ECAI-2029"
   location: "Athens, Greece"
   mode: "in-person"
@@ -1507,20 +1512,34 @@
   submission_type: "Paper-based"
   relevance: "high"
   deadlines:
+    - type: "workshop_proposal"
+      label: "Workshop proposal deadline"
+      datetime: "2027-02-15T23:59:00-12:00"
+      time_precision: "date"
+      source_url: "https://ecai2027.org/calls/workshops.html"
+    - type: "tutorial_proposal"
+      label: "Tutorial proposal deadline"
+      datetime: "2027-02-15T23:59:00-12:00"
+      time_precision: "date"
+      source_url: "https://ecai2027.org/calls/tutorials.html"
+    - type: "abstract"
+      label: "Abstract registration (mandatory; author list final)"
+      datetime: "2027-04-26T23:59:00-12:00"
+      gate_for: "full_paper"
+      source_url: "https://ecai2027.org/calls/main-track.html"
     - type: "full_paper"
       label: "Full paper submission deadline"
-      datetime: "2027-04-14T23:59:00-12:00"
+      datetime: "2027-04-30T23:59:00-12:00"
       confidence: "confirmed"
-      time_precision: "date"
-      source_url: "https://ecai2027.org/"
+      source_url: "https://ecai2027.org/calls/main-track.html"
     - type: "notification"
       label: "Author notification"
-      datetime: "2027-07-15T23:59:00-12:00"
+      datetime: "2027-07-16T23:59:00-12:00"
       time_precision: "date"
-      source_url: "https://ecai2027.org/"
-  last_checked: "2026-11-14"
+      source_url: "https://ecai2027.org/calls/main-track.html"
+  last_checked: "2026-12-31"
   confidence: "confirmed"
-  notes: "Official ECAI 2027 site confirms Athens, Oct 2-7 (Oct 2-3 workshops, tutorials and Doctoral Consortium at NKUA; main conference and PAIS Oct 4-7 at Megaron Athens), an Apr 14 full-paper submission date, Phase 1 notification May 15, rebuttal Jun 15-18 and notification Jul 15. No call, abstract deadline or cutoff hour/time zone is published yet (2026-11-14), so 23:59 AoE is an explicitly estimated placeholder."
+  notes: "Official ECAI 2027 site confirms Athens, Oct 2-7 (Oct 2-3 workshops, tutorials and Doctoral Consortium at NKUA; main conference and PAIS Oct 4-7 at Megaron Athens), and the main-track call (checked 2026-12-31) sets a mandatory abstract on Apr 26 and full papers on Apr 30, both 23:59 AoE; the site listed full papers on Apr 14 before the call. The submission site opens Feb 14 (day only; no opens_at recorded). Phase 1 notification is Jun 11, author response Jun 26-30 and final notification Jul 16. The author list is final after the abstract deadline. PAIS has its own call with the same abstract, paper and final notification dates. Demo papers (proceedings short papers) are due May 20 with notification Jul 16 and stay in notes per ADR-043. Workshop and tutorial proposals are due Feb 15, AoE."
 
 - id: "acml-2026"
   series: "ACML"
@@ -9711,7 +9730,7 @@
   source_urls:
   - https://2027.ieeeicme.org/
   - https://2027.ieeeicme.org/authors/call-for-papers
-  - https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06.pdf
+  - https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-07.pdf
   - https://2027.ieeeicme.org/about/important-dates
   - https://2027.ieeeicme.org/authors/call-for-special-session-proposals
   - https://2027.ieeeicme.org/authors/workshop-proposals
@@ -9749,8 +9768,9 @@
     source_url: https://2027.ieeeicme.org/about/important-dates
   - type: full_paper
     label: Regular paper submission deadline (including special-session papers)
-    datetime: '2026-12-30T23:59:00-12:00'
-    source_url: https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06.pdf
+    datetime: '2027-01-10T23:59:00-12:00'
+    time_precision: date
+    source_url: https://2027.ieeeicme.org/about/important-dates
   - type: notification
     label: Regular paper acceptance notification
     datetime: '2027-03-24T23:59:00-12:00'
@@ -9766,11 +9786,12 @@
     datetime: '2027-05-10T23:59:00-12:00'
     time_precision: date
     source_url: https://2027.ieeeicme.org/about/important-dates
-  last_checked: '2026-12-22'
+  last_checked: '2026-12-31'
   confidence: confirmed
   notes: Official 2027 pages confirm Xiamen International Conference & Exhibition Center, July 13-17, 2027. Regular
-    and special-session papers share one system, review and Dec 30, 2026 deadline; the PDF says AOE without an hour,
-    so 23:59 AoE is stored. The FAQ says submission opens in early November 2026 (portal not seen open). ICME 2026
+    and special-session papers share one system, review and deadline. The organizers moved it from Dec 30, 2026 to
+    Jan 10, 2027; the home, call and Important Dates pages and the replacement PDF (web-07) agree (2026-12-31). No
+    cutoff hour or time zone is given for the new day (the replaced PDF said AOE), so 23:59 AoE is a placeholder. The FAQ says submission opens in early November 2026 (portal not seen open). ICME 2026
     moved its paper deadline from Dec 12 to Dec 31, 2025. Some 2026 workshops set their own paper dates. Demo proposals
     (Apr 16; 2-page proceedings papers in 2026) stay in notes per ADR-043. Accepted regular, workshop, demo and
     grand-challenge papers enter the IEEE proceedings. No official size figures found. Size is an editorial estimate.

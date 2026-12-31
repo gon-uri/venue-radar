@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "last_updated": "2026-12-23",
+ "last_updated": "2026-12-31",
  "documentation": "https://github.com/gon-uri/venue-radar/blob/main/project_docs/public_data.md",
  "license": "CC BY 4.0 for original content; ICORE and CCF ranks belong to their publishers",
  "credit": "Based on Venue Radar by Gonzalo Uribarri and contributors, https://github.com/gon-uri/venue-radar, CC BY 4.0.",
@@ -5749,7 +5749,7 @@
      "year": 2027,
      "short_title": "ECAI 2027",
      "website": "https://ecai2027.org/",
-     "call_url": "https://ecai2027.org/",
+     "call_url": "https://ecai2027.org/calls/main-track.html",
      "location": "Athens, Greece",
      "mode": "in-person",
      "start": "2027-10-02",
@@ -5757,27 +5757,57 @@
      "dates_confirmed": true,
      "deadlines": [
       {
-       "type": "full_paper",
-       "label": "Full paper submission deadline",
-       "date": "2027-04-14",
+       "type": "workshop_proposal",
+       "label": "Workshop proposal deadline",
+       "date": "2027-02-15",
        "datetime": null,
        "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://ecai2027.org/"
+       "source_url": "https://ecai2027.org/calls/workshops.html"
+      },
+      {
+       "type": "tutorial_proposal",
+       "label": "Tutorial proposal deadline",
+       "date": "2027-02-15",
+       "datetime": null,
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://ecai2027.org/calls/tutorials.html"
+      },
+      {
+       "type": "abstract",
+       "label": "Abstract registration (mandatory; author list final)",
+       "date": "2027-04-26",
+       "datetime": "2027-04-26T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": "full_paper",
+       "opens_at": null,
+       "source_url": "https://ecai2027.org/calls/main-track.html"
+      },
+      {
+       "type": "full_paper",
+       "label": "Full paper submission deadline",
+       "date": "2027-04-30",
+       "datetime": "2027-04-30T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://ecai2027.org/calls/main-track.html"
       },
       {
        "type": "notification",
        "label": "Author notification",
-       "date": "2027-07-15",
+       "date": "2027-07-16",
        "datetime": null,
        "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://ecai2027.org/"
+       "source_url": "https://ecai2027.org/calls/main-track.html"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ecai-2027.ics"
     }
    ]
@@ -8270,12 +8300,12 @@
       {
        "type": "full_paper",
        "label": "Regular paper submission deadline (including special-session papers)",
-       "date": "2026-12-30",
-       "datetime": "2026-12-30T23:59:00-12:00",
+       "date": "2027-01-10",
+       "datetime": null,
        "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://confcats-siteplex.s3.amazonaws.com/icme/files/icme27-cfp_web-06.pdf"
+       "source_url": "https://2027.ieeeicme.org/about/important-dates"
       },
       {
        "type": "notification",
@@ -8308,7 +8338,7 @@
        "source_url": "https://2027.ieeeicme.org/about/important-dates"
       }
      ],
-     "last_checked": "2026-12-22",
+     "last_checked": "2026-12-31",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icme-2027.ics"
     }
    ]

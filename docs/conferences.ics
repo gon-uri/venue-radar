@@ -1483,18 +1483,20 @@ DTSTART;VALUE=DATE:20270713
 DTEND;VALUE=DATE:20270718
 SUMMARY:ICME 2027 · Conference
 DESCRIPTION:IEEE International Conference on Multimedia and Expo\nStatus: c
- onfirmed\, checked 2026-12-22\nOfficial source: https://2027.ieeeicme.org
+ onfirmed\, checked 2026-12-31\nOfficial source: https://2027.ieeeicme.org
  /\nVenue Radar: https://gon-uri.github.io/venue-radar/#icme-2027\nNotes: 
  Official 2027 pages confirm Xiamen International Conference & Exhibition 
  Center\, July 13-17\, 2027. Regular and special-session papers share one 
- system\, review and Dec 30\, 2026 deadline\; the PDF says AOE without an 
- hour\, so 23:59 AoE is stored. The FAQ says submission opens in early Nov
- ember 2026 (portal not seen open). ICME 2026 moved its paper deadline fro
- m Dec 12 to Dec 31\, 2025. Some 2026 workshops set their own paper dates.
-  Demo proposals (Apr 16\; 2-page proceedings papers in 2026) stay in note
- s per ADR-043. Accepted regular\, workshop\, demo and grand-challenge pap
- ers enter the IEEE proceedings. No official size figures found. Size is a
- n editorial estimate.
+ system\, review and deadline. The organizers moved it from Dec 30\, 2026 
+ to Jan 10\, 2027\; the home\, call and Important Dates pages and the repl
+ acement PDF (web-07) agree (2026-12-31). No cutoff hour or time zone is g
+ iven for the new day (the replaced PDF said AOE)\, so 23:59 AoE is a plac
+ eholder. The FAQ says submission opens in early November 2026 (portal not
+  seen open). ICME 2026 moved its paper deadline from Dec 12 to Dec 31\, 2
+ 025. Some 2026 workshops set their own paper dates. Demo proposals (Apr 1
+ 6\; 2-page proceedings papers in 2026) stay in notes per ADR-043. Accepte
+ d regular\, workshop\, demo and grand-challenge papers enter the IEEE pro
+ ceedings. No official size figures found. Size is an editorial estimate.
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Signal Processing
 URL:https://2027.ieeeicme.org/
@@ -2508,14 +2510,19 @@ DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271008
 SUMMARY:ECAI 2027 · Conference
 DESCRIPTION:European Conference on Artificial Intelligence\nStatus: confirm
- ed\, checked 2026-11-14\nOfficial source: https://ecai2027.org/\nVenue Ra
+ ed\, checked 2026-12-31\nOfficial source: https://ecai2027.org/\nVenue Ra
  dar: https://gon-uri.github.io/venue-radar/#ecai-2027\nNotes: Official EC
  AI 2027 site confirms Athens\, Oct 2-7 (Oct 2-3 workshops\, tutorials and
   Doctoral Consortium at NKUA\; main conference and PAIS Oct 4-7 at Megaro
- n Athens)\, an Apr 14 full-paper submission date\, Phase 1 notification M
- ay 15\, rebuttal Jun 15-18 and notification Jul 15. No call\, abstract de
- adline or cutoff hour/time zone is published yet (2026-11-14)\, so 23:59 
- AoE is an explicitly estimated placeholder.
+ n Athens)\, and the main-track call (checked 2026-12-31) sets a mandatory
+  abstract on Apr 26 and full papers on Apr 30\, both 23:59 AoE\; the site
+  listed full papers on Apr 14 before the call. The submission site opens 
+ Feb 14 (day only\; no opens_at recorded). Phase 1 notification is Jun 11\
+ , author response Jun 26-30 and final notification Jul 16. The author lis
+ t is final after the abstract deadline. PAIS has its own call with the sa
+ me abstract\, paper and final notification dates. Demo papers (proceeding
+ s short papers) are due May 20 with notification Jul 16 and stay in notes
+  per ADR-043. Workshop and tutorial proposals are due Feb 15\, AoE.
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
  Statistical Foundations,Fairness & Responsible AI
 URL:https://ecai2027.org/

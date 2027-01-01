@@ -296,3 +296,13 @@ Approved by the owner on 2026-12-31:
 - Conferences & Map: "125 confirmed on the map" (was "125 confirmed editions in
   94 cities").
 - Phone filter sheet: "Clear filters" (existing words, second place).
+
+## Credit On Pages And Feeds (ADR-077)
+
+Requested by the owner on 2027-01-01; wording by the maintainer's agent:
+
+- Footer of series pages and the changes page: "Our data and text are free to
+  reuse with credit to Venue Radar by Gonzalo Uribarri and contributors: CC BY
+  4.0", linked to the content license.
+- Calendar description and the changes feed: "Free to reuse with credit to Venue
+  Radar by Gonzalo Uribarri and contributors (CC BY 4.0): <license address>".

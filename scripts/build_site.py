@@ -11,7 +11,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import yaml
-from build_ics import SITE_URL, _clock_label, _offset_minutes, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
+from build_ics import CONTENT_LICENSE_URL, CREDIT, REPOSITORY_URL, SITE_URL, _clock_label, _offset_minutes, _older_year_link, feed_reference_date, is_past_edition, series_display_name, series_groups, series_slug
 from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, city_region, load_mapping, map_events, successor_map, validate_catalog_metadata, validate_conference_families
 from archival_options import ARCHIVAL_PATH, archival_label, load_archival_options, validate_archival_options, with_archival
 from paper_facts import load_paper_facts, paper_rules_html, validate_paper_facts, with_paper_facts
@@ -397,7 +397,10 @@ def _round_coordinates(value: Any, digits: int = 3) -> Any:
     return value
 
 
-REPOSITORY_URL = "https://github.com/gon-uri/venue-radar"
+def reuse_line() -> str:
+    """Footer credit of the series and changes pages (ADR-077)."""
+    return (f'<p>Our data and text are free to reuse with credit to {escape(CREDIT)}: '
+            f'<a rel="license" href="{_attr(CONTENT_LICENSE_URL)}">CC BY 4.0</a></p>')
 
 
 def _star_button(conference: dict[str, Any]) -> str:

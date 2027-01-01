@@ -208,7 +208,8 @@ UI dimensions/colors and their approved history are covered by source assets,
 regression tests and ADR-022/024/025/032-036, not repeated in every handbook file.
 Selected copy lives in [site copy](site_copy.md) and [sharing](sharing.md);
 selected assets/provenance in [branding](branding.md).
-Licensing: MIT code, CC BY 4.0 original content/artwork, preserved vendor notices.
+Licensing: MIT code, CC BY 4.0 original content/artwork and database right,
+preserved vendor notices. Series pages and feeds carry the credit (ADR-077).
 Both licenses permit commercial reuse with their respective notices/attribution.
 
 ## Change And Publication Boundaries

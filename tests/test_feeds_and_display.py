@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from datetime import date
 
 from catalog_metadata import CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, load_mapping
-from build_ics import (FEED_SIZE_LIMIT, SITE_URL, _escape_text, _topic_groups, build_calendars, edition_last_day,
+from build_ics import (FEED_SIZE_LIMIT, REUSE_NOTE, SITE_URL, _escape_text, _topic_groups, build_calendars, edition_last_day,
                        feed_reference_date, is_past_edition, series_groups, series_slug)
 from build_site import _clock_label, _deadline_grid_rows, _milestone_label, _milestones, _previous_dates, _successors
 from validate import SUBMISSION_TYPES, load_conferences, stable_slug
@@ -214,6 +214,13 @@ class FeedTests(unittest.TestCase):
             text = _read(path)
             self.assertIn("\r\nREFRESH-INTERVAL;VALUE=DURATION:P1D\r\n", text, path.name)
             self.assertIn("\r\nX-PUBLISHED-TTL:P1D\r\n", text, path.name)
+
+    def test_every_feed_states_the_credit_and_licence_once(self) -> None:
+        # ADR-077: a copied feed carries its terms.
+        for path in self.docs.rglob("*.ics"):
+            text = _read(path).replace("\r\n ", "")
+            self.assertEqual(text.count(f"{REUSE_NOTE}\r\n"), 1, path.name)
+            self.assertLess(text.index(REUSE_NOTE), text.index("BEGIN:VEVENT"), path.name)
 
     def test_every_feed_stays_below_the_url_feed_size_guard(self) -> None:
         # Google Calendar is reported to reject URL feeds above about 1 MB (ADR-044).

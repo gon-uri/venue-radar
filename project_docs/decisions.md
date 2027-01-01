@@ -36,6 +36,7 @@ explicit refinements take precedence. Current rules live in
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
 | Calendar event times; idle Clear filters, subscribe pickers, counts line | ADR-076 (refines ADR-044's events, ADR-039's pickers, ADR-059's phone sheet) |
+| Database right, credit on series pages and feeds | ADR-077 (adds to ADR-022's licenses) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
 | Browser suite in CI | ADR-063, made blocking on a frozen catalogue by ADR-069 |
 | Series pages, sitemap, public data file, past editions off the main page | ADR-070 (reverses the 2026-11-17 rejection of series pages; refines ADR-040's archive) |
@@ -2060,3 +2061,33 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: zero-length events (several apps draw them badly);
   putting the hour in the title (long, and in the organizer's zone); greyed-out
   subscribe buttons (the menu almost filled a laptop screen).
+
+## ADR-077: License The Database Right, Credit On Pages And Feeds
+
+- Status: Built on 2027-01-01 at the owner's request ("Add the database right,
+  plus credit on series pages and feeds; CC BY stays").
+- Date: 2027-01-01
+- Context: The owner asked whether to hide the data so that others cannot copy
+  the project. Every date a reader sees is in the public pages and feeds, so a
+  private source file would not prevent copying, and it would end the public
+  sources and corrections. The content license did not name the database right,
+  and only the main page and the data file showed the terms.
+- Decision:
+  1. The project stays open. Code stays MIT and content CC BY 4.0, which allows
+     commercial reuse with credit (ADR-022).
+  2. `CONTENT-LICENSE.md` names the database right, its holder and what the
+     database covers, and licenses that right under CC BY 4.0 too. It still
+     claims no bare facts and no ICORE or CCF ranks.
+  3. Every series page and the changes page say in the footer who to credit and
+     link the license. Every `.ics` feed says it once, in the calendar
+     description, and `changes.xml` in `<rights>`. Events carry no credit text.
+  4. The credit line has one source, `CREDIT` and `REUSE_NOTE` in `build_ics.py`.
+- Consequences: All feeds and series pages changed once; UIDs, events and entry
+  ids did not. Whether the database right applies is a legal question this
+  project has not had reviewed. Terms of published versions cannot be withdrawn.
+  Tests: `tests/test_feeds_and_display.py`, `tests/test_build_series.py`,
+  `tests/test_deadline_changes.py`, `tests/test_public_data.py`.
+- Alternatives considered: a private data repository (the site still shows
+  everything; free GitHub Pages and the Giscus comments need a public one);
+  CC BY-SA (possible later for new versions, if closed copies become a problem);
+  a noncommercial license (unclear limits for legitimate users).

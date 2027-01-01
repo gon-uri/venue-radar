@@ -10,9 +10,9 @@ from html import escape
 from itertools import groupby
 from typing import Any
 
-from build_ics import SITE_URL, series_slug
+from build_ics import REUSE_NOTE, SITE_URL, series_slug
 from build_site import (REPOSITORY_URL, SOCIAL_CARD_URL, _attr, _deadline_source_url, _display_deadline_datetime,
-                        _display_deadline_label, _short_label)
+                        _display_deadline_label, _short_label, reuse_line)
 
 FEED_ENTRIES = 50
 TITLE = "Recent deadline changes"
@@ -91,6 +91,7 @@ def changes_page(changes: list[dict[str, str]], conferences: list[dict[str, Any]
     {"".join(sections)}
   </main>
   <footer><p>Always check the organizer's call before submitting.</p>
+    {reuse_line()}
     <p><a href="{_attr(REPOSITORY_URL)}">Venue Radar on GitHub</a></p></footer>
   <script src="../static/series.js?v={version}" defer></script>
 </body>
@@ -116,5 +117,5 @@ def changes_feed(changes: list[dict[str, str]], conferences: list[dict[str, Any]
     updated = groups[0][0] if groups else "2026-11-14"
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n'
             f"  <id>tag:gon-uri.github.io,2026:venue-radar/changes</id>\n  <title>Venue Radar: {TITLE.lower()}</title>\n"
-            f"  <updated>{updated}T12:00:00Z</updated>\n  <author><name>Venue Radar</name></author>\n"
+            f"  <updated>{updated}T12:00:00Z</updated>\n  <author><name>Venue Radar</name></author>\n  <rights>{escape(REUSE_NOTE)}</rights>\n"
             f'  <link href="{SITE_URL}changes/"/>\n  <link rel="self" href="{SITE_URL}changes.xml"/>\n{"".join(entries)}</feed>\n')

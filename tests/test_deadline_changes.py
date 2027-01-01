@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from build_changes import changes_feed, describe_change
+from build_ics import REUSE_NOTE
 from deadline_changes import load_changes, moved_from, validate_changes
 from record_changes import detect, missing
 from validate import load_conferences
@@ -79,6 +80,7 @@ class LogTests(unittest.TestCase):
         feed = (ROOT / 'docs/changes.xml').read_text(encoding='utf-8')
         self.assertEqual(feed, changes_feed(self.changes, self.conferences))
         atom = '{http://www.w3.org/2005/Atom}'
+        self.assertEqual(ET.fromstring(feed).findtext(f'{atom}rights'), REUSE_NOTE)
         ids = [node.text for node in ET.fromstring(feed).iter(f'{atom}id')]
         self.assertEqual(len(ids), len(set(ids)))
         # An entry id must survive later log entries, or readers show it again.

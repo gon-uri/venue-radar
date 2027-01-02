@@ -86,10 +86,10 @@ Approved with ADR-040:
   complex systems and control, with live countdowns, rankings, acceptance rates
   and auto-updating calendars." The same text feeds the Open Graph and X tags.
 - Status guide (now "What do the tags mean?", below the table; ADR-073). It
-  defines each tag, "~3 weeks · (est.)" ("Estimated countdown
-  or date."; estimates use one coarse unit since ADR-044), "(time est.)" ("Official
-  day; the cutoff hour is not announced.") and "*" ("Official sources disagree
-  on the cutoff; the earliest stated time is shown, with the note below it.").
+  defines each tag, "~3 weeks" ("Estimated countdown."; estimates use one coarse
+  unit since ADR-044), "(time est.)" ("Official day; the cutoff hour is not
+  announced.") and "*" ("Official sources disagree on the cutoff; the earliest
+  stated time is shown, with the note in the opened row.").
 - Evidence line: "Call for papers" or "Previous call", "Dates source" or
   "Previous dates" (a link to an older year's page says Previous), "Checked
   <Mon D, YYYY>", Hybrid/Online, "Dates estimated", "Copy link", "Report

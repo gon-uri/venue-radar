@@ -9,8 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_ics import feed_reference_date, is_past_edition, series_groups
 from build_series import MAIN_PAPER_TYPES, _first_step_name, _route_name, describe
-from build_site import _grace_days
-from validate import load_conferences
+from validate import grace_days, load_conferences
 
 
 def step(kind, day, label="Paper", **extra):
@@ -72,7 +71,7 @@ class SearchDescriptionTests(unittest.TestCase):
         camera = step("camera_ready", "2027-06-01", "Camera-ready", confidence="estimated")
         guess = dict(self.paper, confidence="estimated")
         conference = edition(2027, guess, decision, camera, self.poster)
-        self.assertEqual([_grace_days(conference, item) for item in conference["deadlines"]], [14, 0, 0, 0])
+        self.assertEqual([grace_days(conference, item) for item in conference["deadlines"]], [14, 0, 0, 0])
 
     def test_a_closed_call_gives_way_to_the_next_edition(self):
         later = [edition(2028, step("full_paper", "2027-01-01")), edition(2029, self.gate, self.paper)]

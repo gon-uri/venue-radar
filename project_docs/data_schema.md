@@ -128,7 +128,8 @@ do not silently use an unsupported custom type or redefine a published type.
 An abstract required before a paper needs `gate_for: full_paper` (or its exact
 supported target type). Its date must precede the target. The gate is not a
 separate terminal opportunity: once it expires, fresh submissions to that
-route close even if the paper deadline remains ahead.
+route close even if the paper deadline remains ahead. An estimated gate expires
+after its extra days (ADR-078).
 
 An independent presentation abstract or alternate paper track has no
 `gate_for` unless it genuinely gates another contribution. Do not link an

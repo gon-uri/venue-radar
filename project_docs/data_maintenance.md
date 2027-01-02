@@ -88,8 +88,9 @@ Each queued edition gets one tier, most urgent first:
 - `successor-missing`: the series' latest edition is past or has no remaining
   route, and no later edition is tracked (IJCAI-ECAI stays exempt).
 
-Route rules mirror the site: only supported types count and a gate is never a
-route on its own. Advisory checks, listed apart from the queue, flag passed
+Route rules mirror the site: only supported types count, a gate is never a
+route on its own, and an estimate of ours that has passed stays open for its
+extra days (`grace_days`, ADR-078), so it stays under `act-now` as "N days ago". Advisory checks, listed apart from the queue, flag passed
 estimated deadlines of upcoming meetings, an `opens_at` stored at exactly
 midnight on a route that is still open (confirm the source publishes that time;
 a day-only opening belongs in notes), confirmed future locations without a

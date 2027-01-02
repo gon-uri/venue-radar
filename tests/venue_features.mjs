@@ -82,6 +82,7 @@ export async function checkVenueFeatures(page, url) {
   await successor.click();
   assert(await row('aistats-2028').isVisible(), 'Successor link reveals a filtered-out successor');
   assert(await row('aistats-2028').locator('td a').first().evaluate(link => document.activeElement === link));
+  assert.equal(await row('aistats-2028').getAttribute('data-expanded'), 'true', 'The row opens, as after any link to an edition');
   await search('');
   await showClosed(page, false);
 

@@ -36,7 +36,6 @@ from build_site import (
     _display_deadline_datetime,
     _feed_actions,
     _grace_attr,
-    _grace_days,
     _icore_cell,
     _milestones,
     _moved_text,
@@ -50,6 +49,7 @@ from conference_scopes import load_scopes, with_scopes
 from deadline_changes import load_changes
 from validate import (
     SUBMISSION_TYPES,
+    grace_days,
     load_acceptance_rates,
     load_ccf_rankings,
     load_conferences,
@@ -110,7 +110,7 @@ def next_steps(conference: dict[str, Any], reference: date) -> list[tuple[str, s
     deadlines = sorted(conference.get("deadlines", []), key=lambda item: parse_datetime(item["datetime"]))
     estimated = lambda item: item.get("confidence", conference["confidence"]) != "confirmed"
     day = lambda item: parse_datetime(item["datetime"]).date()
-    last_day = lambda item: day(item) + timedelta(days=_grace_days(conference, item))
+    last_day = lambda item: day(item) + timedelta(days=grace_days(conference, item))
     over = lambda item: last_day(item) < reference
     first_step = lambda route: next((item for item in deadlines if item.get("gate_for") == route["type"]), None)
 

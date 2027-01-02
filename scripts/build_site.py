@@ -27,6 +27,7 @@ from validate import (
     ICORE_PATH,
     SUBMISSION_TYPES,
     acceptance_band,
+    grace_days,
     load_acceptance_rates,
     load_ccf_rankings,
     load_conferences,
@@ -572,7 +573,7 @@ def _filter_attributes(
             "open_observed_on": str(deadline["open_observed_on"]) if deadline.get("open_observed_on") else None,
             "estimated": deadline.get("confidence", conference["confidence"]) != "confirmed",
             "approximate_time": deadline.get("time_precision") == "date",
-            **({"grace": grace} if (grace := _grace_days(conference, deadline)) else {}),
+            **({"grace": grace} if (grace := grace_days(conference, deadline)) else {}),
         }
         for deadline in conference.get("deadlines", [])
     ]
@@ -650,7 +651,7 @@ def _milestones(conference: dict[str, Any],
         estimated = deadline.get("confidence", conference["confidence"]) != "confirmed"
         milestones.append({
             "previous": previous.get((conference.get("id"), deadline["type"])),
-            "grace": _grace_days(conference, deadline),
+            "grace": grace_days(conference, deadline),
             "gate_for": deadline.get("gate_for"),
             "moved_from": None if estimated else MOVED.get((conference.get("id"), deadline["type"], str(deadline["datetime"])[:10])),
             "type": deadline["type"],
@@ -702,24 +703,6 @@ PLAN_B_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "worksho
 # Decisions on papers. Some venues decide twice: a second cycle (FORC) or a
 # final round after revisions (IPCAI). Plan B follows the next one ahead.
 DECISION_TYPES = frozenset({"notification", "second_cycle_notification", "final_notification"})
-
-
-ESTIMATE_GRACE_DAYS = 14
-
-
-def _grace_days(conference: dict[str, Any], deadline: dict[str, Any]) -> int:
-    """How many days a submission step stays open after our own estimate of it has
-    passed (ADR-078): two weeks, but never into the meeting, nor beyond the
-    published paper date that follows a required first step. Published dates and
-    steps that are not submissions get none."""
-    estimated = lambda item: item.get("confidence", conference["confidence"]) != "confirmed"
-    gated = deadline.get("gate_for")
-    if not estimated(deadline) or not (gated or deadline["type"] in SUBMISSION_TYPES):
-        return 0
-    day = parse_datetime(deadline["datetime"]).date()
-    last = [day + timedelta(days=ESTIMATE_GRACE_DAYS), parse_date(conference["conference_start"]) - timedelta(days=1)]
-    last += [parse_datetime(item["datetime"]).date() for item in conference["deadlines"] if item["type"] == gated and not estimated(item)]
-    return max(0, (min(last) - day).days)
 
 
 def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edition: str = "") -> str:

@@ -84,7 +84,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/maintenance_report.py` | Read-only edition queue with urgency tiers (including a pre-deadline recheck), advisory checks, and acceptance/scope backlogs (text, markdown or JSON). |
 | `scripts/source_check.py` | Manual, networked check of cited URLs and successor pages. Report-only; never run in CI. |
 | `scripts/check_identity.py` | Fails when a published UID or edition ID disappears without a retirement entry. |
-| `scripts/release_check.py` | Local release gate covering what CI covers (ADR-069): validation, Python and Node tests, published identities, logged deadline changes, browser checks, build, determinism, docs drift, non-blocking size budgets (WARN at 90% of the 1 MB feed limit or above 540 KB gzipped page; ADR-048, ADR-057), whitespace, private notes and dataset freshness (`last_updated` not before the newest review and not in the future). |
+| `scripts/release_check.py` | Local release gate covering what CI covers (ADR-069): validation, Python and Node tests, published identities, logged deadline changes, browser checks, build, determinism, docs drift, non-blocking size budgets (WARN at 90% of the 1 MB feed limit or above 500 KB gzipped page; ADR-048, ADR-070), whitespace, private notes and dataset freshness (`last_updated` not before the newest review and not in the future). |
 | `scripts/rollover_editions.py` | Preview or explicitly append cadence-based estimates; never overwrites existing edition IDs. |
 | `scripts/build_readme_banner.mjs`, `scripts/build_social_card.mjs` | Optional tools rendering the README banners and link-preview card from `assets/venue-radar.svg` and the embedded fonts (ADR-057). |
 | `scripts/build_readme_images.mjs` | Optional tool rendering the README screenshots (`assets/readme/`) from the committed page, offline and with a pinned clock. |
@@ -119,7 +119,7 @@ behavior.
 - `docs/tags/<leaf-slug>.ics`: topic-union events, not broad central-family feeds.
 - `docs/families/<family-id>.ics`: submission deadlines of the series whose
   central identities include that family (ADR-062).
-- These five kinds of combined feed leave out past editions: those whose
+- These six kinds of combined feed leave out past editions: those whose
   meeting and every milestone ended before `metadata.yml`'s `last_updated`
   (ADR-053). The two feed kinds below keep every edition.
 - `docs/conferences/<edition-id>.ics`: one edition's meeting and milestones.
@@ -135,7 +135,7 @@ The header's Subscribe to calendar menu offers Google/Apple/copy-link/download
 for the aggregate, topic and series feeds (ADR-039).
 
 All recorded milestones can enter ICS even if they are not fresh-submission
-opportunities. The website's opportunities checkbox does not rewrite downloads.
+opportunities. The website's "Show closed" button does not change downloads.
 A timed milestone exports the last hour before its cutoff, so the event ends at
 the deadline, and its description states the cutoff (ADR-076). Date-only cutoffs
 and every estimated milestone export all-day events (ADR-078). A `cutoff_note` is added to the event
@@ -181,8 +181,8 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   on the first row with the next milestone and any known rank and rate below,
   plus independent More info disclosures. Desktop keeps all columns under a sticky header, with topics on
   one wrapped line. Search and the family/archival chips stay visible; "More
-  filters" starts collapsed at every width unless the link uses one of its
-  filters (ADR-049). Expanded rows add the archival track line and a closed
+  filters" starts collapsed below 1200px unless the link uses one of its
+  filters (ADR-049, ADR-058). Expanded rows add the archival track line and a closed
   "About this venue" disclosure with the scope summary (ADR-050). "Due
   within" buttons limit Upcoming Deadlines by next-action time, using
   `logic.js` `withinWindow` (`within=` link key; ADR-051). Resizing

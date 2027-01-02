@@ -2046,9 +2046,10 @@ explicit refinements take precedence. Current rules live in
      submission that is not over on the dataset's review date, main papers
      first, with the list's rule for estimates (point 3: "expected by <last
      day>"). A required first step leads, in its own words ("Abstract",
-     "Paper registration", "Submission form"). It stays named, as "(closed)",
-     while the paper date is ahead, because that date is then not open to
-     everyone. A smaller track keeps the organizers' name where its stored type
+     "Paper registration", "Submission form"). A published one stays named, as
+     "(closed)", while the paper date is ahead, because that date is then not
+     open to everyone; once our own estimate of it is over, the paper is not
+     named either. A smaller track keeps the organizers' name where its stored type
      would mislead (an industry paper is a `short_paper`). When the nearest
      edition's call has closed, the next edition with a step ahead is named.
      With nothing ahead, or once the meeting has begun, there is no deadline
@@ -2056,35 +2057,39 @@ explicit refinements take precedence. Current rules live in
   2. With a Plan B active, a row shows the first paper step still open a day
      after the decision (`routesAfter` in `logic.js`). Countdown and "Open now"
      still count from today. The set of venues is unchanged while the decision is
-     ahead; once it has passed, only venues with a paper step open today are
-     listed. A link to a venue the Plan B hides ends it, and links count from
+     ahead; once it has passed, rows count from today and only venues with a
+     paper step still open are listed. A link to a venue the Plan B hides ends it, and links count from
      today. The decision day is the organizers' own day, and the decision is the
      next one ahead: a second cycle or a final round counts (`DECISION_TYPES`;
      FORC, IPCAI).
   3. An estimated submission step stays open for 14 days after its date, but
      not into the meeting, nor past the published paper date behind a required
-     first step. The generator sets the number of days (`_grace_days` in
-     `build_site.py`), the page applies it (`stepIsOver`). The row says "any day"
+     first step. The generator sets the number of days (`grace_days` in
+     `validate.py`), the page applies it (`stepIsOver`), and the weekly report
+     and the rollover preview use the same number. The row says "any day"
      and "Expected by <last day>"; list order, time ranges and the agenda use
      that day, the opened schedule keeps the estimate. Another track due before
      that day comes first. Venue pages and the starred timeline follow the same
      rule. Confirmed dates, estimated decisions, camera-ready dates and meetings
-     get no extra days. In this repository's history 75 estimates were replaced
-     by an official date: 18 matched, 37 were earlier and 20 later, 15 of them by
-     at most 14 days.
+     get no extra days. In this repository's history, up to this release, 81
+     estimates were replaced by an official date: 20 matched, 40 were earlier
+     and 21 later, 15 of them by at most 14 days.
   4. Estimated milestones export all-day events, even when the record keeps an
      hour from the last edition. UIDs are unchanged.
   5. Repairs without a new rule: the agenda groups closed venues by their next
-     milestone instead of failing; a link to an edition opens its card on
-     phones; an opening card keeps its place; bars of estimates are hatched
+     milestone instead of failing; a link to an edition opens its row or card
+     ("Next: ..." links too); a card keeps its place while it opens, and folds up
+     under the thumb when "Less info" closes it; the refresh each minute leaves
+     the rows in view where they are; bars of estimates are hatched
      again; the filter column fits the window; switching the theme changes text
      and row backgrounds together.
 - Consequences: The same venue can show different steps with and without a
   Plan B. After two weeks without news an estimate still closes the venue, so the
-  weekly review has to replace or move it. Tests:
-  `tests/test_series_descriptions.py`, `tests/js/logic.test.mjs`,
-  `tests/passed_estimates.mjs`, `tests/plan_b_shortlist.mjs`,
-  `tests/phase3.mjs`, `tests/mobile_cards.mjs`, `tests/test_catalog_metadata.py`.
+  weekly review has to replace or move it; until then it stays under "Act
+  now". Tests: `tests/test_series_descriptions.py`, `tests/test_maintenance.py`,
+  `tests/js/logic.test.mjs`, `tests/passed_estimates.mjs`,
+  `tests/plan_b_shortlist.mjs`, `tests/phase3.mjs`, `tests/mobile_cards.mjs`,
+  `tests/test_catalog_metadata.py`.
 - Alternatives considered: listing passed estimates first (they would push real
   deadlines down); no time limit (stale guesses would pile up); changing the
   stored estimate automatically (dates are only changed after a source check).

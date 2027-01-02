@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from archival_options import load_archival_options, with_archival
-from build_ics import SITE_URL, series_display_name, series_groups
+from build_ics import CREDIT, SITE_URL, series_display_name, series_groups
 from build_site import REPOSITORY_URL, _load_metadata, _offset_minutes
 from conference_scopes import load_scopes, with_scopes
 from validate import (
@@ -91,8 +91,8 @@ def public_data() -> dict[str, Any]:
         "format_version": FORMAT_VERSION,
         "last_updated": str(_load_metadata().get("last_updated") or ""),
         "documentation": f"{REPOSITORY_URL}/blob/main/project_docs/public_data.md",
-        "license": "CC BY 4.0 for original content; ICORE and CCF ranks belong to their publishers",
-        "credit": f"Based on Venue Radar by Gonzalo Uribarri and contributors, {REPOSITORY_URL}, CC BY 4.0.",
+        "license": "CC BY 4.0 for original content and the database; ICORE and CCF ranks belong to their publishers",
+        "credit": f"Based on {CREDIT}, {REPOSITORY_URL}, CC BY 4.0.",
         "series": series,
     }
 

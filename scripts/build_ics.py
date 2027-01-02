@@ -30,6 +30,11 @@ TAGS_DIR = DOCS_DIR / "tags"
 UID_DOMAIN = "scientific-conference-calendar"
 # Public site address used in subscribe links and feed descriptions.
 SITE_URL = "https://gon-uri.github.io/venue-radar/"
+REPOSITORY_URL = "https://github.com/gon-uri/venue-radar"
+# Credit line of the calendar feeds, change feed, series pages and data file (ADR-077).
+CONTENT_LICENSE_URL = f"{REPOSITORY_URL}/blob/main/CONTENT-LICENSE.md"
+CREDIT = "Venue Radar by Gonzalo Uribarri and contributors"
+REUSE_NOTE = f"Free to reuse with credit to {CREDIT} (CC BY 4.0): {CONTENT_LICENSE_URL}"
 DTSTAMP = "19700101T000000Z"
 METADATA_PATH = DATA_DIR / "metadata.yml"
 
@@ -283,7 +288,7 @@ def _conference_event(conference: dict[str, Any]) -> list[str]:
 FEED_DESCRIPTION = (
     f"Venue Radar ({SITE_URL}): reviewed scientific "
     "conference dates and deadlines. Estimated items are marked; always check the "
-    "organizer's call before submitting."
+    f"organizer's call before submitting. {REUSE_NOTE}"
 )
 
 

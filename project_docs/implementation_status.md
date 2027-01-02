@@ -19,7 +19,7 @@ remains in [decisions](decisions.md). Detailed local working notes follow the
 | Archival option | ADR-047 shipped 2026-11-05: 174 of 176 series have a sourced value (143 Yes, 31 No after CogSci became No on 2026-11-14; Dynamics Days CAC and ICCN not checked yet, neither with an open deadline). Row/card tag, one filter (`archival=1`) and a Format-line value in feeds. Evidence: `project_docs/archival_research/`. |
 | Public feeds | 486 ICS files: four aggregates (including submissions-only), 43 leaf-topic, 263 edition and 176 series feeds. `calendar-all.ics` is 805,010 bytes (81 decision dates added 2026-11-18): since ADR-053 (2026-11-17) the combined and topic feeds leave out editions that ended before the dataset review date (64 of 263 on 2026-11-18), while edition and series feeds keep them. A test keeps every feed below 1 MB. |
 | Review mirror | Retired on 2026-11-17 by the owner (ADR-052): the XLSX workbook and its export/sync scripts are deleted. YAML is the only data store; older entries below that mention the workbook are history. |
-| Licensing | MIT code, CC BY 4.0 original content/artwork, preserved third-party notices. |
+| Licensing | MIT code, CC BY 4.0 original content/artwork and database right, preserved third-party notices. Credit on series pages, the changes page and every feed (ADR-077, 2027-01-01). |
 
 Counts are a dated catalog snapshot. Recompute them from canonical files after
 additions, not from an older session entry or a filtered website screenshot.

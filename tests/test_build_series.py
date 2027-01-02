@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_ics import SITE_URL, series_groups
+from build_ics import CONTENT_LICENSE_URL, CREDIT, SITE_URL, series_groups
 from build_series import build_series, describe
 from validate import load_conferences
 
@@ -52,6 +52,12 @@ class SeriesPageTests(unittest.TestCase):
                 steps = sum(len(c["deadlines"]) + sum(bool(d.get("opens_at")) for d in c["deadlines"]) + 1
                             for c in group["conferences"])
                 self.assertEqual(self.pages[slug].count("data-instant="), steps)
+
+    def test_every_page_credits_venue_radar_and_links_the_licence(self) -> None:
+        changes = (self.root / "changes" / "index.html").read_text(encoding="utf-8")
+        for slug, text in {**self.pages, "changes": changes}.items():
+            with self.subTest(page=slug):
+                self.assertEqual(text.count(f'credit to {CREDIT}: <a rel="license" href="{CONTENT_LICENSE_URL}">'), 1)
 
     def test_relative_links_reach_generated_files(self) -> None:
         for slug, text in self.pages.items():

@@ -42,6 +42,7 @@ from build_site import (
     _rank_slug,
     _shows_clock,
     _topic_labels,
+    reuse_line,
 )
 from catalog_metadata import successor_map
 from conference_scopes import load_scopes, with_scopes
@@ -253,6 +254,7 @@ def series_page(slug: str, group: dict[str, Any], context: dict[str, Any]) -> st
     {archive}
   </main>
   <footer><p>Estimated dates are marked (est.) and can change. Always check the organizer's call before submitting.</p>
+    {reuse_line()}
     <p><a href="{_attr(report)}">Report outdated info</a> <a href="{_attr(REPOSITORY_URL)}">Venue Radar on GitHub</a></p></footer>
   <script src="../../static/series.js?v={version}" defer></script>
 </body>

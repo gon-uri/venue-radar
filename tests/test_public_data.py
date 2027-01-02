@@ -29,6 +29,12 @@ class PublicDataTests(unittest.TestCase):
         self.assertEqual(set(self.editions), set(self.conferences))
         self.assertEqual(self.data["format_version"], FORMAT_VERSION)
 
+    def test_credit_matches_the_content_licence(self) -> None:
+        licence = " ".join((ROOT / "CONTENT-LICENSE.md").read_text(encoding="utf-8").split())
+        self.assertIn(f'"{self.data["credit"]}"', licence)
+        self.assertIn("database right", licence)
+        self.assertIn("the database", self.data["license"])
+
     def test_estimates_and_unknown_hours_are_never_given_as_exact(self) -> None:
         for key, edition in self.editions.items():
             source = {(d["type"], d["label"], str(d["datetime"])[:10]): d for d in self.conferences[key]["deadlines"]}

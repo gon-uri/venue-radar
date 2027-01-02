@@ -130,8 +130,9 @@ Stockholm University.<br>
 [Google Scholar](https://scholar.google.com/citations?user=q5sweuIAAAAJ&hl=en) ·
 [GitHub](https://github.com/gon-uri)
 
-Code is available under the [MIT license](LICENSE). Original written content
-and original project artwork are available under [CC BY 4.0](CONTENT-LICENSE.md).
+Code is available under the [MIT license](LICENSE). The conference database,
+original written content and original project artwork are available under
+[CC BY 4.0](CONTENT-LICENSE.md).
 Both allow commercial reuse with the required attribution/notices. Third-party
 material retains its own terms ([notices](THIRD_PARTY_NOTICES.md)). Venue Radar
 is a personal project by Gonzalo Uribarri, not an official Stockholm University

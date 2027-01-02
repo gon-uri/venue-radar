@@ -23,7 +23,7 @@ const deadlinesEmpty = document.querySelector("#deadlines-empty");
 const conferencesEmpty = document.querySelector("#conferences-empty");
 const venueConfig = JSON.parse(document.querySelector("#venue-config").textContent);
 const submissionTypes = new Set(venueConfig.submissionTypes);
-const planBTypes = new Set(venueConfig.planBTypes || []);
+const paperTypes = new Set(venueConfig.paperTypes || []);
 const decisionTypes = new Set(venueConfig.decisionTypes || []);
 const metadataGroups = ["size", "icore", "ccf", "acceptance", "archival"];
 const eligibleKinds = ["open", "scheduled", "opportunity", "estimated"];
@@ -61,7 +61,7 @@ function renderStars() {
   });
   const toggle = starredOnly.closest("label");
   toggle.hidden = !starred.size && !starredOnly.checked;
-  toggle.querySelector("[data-starred-count]").textContent = `(${starred.size})`;
+  toggle.querySelector("[data-starred-count]").textContent = starred.size;
   const share = document.querySelector("#share-starred");
   if (share) share.hidden = !starred.size;
   const feeds = document.querySelector("[data-starred-feeds]");
@@ -118,13 +118,15 @@ function setWithin(days) {
 }
 
 function filterContext() {
+  const topics = topicFilterContext();
   return {
     within: withinDays,
     now: Date.now(),
     terms: parseSearch(search.value),
     groups: metadataGroups.map((group) => [group, new Set(selectedValues(group))])
       .filter(([, values]) => values.size),
-    topics: topicFilterContext(),
+    topics,
+    sameField: planField(topics),
     starredOnly: starredOnly.checked,
   };
 }
@@ -135,16 +137,17 @@ function rowMatchesFilters(row, context = filterContext()) {
     && context.groups.every(([group, values]) => [...cache.groups[group]].some((value) => values.has(value)))
     && venueTopicMatch(row, context.topics, cache)
     && (!context.starredOnly || starred.has(row.dataset.seriesSlug))
-    && focusMatches(row)
+    && focusMatches(row, context)
     && passesWithin(row, context);
 }
 
 // A range keeps deadline rows whose next submission action falls inside it;
-// closed or unannounced rows have none, so a range hides them too.
+// closed or unannounced rows have none, so a range hides them too. It counts from
+// the day of the question, if there is one (ADR-082).
 function passesWithin(row, context) {
   if (!context.within || !row.hasAttribute("data-deadline-group")) return true;
   const state = stateByRow.get(row);
-  return listedKinds.includes(state?.kind) && withinWindow(latestTime(state.milestone), context.now, context.within);
+  return listedKinds.includes(state?.kind) && withinWindow(latestTime(state.paper || state.milestone), ask?.from ?? context.now, context.within);
 }
 
 function passesOpenOnly(row) {
@@ -163,15 +166,6 @@ function renderLocalTimes() {
     node.textContent = sameZone ? "" : `Your time: ${ownTime(at)}`;
     node.hidden = sameZone;
   });
-}
-
-// With a Plan B active, a row shows the first step still open after that
-// decision; "Open now" and the time left keep counting from today. Once the
-// decision is out, what counts is what is open today.
-function submissionState(row, now, plan = focus?.kind === "after" ? focus : null) {
-  const details = deadlineData.get(row) || [];
-  return computeSubmissionState(plan && now < plan.from ? routesAfter(details, plan.from, planBTypes) : details, row.dataset.conferenceStart,
-    row.dataset.conferenceEnd, row.dataset.confidence, now, plan ? planBTypes : submissionTypes);
 }
 
 function setText(node, text) {
@@ -278,7 +272,7 @@ function renderTimeLeft(row, state, now) {
   // Near is large, far is small: a big 3 never stands above a big 98.
   const days = step ? (step.time - now) / DAY_MS : 0;
   node.dataset.range = !step ? "none" : days < 30 ? "near" : days < 90 ? "mid" : "far";
-  node.dataset.urgency = step ? urgencyLevel(step.time, now, step.estimated) : "calm";
+  node.dataset.urgency = step && !isAway(state) ? urgencyLevel(step.time, now, step.estimated) : "calm";
   if (!step) delete node.dataset.mark;
   else node.dataset.mark = step.estimated ? "estimate" : state.kind === "registered" ? "registered" : "sure";
   setText(row.querySelector("[data-time-left-sr]"), step ? describeRemaining(step, now)
@@ -294,7 +288,8 @@ function renderOwnClock(row, step, detail, now) {
   const local = near ? detail.querySelector("[data-local-time]:not([hidden])") : null;
   const own = row.querySelector("[data-own-clock]");
   const line = row.querySelector("[data-next-local]");
-  own.hidden = line.hidden = !local;
+  line.hidden = !local;
+  own.hidden = !local || !row.querySelector("[data-spare]").hidden;  // one line under the number
   if (!local) return;
   setText(own, `${ownHourFormatter.format(step.time).replace(" ", "\u00a0")} your\u00a0time`);  // breaks in the middle only
   setText(line, local.textContent);
@@ -338,19 +333,23 @@ function renderSummary(row, state, detail, now) {
 function renderPapersNote(row, state, now) {
   const note = row.querySelector("[data-papers-note]");
   const registered = state.kind === "registered";
-  setText(note, registered ? "Registered papers only" : "Main papers closed");
-  const plan = focus?.kind === "after" ? focus : null;
+  const { paper } = state;  // its first step is due before the day of the question, the paper after it
+  setText(note, registered ? "Registered papers only" : paper ? `Paper ${paper.estimated ? "~" : ""}${dayWords(officialDay(paper), now)}` : "Main papers closed");
   const details = deadlineData.get(row);
-  const closed = eligibleKinds.includes(state.kind)
-    ? mainPapersClosedBy(details, (step) => stepIsOver(step, now) || Boolean(plan && now < plan.from && step.time <= plan.from)) : null;
-  note.hidden = !registered && (!closed || isAnyDay(state.action, now));
+  // Nobody with an abstract asks for main papers.
+  const closed = eligibleKinds.includes(state.kind) && !paper && question.kind !== "abstract"
+    ? mainPapersClosedBy(details, (step, paper) => stepIsOver(step, now) || Boolean(ask?.day && missesDay(step, paper, ask))) : null;
+  note.hidden = !registered && !paper && (!closed || isAnyDay(state.action, now));
   // One tag per row: what is left matters more than whether the site is open (the opened row says both).
   if (!note.hidden) row.querySelector("[data-submission-status]").hidden = true;
-  if (registered) setTip(note, state.description);
-  if (!closed) return;
-  const due = plan ? null : registeredRoutes(details, now, RANKED_TYPES)[0];
+  if (!closed) {
+    setTip(note, registered ? state.description : "");  // the answer beside it explains the paper's day
+    return;
+  }
+  const due = ask?.day ? null : registeredRoutes(details, now, RANKED_TYPES)[0];
   const ahead = !stepIsOver(closed, now);
-  setTip(note, `Main papers close${ahead ? "" : "d"} ${dayWords(officialDay(closed), now)}${closed.estimated ? " (estimated)" : ""}${ahead ? ", before that decision" : ""}.${
+  setTip(note, `Main papers close${ahead ? "" : "d"} ${dayWords(officialDay(closed), now)}${closed.estimated ? " (estimated)" : ""}${
+    ahead ? `, before that ${planB() ? "decision" : "day"}` : ""}.${
     due ? ` Papers registered in time are due ${dayWords(officialDay(due), now)}.` : ""} The rank and the acceptance rate describe main papers.`);
 }
 
@@ -385,8 +384,9 @@ function renderDeadlineGroups(now) {
       const passed = isPassed({ time: Date.parse(detail.querySelector("time").dateTime), grace: Number(detail.dataset.grace),
         type: detail.dataset.deadlineType }, steps, now);
       detail.classList.toggle("is-past", passed);
-      // Amber here too: every step of yours due within seven days (ADR-080).
-      const own = passed ? null : steps.find((step) => step.type === detail.dataset.deadlineType && (submissionTypes.has(step.type) || step.gate_for));
+      // Amber here too: every step of yours due within seven days (ADR-080), if the venue
+      // answers the question.
+      const own = passed || isAway(state) ? null : steps.find((step) => step.type === detail.dataset.deadlineType && (submissionTypes.has(step.type) || step.gate_for));
       detail.toggleAttribute("data-urgency", Boolean(own) && urgencyLevel(own.time, now, own.estimated) !== "calm");
       // ADR-068: the timeline marks the milestone the row is counting toward.
       detail.classList.toggle("is-next", detail === summaryDetail && !passed && Boolean(state.milestone));
@@ -395,6 +395,7 @@ function renderDeadlineGroups(now) {
       if (marker.textContent !== (passed ? "Passed" : "")) marker.textContent = passed ? "Passed" : "";
     });
     renderTimeLeft(group, state, now);
+    renderSpare(group, state, now);
     if (state.milestone) {
       renderSummary(group, state, summaryDetail, now);
       renderOwnClock(group, state.action, summaryDetail, now);
@@ -454,7 +455,7 @@ function renderEmptyState(container, show, hiddenCount) {
   const near = container === deadlinesEmpty ? nearestMatch() : null;
   const further = furtherVenues();
   const its = fieldInputs.filter((input) => input.checked).length > 1 ? "their" : "its";
-  const key = `${hiddenCount}|${query}|${further}|${its}|${near?.text}`;
+  const key = `${hiddenCount}|${query}|${further}|${its}|${near?.text}|${question.kind}|${ask?.day}`;
   if (container.dataset.key === key) return;
   container.dataset.key = key;
   const message = document.createElement("p");
@@ -464,7 +465,8 @@ function renderEmptyState(container, show, hiddenCount) {
   const terms = parseSearch(query);
   const unknown = haystacks.length > 0 && !haystacks.some((text) => matchesSearch(text, terms));
   const suggestion = unknown ? suggestSearch(query, haystacks, seriesWords()) : null;
-  message.textContent = hiddenCount
+  message.textContent = container === deadlinesEmpty && ask && hiddenCount ? noAnswerText(hiddenCount, Date.now())
+    : hiddenCount
     ? `No open or upcoming submission options match these filters. ${hiddenCount} matching conference${hiddenCount === 1 ? " is" : "s are"} closed or ${hiddenCount === 1 ? "has" : "have"} no announced deadline.`
     : unknown ? `No conferences match "${query}".` : "No conferences match these filters.";
   const actions = document.createElement("p");
@@ -522,7 +524,7 @@ function updateResultCount() {
   // screen-reader text hold it.
   const registered = onDeadlines && openOnly
     ? deadlineGroups.filter((row) => !row.hidden && stateByRow.get(row).kind === "registered").length : 0;
-  const text = (onDeadlines && openOnly ? `${visible - registered} open` : `${visible} of ${total}${onDeadlines ? "" : " conferences"}`)
+  const text = (onDeadlines && openOnly ? `${visible - registered} open${ask?.day ? " then" : ""}` : `${visible} of ${total}${onDeadlines ? "" : " conferences"}`)
     + (unchecked ? ` · ${unchecked} conference${unchecked === 1 ? "" : "s"} not checked yet ${unchecked === 1 ? "is" : "are"} hidden` : "");
   const more = registered ? `, and ${registered} for registered papers only` : "";
   if (resultCount.textContent !== text + more) {
@@ -531,13 +533,13 @@ function updateResultCount() {
   }
   resultCount.dataset.listed = visible;  // for the button of the phone filter sheet
   document.querySelector("#map-count").hidden = onDeadlines;
-  const hiddenByOpenOnly = onDeadlines && openOnly ? deadlineGroups.filter((row) => {
-    const state = stateByRow.get(row);
-    return baseMatchByRow.get(row) && state?.milestone && state.kind !== "past" && !passesOpenOnly(row);
-  }).length : 0;
+  const hiddenStates = onDeadlines && openOnly ? deadlineGroups.filter((row) => baseMatchByRow.get(row) && !passesOpenOnly(row))
+    .map((row) => stateByRow.get(row)).filter((state) => state?.milestone && state.kind !== "past") : [];
+  const hiddenByOpenOnly = hiddenStates.length;
   showHidden.hidden = !onDeadlines || (openOnly ? hiddenByOpenOnly === 0 : withinDays > 0);
-  const hiddenText = openOnly ? `Show ${hiddenByOpenOnly} closed` : "Hide closed";
-  if (showHidden.textContent !== hiddenText) showHidden.textContent = hiddenText;
+  const [hiddenText, hiddenTip] = hiddenWords(hiddenStates.map((state) => state.kind));
+  setText(showHidden, openOnly ? hiddenText : "Hide closed");
+  showHidden.title = hiddenTip;
   renderEmptyState(deadlinesEmpty, onDeadlines && visible === 0, hiddenByOpenOnly);
   renderEmptyState(conferencesEmpty, !onDeadlines && visible === 0, 0);
 }
@@ -584,6 +586,7 @@ function applyFilters() {
   syncTopicParents();
   keepWideField();
   const now = Date.now();
+  renewAsk(now);
   const context = filterContext();
   rows.forEach((row) => {
     const state = submissionState(row, now);
@@ -611,7 +614,8 @@ function applyFilters() {
   updateClearButtons();
   syncChips();
   updateConferenceMap();
-  renderFocus();
+  renderQuestion(now);
+  renderFocus(context, now);
   renderPlanBButtons(now);
   renderTimeline(now);
   writeUrlState();
@@ -632,6 +636,8 @@ function activateTab(tabId) {
   renderAnswers(context);
   document.querySelector(".view-switch").hidden = tabId !== "deadlines";
   document.querySelector(".horizon").hidden = tabId !== "deadlines";
+  askBox.hidden = tabId !== "deadlines";
+  if (ask) renderFocus(context, Date.now());
   updateConferenceMap();
   if (typeof writeUrlState === "function") writeUrlState();
 }
@@ -732,74 +738,14 @@ document.querySelectorAll("[data-successor-link]").forEach((link) => {
   });
 });
 
-// ---- Focus views: a shared shortlist (?list=, ADR-065) or a Plan B after a
-// rejection (?after=, ADR-064). At most one is active; a banner names it.
-const focusBanner = document.querySelector("#focus-banner");
 const shareStarred = document.querySelector("#share-starred");
-const seriesNames = new Map([...document.querySelectorAll("[data-star]")].map((b) => [b.dataset.star, b.dataset.starName]));
-let focus = null;
-
-function shortlistFocus(slugs) {
-  const series = new Set(slugs.filter((slug) => seriesNames.has(slug)));
-  return series.size ? { kind: "list", series } : null;
-}
-
-// Plan B: other series sharing a central family whose paper route (PLAN_B_TYPES)
-// is still open after the decision, counting only what closes later than it.
-// Decisions are often day-only; a route must stay open a full day after it.
-const PLAN_B_MARGIN_MS = 24 * 60 * 60 * 1000;
-function planBFocus(edition, now = Date.now()) {
-  const source = deadlineRowByEdition.get(edition);
-  const decision = source && nextDecision(deadlineData.get(source) || [], now, decisionTypes);
-  if (!decision || !Number.isFinite(decision.time)) return null;
-  const families = rowCache.get(source).families;
-  const plan = { kind: "after", edition, decision, from: decision.time + PLAN_B_MARGIN_MS,
-    title: source.querySelector("td a")?.textContent || edition };
-  plan.editions = new Set(deadlineGroups.filter((row) =>
-    row.dataset.seriesSlug !== source.dataset.seriesSlug
-    && [...rowCache.get(row).families].some((family) => families.has(family))
-    && eligibleKinds.includes(submissionState(row, now, plan).kind)).map((row) => row.dataset.edition));
-  return plan;
-}
-
-function focusMatches(row) {
-  if (!focus) return true;
-  if (focus.kind === "list") return focus.series.has(row.dataset.seriesSlug);
-  return focus.editions.has(row.dataset.edition);
-}
-
-function renderFocus() {
-  focusBanner.hidden = !focus;
-  if (!focus) return;
-  const text = focusBanner.querySelector("[data-focus-text]");
-  const star = focusBanner.querySelector("[data-focus-star]");
-  if (focus.kind === "list") {
-    const names = [...focus.series].map((slug) => seriesNames.get(slug)).sort((a, b) => a.localeCompare(b));
-    text.textContent = `Shared shortlist: ${names.length} series (${names.join(", ")}).`;
-    star.hidden = [...focus.series].every((slug) => starred.has(slug));
-  } else {
-    const when = fullDay.format(officialDay(focus.decision));
-    text.textContent = `Plan B for ${focus.title}: venues in the same field still taking papers at least a day after its decision on ${when}${focus.decision.estimated ? " (estimated)" : ""}. Each row shows the first step still open then.`;
-    star.hidden = true;
-  }
-}
-
-// The Plan B link shows under the next decision ahead.
-function renderPlanBButtons(now = Date.now()) {
-  document.querySelectorAll("[data-plan-b]").forEach((button) => {
-    const decision = nextDecision(deadlineData.get(deadlineRowByEdition.get(button.dataset.planB)) || [], now, decisionTypes);
-    button.closest(".plan-b-line").hidden = !(decision && decision.time > now
-      && decision.type === button.closest("[data-deadline-row]").dataset.deadlineType);
-  });
-}
-
 function shortlistUrl() {
   return `${siteUrl.split(/[?#]/)[0]}?list=${[...starred].filter((slug) => seriesNames.has(slug)).sort().join(",")}`;
 }
 
 // ---- Shareable state (ADR-040): filters in the query string, rows in the hash.
 const urlGroups = { size: "size", icore: "icore", ccf: "ccf", acc: "acceptance", archival: "archival" };
-const ownedParams = new Set(["q", "families", "topics", "wide", ...Object.keys(urlGroups), "match", "all", "starred", "tab", "within", "list", "after"]);
+const ownedParams = new Set(["q", "families", "topics", "wide", ...Object.keys(urlGroups), "match", "all", "starred", "tab", "within", "list", "after", "ready", "kind", "field"]);
 const siteUrl = document.querySelector("#calendar-menu")?.dataset.siteUrl || location.href.split(/[?#]/)[0];
 
 function readUrlState(force = false) {
@@ -829,6 +775,9 @@ function readUrlState(force = false) {
   focus = params.has("after") ? planBFocus(params.get("after"))
     : params.has("list") ? shortlistFocus((params.get("list") || "").split(","))
     : null;
+  if (planB()) focus.wide = params.get("field") === "any";
+  question.kind = Object.hasOwn(KINDS, params.get("kind")) ? params.get("kind") : planB() ? "full" : "any";
+  question.day = !planB() && readyOn(params.get("ready"), Date.now()) ? params.get("ready") : "";
   if (params.get("tab") === "conferences") activateTab("conferences");
   else if (force) activateTab("deadlines");
   // A shared link that uses a filter hidden in More filters opens the panel; going back
@@ -859,7 +808,10 @@ function writeUrlState() {
   if (document.querySelector("#starred-only")?.checked) params.set("starred", "1");
   if (withinDays) params.set("within", String(withinDays));
   if (focus?.kind === "list") params.set("list", [...focus.series].sort().join(","));
-  if (focus?.kind === "after") params.set("after", focus.edition);
+  if (planB()) params.set("after", focus.edition);
+  if (planB()?.wide) params.set("field", "any");
+  if (question.day) params.set("ready", question.day);
+  if (question.kind !== (planB() ? "full" : "any")) params.set("kind", question.kind);
   const activeTab = document.querySelector('[role="tab"][aria-selected="true"]')?.dataset.tabTarget;
   if (activeTab === "conferences") params.set("tab", "conferences");
   const text = params.toString().replace(/%2C/g, ",");
@@ -871,18 +823,18 @@ function writeUrlState() {
 }
 
 // What the reader chooses gets its own entry, so Back returns to the view before it
-// (ADR-081). A search is one entry however long it is typed, and what the page
-// changes by itself (loading, going back, the minute refresh) adds none.
-let deed = "";
-let typedEntry = false;
+// (ADR-081). A search is one entry however long it is typed, and so is a day; what the
+// page changes by itself (loading, going back, the minute refresh) adds none.
+let deed = null;  // "choice", or the field that is typed into
+let typedInto = null;
 ["keydown", "input", "change", "click"].forEach((type) => addEventListener(type, (event) => {
-  deed = type === "input" && event.target === search ? "typing" : "choice";
-  setTimeout(() => { deed = ""; });
+  deed = (type === "input" && event.target === search) || event.target === dayField ? event.target : "choice";
+  setTimeout(() => { deed = null; });
 }, true));
 function setAddress(next) {
   if (next === `${location.pathname}${location.search}${location.hash}`) return;
-  const own = deed === "choice" || (deed === "typing" && !typedEntry);
-  if (deed) typedEntry = deed === "typing";
+  const own = Boolean(deed) && (deed === "choice" || deed !== typedInto);
+  if (deed) typedInto = deed === "choice" ? null : deed;
   try { history[own ? "pushState" : "replaceState"](history.state, "", next); } catch (error) { /* file:// or sandboxed */ }
 }
 
@@ -890,7 +842,7 @@ function setAddress(next) {
 let keepHash = true;
 
 // "#neurips-2026" opens that edition; "#neurips" opens the series' next edition.
-// A link counts from today, also while a Plan B is active.
+// A link counts from today, whatever the question is.
 function linkedRow(hash) {
   let key;
   try {
@@ -939,8 +891,8 @@ function movedEditionUrl(hash) {
 }
 
 function followHash() {
-  deed = "";  // the browser has made the entry of this link
-  typedEntry = false;
+  deed = null;  // the browser has made the entry of this link
+  typedInto = null;
   const moved = movedEditionUrl(location.hash);
   if (moved) {
     location.replace(moved);
@@ -961,6 +913,8 @@ function followHash() {
     filters.forEach((input) => { input.checked = false; });
     starredOnly.checked = false;
     focus = null;
+    resetQuestion();
+    renewAsk(Date.now());
     setWithin(0);
     if (onDeadlines && !listedKinds.includes(submissionState(target, Date.now()).kind)) openOnly = false;
     renderStars();
@@ -1011,7 +965,7 @@ window.addEventListener("hashchange", followHash);
 // Back and Forward go from choice to choice: restore the controls from the address.
 window.addEventListener("popstate", () => {
   keepHash = true;
-  typedEntry = false;
+  typedInto = null;
   readUrlState(true);
   window.restoreView?.();
   renderStars();
@@ -1033,32 +987,6 @@ document.querySelectorAll("[data-star]").forEach((button) => {
   });
 });
 starredOnly.addEventListener("change", applyFilters);
-document.querySelectorAll("[data-plan-b]").forEach((button) => button.addEventListener("click", () => {
-  focus = planBFocus(button.dataset.planB);
-  if (!focus) return;
-  // Start from the whole catalogue: a search or a range would hide later deadlines.
-  keepHash = false;
-  search.value = "";
-  starredOnly.checked = false;
-  setWithin(0);
-  activateTab("deadlines");
-  applyFilters();
-  focusBanner.scrollIntoView({ block: "nearest" });
-  focusBanner.focus({ preventScroll: true });
-}));
-focusBanner.querySelector("[data-focus-clear]").addEventListener("click", () => {
-  focus = null;
-  applyFilters();
-  // The button is gone with its banner; the focus goes to the tab above the list.
-  document.querySelector('[data-tab-target][aria-selected="true"]').focus({ preventScroll: true });
-});
-focusBanner.querySelector("[data-focus-star]").addEventListener("click", () => {
-  if (focus?.kind !== "list") return;
-  focus.series.forEach((slug) => starred.add(slug));
-  saveStarred();
-  renderStars();
-  applyFilters();
-});
 shareStarred.addEventListener("click", () => copyText(shareStarred, shortlistUrl()));
 
 search.addEventListener("input", applyFilters);
@@ -1076,7 +1004,7 @@ withinButtons.forEach((button) => button.addEventListener("click", () => {
 // True while "Clear filters" would change something (ADR-076).
 function anyFilterActive() {
   return withinDays > 0 || search.value.trim() !== "" || filters.some((input) => input.checked)
-    || !openOnly || starredOnly.checked || focus !== null || document.querySelector("#topic-match").value !== "any";
+    || !openOnly || starredOnly.checked || focus !== null || question.kind !== "any" || question.day !== "" || document.querySelector("#topic-match").value !== "any";
 }
 
 function updateClearButtons() {
@@ -1091,6 +1019,7 @@ function resetFilters() {
   openOnly = true;
   starredOnly.checked = false;
   focus = null;
+  resetQuestion();
   wideField = false;
   document.querySelector("#topic-match").value = "any";
   if (location.hash) {
@@ -1109,6 +1038,8 @@ initializeCalendarMenu();
 initializeTips();
 initializeMapLoading();
 initializeFacets();
+initializeQuestion();
+initializeFocus();
 renderLocalTimes();
 readUrlState();
 renderStars();
@@ -1121,7 +1052,6 @@ followHash();
 function refreshInPlace() {
   const seen = rows.map((row) => [row, row.getBoundingClientRect()])
     .filter(([, box]) => box.height && box.top >= 0 && box.top < innerHeight);
-  if (focus?.kind === "after") focus = planBFocus(focus.edition);  // venues join and leave a Plan B as time passes
   applyFilters();
   const moves = seen.filter(([row]) => row.offsetParent)
     .map(([row, box]) => row.getBoundingClientRect().top - box.top).sort((a, b) => a - b);

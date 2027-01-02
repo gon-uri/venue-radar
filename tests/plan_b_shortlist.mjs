@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict';
 import {clearFilters, reload} from './ui.mjs';
 
-// Regressions for ADR-064 (Plan B after a rejection) and ADR-065 (shareable
-// shortlist link). Both are focus views: one banner, a URL parameter, and a
-// "Show all venues" exit that restores the full table.
+// Regressions for ADR-064 (Plan B after a rejection, since ADR-082 the question of the
+// list with the day after the decision filled in) and ADR-065 (shareable shortlist
+// link). Both are focus views: one banner, a URL parameter, and an exit that restores
+// the full table.
 export async function checkPlanBAndShortlist(page, url) {
   const base = url.split('#')[0].split('?')[0];
   const freeze = () => page.evaluate(() => { Date.now = () => Date.parse('2026-11-25T12:00:00Z'); applyFilters(); });
   const visible = () => page.$$eval('[data-deadline-group]:not([hidden])', rows => rows.map(row => row.dataset.edition));
   const banner = page.locator('#focus-banner');
+  const eligible = ['open', 'scheduled', 'opportunity', 'estimated'];
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto(base);
   await freeze();
@@ -26,7 +28,7 @@ export async function checkPlanBAndShortlist(page, url) {
   await planB.click();
   assert(await banner.isVisible());
   assert.equal(await banner.locator('[data-focus-text]').innerText(),
-    'Plan B for PAKDD 2027: venues in the same field still taking papers at least a day after its decision on Feb 26, 2027. Each row shows the first step still open then.');
+    `Plan B for PAKDD 2027: ${(await visible()).length} venues in the same field take full papers the day after its decision on Feb 26, 2027. Each row shows the step that is open then.`);
   assert.match(page.url(), /[?&]after=pakdd-2027(&|$)/);
   const rows = await visible();
   assert(rows.length >= 10 && rows.length < everything.length, `Plan B narrows the list (${rows.length})`);
@@ -35,16 +37,58 @@ export async function checkPlanBAndShortlist(page, url) {
   // ESWC's only routes after Feb 26 are posters and extended abstracts; UAI
   // closes an hour after the decision. Neither is a Plan B for a paper.
   assert(!rows.includes('eswc-2027') && !rows.includes('uai-2027'));
+  // The sentence above the list asks the same thing, and the rows answer it.
+  assert.deepEqual(await page.locator('#question select').evaluateAll(menus => menus.map(menu => [menu.value, menu.selectedOptions[0].textContent])),
+    [['full', 'full paper'], ['plan', 'after PAKDD decides, Feb 26, 2027']]);
+  assert(await page.$$eval('[data-deadline-group]:not([hidden]) [data-spare]', items => items.every(item => /^(~?[1-9]\d* days? after it|may close first|until \w{3} \d\d:\d\d)$/.test(item.textContent))));
+  // The other tab lists the same venues, and the banner counts them there; a range does not narrow them.
+  await page.locator('#tab-conferences').click();
+  assert.deepEqual((await page.$$eval('[data-conference-row]:not([hidden])', items => items.map(row => row.dataset.edition))).sort(), [...rows].sort());
+  await page.evaluate(() => { withinDays = 30; applyFilters(); });
+  assert.equal(await banner.locator('[data-focus-text]').innerText(), `Plan B for PAKDD 2027: ${rows.length} venues in the same field take full papers the day after its decision on Feb 26, 2027.`);
+  await page.locator('#tab-deadlines').click();
+  const near = (await visible()).length;
+  assert(near < rows.length);
+  assert(new RegExp(`^Plan B for PAKDD 2027: (${near || 'no'}) venues? in the same field that match(es)? your filters `).test(await banner.locator('[data-focus-text]').innerText()));
+  await page.evaluate(() => setWithin(0));
+  await page.evaluate(() => applyFilters());
+  // The number beside a field says what pressing it lists.
+  const field = page.locator('[data-family-toggle="neuroscience"]');
+  const promised = Number(await field.evaluate(input => input.closest('label').querySelector('.facet-n').firstChild.data));
+  await field.check();
+  assert.equal((await visible()).length, promised);
+  await field.uncheck();
+  // No venue, no word about rows.
+  await page.evaluate(() => { search.value = 'zzzz'; applyFilters(); });
+  assert.match(await banner.locator('[data-focus-text]').innerText(), /^Plan B for PAKDD 2027: no venue .* on Feb 26, 2027\.$/);
+  await page.evaluate(() => { search.value = ''; applyFilters(); });
   // Every listed venue shares a central family with PAKDD (ML & Data Science).
   assert(await page.$$eval('[data-deadline-group]:not([hidden])', items => items.every(row => row.dataset.families.split(' ').includes('ml-ai'))));
+  // "Every field" widens it; a field the reader chooses takes the place of the same field.
+  const wider = banner.locator('[data-focus-field]');
+  await wider.click();
+  assert.match(page.url(), /[?&]field=any(&|$)/);
+  assert((await visible()).length > rows.length);
+  assert.match(await banner.locator('[data-focus-text]').innerText(), /^Plan B for PAKDD 2027: \d+ venues in any field take full papers the day after/);
+  await wider.click();
+  assert.doesNotMatch(page.url(), /field=/);
+  await page.locator('[data-family-toggle="neuroscience"]').check();
+  assert(await wider.isHidden());
+  assert.match(await banner.locator('[data-focus-text]').innerText(), / venues that match your filters take full papers /);
+  assert(await page.$$eval('[data-deadline-group]:not([hidden])', items => items.length > 0 && items.every(row => row.dataset.families.split(' ').includes('neuroscience'))));
+  await page.locator('[data-family-toggle="neuroscience"]').uncheck();
+  assert.deepEqual(await visible(), rows);
+  assert.equal(await banner.locator('[data-focus-clear]').innerText(), 'Clear Plan B');
   await banner.locator('[data-focus-clear]').press('Enter');
   assert(await banner.isHidden());
-  assert.deepEqual(await visible(), everything, 'Show all venues restores the list');
-  assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-deadlines', 'The focus stays near the list');
+  assert.deepEqual(await visible(), everything, 'Clear Plan B restores the list');
+  assert.deepEqual(await page.locator('#question select').evaluateAll(menus => menus.map(menu => menu.value)), ['any', ''], 'The question goes with it');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'ask-day', 'The focus stays near the list');
   assert.doesNotMatch(page.url(), /after=/);
   // ADR-078: rows show what is left after the decision. ICME's main papers close
-  // before ICASSP answers, so its row offers the workshop papers instead, and says so
-  // although main papers are still open today (ADR-080).
+  // before ICASSP answers, so it is no place for a full paper. Asked for any
+  // submission, its row offers the workshop papers instead, and says so although main
+  // papers are still open today (ADR-080, ADR-082).
   const icme = page.locator('[data-deadline-group][data-edition="icme-2027"]');
   const step = () => icme.locator('[data-next-what]').innerText();
   const note = icme.locator('[data-papers-note]:visible');
@@ -55,6 +99,12 @@ export async function checkPlanBAndShortlist(page, url) {
     await freeze();
   };
   await follow('icassp-2027');
+  assert(!(await visible()).includes('icme-2027'));
+  await page.locator('#ask-kind').selectOption('any');
+  assert.match(page.url(), /[?&]after=icassp-2027(&|$)/);
+  assert.match(page.url(), /[?&]kind=any(&|$)/);
+  assert((await visible()).includes('icme-2027'));
+  assert.match(await banner.locator('[data-focus-text]').innerText(), / take submissions the day after its decision on /);
   assert.equal(await step(), 'Workshop paper');
   assert.notEqual(await step(), usual);
   assert.deepEqual(await note.allInnerTexts(), ['Main papers closed']);
@@ -97,6 +147,8 @@ export async function checkPlanBAndShortlist(page, url) {
   // The banner names the day the schedule shows, not the UTC day.
   await follow('kdd-2027');
   assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on May 16, 2027 \(estimated\)\./);
+  assert.equal(await page.locator('#ask-day').evaluate(menu => menu.selectedOptions[0].textContent), 'after KDD decides, ~May 16, 2027');
+  assert(await page.$$eval('[data-deadline-group]:not([hidden]) [data-spare]', items => items.length > 3 && items.every(item => /^(~\d+ days? after it|may close first|until )/.test(item.textContent))), 'Days counted from an estimate are estimates');
   // FORC decides twice: after the first answer the link moves to the second.
   await follow('forc-2027');
   const forc = page.locator('[data-deadline-group][data-edition="forc-2027"]');
@@ -104,7 +156,15 @@ export async function checkPlanBAndShortlist(page, url) {
   assert.deepEqual(await links(), ['notification']);
   await page.evaluate(() => { Date.now = () => Date.parse('2027-01-02T12:00:00Z'); focus = planBFocus('forc-2027'); applyFilters(); });
   assert.deepEqual(await links(), ['second_cycle_notification']);
-  assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on Mar 31, 2027\./);
+  assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on Mar 31\./);
+  // Who waits for a decision mostly finds its venue among the closed ones: the Plan B
+  // lists the venues that fit, and no other.
+  await page.evaluate(() => { location.hash = '#pakdd-2027'; });
+  await page.waitForFunction(() => document.querySelector('#deadline-pakdd-2027').dataset.expanded === 'true');
+  assert.match(page.url(), /all=1/);
+  await page.locator('#deadline-pakdd-2027 [data-plan-b]').click();
+  const kinds = await page.$$eval('[data-deadline-group]:not([hidden])', items => items.map(row => stateByRow.get(row).kind));
+  assert(kinds.length > 5 && kinds.every(kind => eligible.includes(kind)), `${kinds}`);
   await page.goto(base);
   await freeze();
 

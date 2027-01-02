@@ -216,7 +216,11 @@ class SiteAssetTests(unittest.TestCase):
              }],
             ["header-button share-button", "header-button star-button", "calendar-button"],
         )
-        self.assertLess(html.index('<summary class="calendar-button">'), html.index('class="calendar-caption"'))
+        # ADR-082: the two pages stand in the head, between the name and the actions, and the
+        # changes page is named in the panel of the calendar button.
+        head = html[html.index("<header>"):html.index("</header>")]
+        order = [head.index(part) for part in ("<h1>", 'role="tablist"', 'class="header-actions"', '<summary class="calendar-button">', 'href="changes/"')]
+        self.assertEqual(order, sorted(order))
 
     def test_calendar_menu_offers_subscriptions_and_snapshots(self) -> None:
         with TemporaryDirectory() as directory:
@@ -237,9 +241,9 @@ class SiteAssetTests(unittest.TestCase):
         self.assertNotIn("On the map", html)
         self.assertIn('tabindex="-1">Conferences &amp; Map</button>', html)
         self.assertIn(
-            '<p class="subhead">Find where to submit next: conference deadlines for '
+            '<p class="subhead"><b>Find where to submit next</b> <span>Conference deadlines for '
             'machine learning and AI, neuroscience, healthcare, complex systems, '
-            'and control.</p>', html,
+            'and control.</span></p>', html,
         )
         self.assertIn('aria-label="Confirmed upcoming conference locations"', html)
         self.assertIn('Created and maintained by <strong>Gonzalo Uribarri</strong>.', html)

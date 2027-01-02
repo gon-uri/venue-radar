@@ -750,10 +750,10 @@ def _shows_clock(milestone: dict[str, Any]) -> bool:
 
 
 PLAN_B_BUTTON = "If rejected: fitting venues still open after this decision"
-# Plan B counts paper routes a rejected paper can go to; abstract-only,
-# poster, extended-abstract and non-archival discussion routes do not count.
-PLAN_B_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "workshop_paper",
-                          "special_session_paper", "journal_paper", "resource_paper"})
+# Paper routes of the starred timeline (ADR-074); abstract-only, poster,
+# extended-abstract and non-archival discussion routes do not count.
+PAPER_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "workshop_paper",
+                         "special_session_paper", "journal_paper", "resource_paper"})
 # Decisions on papers. Some venues decide twice: a second cycle (FORC) or a
 # final round after revisions (IPCAI). Plan B follows the next one ahead.
 DECISION_TYPES = frozenset({"notification", "second_cycle_notification", "final_notification"})
@@ -1001,7 +1001,7 @@ def _deadline_group_rows(
             '<td data-label="Time left"><div class="time-left-cell">'
             '<span class="time-left" data-time-left aria-hidden="true">&ndash;</span>'
             '<span class="visually-hidden" data-time-left-sr></span>'
-            '<span class="own-clock" data-own-clock hidden></span>'
+            '<span class="own-clock" data-own-clock hidden></span><span class="spare" data-spare hidden></span>'
             '</div></td>'
             f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones, archival, conference.get("_step"))}{successor_html}</td>'
             f'<td class="mobile-detail{glance(ranked)}" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
@@ -1204,9 +1204,10 @@ def _calendar_menu(conferences: list[dict[str, Any]], icon: str) -> str:
     )
     return (
         f'<details class="calendar-menu" id="calendar-menu" data-site-url="{_attr(SITE_URL)}">'
-        f'<summary class="calendar-button">{icon}Subscribe to calendar</summary>'
+        f'<summary class="calendar-button">{icon}<span>Subscribe<span class="calendar-word"> to calendar</span></span></summary>'
         '<div class="calendar-panel">'
-        '<p class="calendar-panel-intro">Subscribed feeds update automatically when Venue Radar changes.</p>'
+        '<p class="calendar-panel-intro">Subscribed feeds update automatically when Venue Radar changes. '
+        '<a href="changes/">Recent deadline changes</a></p>'
         f'<ul class="feed-list">{rows}{pickers}</ul>'
         '<p class="calendar-panel-note">Outlook: Add calendar &rarr; Subscribe from web, then paste a '
         'copied link. Google can take up to a day to refresh. Single-edition files are in the '
@@ -1314,10 +1315,11 @@ def build_site(
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
     timeline_js = (ASSETS_DIR / 'timeline.js').read_text(encoding='utf-8')
     matches_js = (ASSETS_DIR / 'matches.js').read_text(encoding='utf-8')
+    question_js = (ASSETS_DIR / 'question.js').read_text(encoding='utf-8')
     core_js = (ASSETS_DIR / 'core.js').read_text(encoding='utf-8')
     visits_js = (ASSETS_DIR / 'visits.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
-                               'planBTypes': sorted(PLAN_B_TYPES),
+                               'paperTypes': sorted(PAPER_TYPES),
                                'decisionTypes': sorted(DECISION_TYPES),
                                'movedEditions': moved}, separators=(',', ':')).replace('</', '<\\/')
     map_data = json.dumps(map_events(listed, cities), separators=(',', ':')).replace('</', '<\\/')
@@ -1337,10 +1339,10 @@ def build_site(
         'at': '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
     }.items()}
     share_icon = (ASSETS_DIR / 'vendor' / 'share-2.svg').read_text(encoding='utf-8')
-    star_icon = (ASSETS_DIR / 'vendor' / 'star.svg').read_text(encoding='utf-8')
+    github_icon = (ASSETS_DIR / 'vendor' / 'mark-github.svg').read_text(encoding='utf-8')
     vendor_notices = '\n\n'.join(
         (ASSETS_DIR / 'vendor' / name).read_text(encoding='utf-8')
-        for name in ['Lucide-LICENSE', 'Sora-OFL.txt', 'Inter-OFL.txt', 'GeistMono-OFL.txt']
+        for name in ['Lucide-LICENSE', 'Octicons-LICENSE', 'Sora-OFL.txt', 'Inter-OFL.txt', 'GeistMono-OFL.txt']
     ).replace('--', '- -')
     vendor_notices = '\n'.join(line.rstrip() for line in vendor_notices.splitlines())
 
@@ -1388,7 +1390,7 @@ def build_site(
     /* Without JavaScript, show every table, date and milestone (no live status). */
     #panel-conferences[hidden] {{ display: block !important; }}
     .status-guide-live {{ display: none !important; }}
-    .table-tabs, .horizon, .toolbar-actions, .filter-section, .map-section,
+    .table-tabs, .ask, .horizon, .toolbar-actions, .filter-section, .map-section,
     .deadline-toggle, .calendar-menu > .calendar-panel .feed-picker, [data-copy-feed] {{ display: none !important; }}
     #panel-deadlines th:nth-child(-n+4):not(:nth-child(2)),
     #panel-deadlines td.row-toggle-cell, #panel-deadlines td.deadline-combined-cell, #panel-deadlines td[data-label="Time left"] {{ display: none !important; }}
@@ -1416,15 +1418,18 @@ def build_site(
     <header>
       <div class="brand-copy">
         <div class="brand-line">{logo}<h1>Venue Radar</h1></div>
-        <p class="subhead">Find where to submit next: conference deadlines for machine learning and AI, neuroscience, healthcare, complex systems, and control.</p>
+        <p class="subhead"><b>Find where to submit next</b> <span>Conference deadlines for machine learning and AI, neuroscience, healthcare, complex systems, and control.</span></p>
+      </div>
+      <div class="table-tabs" role="tablist" aria-label="Table view">
+        <button class="tab-button" id="tab-deadlines" type="button" role="tab" aria-selected="true" aria-controls="panel-deadlines" data-tab-target="deadlines">Upcoming Deadlines</button>
+        <button class="tab-button" id="tab-conferences" type="button" role="tab" aria-selected="false" aria-controls="panel-conferences" data-tab-target="conferences" tabindex="-1">Conferences &amp; Map</button>
       </div>
       <div class="header-actions">
         <button class="header-button theme-button" id="theme-toggle" type="button" data-theme-choice="light" aria-label="Colour theme: light. Switch to dark" title="Colour theme: light"><svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="header-label">Theme</span></button>
         <a class="header-button share-button" href="{_attr(share_url)}" target="_blank" rel="noopener noreferrer" title="Prepare a post about Venue Radar on X">{share_icon}<span class="header-label">Share on X</span></a>
-        <a class="header-button star-button" href="https://github.com/gon-uri/venue-radar" target="_blank" rel="noopener noreferrer" title="Open Venue Radar on GitHub to star the repository">{star_icon}<span class="header-label">Star the repo</span></a>
+        <a class="header-button star-button" href="https://github.com/gon-uri/venue-radar" target="_blank" rel="noopener noreferrer" title="Open Venue Radar on GitHub to star the repository">{github_icon}<span class="header-label">Star the repo</span></a>
         <div class="calendar-action">
           {calendar_menu}
-          <span class="calendar-caption">Auto-updating .ics feeds &middot; <a href="changes/">Recent deadline changes</a></span>
         </div>
       </div>
     </header>
@@ -1458,19 +1463,22 @@ def build_site(
     <section class="tab-shell" id="tables" tabindex="-1" aria-label="Conference calendar tables">
       <p class="noscript-note">Live submission status, countdowns and filters need JavaScript. Every conference, date and milestone is still listed below.</p>
       <div class="tab-toolbar">
-        <div class="table-tabs" role="tablist" aria-label="Table view">
-          <button class="tab-button" id="tab-deadlines" type="button" role="tab" aria-selected="true" aria-controls="panel-deadlines" data-tab-target="deadlines">Upcoming Deadlines</button>
-          <button class="tab-button" id="tab-conferences" type="button" role="tab" aria-selected="false" aria-controls="panel-conferences" data-tab-target="conferences" tabindex="-1">Conferences &amp; Map</button>
+        <div class="ask" id="question" role="group" aria-label="What you want to submit, and when it is ready">
+          <span data-article>I have a</span>
+          <span class="ask-menu"><span aria-hidden="true">submission</span><select id="ask-kind" aria-label="Kind of work" autocomplete="off"><option value="any">submission</option><option value="full">full paper</option><option value="abstract">abstract or poster</option></select></span>
+          <span>ready</span>
+          <span class="ask-menu"><span aria-hidden="true">now</span><select id="ask-day" aria-label="Ready when" autocomplete="off"></select></span>
+          <input id="ask-date" type="date" aria-label="Day it is ready" autocomplete="off" hidden>
         </div>
         <div class="horizon" role="group" aria-label="Next submission step due within">
-          <span class="horizon-label" aria-hidden="true">Due within</span>
+          <span class="horizon-label" aria-hidden="true">due within</span>
           <button type="button" data-within="30" aria-pressed="false">30 days</button>
           <button type="button" data-within="90" aria-pressed="false">90 days</button>
           <button type="button" data-within="180" aria-pressed="false">6 months</button>
           <button type="button" data-within="0" aria-pressed="true">Any</button>
         </div>
+        <label class="starred-toggle" hidden><input id="starred-only" type="checkbox">{_icon('star')}<span>Starred<span class="visually-hidden"> only</span> <span data-starred-count></span></span></label>
         <div class="view-switch" role="group" aria-label="Deadline layout"><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="agenda" aria-pressed="false">Agenda</button></div>
-        <label class="starred-toggle" hidden><input id="starred-only" type="checkbox"><span>Starred<span class="starred-word"> only</span> <span data-starred-count></span></span></label>
         <button class="link-button share-starred" id="share-starred" type="button" hidden title="Copy a link that shows your starred series to anyone">Share starred</button>
         <div class="toolbar-actions">
           <span class="counts"><span id="result-count" aria-live="polite"></span><span id="map-count" hidden></span></span>
@@ -1478,9 +1486,9 @@ def build_site(
         </div>
       </div>
 
-      <div class="focus-banner" id="focus-banner" role="status" tabindex="-1" hidden>
-        <p data-focus-text></p>
-        <div class="focus-actions"><button class="link-button" type="button" data-focus-star hidden>Star these series</button><button class="link-button" type="button" data-focus-clear>Show all venues</button></div>
+      <div class="focus-banner" id="focus-banner" role="group" aria-labelledby="focus-text" tabindex="-1" hidden>
+        <p id="focus-text" data-focus-text></p>
+        <div class="focus-actions"><button class="link-button" type="button" data-focus-star hidden>Star these series</button><button class="link-button" type="button" data-focus-field hidden>Every field</button><button class="link-button" type="button" data-focus-clear>Show all venues</button></div>
       </div>
       <p class="field-note" id="field-note" role="status" hidden></p>
 
@@ -1522,6 +1530,8 @@ def build_site(
             <div class="status-guide-live"><dt><span class="status-tag" data-kind="scheduled">Opens Jan 5</span></dt><dd>The organizers announced when submissions open.</dd></div>
             <div class="status-guide-live"><dt><span class="papers-note">Main papers closed</span></dt><dd>Only other tracks still take new work. The rank and the acceptance rate describe main papers.</dd></div>
             <div class="status-guide-live"><dt><span class="papers-note">Registered papers only</span></dt><dd>A required first step has closed. Papers registered by then can still be submitted.</dd></div>
+            <div class="status-guide-live"><dt><span class="spare">register first</span></dt><dd>You chose the day your paper is ready. A required first step is due before that day, the paper itself after it.</dd></div>
+            <div class="status-guide-live"><dt><span class="spare is-close">may close first</span></dt><dd>You chose the day your paper is ready. The weeks we expect for this deadline begin before it.</dd></div>
             <div class="status-guide-live"><dt><span class="status-tag" data-kind="unknown">Deadline unannounced</span></dt><dd>The meeting is known but no call is published yet.</dd></div>
             <div><dt><span class="archival-tag archival-tag-no">Non-archival</span></dt><dd>Accepted work is not published in proceedings.</dd></div>
             <div class="status-guide-live"><dt><span class="moved-note">was Dec 30</span></dt><dd>The organizers changed a date they had published.</dd></div>
@@ -1614,6 +1624,7 @@ def build_site(
   <script>{logic_js}
 {timeline_js}
 {matches_js}
+{question_js}
 {core_js}</script>
 </body>
 </html>

@@ -80,6 +80,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `data/deadline_changes.yml`, `scripts/deadline_changes.py`, `scripts/record_changes.py`, `scripts/build_changes.py` | The deadline-change log, its checks, and its page and feed (ADR-072). |
 | `assets/visits.js` | The cookie-free visit counter on every page (ADR-071). |
 | `assets/base.css`, `assets/site.css` | Base tokens and layout, then brand/mobile/feature styling; embedded in that order. |
+| `assets/question.js` | "I have a … ready …" above the list, the answer in every row, Plan B and the shared shortlist with their banner (ADR-082, ADR-064, ADR-065). Which steps count is in `logic.js` (`readyOn`, `routesFor`, `answerState`, `spareText`). |
 | `scripts/build_series.py`, `assets/series.css`, `assets/series.js` | One static page per series, shared `docs/static/` files and `sitemap.xml` (ADR-070). Colours come from the tokens in `base.css`; the countdown comes from `logic.js`. |
 | `scripts/build_data.py` | The public data file; fields are listed in [public data](public_data.md). |
 | `scripts/build_all.py` | Validate source data, build ICS and standalone HTML. Run the standalone validator too; do not skip registry checks. |
@@ -99,9 +100,9 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
 in `logic.js` with a unit test; code that reads or changes the page goes in
-`core.js`, `timeline.js`, `matches.js` or `site.js`. The generator emits markup, the
+`core.js`, `timeline.js`, `matches.js`, `question.js` or `site.js`. The generator emits markup, the
 `#venue-config` JSON and the asset contents in this order: map events and site.js,
-config, logic.js, timeline.js, matches.js and core.js. `map.js` is the only page script outside the page.
+config, logic.js, timeline.js, matches.js, question.js and core.js. `map.js` is the only page script outside the page.
 Prefer these boundaries; a documentation cleanup is not a reason to move
 behavior.
 
@@ -170,8 +171,12 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   Organizer proposals, openings and production dates stay schedule-only.
   A passed estimate of a submission step keeps it open for up to 14 days as "any
   day" (`grace_days` in `validate.py`; `stepIsOver`, `latestTime` in
-  `logic.js`; ADR-078). With a Plan B active, rows show the first paper step
-  still open after the decision (`routesAfter`).
+  `logic.js`; ADR-078).
+- "I have a … ready …" above the list (ADR-082; `question.js`, rules in `logic.js`):
+  a kind and a day decide which steps count (`routesFor`), `answerState` gives the
+  state every part of the page uses, and each row says how well the day fits. A Plan
+  B (`after=`) is the same question for the day after a decision. Venues that do not
+  answer count with the closed ones.
   Exact status/evidence rules are in [data schema](data_schema.md#public-status-contract).
 - Upcoming Deadlines lists open, scheduled, confirmed opening-unverified and
   estimated routes, and venues open to registered papers only; "Show N closed" adds the rest and "Hide closed" removes

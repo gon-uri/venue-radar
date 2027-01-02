@@ -322,14 +322,6 @@
     .tab-panel[hidden] {
       display: none;
     }
-    .starred-toggle {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding-bottom: 7px;
-      color: var(--text);
-      font-weight: 600;
-    }
     .toolbar-actions {
       display: flex;
       align-items: center;
@@ -340,11 +332,6 @@
       color: var(--muted);
       font-size: .875rem;
       white-space: nowrap;
-    }
-    .starred-toggle input {
-      width: auto;
-      margin: 0;
-      accent-color: var(--accent);
     }
     .results-line {
       display: flex;
@@ -631,7 +618,6 @@
         margin-bottom: 10px;
       }
       .tab-toolbar { align-items: stretch; }
-      .starred-toggle { padding: 0 2px 4px; }
       .tab-button {
         width: 100%;
         text-align: left;

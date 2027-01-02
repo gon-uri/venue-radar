@@ -26,7 +26,7 @@ from build_ics import SITE_URL, _older_year_link, feed_reference_date, is_past_e
 from build_site import (
     ASSETS_DIR,
     MONTHS,
-    PLAN_B_TYPES,
+    PAPER_TYPES,
     REPOSITORY_URL,
     SOCIAL_CARD_URL,
     _acceptance_cell,
@@ -122,7 +122,7 @@ def next_steps(conference: dict[str, Any], reference: date) -> list[tuple[str, s
     ahead = [item for item in deadlines if item["type"] in SUBMISSION_TYPES and not item.get("gate_for") and not over(item)]
     # Our own guess at a first step that is long past leaves nothing to say about its paper.
     ahead = [item for item in ahead if not (first_step(item) and estimated(first_step(item)) and over(first_step(item)))]
-    route = next((item for types in (MAIN_PAPER_TYPES, PLAN_B_TYPES, SUBMISSION_TYPES) for item in ahead if item["type"] in types), None)
+    route = next((item for types in (MAIN_PAPER_TYPES, PAPER_TYPES, SUBMISSION_TYPES) for item in ahead if item["type"] in types), None)
     if not route:
         return []
     first, main = first_step(route), route["type"] in MAIN_PAPER_TYPES

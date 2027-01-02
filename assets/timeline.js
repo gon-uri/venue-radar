@@ -43,7 +43,7 @@ function timelineEntries(now) {
   const missing = [];
   const entries = [...starred].filter((slug) => seriesNames.has(slug)).flatMap((slug) => {
     const editions = deadlineGroups.filter((row) => row.dataset.seriesSlug === slug).map((row) => ({ row,
-      dates: timelineDates(deadlineData.get(row), row.dataset.conferenceStart, row.dataset.confidence, now, submissionTypes, planBTypes) }));
+      dates: timelineDates(deadlineData.get(row), row.dataset.conferenceStart, row.dataset.confidence, now, submissionTypes, paperTypes) }));
     const chosen = timelineEditions(editions, now);
     if (!chosen.length) missing.push(seriesNames.get(slug));
     return chosen.map(({ row, dates }) => timelineEntry(row, dates, now));

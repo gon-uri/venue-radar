@@ -91,7 +91,8 @@ function renderFacets(context) {
   const rowsBeside = (family) => {
     const entries = context.topics.all ? context.topics.entries.filter((entry) => entry.family !== family) : [];
     const key = entries.map((entry) => entry.family).join();
-    if (!fields.has(key)) fields.set(key, matching({ topics: { ...context.topics, entries } }));
+    // A chosen field takes the place of the same field in a Plan B (ADR-082).
+    if (!fields.has(key)) fields.set(key, matching({ topics: { ...context.topics, entries }, sameField: null }));
     return fields.get(key);
   };
   facets.forEach((facet) => {

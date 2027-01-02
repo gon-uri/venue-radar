@@ -188,7 +188,8 @@ Approved by the owner on 2026-11-25.
 - Plan B link (expanded rows, under a future decision): "If rejected: fitting
   venues still open after this decision".
 - Plan B banner: "Plan B for <edition>: venues in the same field still taking
-  papers at least a day after its decision on <Mon D, YYYY>[ (estimated)]."
+  papers at least a day after its decision on <Mon D, YYYY>[ (estimated)]. Each
+  row shows the first step still open then." (second sentence: ADR-078)
 - Shortlist button: "Share starred" (tooltip "Copy a link that shows your
   starred series to anyone"; "Copied" for 2 seconds).
 - Shortlist banner: "Shared shortlist: N series (<names>)."
@@ -227,6 +228,12 @@ Approved by the owner on 2026-11-25.
 - Description: "<ICML 2027> takes place in <place>, <dates>. Submission
   deadline: <date>. All <ICML> dates, past editions, ranks and calendar feed."
   Estimated editions say "is expected around <dates> (estimated)".
+  Since ADR-078 (2027-01-02), with a required first step: "Abstract deadline:
+  <date>. Full paper: <date>." ("Paper registration deadline", "Submission form
+  deadline" or "Extended abstract deadline" where that is what authors send).
+  When only another track is left: "Poster deadline: <date>.", "Late-breaking
+  abstract deadline", "Workshop paper deadline" and so on. "(estimated)" follows
+  each estimated date. Nothing left: no deadline sentence.
 - Estimate note: "Dates marked (est.) are based on earlier editions. The
   organizers have not published them yet."
 - Nothing upcoming: "No upcoming <ASRU> edition is listed. It continues as
@@ -239,6 +246,17 @@ Approved by the owner on 2026-11-25.
 - Also: "Older editions are on each conference's own page."
   (above the past conferences table) and the footer link "Download the data
   (JSON)".
+
+## Passed Estimates (ADR-078, 2027-01-02)
+
+- Time left: "any day"; screen readers: "Any day now, estimated".
+- Next deadline: "Expected by <Month D, YYYY>" (our estimate plus two weeks) with
+  the tag "Estimated". Its tip: "Our estimated date has passed, but the
+  organizers had not published one when we last checked."
+- Venue page: "<Step>: any day now". Starred timeline: "any day" and "<Submission
+  due> any day now, estimated for <Mon D, YYYY>".
+- Estimated calendar events: "Estimated day only. Check the organizer's call for
+  the real date and time." (was "Estimated day only; no cutoff hour stored. ...").
 
 ## Deadline Changes (ADR-072)
 

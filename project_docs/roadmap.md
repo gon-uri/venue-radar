@@ -41,8 +41,16 @@ below are history, not instructions to reimplement old designs.
 - Completed identity v2, phase 3 (ADR-059, 2026-11-21): horizon bars, "/"
   search, theme toggle, rail collapse, phone filter sheet, Agenda layout, and
   "About this venue" visible under a phone card's More info.
-- Next, phase 4 (needs approval): a quiet 90-day runway strip above the
-  deadlines, modelled on the Almanac year strip in the design books.
+- Replaced: phase 4's 90-day runway strip. The radar below does its job.
+- Next (owner approved the direction on 2027-01-02, January review), in small
+  releases that each stand alone: 1. texts and display errors (ADR-078);
+  2. room in the page (map code loaded when the map opens, faster style rules);
+  3. calmer rows, estimates shown with their likely weeks, "Registered papers
+  only"; 4. filters with live numbers, the matched topic first, a working Back
+  button; 5. "I have a <paper> ready on <day>", with Plan B on the same rule;
+  6. a still radar that takes over the starred timeline; 7. motion, only within
+  4 ms per frame of today's page; 8. the phone layout as one package; 9. venue
+  pages that open with the answer, then one page per field.
 - Completed filter/sharing polish: always-visible Clear filters aligned with
   the disclosure heading, an eight-family topic viewport, removal of the
   duplicate Time series shortcut, default-selected Show submission options only,

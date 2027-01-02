@@ -695,6 +695,9 @@ PLAN_B_BUTTON = "If rejected: fitting venues still open after this decision"
 # poster, extended-abstract and non-archival discussion routes do not count.
 PLAN_B_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "workshop_paper",
                           "special_session_paper", "journal_paper", "resource_paper"})
+# Decisions on papers. Some venues decide twice: a second cycle (FORC) or a
+# final round after revisions (IPCAI). Plan B follows the next one ahead.
+DECISION_TYPES = frozenset({"notification", "second_cycle_notification", "final_notification"})
 
 
 def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edition: str = "") -> str:
@@ -735,9 +738,9 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
         if milestone.get("moved_from"):
             # The organizers changed this date (ADR-072); the collapsed row repeats it.
             basis += f'<span class="deadline-basis" data-moved>{_moved_text(milestone["moved_from"])}</span>'
-        if milestone["type"] == "notification" and edition:
+        if milestone["type"] in DECISION_TYPES and edition:
             # Plan B (ADR-064): venues in the same field still open after this
-            # decision. Script-only, so it starts hidden; site.js reveals it.
+            # decision. Script-only, so it starts hidden; core.js reveals it.
             basis += (f'<span class="plan-b-line" hidden><button class="link-button" type="button" '
                       f'data-plan-b="{_attr(edition)}">{escape(PLAN_B_BUTTON)}</button></span>')
         rows.append(
@@ -1160,6 +1163,7 @@ def build_site(
     visits_js = (ASSETS_DIR / 'visits.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
                                'planBTypes': sorted(PLAN_B_TYPES),
+                               'decisionTypes': sorted(DECISION_TYPES),
                                'movedEditions': moved}, separators=(',', ':')).replace('</', '<\\/')
     map_data = json.dumps({
         'events': map_events(listed, cities),

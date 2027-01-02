@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+
+// Regressions for ADR-078: when our own estimate passes and the organizers have
+// published nothing, the step is "any day" for two weeks instead of closed.
+export async function checkPassedEstimates(page, url) {
+  const base = url.split('#')[0].split('?')[0];
+  const day = (text) => page.evaluate((text) => { Date.now = () => Date.parse(`${text}T12:00:00Z`); applyFilters(); }, text);
+  const row = page.locator('[data-deadline-group][data-edition="recsys-2027"]');
+  const text = (selector) => row.locator(selector).innerText();
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto(base);
+
+  // RecSys 2027: abstract estimated for April 14, paper for April 21.
+  await day('2027-04-13');
+  assert.match(await text('[data-time-left]'), /^~\d/);
+  assert.equal(await text('[data-next-when]'), 'April 14, 2027');
+  await day('2027-04-20');
+  assert.equal(await text('[data-time-left]'), 'any day');
+  assert.equal(await text('[data-next-when]'), 'Expected by April 28, 2027');
+  assert.equal(await text('[data-submission-status]'), 'Estimated');
+  assert.equal(await row.locator('[data-time-left-sr]').textContent(), 'Any day now, estimated');
+  assert.match(await row.locator('[data-submission-status]').getAttribute('data-tip'), /^Our estimated date has passed/);
+  // The list stays in the order of the dates it shows.
+  const order = () => page.evaluate(() => [...document.querySelectorAll('#deadlines-body > [data-deadline-group]')].filter(item => !item.hidden)
+    .map(item => latestTime(stateByRow.get(item).milestone)));
+  const times = await order();
+  assert.deepEqual(times, [...times].sort((a, b) => a - b));
+  // The opened schedule does not call the step passed, and marks it as the next one.
+  await row.locator('.deadline-toggle').click();
+  const step = row.locator('[data-deadline-row][data-deadline-type="abstract"]');
+  assert.equal(await step.locator('[data-deadline-passed]').textContent(), '');
+  assert.match(await step.getAttribute('class'), /is-next/);
+  assert.match(await step.innerText(), /^April 14, 2027/, 'The schedule keeps the estimate itself');
+  // Time ranges and the agenda use the date shown.
+  await page.evaluate(() => { setWithin(30); applyFilters(); });
+  assert(await row.isVisible());
+  await page.evaluate(() => { setWithin(0); applyFilters(); });
+  await page.locator('.view-switch [data-view="agenda"]').click();
+  assert.deepEqual(await page.locator('.agenda-group th').allTextContents(), ['This week', 'Next 30 days', 'Later']);
+  await page.locator('.view-switch [data-view="table"]').click();
+  // Two weeks on, the venue counts as closed; a published deadline closes at once.
+  await day('2027-04-29');
+  assert(await row.isHidden());
+  const published = page.locator('[data-deadline-group][data-edition="iccp-2027"]');
+  await day('2027-03-10');
+  assert(await published.isVisible());
+  await day('2027-03-20');
+  assert(await published.isHidden(), 'ICCP closes on its confirmed date');
+
+  // The same words on the starred timeline and on the venue's own page.
+  await page.evaluate(() => localStorage.setItem('venue-radar:starred', JSON.stringify(['recsys', 'kdd'])));
+  await page.reload();
+  await day('2027-04-20');
+  const line = page.locator('.tl-row').filter({hasText: 'RecSys'});
+  assert.match(await line.locator('.visually-hidden').textContent(), /First required step any day now, estimated for Apr 14, 2027/);
+  await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
+  const own = await page.context().browser().newPage();
+  await own.addInitScript(() => { Date.now = () => Date.parse('2027-04-20T12:00:00Z'); });
+  await own.goto(new URL('series/recsys/index.html', base.endsWith('/') ? base : base.replace(/[^/]*$/, '')).href);
+  assert.match(await own.locator('.is-featured .next').innerText(), /: any day now$/);
+  await own.close();
+  await page.goto(base);
+  console.log('Passed estimates passed: any day for two weeks, list order, schedule, ranges, agenda, starred timeline and venue page.');
+}

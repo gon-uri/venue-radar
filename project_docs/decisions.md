@@ -32,6 +32,7 @@ explicit refinements take precedence. Current rules live in
 | XLSX review mirror retired | ADR-052 (earlier ADRs' workbook clauses are historical) |
 | Traffic statistics (GoatCounter, no cookies) | ADR-071 (replaces ADR-056's Google tag) |
 | Deadline-change log, page and feed | ADR-072 |
+| What counts as still open: search descriptions, Plan B rows, passed estimates, estimated events | ADR-078 (refines ADR-032/059/064/070/076) |
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
@@ -2027,6 +2028,54 @@ explicit refinements take precedence. Current rules live in
   "no rule". Tests: `tests/test_paper_facts.py`, `tests/about_venue.mjs`.
 - Alternatives considered: series-level rules like the archival option (stale
   by default); a filter for double-blind venues (too few values so far).
+
+## ADR-078: Name Only Steps That Are Still Open
+
+- Status: Built on 2027-01-02 after the January review; the owner approved the
+  direction and asked to start ("I like your proposal. Start with the
+  implementation."). The exact wording is listed in the pull request.
+- Date: 2027-01-02
+- Context: A review of the whole site found texts and rows that pointed to the
+  wrong date. Search descriptions named the paper deadline where a required
+  abstract closes first (IJCAI 2027: January 11 instead of January 4) or a date
+  that had passed. Plan B listed the right venues but showed steps that close
+  before the decision, and named the day in UTC. An estimate of ours that
+  passed closed the venue, although no official date existed yet.
+- Decision:
+  1. Search descriptions (`next_steps` in `build_series.py`) name the next
+     submission that has not closed on the dataset's review date, main papers
+     first. A required first step leads, in its own words ("Abstract",
+     "Paper registration", "Submission form"), and stays named after it has
+     passed, because the later date is then not open to everyone. With nothing
+     ahead there is no deadline sentence.
+  2. With a Plan B active, a row shows the first paper step still open a day
+     after the decision (`routesAfter` in `logic.js`). Countdown and "Open now"
+     still count from today. The set of venues is unchanged. The decision day is
+     the organizers' own day, and the decision is the next one ahead: a second
+     cycle or a final round counts (`DECISION_TYPES`; FORC, IPCAI).
+  3. An estimated submission step stays open for 14 days after its date
+     (`stepIsOver`). The row says "any day" and "Expected by <date + 14 days>";
+     list order, time ranges and the agenda use that date, the opened schedule
+     keeps the estimate. Venue pages and the starred timeline follow the same
+     rule. A confirmed date still closes at once. In this repository's history
+     75 estimates were replaced by an official date: 18 matched, 37 were earlier
+     and 20 later, 15 of them by at most 14 days.
+  4. Estimated milestones export all-day events, even when the record keeps an
+     hour from the last edition. UIDs are unchanged.
+  5. Repairs without a new rule: the agenda groups closed venues by their next
+     milestone instead of failing; a link to an edition opens its card on
+     phones; an opening card keeps its place; bars of estimates are hatched
+     again; the filter column fits the window; switching the theme changes text
+     and row backgrounds together.
+- Consequences: The same venue can show different steps with and without a
+  Plan B. After two weeks without news an estimate still closes the venue, so the
+  weekly review has to replace or move it. Tests:
+  `tests/test_series_descriptions.py`, `tests/js/logic.test.mjs`,
+  `tests/passed_estimates.mjs`, `tests/plan_b_shortlist.mjs`,
+  `tests/phase3.mjs`, `tests/mobile_cards.mjs`, `tests/test_catalog_metadata.py`.
+- Alternatives considered: listing passed estimates first (they would push real
+  deadlines down); no time limit (stale guesses would pile up); changing the
+  stored estimate automatically (dates are only changed after a source check).
 
 ## ADR-076: Events End At The Deadline, And Small Finishes
 

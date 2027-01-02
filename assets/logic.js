@@ -115,6 +115,20 @@ function withinWindow(time, now, days) {
   return Number.isFinite(time) && time <= now + days * DAY_MS;
 }
 
+// A published deadline is over when it passes; our own estimate two weeks later
+// (ADR-078). Of 75 estimates later replaced by an official date, 20 dates came
+// after the estimate, and 15 of those within two weeks.
+const ESTIMATE_GRACE_MS = 14 * DAY_MS;
+function stepIsOver(step, now) {
+  return step.time + (step.estimated ? ESTIMATE_GRACE_MS : 0) <= now;
+}
+
+// When a step is due at the latest as far as we know: the end of those two
+// weeks once the estimated day has passed. The list is sorted by this date.
+function latestTime(step) {
+  return step ? step.time + (step.overdue ? ESTIMATE_GRACE_MS : 0) : Infinity;
+}
+
 function coarseRemaining(diff) {
   const days = Math.floor(diff / DAY_MS);
   if (days < 1) return plural(Math.max(1, Math.round(diff / HOUR_MS)), "hour");
@@ -230,9 +244,8 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     types.has(deadline.type) && !deadline.gate_for
   );
   const opportunities = submissions.flatMap((deadline) => {
-    if (deadline.time <= now) return [];
     const gates = details.filter((item) => item.gate_for === deadline.type);
-    if (gates.some((gate) => gate.time <= now)) return [];
+    if ([deadline, ...gates].some((step) => stepIsOver(step, now))) return [];
     const action = gates.sort((a, b) => a.time - b.time)[0] || deadline;
     return [{
       action,
@@ -246,10 +259,12 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     const scheduled = opensAt > now;
     const open = !scheduled && (opensAt <= now ||
       (next.action.open_observed_on && Date.parse(`${next.action.open_observed_on}T00:00:00Z`) <= now));
-    const action = { ...next.action, estimated };
+    const overdue = next.action.time <= now;
+    const action = { ...next.action, estimated, overdue };
     return {
       kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
-      description: estimated ? "Submission timing or eligibility is estimated; check the organizer's call."
+      description: overdue ? "Our estimated date has passed, but the organizers had not published one when we last checked."
+        : estimated ? "Submission timing or eligibility is estimated; check the organizer's call."
         : open ? "Opening evidence is recorded for this submission step."
         : scheduled ? `This submission step opens ${describeInstant(opensAt)}; the countdown targets its deadline.`
         : "A submission deadline is confirmed, but opening information has not been verified.",
@@ -266,6 +281,22 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
   };
 }
 
+// What is left of a schedule for a paper that is free from a given time on: a
+// route goes with its required first step, whichever closes first (ADR-064).
+function routesAfter(details, time, types) {
+  const gone = new Set(details.filter((route) => types.has(route.type) && !route.gate_for
+    && details.some((step) => (step === route || step.gate_for === route.type) && step.time <= time))
+    .map((route) => route.type));
+  return details.filter((step) => !gone.has(step.type) && !gone.has(step.gate_for));
+}
+
+// The decision a reader is waiting for: the next one ahead, since some venues
+// decide twice (a second cycle, a final round); otherwise the last one.
+function nextDecision(details, now, types) {
+  const decisions = details.filter((item) => types.has(item.type)).sort((a, b) => a.time - b.time);
+  return decisions.find((item) => item.time > now) || decisions[decisions.length - 1] || null;
+}
+
 // ---- Starred venues on one timeline (ADR-074).
 // The dates one edition contributes: what is due, the decision that follows it
 // and the meeting. A paper route ahead comes first, main papers before other
@@ -280,7 +311,7 @@ function timelineDates(details, conferenceStart, confidence, now, submissionType
   const papers = routes.filter((item) => paperTypes.has(item.type));
   const decisionAfter = (route) => details
     .filter((item) => /(^|_)notification$/.test(item.type) && item.time > route.time).sort(byTime)[0] || null;
-  const ahead = (list) => list.filter((item) => item.time > now);
+  const ahead = (list) => list.filter((item) => !stepIsOver(item, now));
   const awaiting = (list) => list.filter((item) => item.time <= now && decisionAfter(item)?.time > now).at(-1);
   const submission = ahead(papers).find((item) => MAIN_PAPER_TYPES.includes(item.type)) || ahead(papers)[0]
     || awaiting(papers) || ahead(routes)[0] || awaiting(routes) || null;
@@ -300,9 +331,9 @@ function timelineDates(details, conferenceStart, confidence, now, submissionType
 // whose decision is still ahead; otherwise the next meeting.
 function timelineEditions(editions, now) {
   const listed = editions.filter((item) => item.dates).sort((a, b) => a.dates.conference.time - b.dates.conference.time);
-  const next = listed.filter((item) => item.dates.submission?.time > now)
-    .sort((a, b) => a.dates.submission.time - b.dates.submission.time)[0];
-  const chosen = listed.filter((item) => item === next || (item.dates.submission && item.dates.submission.time <= now));
+  const ahead = (item) => item.dates.submission && !stepIsOver(item.dates.submission, now);
+  const next = listed.filter(ahead).sort((a, b) => a.dates.submission.time - b.dates.submission.time)[0];
+  const chosen = listed.filter((item) => item === next || (item.dates.submission && !ahead(item)));
   return chosen.length ? chosen : listed.slice(0, 1);
 }
 

@@ -225,6 +225,8 @@ input[type="search"], select { border-color: var(--control-border); }
   .calendar-panel { left: 0; right: 0; width: auto; top: auto; margin-top: 6px; }
 }
 
+/* Colours change together: a row's background must not fade behind new text. */
+.is-switching-theme *, .is-switching-theme *::before, .is-switching-theme *::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
 }
@@ -503,7 +505,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
      of the tables and never paints over the community section or footer. */
   .app-body { display: grid; grid-template-columns: 288px minmax(0, 1fr); column-gap: 28px; align-items: start; }
   .app-body > * { min-width: 0; }
-  .app-body > .controls { grid-column: 1; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  .app-body > .controls { grid-column: 1; position: sticky; top: 12px; box-sizing: border-box; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain;
     display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 14px 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); scrollbar-width: thin; }
   .app-body > .tab-shell { grid-column: 2; margin-top: 0; }
   .controls > h2.visually-hidden { position: static !important; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
@@ -538,6 +540,9 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
    schedule toggle (ADR-059). */
 @media (max-width: 760px) {
   .mobile-cards-ready tr[data-filter-row][data-mobile-expanded="true"] .about-venue { display: block; }
+  /* An opening card grows below its name; without this the browser keeps the
+     next card in place instead and pushes the opened one off the screen. */
+  .mobile-cards-ready .tab-shell { overflow-anchor: none; }
 }
 
 /* ADR-059: horizon bar under each countdown: the share of a 90-day window
@@ -546,7 +551,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   background: linear-gradient(90deg, var(--bar, var(--calm-bar)) calc(var(--horizon, 0) * 100%), var(--track) 0); }
 .time-left-cell:has(.time-left[data-urgency="soon"]) { --bar: var(--soon-bar); }
 .time-left-cell:has(.time-left[data-urgency="final"]) { --bar: var(--final-bar); }
-.time-left-cell[data-horizon-estimated="true"]::after { background: repeating-linear-gradient(135deg, var(--calm-bar) 0 3px, var(--track) 3px 6px); }
+.time-left-cell[data-horizon]:not([data-horizon=""])[data-horizon-estimated="true"]::after { background: linear-gradient(90deg, transparent calc(var(--horizon, 0) * 100%), var(--track) 0), repeating-linear-gradient(135deg, var(--calm-bar) 0 3px, var(--track) 3px 6px); }
 @media (max-width: 760px) { .time-left-cell[data-horizon]::after { margin-left: auto; } }
 
 /* ADR-059: "/" focuses search; a quiet key hint on pointer devices. */

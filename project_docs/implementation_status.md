@@ -84,8 +84,7 @@ additions, not from an older session entry or a filtered website screenshot.
   rows (ADR-068) open from anywhere on the row or a leading chevron into a
   full-width panel: venue facts beside a horizontal schedule timeline (a
   vertical line of dots on phones); the collapsed cell keeps one short
-  milestone. Phase 4 (pending approval): a quiet
-  90-day runway strip.
+  milestone.
 - Header actions are Share on X, Star the repo and a Subscribe to calendar menu
   (Google/Apple/copy-link/download for submissions, all events, conference
   dates, any topic or series), with its caption below. Neither social action
@@ -113,6 +112,10 @@ additions, not from an older session entry or a filtered website screenshot.
   (ADR-063). Wording approved by the owner on 2026-11-25.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
+- Only steps still open (ADR-078, 2027-01-02): search descriptions name a
+  required abstract first and skip passed dates; a Plan B row shows the first
+  step after the decision; an estimate that passes reads "any day" for 14 days
+  before the venue counts as closed; estimated calendar events last a whole day.
 - Small finishes (ADR-076, 2026-12-31): timed calendar events end at the
   deadline instead of starting there and state it; Clear filters is disabled
   while there is nothing to clear and also sits in the phone filter sheet; the

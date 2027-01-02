@@ -233,6 +233,12 @@ opening evidence are independent. In particular:
   by the same days as the stored paper deadline (from the original pair when
   that deadline was extended), sourced to the previous edition's page. It must
   follow the first submission deadline and not be after the meeting starts.
+- Project an estimate from the deadline an edition first published, not from an
+  extension of it: an extension is granted once the call is out and says little
+  about the next call. Say in `notes` which date was used.
+- An estimate that has passed stays visible as "any day" for 14 days (ADR-078).
+  Look for the call in that time and replace or move the estimate; after it the
+  venue counts as closed.
 - Abstract books/archives are not full-paper proceedings. Keep format caveats
   in labels, descriptive metadata and project notes; current UI stays intact.
 

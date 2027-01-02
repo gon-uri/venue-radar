@@ -3,6 +3,7 @@ import re
 import sys
 import tempfile
 import unittest
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
@@ -101,7 +102,7 @@ class SeriesPageTests(unittest.TestCase):
         edition = {"short_title": "X 2027", "conference_start": "2027-05-01", "conference_end": "2027-05-03",
                    "location": "To be announced", "confidence": "estimated",
                    "deadlines": [{"type": "full_paper", "label": "Paper", "datetime": "2027-01-10T23:59:00-12:00"}]}
-        self.assertEqual(describe("X", edition, past=False),
+        self.assertEqual(describe("X", edition, False, date(2027, 1, 1)),
                          "X 2027 is expected around May 1-3, 2027 (estimated). Submission deadline: January 10, 2027 (estimated). "
                          "All X dates, past editions, ranks and calendar feed.")
 

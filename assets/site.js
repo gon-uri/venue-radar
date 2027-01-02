@@ -454,7 +454,12 @@ function initializeTips() {
   show(current());
   button.addEventListener('click', () => {
     const choice = current() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = choice;
+    const root = document.documentElement;
+    // Text changes at once, so nothing may fade behind it: for a moment the
+    // rows would be dark on dark.
+    root.classList.add('is-switching-theme');
+    root.dataset.theme = choice;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-switching-theme')));
     try {
       if (choice === 'dark') localStorage.setItem('venue-radar:theme', 'dark');
       else localStorage.removeItem('venue-radar:theme');
@@ -586,9 +591,9 @@ document.addEventListener('keydown', (event) => {
       row.dataset.agendaDay = day;
       row.dataset.agendaMonth = month.slice(0, 3);
       if (row.hidden) return;
-      const action = stateByRow.get(row)?.action;
-      const left = action ? action.time - now : Infinity;
-      const [key, label] = groups.find(([, , limit]) => left < limit);
+      // The date that sorts the row, so closed rows join the list by their next milestone.
+      const left = latestTime(stateByRow.get(row)?.milestone) - now;
+      const [key, label] = groups.find(([, , limit]) => left < limit) || groups[groups.length - 1];
       if (seen.has(key)) return;
       seen.add(key);
       const heading = document.createElement('tr');

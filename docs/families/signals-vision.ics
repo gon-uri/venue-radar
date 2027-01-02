@@ -373,11 +373,11 @@ DTEND;VALUE=DATE:20270326
 SUMMARY:ACM MM 2027 (est.) · Main-track contribution registration deadline
 DESCRIPTION:ACM International Conference on Multimedia\nMeeting: 2027-11-08
   to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-12-3
- 1. Check the organizer's call before relying on it.\nEstimated day only\;
-  no cutoff hour stored. Check the organizer's call for the real date and 
- time.\nFormat: Paper-based / multimedia research\; Archival option: Yes (
- est.)\nPrevious edition's page: https://2026.acmmm.org/site/important-dat
- es.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-mm-2027
+ 1. Check the organizer's call before relying on it.\nEstimated day only. 
+ Check the organizer's call for the real date and time.\nFormat: Paper-bas
+ ed / multimedia research\; Archival option: Yes (est.)\nPrevious edition'
+ s page: https://2026.acmmm.org/site/important-dates.html\nVenue Radar: ht
+ tps://gon-uri.github.io/venue-radar/#acm-mm-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Deep Representation Learning,Signal Processing
 URL:https://2026.acmmm.org/site/important-dates.html
@@ -424,11 +424,11 @@ DTEND;VALUE=DATE:20270402
 SUMMARY:ACM MM 2027 (est.) · Main-track paper submission deadline
 DESCRIPTION:ACM International Conference on Multimedia\nMeeting: 2027-11-08
   to 2027-11-12\, Hong Kong\, China\nStatus: estimated\, checked 2026-12-3
- 1. Check the organizer's call before relying on it.\nEstimated day only\;
-  no cutoff hour stored. Check the organizer's call for the real date and 
- time.\nFormat: Paper-based / multimedia research\; Archival option: Yes (
- est.)\nPrevious edition's page: https://2026.acmmm.org/site/important-dat
- es.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#acm-mm-2027
+ 1. Check the organizer's call before relying on it.\nEstimated day only. 
+ Check the organizer's call for the real date and time.\nFormat: Paper-bas
+ ed / multimedia research\; Archival option: Yes (est.)\nPrevious edition'
+ s page: https://2026.acmmm.org/site/important-dates.html\nVenue Radar: ht
+ tps://gon-uri.github.io/venue-radar/#acm-mm-2027
 CATEGORIES:Multimedia Learning & Retrieval,Computer Vision & Pattern Recogn
  ition,Deep Representation Learning,Signal Processing
 URL:https://2026.acmmm.org/site/important-dates.html
@@ -469,16 +469,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bmvc-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270522T105900Z
-DTEND:20270522T115900Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
 SUMMARY:BMVC 2027 (est.) · Abstract registration deadline
 DESCRIPTION:British Machine Vision Conference\nMeeting: 2027-11-22 to 2027-
  11-25 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. C
- heck the organizer's call before relying on it.\nDeadline: May 21\, 2027 
- 23:59 AoE\, when this event ends\nFormat: Paper-based / BMVA proceedings\
- ; Archival option: Yes (est.)\nPrevious edition's page: https://bmvc2026.
- bmva.org/dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#bmvc
- -2027
+ heck the organizer's call before relying on it.\nEstimated day only. Chec
+ k the organizer's call for the real date and time.\nFormat: Paper-based /
+  BMVA proceedings\; Archival option: Yes (est.)\nPrevious edition's page:
+  https://bmvc2026.bmva.org/dates/\nVenue Radar: https://gon-uri.github.io
+ /venue-radar/#bmvc-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://bmvc2026.bmva.org/dates/
@@ -486,16 +486,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:bmvc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270529T105900Z
-DTEND:20270529T115900Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
 SUMMARY:BMVC 2027 (est.) · Paper submission deadline
 DESCRIPTION:British Machine Vision Conference\nMeeting: 2027-11-22 to 2027-
  11-25 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. C
- heck the organizer's call before relying on it.\nDeadline: May 28\, 2027 
- 23:59 AoE\, when this event ends\nFormat: Paper-based / BMVA proceedings\
- ; Archival option: Yes (est.)\nPrevious edition's page: https://bmvc2026.
- bmva.org/dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#bmvc
- -2027
+ heck the organizer's call before relying on it.\nEstimated day only. Chec
+ k the organizer's call for the real date and time.\nFormat: Paper-based /
+  BMVA proceedings\; Archival option: Yes (est.)\nPrevious edition's page:
+  https://bmvc2026.bmva.org/dates/\nVenue Radar: https://gon-uri.github.io
+ /venue-radar/#bmvc-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://bmvc2026.bmva.org/dates/
@@ -503,15 +503,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acpr-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270602T055900Z
-DTEND:20270602T065900Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
 SUMMARY:ACPR 2027 (est.) · Abstract submission deadline
 DESCRIPTION:Asian Conference on Pattern Recognition\nMeeting: 2027-11-07 to
   2027-11-10 (est.)\, Suzhou\, China\nStatus: estimated\, checked 2026-11-
- 14. Check the organizer's call before relying on it.\nDeadline: June 1\, 
- 2027 23:59 UTC-7\, when this event ends\nFormat: Paper-based\; Archival o
- ption: Yes (est.)\nPrevious edition's page: https://www.acpr2025.com/date
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#acpr-2027
+ 14. Check the organizer's call before relying on it.\nEstimated day only.
+  Check the organizer's call for the real date and time.\nFormat: Paper-ba
+ sed\; Archival option: Yes (est.)\nPrevious edition's page: https://www.a
+ cpr2025.com/date\nVenue Radar: https://gon-uri.github.io/venue-radar/#acp
+ r-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://www.acpr2025.com/date
@@ -519,15 +520,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acpr-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270609T055900Z
-DTEND:20270609T065900Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
 SUMMARY:ACPR 2027 (est.) · Full paper submission deadline
 DESCRIPTION:Asian Conference on Pattern Recognition\nMeeting: 2027-11-07 to
   2027-11-10 (est.)\, Suzhou\, China\nStatus: estimated\, checked 2026-11-
- 14. Check the organizer's call before relying on it.\nDeadline: June 8\, 
- 2027 23:59 UTC-7\, when this event ends\nFormat: Paper-based\; Archival o
- ption: Yes (est.)\nOfficial source: http://acpr2027.com/\nVenue Radar: ht
- tps://gon-uri.github.io/venue-radar/#acpr-2027
+ 14. Check the organizer's call before relying on it.\nEstimated day only.
+  Check the organizer's call for the real date and time.\nFormat: Paper-ba
+ sed\; Archival option: Yes (est.)\nOfficial source: http://acpr2027.com/\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#acpr-2027
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:http://acpr2027.com/
@@ -535,16 +536,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270616T105900Z
-DTEND:20270616T115900Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
 SUMMARY:EUVIP 2027 (est.) · Regular paper submission deadline
 DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
  2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nDeadl
- ine: June 15\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-based
-  / visual information processing\; Archival option: Yes (est.)\nPrevious 
- edition's page: https://euvip2026.github.io/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#euvip-2027
+ ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / visual information processing\; Archival option: Yes 
+ (est.)\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
+ r: https://gon-uri.github.io/venue-radar/#euvip-2027
 CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
  Learning,Deep Representation Learning
 URL:https://euvip2026.github.io/
@@ -552,17 +553,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wacv-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270620T105900Z
-DTEND:20270620T115900Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
 SUMMARY:WACV 2028 (est.) · Round 1 new-paper enrollment deadline
 DESCRIPTION:IEEE/CVF Winter Conference on Applications of Computer Vision\n
  Meeting: 2028-01-06 to 2028-01-08 (est.)\, Waikoloa\, Hawaii\, USA\nStatu
  s: estimated\, checked 2026-11-14. Check the organizer's call before rely
- ing on it.\nDeadline: June 19\, 2027 23:59 AoE\, when this event ends\nFo
- rmat: Paper-based / two independent submission rounds\; Archival option: 
- Yes (est.)\nPrevious edition's page: https://wacv.thecvf.com/Conferences/
- 2027/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/#w
- acv-2028
+ ing on it.\nEstimated day only. Check the organizer's call for the real d
+ ate and time.\nFormat: Paper-based / two independent submission rounds\; 
+ Archival option: Yes (est.)\nPrevious edition's page: https://wacv.thecvf
+ .com/Conferences/2027/CallForPapers\nVenue Radar: https://gon-uri.github.
+ io/venue-radar/#wacv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
@@ -570,17 +571,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wacv-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270627T105900Z
-DTEND:20270627T115900Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
 SUMMARY:WACV 2028 (est.) · Round 1 paper submission deadline
 DESCRIPTION:IEEE/CVF Winter Conference on Applications of Computer Vision\n
  Meeting: 2028-01-06 to 2028-01-08 (est.)\, Waikoloa\, Hawaii\, USA\nStatu
  s: estimated\, checked 2026-11-14. Check the organizer's call before rely
- ing on it.\nDeadline: June 26\, 2027 23:59 AoE\, when this event ends\nFo
- rmat: Paper-based / two independent submission rounds\; Archival option: 
- Yes (est.)\nPrevious edition's page: https://wacv.thecvf.com/Conferences/
- 2027/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/#w
- acv-2028
+ ing on it.\nEstimated day only. Check the organizer's call for the real d
+ ate and time.\nFormat: Paper-based / two independent submission rounds\; 
+ Archival option: Yes (est.)\nPrevious edition's page: https://wacv.thecvf
+ .com/Conferences/2027/CallForPapers\nVenue Radar: https://gon-uri.github.
+ io/venue-radar/#wacv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
@@ -622,17 +623,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wacv-2028-deadline-late-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270822T105900Z
-DTEND:20270822T115900Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
 SUMMARY:WACV 2028 (est.) · Round 2 new-paper enrollment deadline
 DESCRIPTION:IEEE/CVF Winter Conference on Applications of Computer Vision\n
  Meeting: 2028-01-06 to 2028-01-08 (est.)\, Waikoloa\, Hawaii\, USA\nStatu
  s: estimated\, checked 2026-11-14. Check the organizer's call before rely
- ing on it.\nDeadline: August 21\, 2027 23:59 AoE\, when this event ends\n
- Format: Paper-based / two independent submission rounds\; Archival option
- : Yes (est.)\nPrevious edition's page: https://wacv.thecvf.com/Conference
- s/2027/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #wacv-2028
+ ing on it.\nEstimated day only. Check the organizer's call for the real d
+ ate and time.\nFormat: Paper-based / two independent submission rounds\; 
+ Archival option: Yes (est.)\nPrevious edition's page: https://wacv.thecvf
+ .com/Conferences/2027/CallForPapers\nVenue Radar: https://gon-uri.github.
+ io/venue-radar/#wacv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
@@ -640,16 +641,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:3dv-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270829T105900Z
-DTEND:20270829T115900Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
 SUMMARY:3DV 2028 (est.) · Paper submission deadline
 DESCRIPTION:International Conference on 3D Vision\nMeeting: 2028-04-06 to 2
  028-04-09 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-1
- 4. Check the organizer's call before relying on it.\nDeadline: August 28\
- , 2027 23:59 AoE\, when this event ends\nFormat: Paper-based / OpenReview
- \; Archival option: Yes (est.)\nPrevious edition's page: https://3dvconf.
- github.io/2027/dates\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #3dv-2028
+ 4. Check the organizer's call before relying on it.\nEstimated day only. 
+ Check the organizer's call for the real date and time.\nFormat: Paper-bas
+ ed / OpenReview\; Archival option: Yes (est.)\nPrevious edition's page: h
+ ttps://3dvconf.github.io/2027/dates\nVenue Radar: https://gon-uri.github.
+ io/venue-radar/#3dv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Computer Graphics & Visual
  ization,Signal Processing
 URL:https://3dvconf.github.io/2027/dates
@@ -657,17 +658,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:wacv-2028-deadline-regular-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270829T105900Z
-DTEND:20270829T115900Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
 SUMMARY:WACV 2028 (est.) · Round 2 paper submission deadline
 DESCRIPTION:IEEE/CVF Winter Conference on Applications of Computer Vision\n
  Meeting: 2028-01-06 to 2028-01-08 (est.)\, Waikoloa\, Hawaii\, USA\nStatu
  s: estimated\, checked 2026-11-14. Check the organizer's call before rely
- ing on it.\nDeadline: August 28\, 2027 23:59 AoE\, when this event ends\n
- Format: Paper-based / two independent submission rounds\; Archival option
- : Yes (est.)\nPrevious edition's page: https://wacv.thecvf.com/Conference
- s/2027/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #wacv-2028
+ ing on it.\nEstimated day only. Check the organizer's call for the real d
+ ate and time.\nFormat: Paper-based / two independent submission rounds\; 
+ Archival option: Yes (est.)\nPrevious edition's page: https://wacv.thecvf
+ .com/Conferences/2027/CallForPapers\nVenue Radar: https://gon-uri.github.
+ io/venue-radar/#wacv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning
 URL:https://wacv.thecvf.com/Conferences/2027/CallForPapers
@@ -675,16 +676,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cvpr-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20271111T105900Z
-DTEND:20271111T115900Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
 SUMMARY:CVPR 2028 (est.) · Abstract and paper registration deadline
 DESCRIPTION:IEEE/CVF Conference on Computer Vision and Pattern Recognition\
  nMeeting: 2028-06-20 to 2028-06-25 (est.)\, San Antonio\, Texas\, USA\nSt
  atus: estimated\, checked 2026-10-30. Check the organizer's call before r
- elying on it.\nDeadline: November 10\, 2027 23:59 AoE\, when this event e
- nds\nFormat: Paper-based / OpenReview\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://cvpr.thecvf.com/Conferences/2027/CallForPape
- rs\nVenue Radar: https://gon-uri.github.io/venue-radar/#cvpr-2028
+ elying on it.\nEstimated day only. Check the organizer's call for the rea
+ l date and time.\nFormat: Paper-based / OpenReview\; Archival option: Yes
+  (est.)\nPrevious edition's page: https://cvpr.thecvf.com/Conferences/202
+ 7/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/#cvpr
+ -2028
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://cvpr.thecvf.com/Conferences/2027/CallForPapers
@@ -692,16 +694,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:cvpr-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20271117T105900Z
-DTEND:20271117T115900Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
 SUMMARY:CVPR 2028 (est.) · Paper submission deadline
 DESCRIPTION:IEEE/CVF Conference on Computer Vision and Pattern Recognition\
  nMeeting: 2028-06-20 to 2028-06-25 (est.)\, San Antonio\, Texas\, USA\nSt
  atus: estimated\, checked 2026-10-30. Check the organizer's call before r
- elying on it.\nDeadline: November 16\, 2027 23:59 AoE\, when this event e
- nds\nFormat: Paper-based / OpenReview\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://cvpr.thecvf.com/Conferences/2027/CallForPape
- rs\nVenue Radar: https://gon-uri.github.io/venue-radar/#cvpr-2028
+ elying on it.\nEstimated day only. Check the organizer's call for the rea
+ l date and time.\nFormat: Paper-based / OpenReview\; Archival option: Yes
+  (est.)\nPrevious edition's page: https://cvpr.thecvf.com/Conferences/202
+ 7/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/#cvpr
+ -2028
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://cvpr.thecvf.com/Conferences/2027/CallForPapers
@@ -709,16 +712,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:icpr-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280104T105900Z
-DTEND:20280104T115900Z
+DTSTART;VALUE=DATE:20280103
+DTEND;VALUE=DATE:20280104
 SUMMARY:ICPR 2028 (est.) · Paper submission deadline
 DESCRIPTION:International Conference on Pattern Recognition\nMeeting: 2028-
  08-20 to 2028-08-24\, Sydney\, Australia\nStatus: estimated\, checked 202
- 6-11-14. Check the organizer's call before relying on it.\nDeadline: Janu
- ary 3\, 2028 23:59 AoE\, when this event ends\nFormat: Paper-based\; Arch
- ival option: Yes (est.)\nOfficial source: https://icpr2028.org/wp-content
- /uploads/2026/08/ICPR-2028-CALL-FOR-PAPERS.pdf\nVenue Radar: https://gon-
- uri.github.io/venue-radar/#icpr-2028
+ 6-11-14. Check the organizer's call before relying on it.\nEstimated day 
+ only. Check the organizer's call for the real date and time.\nFormat: Pap
+ er-based\; Archival option: Yes (est.)\nOfficial source: https://icpr2028
+ .org/wp-content/uploads/2026/08/ICPR-2028-CALL-FOR-PAPERS.pdf\nVenue Rada
+ r: https://gon-uri.github.io/venue-radar/#icpr-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Deep Repr
  esentation Learning,Biomedical Imaging
 URL:https://icpr2028.org/wp-content/uploads/2026/08/ICPR-2028-CALL-FOR-PAPE
@@ -727,16 +730,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:eccv-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280226T210000Z
-DTEND:20280226T220000Z
+DTSTART;VALUE=DATE:20280226
+DTEND;VALUE=DATE:20280227
 SUMMARY:ECCV 2028 (est.) · Paper registration deadline
 DESCRIPTION:European Conference on Computer Vision\nMeeting: 2028-09-08 to 
  2028-09-12 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-
- 14. Check the organizer's call before relying on it.\nDeadline: February 
- 26\, 2028 22:00 UTC\, when this event ends\nFormat: Paper-based / Springe
- r proceedings\; Archival option: Yes (est.)\nPrevious edition's page: htt
- ps://eccv.ecva.net/Conferences/2026/Dates\nVenue Radar: https://gon-uri.g
- ithub.io/venue-radar/#eccv-2028
+ 14. Check the organizer's call before relying on it.\nEstimated day only.
+  Check the organizer's call for the real date and time.\nFormat: Paper-ba
+ sed / Springer proceedings\; Archival option: Yes (est.)\nPrevious editio
+ n's page: https://eccv.ecva.net/Conferences/2026/Dates\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#eccv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://eccv.ecva.net/Conferences/2026/Dates
@@ -744,16 +747,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:eccv-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280305T210000Z
-DTEND:20280305T220000Z
+DTSTART;VALUE=DATE:20280305
+DTEND;VALUE=DATE:20280306
 SUMMARY:ECCV 2028 (est.) · Paper submission deadline
 DESCRIPTION:European Conference on Computer Vision\nMeeting: 2028-09-08 to 
  2028-09-12 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-
- 14. Check the organizer's call before relying on it.\nDeadline: March 5\,
-  2028 22:00 UTC\, when this event ends\nFormat: Paper-based / Springer pr
- oceedings\; Archival option: Yes (est.)\nPrevious edition's page: https:/
- /eccv.ecva.net/Conferences/2026/Dates\nVenue Radar: https://gon-uri.githu
- b.io/venue-radar/#eccv-2028
+ 14. Check the organizer's call before relying on it.\nEstimated day only.
+  Check the organizer's call for the real date and time.\nFormat: Paper-ba
+ sed / Springer proceedings\; Archival option: Yes (est.)\nPrevious editio
+ n's page: https://eccv.ecva.net/Conferences/2026/Dates\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#eccv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://eccv.ecva.net/Conferences/2026/Dates
@@ -761,17 +764,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:s-sspr-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280525T205900Z
-DTEND:20280525T215900Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
 SUMMARY:S+SSPR 2028 (est.) · Paper submission deadline
 DESCRIPTION:Joint IAPR International Workshops on Statistical Techniques in
   Pattern Recognition and Structural and Syntactic Pattern Recognition\nMe
  eting: 2028-08-24 to 2028-08-26 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: May 25\, 2028 23:59 UTC+2\, when this event ends\nFormat: Pap
- er-based / workshop-style conference\; Archival option: Yes (est.)\nPrevi
- ous edition's page: https://ssspr2026.inf.unibe.ch/\nVenue Radar: https:/
- /gon-uri.github.io/venue-radar/#s-sspr-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Paper-based / workshop-style conference\; Archival option: Y
+ es (est.)\nPrevious edition's page: https://ssspr2026.inf.unibe.ch/\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#s-sspr-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Learning 
  Theory & Statistical Foundations
 URL:https://ssspr2026.inf.unibe.ch/
@@ -779,17 +782,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:accv-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280703T225900Z
-DTEND:20280703T235900Z
+DTSTART;VALUE=DATE:20280703
+DTEND;VALUE=DATE:20280704
 SUMMARY:ACCV 2028 (est.) · Mandatory paper registration (title\, abstract\
  , authors)
 DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2028-12-14 to 202
  8-12-18 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14.
-  Check the organizer's call before relying on it.\nDeadline: July 3\, 202
- 8 23:59 UTC\, when this event ends\nFormat: Paper-based / Springer LNCS p
- roceedings\; Archival option: Yes (est.)\nPrevious edition's page: https:
- //accv2026.org/submissions/author-guidelines/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#accv-2028
+  Check the organizer's call before relying on it.\nEstimated day only. Ch
+ eck the organizer's call for the real date and time.\nFormat: Paper-based
+  / Springer LNCS proceedings\; Archival option: Yes (est.)\nPrevious edit
+ ion's page: https://accv2026.org/submissions/author-guidelines/\nVenue Ra
+ dar: https://gon-uri.github.io/venue-radar/#accv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://accv2026.org/submissions/author-guidelines/
@@ -797,16 +800,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:accv-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280705T225900Z
-DTEND:20280705T235900Z
+DTSTART;VALUE=DATE:20280705
+DTEND;VALUE=DATE:20280706
 SUMMARY:ACCV 2028 (est.) · Main-conference paper submission deadline
 DESCRIPTION:Asian Conference on Computer Vision\nMeeting: 2028-12-14 to 202
  8-12-18 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14.
-  Check the organizer's call before relying on it.\nDeadline: July 5\, 202
- 8 23:59 UTC\, when this event ends\nFormat: Paper-based / Springer LNCS p
- roceedings\; Archival option: Yes (est.)\nPrevious edition's page: https:
- //accv2026.org/submissions/author-guidelines/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#accv-2028
+  Check the organizer's call before relying on it.\nEstimated day only. Ch
+ eck the organizer's call for the real date and time.\nFormat: Paper-based
+  / Springer LNCS proceedings\; Archival option: Yes (est.)\nPrevious edit
+ ion's page: https://accv2026.org/submissions/author-guidelines/\nVenue Ra
+ dar: https://gon-uri.github.io/venue-radar/#accv-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
  ng,Machine Learning
 URL:https://accv2026.org/submissions/author-guidelines/

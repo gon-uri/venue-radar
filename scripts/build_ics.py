@@ -212,12 +212,13 @@ def _description(
 def _deadline_event(conference: dict[str, Any], deadline: dict[str, Any]) -> list[str]:
     """A timed event is the last hour before the cutoff, so it ends at the
     deadline and default reminders come early (ADR-076). Its text names the
-    cutoff, because month views show only the start time."""
+    cutoff, because month views show only the start time. An estimate fills its
+    day, whatever hour the record keeps from the last edition (ADR-078)."""
     cutoff = parse_datetime(deadline["datetime"])
     deadline_key = stable_slug(deadline["type"])
     estimated = _deadline_estimated(conference, deadline)
     source_url = _deadline_source_url(conference, deadline)
-    date_only = deadline.get("time_precision") == "date"
+    date_only = estimated or deadline.get("time_precision") == "date"
     timing = (
         [f"DTSTART;VALUE=DATE:{cutoff.strftime('%Y%m%d')}",
          f"DTEND;VALUE=DATE:{(cutoff + timedelta(days=1)).strftime('%Y%m%d')}"]
@@ -232,9 +233,9 @@ def _deadline_event(conference: dict[str, Any], deadline: dict[str, Any]) -> lis
             f"{_clock_label(deadline['datetime'])}, when this event ends"
         )
     if date_only:
-        # The all-day event already shows that no hour is stored.
+        # The all-day event already shows that no hour is known.
         details.append(
-            "Estimated day only; no cutoff hour stored. Check the organizer's call for the real date and time."
+            "Estimated day only. Check the organizer's call for the real date and time."
             if estimated else
             "Cutoff time unannounced: official deadline day only. Verify the organizer's submission portal."
         )

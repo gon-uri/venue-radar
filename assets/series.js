@@ -5,7 +5,7 @@ document.querySelectorAll(".schedule").forEach((table) => {
   const featured = table.closest(".is-featured");
   let next = null;
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
-    if (Date.parse(row.dataset.until) < now) {
+    if (stepIsOver({ time: Date.parse(row.dataset.until), estimated: "estimated" in row.dataset }, now)) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
     } else if (!next) {
@@ -15,7 +15,8 @@ document.querySelectorAll(".schedule").forEach((table) => {
   if (!featured || !next) return;
   const start = Date.parse(next.dataset.instant);
   const estimated = "estimated" in next.dataset;
-  const left = start <= now ? "now" : countdownText(start, now, estimated, "dayOnly" in next.dataset);
+  const overdue = estimated && Date.parse(next.dataset.until) <= now;
+  const left = overdue ? "any day now" : start <= now ? "now" : countdownText(start, now, estimated, "dayOnly" in next.dataset);
   next.classList.add("is-next");
   next.querySelector(".state").textContent = "Next";
   const line = featured.querySelector(".next");

@@ -33,11 +33,12 @@ function timelineEntry(row, dates, now) {
     ["conference", dates.conference, "Conference starts"],
   ].filter(([, item]) => item).map(([kind, item, name]) => {
     const day = timelineDay(row, item);
-    const passed = item.time <= now;
+    const passed = stepIsOver(item, now);
+    const overdue = !passed && item.time <= now;  // our estimate has passed, not a published date
     const words = passed ? (kind === "submission" ? "Submission closed" : "First required step closed") : name;
     return { kind, time: item.time, passed, estimated: Boolean(item.estimated),
-      label: `${item.estimated ? "~" : ""}${day.short}`,
-      text: `${words} ${day.full}${item.estimated ? " (estimated)" : ""}` };
+      label: overdue ? "any day" : `${item.estimated ? "~" : ""}${day.short}`,
+      text: overdue ? `${words} any day now, estimated for ${day.full}` : `${words} ${day.full}${item.estimated ? " (estimated)" : ""}` };
   });
   return { id: row.dataset.edition, name: row.querySelector('td[data-label="Conference"] a').textContent.trim(), marks,
     sort: (dates.submission || dates.conference).time, undated: !dates.submission };

@@ -26,7 +26,7 @@ export async function checkPlanBAndShortlist(page, url) {
   await planB.click();
   assert(await banner.isVisible());
   assert.equal(await banner.locator('[data-focus-text]').innerText(),
-    'Plan B for PAKDD 2027: venues in the same field still taking papers at least a day after its decision on Feb 26, 2027.');
+    'Plan B for PAKDD 2027: venues in the same field still taking papers at least a day after its decision on Feb 26, 2027. Each row shows the first step still open then.');
   assert.match(page.url(), /[?&]after=pakdd-2027(&|$)/);
   const rows = await visible();
   assert(rows.length >= 10 && rows.length < everything.length, `Plan B narrows the list (${rows.length})`);
@@ -41,6 +41,36 @@ export async function checkPlanBAndShortlist(page, url) {
   assert(await banner.isHidden());
   assert.deepEqual(await visible(), everything, 'Show all venues restores the list');
   assert.doesNotMatch(page.url(), /after=/);
+  // ADR-078: rows show what is left after the decision. ICME's main papers close
+  // before ICASSP answers, so its row offers the workshop papers instead.
+  const icme = page.locator('[data-deadline-group][data-edition="icme-2027"]');
+  const step = () => icme.locator('[data-next-what]').innerText();
+  const usual = await step();
+  const follow = async (edition) => {
+    await page.goto(`${base}?after=${edition}`);
+    await freeze();
+  };
+  await follow('icassp-2027');
+  assert.match(await step(), /^Workshop paper/);
+  assert.notEqual(await step(), usual);
+  const early = () => page.evaluate(() => deadlineGroups.filter(row => !row.hidden && stateByRow.get(row).action.time <= focus.decision.time).length);
+  assert.equal(await early(), 0, 'No row in a Plan B is dated before the decision');
+  await banner.locator('[data-focus-clear]').click();
+  assert.equal(await step(), usual, 'Leaving the Plan B restores the usual step');
+  // The banner names the day the schedule shows, not the UTC day.
+  await follow('kdd-2027');
+  assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on May 16, 2027 \(estimated\)\./);
+  // FORC decides twice: after the first answer the link moves to the second.
+  await follow('forc-2027');
+  const forc = page.locator('[data-deadline-group][data-edition="forc-2027"]');
+  const links = () => forc.locator('.plan-b-line').evaluateAll(lines => lines.filter(line => !line.hidden).map(line => line.closest('[data-deadline-row]').dataset.deadlineType));
+  assert.deepEqual(await links(), ['notification']);
+  await page.evaluate(() => { Date.now = () => Date.parse('2027-01-02T12:00:00Z'); focus = planBFocus('forc-2027'); applyFilters(); });
+  assert.deepEqual(await links(), ['second_cycle_notification']);
+  assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on Mar 31, 2027\./);
+  await page.goto(base);
+  await freeze();
+
   // A decision that has passed offers no Plan B.
   assert.equal(await page.locator('[data-plan-b="pakdd-2026"]').count() === 0
     || await page.locator('[data-plan-b="pakdd-2026"]').evaluate(button => button.closest('.plan-b-line').hidden), true);

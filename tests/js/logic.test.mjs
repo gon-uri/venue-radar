@@ -8,8 +8,8 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), 'utf8');
 const context = vm.createContext({Intl, Date});
-vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels} = context.api;
+vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels} = context.api;
 const TYPES = new Set(['abstract', 'discussion_paper', 'extended_abstract', 'full_paper', 'journal_paper',
   'late_abstract', 'poster', 'regular_paper', 'resource_paper', 'short_paper', 'special_session_paper', 'workshop_paper']);
 
@@ -153,6 +153,55 @@ for (const [name, details, kind, action] of fixtures) {
   });
 }
 
+test('a passed estimate stays open for two weeks, a passed deadline does not (ADR-078)', () => {
+  const day = 24 * 3600e3;
+  const ago = (days, extra = {}) => ({time: now - days * day, ...extra});
+  const state = (...details) => computeSubmissionState(details, '2027-06-01', '2027-06-03', 'confirmed', now, TYPES);
+  const guess = state(paper(ago(3, {estimated: true})));
+  assert.deepEqual([guess.kind, guess.action.overdue, guess.action.time], ['estimated', true, now - 3 * day]);
+  assert.match(guess.description, /^Our estimated date has passed/);
+  assert.equal(submissionTag(guess), 'Estimated');
+  assert.equal(latestTime(guess.milestone), now + 11 * day, 'the list places it at the end of the two weeks');
+  assert.equal(state(paper(ago(14, {estimated: true}))).kind, 'closed');
+  assert.equal(state(paper(ago(3))).kind, 'closed', 'a published deadline is over at once');
+  // A required first step follows the same rule.
+  const first = state(gate(ago(3, {estimated: true})), paper({estimated: true}));
+  assert.deepEqual([first.kind, first.action.type, first.action.overdue], ['estimated', 'abstract', true]);
+  assert.equal(state(gate(ago(15, {estimated: true})), paper()).kind, 'closed');
+  assert.equal(state(gate(ago(3)), paper({estimated: true})).kind, 'closed');
+  // Ahead of time nothing changes.
+  const ahead = state(paper({estimated: true}));
+  assert.deepEqual([ahead.action.overdue, latestTime(ahead.milestone)], [false, ahead.action.time]);
+  assert(stepIsOver({time: now}, now) && !stepIsOver({time: now, estimated: true}, now));
+  assert.equal(latestTime(null), Infinity);
+});
+
+test('Plan B keeps what a paper can still go to after the decision (ADR-064, ADR-078)', () => {
+  const papers = new Set(['full_paper', 'short_paper', 'workshop_paper']);
+  const decision = Date.parse('2026-10-25T12:00:00Z');
+  const kept = (...details) => [...routesAfter(details, decision, papers)].map((item) => item.type).join();
+  const workshop = makeDeadline('workshop_paper', '2026-12-01T12:00:00Z');
+  const camera = makeDeadline('camera_ready', '2026-10-09T12:00:00Z');
+  assert.equal(kept(paper(), workshop), 'full_paper,workshop_paper');
+  assert.equal(kept(gate(), paper(), workshop, camera), 'workshop_paper,camera_ready', 'a first step that closes before it takes its paper along');
+  assert.equal(kept(paper({time: decision}), workshop), 'workshop_paper');
+  assert.equal(kept(makeDeadline('poster', '2026-10-20T12:00:00Z')), 'poster', 'only paper routes are judged');
+  // The row then shows the step that is left, still counted from today.
+  const open = makeDeadline('workshop_paper', '2026-12-01T12:00:00Z', {open_observed_on: '2026-10-05'});
+  const state = computeSubmissionState(routesAfter([gate(), paper(), open], decision, papers), '2027-06-01', '2027-06-03', 'confirmed', now, papers);
+  assert.deepEqual([state.kind, state.action.type], ['open', 'workshop_paper']);
+});
+
+test('the decision to wait for is the next one ahead', () => {
+  const types = new Set(['notification', 'second_cycle_notification']);
+  const first = makeDeadline('notification', '2026-10-01T12:00:00Z');
+  const second = makeDeadline('second_cycle_notification', '2026-12-01T12:00:00Z');
+  assert.equal(nextDecision([second, first], now, types), second);
+  assert.equal(nextDecision([second, {...first, time: now + 1}], now, types).type, 'notification');
+  assert.equal(nextDecision([first], now, types), first, 'a passed decision still names the venue of an old link');
+  assert.equal(nextDecision([paper()], now, types), null);
+});
+
 test('meeting start and end close every route', () => {
   const details = [paper()];
   assert.equal(computeSubmissionState(details, '2026-10-01', '2026-10-09', 'confirmed', now, TYPES).kind, 'ongoing');
@@ -211,6 +260,10 @@ test('timeline: the paper route ahead, then a sent paper, then other submissions
   assert.equal(type(dates([{type: 'full_paper', time: past}, poster]).submission), 'poster');
   assert.equal(dates([{type: 'full_paper', time: past}]).submission, null);
   assert.equal(dates([], '2027-07-01', 'estimated').conference.estimated, true);
+  // Our own date has just passed, so the paper is still to come (ADR-078).
+  const guess = {type: 'full_paper', time: now - 5 * 24 * 3600e3, estimated: true};
+  assert.equal(dates([guess, {type: 'notification', time: at(4, 1)}, poster]).submission, guess);
+  assert.equal(type(dates([{...guess, time: now - 15 * 24 * 3600e3}, poster]).submission), 'poster');
   assert.equal(dates([], '2026-12-24'), null, 'a meeting that has started is left out');
 });
 
@@ -221,6 +274,9 @@ test('timeline: one line per edition to submit to or waiting for (ADR-074)', () 
   assert.equal(ids([edition('b', 400, 500), edition('a', 50, 200), edition('c', 700, 800)]), 'a,b');
   assert.equal(ids([edition('b', null, 500), edition('a', null, 200)]), 'a', 'no submission at all: the next meeting');
   assert.equal(ids([{id: 'x', dates: null}]), '');
+  const overdue = edition('o', 50, 300);
+  overdue.dates.submission.estimated = true;
+  assert.equal(ids([overdue, edition('b', 400, 500)]), 'o', 'an estimate that has just passed is still the next one');
 });
 
 test('timeline: month marks thin out and labels never touch (ADR-074)', () => {

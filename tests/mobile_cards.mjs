@@ -116,6 +116,22 @@ export async function checkMobileCards(page, url, output) {
     assert.equal(await first.locator('.mobile-detail:visible').count(), 5);
     await toggle.click();
 
+    // ADR-078: a card keeps its place while it opens, even with its top edge
+    // just above the screen, where browsers would hold on to the next card.
+    const fifth = page.locator('[data-deadline-group]:visible').nth(5);
+    await fifth.evaluate(row => scrollBy({top: row.getBoundingClientRect().top + 20, behavior: 'instant'}));
+    await fifth.locator('.mobile-info-toggle').click();
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    assert(Math.abs((await fifth.boundingBox()).y + 20) <= 1, `The opened card stays put at ${width}px`);
+    // A linked edition opens its card and shows its name (calendar events and venue pages use these links).
+    await page.goto(`${url.split('#')[0]}#icml-2027`);
+    await page.reload();
+    const linked = page.locator('#deadline-icml-2027');
+    assert.equal(await linked.getAttribute('data-mobile-expanded'), 'true', `The linked card is open at ${width}px`);
+    assert(await linked.locator('.row-detail').isVisible());
+    await page.waitForFunction(() => { const top = document.querySelector('#deadline-icml-2027 td a').getBoundingClientRect().top; return top >= 0 && top < innerHeight / 2; });
+    await page.goto(url);
+
     await page.locator('#tab-conferences').click();
     const conferences = page.locator('#upcoming-conferences-body [data-conference-row]:visible');
     const conference = conferences.first();

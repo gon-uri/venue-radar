@@ -53,6 +53,7 @@ from validate import (
     load_conferences,
     load_icore_rankings,
     parse_date,
+    parse_datetime,
 )
 
 FONTS = ("sora-latin-600", "inter-latin-wght", "geist-mono-latin-400", "geist-mono-latin-600")
@@ -69,18 +70,41 @@ def _is_estimated(conference: dict[str, Any]) -> bool:
     return conference["confidence"] in ESTIMATED
 
 
-def main_deadline(conference: dict[str, Any]) -> dict[str, Any] | None:
-    """The deadline named in the description: the first paper route, else the
-    first other submission route."""
-    ordered = sorted(conference.get("deadlines", []), key=lambda item: str(item["datetime"]))
-    for types in (PLAN_B_TYPES, SUBMISSION_TYPES):
-        for deadline in ordered:
-            if deadline["type"] in types and not deadline.get("gate_for"):
-                return deadline
-    return None
+MAIN_PAPER_TYPES = frozenset({"full_paper", "regular_paper"})
+ROUTE_NAMES = {"extended_abstract": "Extended abstract", "late_abstract": "Late-breaking abstract", "resource_paper": "Resource paper",
+               "short_paper": "Short paper", "special_session_paper": "Special-session paper", "workshop_paper": "Workshop paper",
+               "journal_paper": "Journal-track paper", "discussion_paper": "Discussion paper"}
 
 
-def describe(name: str, edition: dict[str, Any], past: bool) -> str:
+def _first_step_name(label: str) -> str:
+    """What authors send first, for a step without which no paper is accepted."""
+    words = re.sub(r"\([^()]*\)", "", label).casefold()
+    if "extended abstract" in words:
+        return "Extended abstract"
+    if "abstract" in words:
+        return "Abstract"
+    return "Submission form" if "form" in words else "Paper registration"
+
+
+def next_steps(conference: dict[str, Any], reference: date) -> list[tuple[str, dict[str, Any]]]:
+    """The dates named in a search result (ADR-078): the next submission that
+    has not closed, main papers first, led by its required first step. Each is
+    (name, deadline); empty when nothing is ahead."""
+    deadlines = sorted(conference.get("deadlines", []), key=lambda item: parse_datetime(item["datetime"]))
+    ahead = [item for item in deadlines if item["type"] in SUBMISSION_TYPES and not item.get("gate_for")
+             and parse_datetime(item["datetime"]).date() >= reference]
+    route = next((item for types in (MAIN_PAPER_TYPES, PLAN_B_TYPES, SUBMISSION_TYPES) for item in ahead if item["type"] in types), None)
+    if not route:
+        return []
+    first = next((item for item in deadlines if item.get("gate_for") == route["type"]), None)
+    main = route["type"] in MAIN_PAPER_TYPES
+    name = ROUTE_NAMES.get(route["type"], str(route["type"]).capitalize())
+    if first:
+        return [(f"{_first_step_name(first['label'])} deadline", first), ("Full paper" if main else name, route)]
+    return [("Submission deadline" if main else f"{name} deadline", route)]
+
+
+def describe(name: str, edition: dict[str, Any], past: bool, reference: date) -> str:
     """Search-result text for one series."""
     dates = _display_conference_dates(edition["conference_start"], edition["conference_end"])
     place = _location(edition)
@@ -91,10 +115,9 @@ def describe(name: str, edition: dict[str, Any], past: bool) -> str:
         text = f"{edition['short_title']} is expected around {dates}{where} (estimated)."
     else:
         text = f"{edition['short_title']} takes place{where}, {dates}."
-    deadline = main_deadline(edition)
-    if deadline and not past:
+    for step, deadline in [] if past else next_steps(edition, reference):
         estimated = deadline.get("confidence", edition["confidence"]) != "confirmed"
-        text += f" Submission deadline: {_display_deadline_datetime(deadline['datetime'])}{' (estimated)' if estimated else ''}."
+        text += f" {step}: {_display_deadline_datetime(deadline['datetime'])}{' (estimated)' if estimated else ''}."
     return f"{text} All {name} dates, past editions, ranks and calendar feed."
 
 
@@ -209,7 +232,7 @@ def series_page(slug: str, group: dict[str, Any], context: dict[str, Any]) -> st
     url = f"{SITE_URL}series/{slug}/"
     title = (f"{lead['short_title']} deadlines, dates and location | Venue Radar" if future
              else f"{name} dates and past editions | Venue Radar")
-    description = describe(name, lead, past=not future)
+    description = describe(name, lead, not future, reference)
     report = REPOSITORY_URL + "/issues/new?" + urlencode({
         "template": "correction.yml", "edition": lead["id"], "title": f"Correction: {lead['short_title']}"})
     editions = "".join(_edition(c, previous, False, c is lead) for c in future)

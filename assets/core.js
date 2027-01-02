@@ -24,6 +24,7 @@ const conferencesEmpty = document.querySelector("#conferences-empty");
 const venueConfig = JSON.parse(document.querySelector("#venue-config").textContent);
 const submissionTypes = new Set(venueConfig.submissionTypes);
 const planBTypes = new Set(venueConfig.planBTypes || []);
+const decisionTypes = new Set(venueConfig.decisionTypes || []);
 const metadataGroups = ["size", "icore", "ccf", "acceptance", "archival"];
 const eligibleKinds = ["open", "scheduled", "opportunity", "estimated"];
 const deadlineData = new Map(rows.map((row) => [
@@ -141,7 +142,7 @@ function rowMatchesFilters(row, context = filterContext()) {
 function passesWithin(row, context) {
   if (!context.within || !row.hasAttribute("data-deadline-group")) return true;
   const state = stateByRow.get(row);
-  return eligibleKinds.includes(state?.kind) && withinWindow(state.milestone?.time, context.now, context.within);
+  return eligibleKinds.includes(state?.kind) && withinWindow(latestTime(state.milestone), context.now, context.within);
 }
 
 function passesOpenOnly(row) {
@@ -162,9 +163,12 @@ function renderLocalTimes() {
   });
 }
 
-function submissionState(row, now) {
-  return computeSubmissionState(deadlineData.get(row) || [], row.dataset.conferenceStart,
-    row.dataset.conferenceEnd, row.dataset.confidence, now, submissionTypes);
+// With a Plan B active, a row shows the first step still open after that
+// decision; "Open now" and the time left keep counting from today.
+function submissionState(row, now, plan = focus?.kind === "after" ? focus : null) {
+  const details = deadlineData.get(row) || [];
+  return computeSubmissionState(plan ? routesAfter(details, plan.from, planBTypes) : details, row.dataset.conferenceStart,
+    row.dataset.conferenceEnd, row.dataset.confidence, now, plan ? planBTypes : submissionTypes);
 }
 
 function updateStatus(row, state) {
@@ -231,12 +235,15 @@ function shortLabel(detail) {
   return label.dataset.short || label.textContent;
 }
 
+const longDay = new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 // ADR-068: a collapsed row or phone card shows one milestone with a short
 // label; the opened timeline keeps the full wording.
 function renderSummary(group, state, summaryDetail) {
   const date = group.querySelector("[data-next-when]");
   if (!summaryDetail) return;
-  const when = summaryDetail.querySelector("time").textContent;
+  const shown = summaryDetail.querySelector("time").textContent;
+  const when = state.action?.overdue
+    ? `Expected by ${longDay.format(Date.parse(`${shown} UTC`) + ESTIMATE_GRACE_MS)}` : shown;
   const clock = summaryDetail.querySelector(".deadline-clock")?.textContent || "";
   const mark = summaryDetail.querySelector(".cutoff-note-mark");
   // The Estimated tag already says it for the submission step.
@@ -300,7 +307,7 @@ function renderDeadlineGroups(now) {
     group.hidden = !groupMatches || !state.milestone || state.kind === "past";
     group.classList.toggle("is-expanded", expanded);
     const timeLeft = group.querySelector("[data-time-left]");
-    const remaining = state.kind === "closed" ? "Closed" : state.action
+    const remaining = state.kind === "closed" ? "Closed" : state.action?.overdue ? "any day" : state.action
       ? countdownText(state.action.time, now, state.action.estimated, state.action.approximate_time)
       : "\u2014";
     if (timeLeft.textContent !== remaining) timeLeft.textContent = remaining;
@@ -315,7 +322,7 @@ function renderDeadlineGroups(now) {
     }
     const estimatedBar = String(Boolean(state.action?.estimated));
     if (horizonCell.dataset.horizonEstimated !== estimatedBar) horizonCell.dataset.horizonEstimated = estimatedBar;
-    const spoken = state.kind === "closed" ? "Closed to new submissions" : state.action
+    const spoken = state.kind === "closed" ? "Closed to new submissions" : state.action?.overdue ? "Any day now, estimated" : state.action
       ? describeRemaining(state.action.time, now, state.action.estimated, state.action.approximate_time)
       : "No submission deadline announced";
     const spokenNode = group.querySelector("[data-time-left-sr]");
@@ -323,7 +330,8 @@ function renderDeadlineGroups(now) {
     group.querySelector("[data-time-estimate]").hidden =
       !(state.action?.approximate_time && !state.action.estimated);
     details.forEach((detail) => {
-      const passed = Date.parse(detail.querySelector("time").dateTime) <= now;
+      const passed = stepIsOver({ time: Date.parse(detail.querySelector("time").dateTime),
+        estimated: detail.querySelector(".milestone-estimate") !== null }, now);
       detail.classList.toggle("is-past", passed);
       // ADR-068: the timeline marks the milestone the row is counting toward.
       detail.classList.toggle("is-next", detail === summaryDetail && !passed && Boolean(state.milestone));
@@ -335,7 +343,7 @@ function renderDeadlineGroups(now) {
     renderSuccessor(group, state);
     if (!group.hidden) {
       blocks.push({
-        sortTime: state.milestone?.time ?? Infinity,
+        sortTime: latestTime(state.milestone),
         id: groupId,
         row: group,
       });
@@ -649,27 +657,22 @@ function shortlistFocus(slugs) {
   return series.size ? { kind: "list", series } : null;
 }
 
-function decisionOf(row) {
-  return (deadlineData.get(row) || []).filter((d) => d.type === "notification").sort((a, b) => a.time - b.time)[0] || null;
-}
-
 // Plan B: other series sharing a central family whose paper route (PLAN_B_TYPES)
-// is still open at the moment of the decision (the gates and deadlines that
-// pass before it are closed, exactly as the live status would be then).
+// is still open after the decision, counting only what closes later than it.
 // Decisions are often day-only; a route must stay open a full day after it.
 const PLAN_B_MARGIN_MS = 24 * 60 * 60 * 1000;
-function planBFocus(edition) {
+function planBFocus(edition, now = Date.now()) {
   const source = deadlineRowByEdition.get(edition);
-  const decision = source && decisionOf(source);
+  const decision = source && nextDecision(deadlineData.get(source) || [], now, decisionTypes);
   if (!decision || !Number.isFinite(decision.time)) return null;
   const families = rowCache.get(source).families;
-  const editions = new Set(deadlineGroups.filter((row) =>
+  const plan = { kind: "after", edition, decision, from: decision.time + PLAN_B_MARGIN_MS,
+    title: source.querySelector("td a")?.textContent || edition };
+  plan.editions = new Set(deadlineGroups.filter((row) =>
     row.dataset.seriesSlug !== source.dataset.seriesSlug
     && [...rowCache.get(row).families].some((family) => families.has(family))
-    && eligibleKinds.includes(computeSubmissionState(deadlineData.get(row) || [], row.dataset.conferenceStart,
-      row.dataset.conferenceEnd, row.dataset.confidence, decision.time + PLAN_B_MARGIN_MS, planBTypes).kind)).map((row) => row.dataset.edition));
-  return { kind: "after", edition, decision, editions,
-    title: source.querySelector("td a")?.textContent || edition };
+    && eligibleKinds.includes(submissionState(row, now, plan).kind)).map((row) => row.dataset.edition));
+  return plan;
 }
 
 function focusMatches(row) {
@@ -688,17 +691,18 @@ function renderFocus() {
     text.textContent = `Shared shortlist: ${names.length} series (${names.join(", ")}).`;
     star.hidden = [...focus.series].every((slug) => starred.has(slug));
   } else {
-    const when = decisionFormatter.format(focus.decision.time);
-    text.textContent = `Plan B for ${focus.title}: venues in the same field still taking papers at least a day after its decision on ${when}${focus.decision.estimated ? " (estimated)" : ""}.`;
+    const when = timelineDay(deadlineRowByEdition.get(focus.edition), focus.decision).full;
+    text.textContent = `Plan B for ${focus.title}: venues in the same field still taking papers at least a day after its decision on ${when}${focus.decision.estimated ? " (estimated)" : ""}. Each row shows the first step still open then.`;
     star.hidden = true;
   }
 }
 
-// The Plan B link shows under decisions that are still ahead.
+// The Plan B link shows under the next decision ahead.
 function renderPlanBButtons(now = Date.now()) {
   document.querySelectorAll("[data-plan-b]").forEach((button) => {
-    const decision = decisionOf(deadlineRowByEdition.get(button.dataset.planB));
-    button.closest(".plan-b-line").hidden = !(decision && decision.time > now);
+    const decision = nextDecision(deadlineData.get(deadlineRowByEdition.get(button.dataset.planB)) || [], now, decisionTypes);
+    button.closest(".plan-b-line").hidden = !(decision && decision.time > now
+      && decision.type === button.closest("[data-deadline-row]").dataset.deadlineType);
   });
 }
 
@@ -859,9 +863,15 @@ function followHash() {
   const pastSection = document.querySelector("#past-conferences-section");
   if (pastSection?.contains(target)) pastSection.open = true;
   keepHash = false;
-  if (onDeadlines && target.dataset.expanded !== "true") target.querySelector(".deadline-toggle")?.click();
+  // On phones the card opens, and its schedule with it (ADR-066).
+  const card = target.querySelector(".mobile-info-toggle");
+  if (card && card.offsetParent !== null) {
+    if (target.dataset.mobileExpanded !== "true") card.click();
+  } else if (onDeadlines && target.dataset.expanded !== "true") target.querySelector(".deadline-toggle")?.click();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  target.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
+  // Centred, an open card taller than the screen would hide its own name.
+  const tall = target.getBoundingClientRect().height > innerHeight * .8;
+  target.scrollIntoView({ block: tall ? "start" : "center", behavior: reduceMotion ? "auto" : "smooth" });
   target.classList.add("is-linked");
   setTimeout(() => target.classList.remove("is-linked"), 2400);
   target.querySelector("td a")?.focus({ preventScroll: true });

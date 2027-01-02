@@ -133,7 +133,7 @@ All recorded milestones can enter ICS even if they are not fresh-submission
 opportunities. The website's opportunities checkbox does not rewrite downloads.
 A timed milestone exports the last hour before its cutoff, so the event ends at
 the deadline, and its description states the cutoff (ADR-076). Date-only cutoffs
-export all-day events. A `cutoff_note` is added to the event
+and every estimated milestone export all-day events (ADR-078). A `cutoff_note` is added to the event
 description. Event titles are `<short title> (est.) · <label>`; descriptions
 carry status, submission format, the source and a link to the edition row;
 an edition's Notes appear once, on its meeting event (ADR-045). The four
@@ -158,6 +158,9 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
 - Status, countdown and collapsed milestone share the same next required author
   action. Mandatory gates precede paper deadlines and can close that route.
   Organizer proposals, openings and production dates stay schedule-only.
+  A passed estimate keeps its step open for 14 days as "any day" (`stepIsOver`,
+  `latestTime` in `logic.js`; ADR-078). With a Plan B active, rows show the
+  first paper step still open after the decision (`routesAfter`).
   Exact status/evidence rules are in [data schema](data_schema.md#public-status-contract).
 - Upcoming Deadlines lists open, scheduled, confirmed opening-unverified and
   estimated routes; "Show N closed" adds the rest and "Hide closed" removes

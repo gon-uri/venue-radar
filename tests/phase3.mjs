@@ -15,6 +15,16 @@ export async function checkPhase3(page, url) {
   const horizons = await page.locator('[data-deadline-group]:visible .time-left-cell').evaluateAll(cells =>
     cells.map(cell => [cell.dataset.horizon, getComputedStyle(cell, '::after').content]));
   assert(horizons.length > 0 && horizons.every(([value, content]) => Number(value) >= 0 && Number(value) <= 1 && content === '""'));
+  // Estimates are hatched, and the hatching still shows the share left (ADR-078).
+  const hatched = await page.locator('[data-deadline-group]:visible .time-left-cell').evaluateAll(cells => cells.map(cell =>
+    [cell.dataset.horizonEstimated === 'true', getComputedStyle(cell, '::after').backgroundImage]));
+  assert(hatched.some(([estimated]) => estimated) && hatched.every(([estimated, image]) => estimated === image.includes('repeating-linear-gradient')));
+  assert(hatched.every(([, image]) => image.startsWith('linear-gradient(90deg')));
+  // The filter column ends above the foot of the window once the page has scrolled.
+  await page.evaluate(() => scrollTo(0, 2000));
+  const column = await page.locator('.app-body > .controls').boundingBox();
+  assert(column.y >= 0 && column.y + column.height <= 900, `The filter column fits the window (${column.y} to ${column.y + column.height})`);
+  await page.evaluate(() => scrollTo(0, 0));
 
   // "/" focuses search unless the reader is typing.
   await page.locator('body').click({position: {x: 5, y: 5}});
@@ -35,7 +45,15 @@ export async function checkPhase3(page, url) {
   assert.equal(await body(), 'rgb(247, 251, 251)', 'A dark OS setting does not change the default');
   assert.equal(await toggle.getAttribute('aria-label'), 'Colour theme: light. Switch to dark');
   assert.equal(await page.locator('#theme-toggle .theme-icon').count(), 2, 'No system option');
-  await toggle.click();
+  // Text and row backgrounds change together, never dark on dark (ADR-078).
+  assert.deepEqual(await page.evaluate(() => {
+    const row = document.querySelector('[data-deadline-group]:not([hidden])');
+    const before = getComputedStyle(row).backgroundColor;
+    document.querySelector('#theme-toggle').click();
+    const after = getComputedStyle(row).backgroundColor;
+    return [before, after === before, row.getAnimations().length];
+  }), ['rgb(255, 255, 255)', false, 0]);
+  await page.waitForFunction(() => !document.documentElement.classList.contains('is-switching-theme'));
   assert.equal(await theme(), 'dark');
   assert.equal(await body(), 'rgb(16, 28, 31)');
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#101c1f');
@@ -106,6 +124,11 @@ export async function checkPhase3(page, url) {
     }
     await page.reload();
     assert.equal(await page.locator('.agenda-group').count(), 3, 'The agenda view survives a reload');
+    // Closed venues join by their next milestone; the headings stay in order (ADR-078).
+    await page.evaluate(() => setOpenOnly(false));
+    assert.deepEqual(await page.locator('.agenda-group th').allTextContents(), ['This week', 'Next 30 days', 'Later']);
+    assert(await page.locator('[data-deadline-group]:visible [data-time-left]').evaluateAll(cells => cells.some(cell => cell.textContent === 'Closed')));
+    await page.evaluate(() => setOpenOnly(true));
     await page.locator('.view-switch [data-view="table"]').click();
     assert.equal(await page.locator('.agenda-group').count(), 0);
   }

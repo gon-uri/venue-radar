@@ -57,22 +57,24 @@ export async function checkPassedEstimates(page, url) {
   await day('2027-03-20');
   assert(await published.isHidden(), 'ICCP closes on its confirmed date');
 
-  // The same words on the starred timeline and on the venue's own page.
+  // The same words on the radar's path of a starred venue and on the venue's own page.
   await page.evaluate(() => localStorage.setItem('venue-radar:starred', JSON.stringify(['recsys', 'kdd'])));
   await reload(page);
   await day('2027-04-20');
-  const line = page.locator('.tl-row').filter({hasText: 'RecSys'});
-  assert.match(await line.locator('.visually-hidden').textContent(), /First required step any day now, estimated for Apr 14, 2027/);
+  await page.evaluate(() => { starredOnly.checked = true; applyFilters(); });
+  const line = page.locator('[data-radar-rows] [data-row="recsys-2027"]');
+  const labels = () => page.evaluate(() => [...radarLayers.names.nodes].filter(([key]) => key.startsWith('recsys-2027|')).map(([, node]) => node.textContent));
+  assert.match(await line.getAttribute('aria-label'), /First required step any day now, estimated for Apr 14, 2027/);
   // The paper is estimated for April 21: "any day" too, until its abstract is over.
   await day('2027-04-22');
-  assert.equal(await line.locator('.tl-label').first().textContent(), 'any day');
+  assert.equal((await labels())[0], 'any day');
   await day('2027-04-30');
-  assert.match(await line.locator('.visually-hidden').textContent(), /Submission closed Apr 21, 2027 \(estimated\)/);
-  assert(!(await line.locator('.tl-label').allTextContents()).includes('any day'));
+  assert.match(await line.getAttribute('aria-label'), /Submission closed Apr 21, 2027 \(estimated\)/);
+  assert(!(await labels()).some((text) => text.includes('any day')));
   assert.deepEqual(await page.locator('[data-deadline-group][data-edition="recsys-2027"] [data-deadline-type="full_paper"] [data-deadline-passed]').allTextContents(), ['Passed'],
     'The opened schedule agrees with the closed row');
   await day('2027-04-20');
-  await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
+  await page.evaluate(() => { starredOnly.checked = false; localStorage.removeItem('venue-radar:starred'); });
   const folder = base.endsWith('/') ? base : base.replace(/[^/]*$/, '');
   const venueLine = async (series, text, change = '') => {
     const own = await page.context().browser().newPage();
@@ -130,5 +132,5 @@ export async function checkPassedEstimates(page, url) {
     assert(Math.abs(await top() - before) <= 1, `${edition} stays in place at ${width}px when ICCP closes`);
   }
   await page.goto(base);
-  console.log('Passed estimates passed: likely weeks, any day until two weeks after, list order, schedule, ranges, agenda, starred timeline and venue page.');
+  console.log('Passed estimates passed: likely weeks, any day until two weeks after, list order, schedule, ranges, agenda, starred paths and venue page.');
 }

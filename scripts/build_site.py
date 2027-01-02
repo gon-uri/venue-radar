@@ -519,6 +519,38 @@ def _quick_bar() -> str:
     )
 
 
+def _radar() -> str:
+    """The frame of the radar (ADR-083): the eight fields, which are filters, the key
+    and empty layers for what assets/radar.js draws. Drawn before the scripts run, so
+    the list below never moves."""
+    rows = "".join(
+        f'<button type="button" data-row="{_attr(family["id"])}" aria-pressed="false" '
+        f'title="{_attr("Central conference focus: " + family["label"])}">'
+        f'<span class="radar-name">{escape(family["chip"])}</span></button>'
+        for family in TOPIC_CATALOG["families"]
+    )
+    layers = "".join(f'<g data-layer="{name}"></g>' for name in (
+        "lines", "rings", "veil", "day", "weeks", "bars", "dots", "marks", "names", "ticks",
+        "guide", "wayBars", "wayMarks", "wayNames"))
+    keys = {
+        "calls": [("", "confirmed", ""), ("is-weeks", "estimated", ""), ("is-soon", "this week", ""),
+                  ("is-registered", "registered only", " data-key-registered hidden")],
+        "paths": [("", "submission", ""), ("is-decision", "decision", ""), ("is-conference", "meeting", ""),
+                  ("is-estimate", "estimated", "")],
+    }
+    lists = "".join(
+        f'<ul class="radar-key" data-key-for="{name}" aria-hidden="true">'
+        + "".join(f'<li{extra}><i class="{mark}"></i>{label}</li>' for mark, label, extra in items) + "</ul>"
+        for name, items in keys.items()
+    )
+    return (
+        '<section class="radar" id="radar" aria-label="Radar: open calls by field and time. The list below holds the same calls.">'
+        f'<svg aria-hidden="true" focusable="false">{layers}</svg>{lists}'
+        '<span class="radar-day" data-radar-day aria-hidden="true" hidden></span>'
+        f'<div class="radar-rows" data-radar-rows role="group" aria-label="Fields">{rows}</div></section>'
+    )
+
+
 def _archival_filter() -> str:
     return (
         '<div class="archival-filter">'
@@ -750,7 +782,7 @@ def _shows_clock(milestone: dict[str, Any]) -> bool:
 
 
 PLAN_B_BUTTON = "If rejected: fitting venues still open after this decision"
-# Paper routes of the starred timeline (ADR-074); abstract-only, poster,
+# Paper routes of a starred venue's path (ADR-074, ADR-083); abstract-only, poster,
 # extended-abstract and non-archival discussion routes do not count.
 PAPER_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "workshop_paper",
                          "special_session_paper", "journal_paper", "resource_paper"})
@@ -1218,10 +1250,12 @@ def _calendar_menu(conferences: list[dict[str, Any]], icon: str) -> str:
 
 def _topic_filter() -> str:
     families = []
+    short = TOPIC_CATALOG.get("short", {})  # names for the rows of the radar (ADR-083)
     for family in TOPIC_CATALOG["families"]:
         children = ''.join(
             f'<label class="check-option"><input type="checkbox" data-filter-group="topics" '
-            f'data-topic-family="{_attr(family["id"])}" value="{_attr(stable_slug(topic))}" data-name="{_attr(topic)}">'
+            f'data-topic-family="{_attr(family["id"])}" value="{_attr(stable_slug(topic))}" data-name="{_attr(topic)}"'
+            + (f' data-short="{_attr(short[topic])}"' if topic in short else "") + '>'
             f'<span>{escape(TOPIC_CATALOG["labels"][topic])}</span></label>'
             for topic in family["topics"]
         )
@@ -1313,7 +1347,8 @@ def build_site(
     custom_js = (ASSETS_DIR / 'site.js').read_text(encoding='utf-8')
     # Core client logic lives in assets/ (pure helpers first) instead of this template.
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
-    timeline_js = (ASSETS_DIR / 'timeline.js').read_text(encoding='utf-8')
+    plot_js = (ASSETS_DIR / 'plot.js').read_text(encoding='utf-8')
+    radar_js = (ASSETS_DIR / 'radar.js').read_text(encoding='utf-8')
     matches_js = (ASSETS_DIR / 'matches.js').read_text(encoding='utf-8')
     question_js = (ASSETS_DIR / 'question.js').read_text(encoding='utf-8')
     core_js = (ASSETS_DIR / 'core.js').read_text(encoding='utf-8')
@@ -1408,7 +1443,7 @@ def build_site(
     /* ADR-058: no rail without scripts, so the tables use the full width. */
     .app-body > .tab-shell {{ grid-column: 1 / -1 !important; }}
     /* ADR-059: controls that need scripts are hidden. */
-    .view-switch, .theme-button, .rail-toggle {{ display: none !important; }}
+    .view-switch, .theme-button, .rail-toggle, .radar {{ display: none !important; }}
   </style></noscript>
 </head>
 <body>
@@ -1490,13 +1525,10 @@ def build_site(
         <p id="focus-text" data-focus-text></p>
         <div class="focus-actions"><button class="link-button" type="button" data-focus-star hidden>Star these series</button><button class="link-button" type="button" data-focus-field hidden>Every field</button><button class="link-button" type="button" data-focus-clear>Show all venues</button></div>
       </div>
+      {_radar()}
       <p class="field-note" id="field-note" role="status" hidden></p>
 
       <div class="tab-panel" id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines" data-tab-panel="deadlines">
-        <details class="starred-timeline" id="starred-timeline" open hidden>
-          <summary><h2>Timeline of your starred venues</h2></summary>
-          <div data-timeline-body></div>
-        </details>
         <div class="empty-state" id="deadlines-empty" hidden></div>
         <div class="table-wrap">
           <table>
@@ -1537,7 +1569,8 @@ def build_site(
             <div class="status-guide-live"><dt><span class="moved-note">was Dec 30</span></dt><dd>The organizers changed a date they had published.</dd></div>
             <div class="status-guide-live"><dt>no hour given</dt><dd>Official day; the cutoff hour is not announced, so the time left counts whole days, and about how many hours on the last day.</dd></div>
             <div><dt>*</dt><dd>Official sources disagree on the cutoff; the earliest stated time is shown, with the note in the opened row.</dd></div>
-            <div><dt class="shapes"><i></i><i></i><i></i></dt><dd>In an opened row: a step of yours, the decision, the meeting. An outline is our estimate.</dd></div>
+            <div><dt class="shapes"><i></i><i></i><i></i></dt><dd>In an opened row and on the radar: a step of yours, the decision, the meeting. An outline is our estimate.</dd></div>
+            <div class="status-guide-live status-guide-radar"><dt>Radar</dt><dd>Today is the edge of the dark field; the further right a mark stands, the later the call closes. Press a field to filter the list, or a mark to open its row. Small grey marks are venues that your filters or your day leave out.</dd></div>
           </dl>
         </details>
       </div>
@@ -1622,7 +1655,8 @@ def build_site(
   <script type="application/json" id="venue-config">{venue_config}</script>
   <script>{visits_js}</script>
   <script>{logic_js}
-{timeline_js}
+{plot_js}
+{radar_js}
 {matches_js}
 {question_js}
 {core_js}</script>

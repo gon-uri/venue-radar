@@ -61,22 +61,26 @@ const furtherVenues = () => (wideField ? 0 : fieldCounts(filterContext())[2]);
 // ---- A number beside every option: what the list holds with this option and all the
 // other filters. Options of one group add up, so a group does not count its own choices.
 const facets = [];
+const facetCounts = new Map();  // the radar shows the same numbers
 const chipNumbers = new Map();
+function venueNumber(className) {
+  const node = part(className, "");
+  return { node, number: node.appendChild(document.createTextNode("")), unit: node.appendChild(part("visually-hidden", "")) };
+}
+function setVenueNumber({ number, unit }, count) {
+  if (number.data === String(count)) return;
+  number.data = String(count);
+  unit.textContent = count === 1 ? " venue" : " venues";
+}
 function initializeFacets() {
-  const numberIn = (className) => {
-    const node = part(className, "");
-    const number = node.appendChild(document.createTextNode(""));
-    const unit = node.appendChild(part("visually-hidden", ""));
-    return { node, number, unit };
-  };
   [...fieldInputs, ...filters].forEach((input) => {
     const label = input.closest("label");
-    const { node, ...numbers } = numberIn("facet-n");
+    const { node, ...numbers } = venueNumber("facet-n");
     label.append(node);
     facets.push({ input, label, ...numbers });
   });
   document.querySelectorAll(".chip").forEach((chip) => {
-    const { node, ...numbers } = numberIn("chip-n");
+    const { node, ...numbers } = venueNumber("chip-n");
     chip.append(" ", node);
     chipNumbers.set(chip.dataset.chipFamily || "archival", { label: chip, ...numbers });
   });
@@ -106,33 +110,40 @@ function renderFacets(context) {
       return topicFamily ? cache.topics.has(input.value) : cache.groups[filterGroup].has(input.value);
     });
     const count = found.filter(isCounted).length;
+    facetCounts.set(input, { count, empty: !found.length });
     const chip = topicFamily ? null : chipNumbers.get(familyToggle || filterGroup);
     [facet, chip].forEach((place) => {
       if (!place) return;
-      if (place.number.data !== String(count)) {
-        place.number.data = String(count);
-        place.unit.textContent = count === 1 ? " venue" : " venues";
-      }
+      setVenueNumber(place, count);
       place.label.classList.toggle("is-zero", !found.length && !input.checked);
     });
   });
+}
+
+// A starred series whose next edition nobody has announced has no row in the list.
+function undatedStars() {
+  const coming = new Set(deadlineGroups.filter((row) => !["past", "ongoing"].includes(stateByRow.get(row)?.kind)).map((row) => row.dataset.seriesSlug));
+  return [...starred].filter((slug) => seriesNames.has(slug) && !coming.has(slug)).map((slug) => seriesNames.get(slug)).sort((a, b) => a.localeCompare(b));
 }
 
 // One message above the list: an empty list and a focus view speak for themselves.
 function renderFieldNote(context) {
   const names = context.topics.entries.filter((entry) => entry.whole).map((entry) => fieldNames.get(entry.family));
   const [centred, all, more] = names.length && !focus ? fieldCounts(context) : [0, 0, 0];
-  fieldNote.hidden = !more || (!wideField && resultCount.dataset.listed === "0");
+  const hint = more && (wideField || resultCount.dataset.listed !== "0");
+  const undated = !hint && context.starredOnly && !document.querySelector("#panel-deadlines").hidden ? undatedStars() : [];
+  fieldNote.hidden = !hint && !undated.length;
   if (fieldNote.hidden) return;
   const [name, it, its] = names.length === 1 ? [names[0], "it", "its"] : ["the chosen fields", "them", "their"];
   const further = all - centred;
   const wide = wideField;
-  const text = wide ? `${all === 1 ? "1 venue that takes" : `All ${all} venues that take`} papers in a topic of ${name}. `
-    : `${centred ? `${centred} venue${centred === 1 ? "" : "s"}` : "No venue"} centred on ${name}. ${further} ${centred ? "more " : ""}take${further === 1 ? "s" : ""} papers in one of ${its} topics. `;
-  const action = !wide ? `Show ${further === 1 ? "it" : "them"}${centred ? " too" : ""}` : centred ? `Only the ${centred} centred on ${it}` : `Hide ${all === 1 ? "it" : "them"} again`;
+  const text = undated.length ? `No upcoming dates: ${undated.join(", ")}.`
+    : wide ? `${all === 1 ? "1 venue that takes" : `All ${all} venues that take`} papers in a topic of ${name}. `
+      : `${centred ? `${centred} venue${centred === 1 ? "" : "s"}` : "No venue"} centred on ${name}. ${further} ${centred ? "more " : ""}take${further === 1 ? "s" : ""} papers in one of ${its} topics. `;
+  const action = !hint ? "" : !wide ? `Show ${further === 1 ? "it" : "them"}${centred ? " too" : ""}` : centred ? `Only the ${centred} centred on ${it}` : `Hide ${all === 1 ? "it" : "them"} again`;
   if (fieldNote.dataset.text === text + action) return;
   fieldNote.dataset.text = text + action;
-  fieldNote.replaceChildren(text, actionButton(action, () => setWideField(!wide)));
+  fieldNote.replaceChildren(text, ...(hint ? [actionButton(action, () => setWideField(!wide))] : []));
 }
 
 function renderAnswers(context) {

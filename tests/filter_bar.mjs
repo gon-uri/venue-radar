@@ -3,12 +3,14 @@ import {clearFilters} from './ui.mjs';
 
 // Regressions for ADR-049: an always-visible bar (search, family chips,
 // archival chip) above a collapsed "More filters" panel, and compact phone cards.
+// On tablets the radar's rows take the place of the family chips (ADR-083), which
+// stay on the other tab.
 export async function checkFilterBar(page, url) {
   const base = url.split('#')[0].split('?')[0];
   const freeze = () => page.evaluate(() => { Date.now = () => Date.parse('2026-11-14T12:00:00Z'); applyFilters(); });
   const details = page.locator('#filter-details');
   const chip = family => page.locator(`[data-chip-family="${family}"]`);
-  const visibleRows = () => page.locator('[data-deadline-group]:visible').count();
+  const visibleRows = () => page.locator('[data-filter-row]:visible').count();
   await page.setViewportSize({width: 1280, height: 720});
   await page.goto(base);
   await freeze();
@@ -17,11 +19,13 @@ export async function checkFilterBar(page, url) {
   const first = await page.locator('[data-deadline-group]:visible').first().boundingBox();
   assert(first.y + first.height < 720, 'A complete deadline row fits in a 1280x720 viewport');
 
-  // Below 1200px the ADR-049 bar is unchanged: chips above a collapsed panel.
+  // Below 1200px: chips above a collapsed panel.
   await page.setViewportSize({width: 1180, height: 720});
   await page.goto(base);
   await freeze();
   assert(!(await details.evaluate(element => element.open)));
+  assert(await chip('neuroscience').isHidden() && await page.locator('#radar [data-row="neuroscience"]').isVisible());
+  await page.locator('#tab-conferences').click();
   // Each field with the number of its venues (ADR-081).
   const chipTexts = await page.locator('.chip').allTextContents();
   assert.deepEqual(chipTexts.map(text => text.replace(/ \d+ venues?$/, '')),
@@ -44,7 +48,8 @@ export async function checkFilterBar(page, url) {
   assert.equal(await chip('neuroscience').getAttribute('aria-pressed'), 'false');
   assert.equal(await visibleRows(), all);
 
-  // Archival chip mirrors the archival box.
+  // Archival chip mirrors the archival box, on both tabs.
+  await page.locator('#tab-deadlines').click();
   await page.locator('[data-chip-archival]').click();
   assert(await page.locator('[data-filter-group="archival"]').isChecked());
   await page.waitForFunction(() => location.search.includes('archival=1'));

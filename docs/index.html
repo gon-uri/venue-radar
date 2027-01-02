@@ -2080,59 +2080,121 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 }
 /* Wide screens: more room for the table, the same width for the texts. */
 @media (min-width: 1480px) { main { width: min(1560px, calc(100% - 48px)); } }
-/* ADR-074: the starred venues on one timeline, above the deadline list. The
-   name column and the tracks line up with the month axis; phones put the name
-   over its track. Marks sit on a 20px line, dates below it. */
-.starred-timeline { --tl-name: 168px; margin: 0 0 16px; padding: 0 14px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); }
-.starred-timeline[hidden] { display: none; }
-.starred-timeline:not([open]) { padding-bottom: 0; }
-.starred-timeline > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; list-style: none; cursor: pointer; }
-.starred-timeline > summary::-webkit-details-marker { display: none; }
-.starred-timeline > summary::before { content: ""; width: 7px; height: 7px; margin: 0 3px 0 2px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
-.starred-timeline[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
-.starred-timeline > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-.starred-timeline h2 { margin: 0; font-size: .9375rem; }
-.tl-chart { position: relative; }
-.tl-axis { padding-left: var(--tl-name); border-bottom: 1px solid var(--line-strong); }
-.tl-axis .tl-track { height: 22px; color: var(--muted); font-size: .6875rem; line-height: 18px; }
-.tl-track { position: relative; }
-.tl-tick { position: absolute; top: 0; bottom: 0; padding-left: 5px; border-left: 1px solid var(--line-strong); white-space: nowrap; }
-.tl-today { position: absolute; left: 0; font-weight: 600; color: var(--text); }
-.tl-list { margin: 0; padding: 0; list-style: none; }
-.tl-row { position: relative; display: grid; grid-template-columns: var(--tl-name) minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); }
-.tl-row:last-child { border-bottom: 0; }
-.tl-name { padding: 4px 12px 4px 0; color: var(--accent-dark); font-size: .8125rem; font-weight: 600; line-height: 1.3; text-decoration: none; overflow-wrap: anywhere; }
-.tl-name:hover { text-decoration: underline; text-underline-offset: 2px; }
-.tl-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 3px; }
-.tl-row .tl-track { height: 42px; }
-.tl-line { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); opacity: .6; }
-.tl-bar { position: absolute; top: 11px; height: 6px; background: var(--accent-border); }
-.tl-mark { --mark: 12px; position: absolute; top: 14px; box-sizing: border-box; width: var(--mark); height: var(--mark); margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); border-radius: 50%; background: var(--accent); }
-.tl-mark[data-kind="first"] { --mark: 8px; box-shadow: 0 0 0 1px var(--raised); }
-/* The same marks as in the rows (ADR-080): a diamond is the decision, a square the
-   meeting, and an outline our estimate. */
-.tl-mark[data-kind="decision"] { --mark: 10px; border-radius: 1.5px; background: var(--text); transform: rotate(45deg); }
-.tl-mark[data-kind="conference"] { --mark: 11px; border-radius: 2px; background: var(--text); }
-.tl-mark[data-urgency] { background: var(--soon-mark); }
-.tl-mark[data-estimated] { border: 2px solid var(--accent); background: var(--raised); }
-.tl-mark[data-estimated]:is([data-kind="decision"], [data-kind="conference"]) { border-color: var(--text); }
-/* A comfortable target around each small mark. */
-.tl-row .tl-mark::after { content: ""; position: absolute; inset: -9px; }
-.tl-label { position: absolute; top: 23px; color: var(--muted); font-size: .75rem; line-height: 16px; white-space: nowrap; }
-.tl-guide { position: absolute; top: 22px; bottom: 0; border-left: 1px dashed var(--accent); pointer-events: none; }
-.tl-guide[hidden] { display: none; }
-.tl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .75rem; }
-.tl-foot .link-button { font-size: .75rem; font-weight: 600; }
-.tl-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; color: var(--muted); }
-.tl-legend > span { display: inline-flex; align-items: center; gap: 7px; }
-.tl-legend .tl-mark { position: static; margin: 0; flex: none; }
-.tl-missing { margin: 0; color: var(--muted); }
-@media (max-width: 760px) {
-  .starred-timeline { --tl-name: 0px; padding: 0 12px 10px; }
-  .starred-timeline > summary { min-height: 44px; }
-  .tl-row { grid-template-columns: minmax(0, 1fr); padding-top: 4px; }
-  .tl-name { justify-self: start; padding: 6px 0 2px; }
-  .tl-foot .link-button { min-height: 36px; }
+/* ADR-083: the radar. Today is the edge of the dark field on the left, whose rows are
+   filters; the way to the right is time. The frame is drawn here, the same before the
+   scripts run: --source is where the field ends, --rows and --lane make the height. All
+   its measures follow the reader's letters. assets/plot.js bends the rings round the same
+   centre, left of the panel and in the middle of the rows; --radius is its answer when
+   many rows need a flatter field. */
+.radar { --count: 8; --rows: max(8, var(--count)); --lane: 1.25rem; --top: .5625rem; --axis: 1.1875rem; --tile: var(--mark-tile); --tile-soft: rgba(255, 255, 255, .78);
+  position: relative; container-type: inline-size; height: calc(var(--top) + var(--rows) * var(--lane) + var(--axis)); margin: 0 0 10px; border-radius: 12px; background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; user-select: none; -webkit-user-select: none; }
+:root[data-theme="dark"] .radar { --tile: #0b4649; --tile-soft: rgba(231, 238, 239, .76); }
+.radar[hidden] { display: none; }
+.radar > * { --source: clamp(11.5rem, 16.5cqi, 14.125rem); --middle: calc(var(--top) / 2 + var(--rows) * var(--lane) / 2); }
+.radar::before, .radar::after { --source: clamp(11.5rem, 16.5cqi, 14.125rem); --middle: calc(var(--top) / 2 + var(--rows) * var(--lane) / 2); --r: var(--radius, calc(var(--source) + 24px)); --at: calc(var(--source) - var(--r)) var(--middle); --c: circle at var(--at); content: ""; position: absolute; inset: 0; pointer-events: none; }
+.radar::before { background: radial-gradient(var(--c), color-mix(in srgb, var(--accent) 17%, transparent) var(--r), color-mix(in srgb, var(--accent) 8%, transparent) calc(var(--r) + 25%), transparent 100%); }
+.radar::after { clip-path: circle(var(--r) at var(--at));
+  background:
+    radial-gradient(var(--c), transparent calc(var(--r) - 33px), rgba(255, 255, 255, .1) calc(var(--r) - 32px) calc(var(--r) - 28px), transparent calc(var(--r) - 27px)),
+    radial-gradient(var(--c), transparent calc(var(--r) - 75px), rgba(255, 255, 255, .085) calc(var(--r) - 74px) calc(var(--r) - 70px), transparent calc(var(--r) - 69px)),
+    radial-gradient(var(--c), transparent calc(var(--r) - 117px), rgba(255, 255, 255, .07) calc(var(--r) - 116px) calc(var(--r) - 112px), transparent calc(var(--r) - 111px)),
+    var(--tile); }
+.radar svg { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; }
+.radar svg.is-pointing { cursor: pointer; }
+.radar svg g { pointer-events: none; }
+.radar [data-layer="lines"] { stroke: var(--line); opacity: .7; }
+.radar [data-layer="rings"] { fill: none; stroke: var(--accent); stroke-opacity: .28; }
+.radar [data-layer="rings"] .is-year { stroke-opacity: .7; }
+.radar [data-layer="veil"] { fill: var(--raised); opacity: .62; }
+.radar [data-layer="day"] { fill: none; stroke: var(--accent-dark); stroke-width: 2; }
+.radar [data-layer="guide"] { fill: none; stroke: var(--accent-dark); stroke-dasharray: 3 3; }
+.radar [data-layer="ticks"] { fill: var(--muted); font: 500 .71875rem var(--font-ui); }
+.radar [data-layer="ticks"] .is-strong { fill: var(--text); font-weight: 650; }
+.radar :is([data-layer="names"], [data-layer="wayNames"]) { fill: var(--text); stroke: var(--raised); stroke-width: 3.5px; stroke-linejoin: round; paint-order: stroke; font: 600 .75rem var(--font-ui); }
+.radar [data-layer="names"] .is-off { fill: var(--muted); font-weight: 500; }
+/* The marks of the page (ADR-080): a circle is a step of yours, a diamond the decision, a
+   square the meeting; filled is published, an outline our estimate, with the weeks it may
+   fall in; amber is due within seven days. */
+.radar [data-layer="weeks"] { stroke: var(--accent); stroke-width: 9px; stroke-linecap: round; opacity: .12; }
+.radar [data-layer="dots"] circle, .radar :is([data-layer="marks"], [data-layer="wayMarks"]) path { fill: var(--accent); stroke: var(--raised); stroke-width: 1.5px; paint-order: stroke; }
+.radar :is([data-layer="marks"], [data-layer="wayMarks"]) :is(.is-decision, .is-conference) { fill: var(--text); }
+.radar [data-layer="dots"] .is-registered { fill: var(--muted); }
+.radar [data-layer="dots"] .is-estimate, .radar :is([data-layer="marks"], [data-layer="wayMarks"]) .is-estimate { fill: var(--raised); stroke: var(--accent); paint-order: normal; }
+.radar :is([data-layer="marks"], [data-layer="wayMarks"]) .is-estimate:is(.is-decision, .is-conference) { stroke: var(--text); }
+.radar [data-layer] .is-soon { fill: var(--soon-mark); }
+.radar [data-layer="dots"] .is-behind { opacity: .35; }
+.radar [data-layer="dots"] .is-off { fill: var(--muted); stroke: none; opacity: .3; }
+.radar [data-layer="dots"] .is-near { opacity: .7; }
+.radar [data-layer="dots"] .is-hot { stroke: var(--text); stroke-width: 1.75px; paint-order: normal; opacity: 1; }
+.radar :is([data-layer="bars"], [data-layer="wayBars"]) { fill: none; stroke: var(--muted); stroke-width: 1.25px; }
+.radar .is-review { stroke: var(--accent); stroke-width: 3px; stroke-linecap: round; opacity: .38; }
+.radar .is-twins { stroke: var(--text); opacity: .55; }
+/* One venue shows its way; the others step back. */
+.radar.has-path :is([data-layer="names"], [data-layer="weeks"]) > * { opacity: 0; }
+.radar.has-path [data-layer="names"] > .is-hot { opacity: 1; }
+.radar.has-path [data-layer="dots"] circle:not(.is-hot) { opacity: .25; }
+/* The rows */
+.radar-rows { position: absolute; z-index: 2; top: var(--top); left: 0; box-sizing: border-box; display: flex; flex-direction: column; width: var(--source); height: calc(var(--rows) * var(--lane)); padding: 0 1.375rem 0 .5625rem; pointer-events: none; }
+.radar-rows button { display: flex; flex: 1 1 0; align-items: center; justify-content: space-between; gap: 5px; min-width: 0; min-height: 0; max-height: 1.5rem; margin: auto 0; padding: 0 .4375rem; border: 0; border-radius: 6px; background: none; color: #fff; font: 600 .78125rem/1 var(--font-ui); text-align: left; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+.radar-name { min-width: 0; padding: 2px 0; overflow: hidden; text-overflow: ellipsis; }
+.radar-n { position: relative; color: var(--tile-soft); font: 500 .71875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.radar-rows button:hover { background: rgba(255, 255, 255, .16); }
+.radar-rows button:focus-visible { outline: 2px solid #fff; outline-offset: -1px; }
+.radar-rows button:is([aria-pressed="true"], [aria-pressed="mixed"]):focus-visible { outline-color: currentColor; outline-offset: -3px; }
+.radar-rows button:is([aria-pressed="true"], [aria-pressed="mixed"]) { background: #fff; color: #0d6064; }
+.radar-rows button:is([aria-pressed="true"], [aria-pressed="mixed"]) .radar-n { color: inherit; }
+.radar-rows button.is-zero[aria-pressed="false"] { color: var(--tile-soft); font-weight: 500; }
+.radar-rows .radar-back { position: absolute; top: 100%; left: .5625rem; height: 1rem; max-height: none; margin: 0; padding-left: 0; gap: 0; justify-content: flex-start; color: var(--tile-soft); font-size: .71875rem; }
+.radar-back::before { content: ""; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--chevron) center / contain no-repeat; mask: var(--chevron) center / contain no-repeat; transform: rotate(90deg); }
+.radar.is-topics .radar-rows button { font-size: .75rem; }
+/* The chosen day stands on the axis; the key and what lies beyond at the right end. */
+.radar-day { position: absolute; z-index: 1; bottom: 1px; padding: 0 .5625rem; border-radius: 999px; background: var(--accent-dark); color: var(--on-accent); font: 650 .6875rem/1.0625rem var(--font-ui); white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.radar-day[hidden] { display: none; }
+.radar-key { position: absolute; z-index: 1; top: 6px; right: 8px; display: grid; gap: 1px; margin: 0; padding: 2px 4px; border-radius: 4px; background: var(--raised); color: var(--muted); font-size: .6875rem; line-height: 1.4; list-style: none; pointer-events: none; }
+.radar-key li { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.radar-key li[hidden], .radar:not(.is-paths) .radar-key[data-key-for="paths"], .radar.is-paths .radar-key[data-key-for="calls"] { display: none; }
+.radar-key i { flex: none; box-sizing: border-box; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.radar-key .is-estimate { border: 1.5px solid var(--accent); background: none; }
+.radar-key .is-weeks { position: relative; width: 20px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.radar-key .is-weeks::after { content: ""; position: absolute; top: .5px; left: 6.5px; box-sizing: border-box; width: 7px; height: 7px; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--raised); }
+.radar-key .is-soon { background: var(--soon-mark); }
+.radar-key .is-registered { background: var(--muted); }
+.radar-key .is-decision { border-radius: 1px; background: var(--text); transform: rotate(45deg) scale(.9); }
+.radar-key .is-conference { border-radius: 1.5px; background: var(--text); }
+.tip-bubble { white-space: pre-line; }
+.tip-bubble.has-title::first-line { font-weight: 650; }
+@media screen and (max-height: 799px) { .radar { --lane: 1.0625rem; } }
+@media (pointer: coarse) { .radar { --lane: 1.5rem; } .radar.is-topics { --axis: 1.5rem; } .radar-rows .radar-back { height: 1.5rem; } }
+.radar.is-paper { --lane: 1.25rem; width: 43rem; }
+/* The rows take the place of the chips, which stay for the other tab; the search, the
+   archival option and the other filters then share one line. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .app-body > .controls { margin-top: 0; padding-bottom: 12px; }
+  .app-body > .tab-shell { margin-top: 12px; }
+  .controls:has(~ .tab-shell #panel-deadlines:not([hidden])) .qb-chips [data-chip-family] { display: none; }
+}
+/* In one line only while the letters leave room for it: an em grows with them. */
+@media (min-width: 761px) and (max-width: 1199px) and (min-width: 42em) {
+  .controls:has(~ .tab-shell #panel-deadlines:not([hidden])) { --bar: 23rem;
+    .more-hint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .filter-details > summary > :not(.more-hint) { flex: none; }
+    .quick-bar { grid-area: 1 / 1; z-index: 1; flex-wrap: nowrap; place-self: start; width: var(--bar); }
+    .qb-search { flex: 1 1 0; }
+    .qb-chips { flex: none; }
+    .filter-details { grid-area: 1 / 1 / 2 / -1; }
+    .filter-details > summary { width: fit-content; max-width: calc(100% - var(--bar) - 14px - 6.25rem); min-height: 38px; margin-left: calc(var(--bar) + 14px); }
+    .clear-filters { grid-area: 1 / 2; min-height: 38px; }
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) { .controls:has(~ .tab-shell #panel-deadlines:not([hidden])) .more-hint { display: none; } }
+/* Phones show the paths of starred venues. */
+@media screen and (max-width: 760px) {
+  .radar { --lane: 1.5rem; --rows: max(4, var(--count)); }
+  .radar-year { display: none; }
+  .radar:not(.is-paths), .radar-key, .status-guide .status-guide-radar { display: none; }
+  .radar > *, .radar::before, .radar::after { --source: 7rem; }
+  .radar-rows { padding: 0 .5rem 0 .25rem; }
+  .radar-rows button { padding-inline: .3125rem; }
 }
 
 /* ADR-081: until the page's script has run, only what was open on the review date
@@ -2310,19 +2372,23 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 /* ADR-080: the marks say what is published and what is our estimate, so they stay on
    paper, where browsers leave out backgrounds, and in high contrast, where the system's
    colours replace the page's. Last in the file: these rules cover every mark above. */
-.time-left[data-urgency="final"], .time-left[data-mark]::before, .row-detail .deadline-grid-row:not(.is-estimate)::before, .row-detail .deadline-grid-row::after, .shapes i, .tl-mark:not([data-estimated]), .tl-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.time-left[data-urgency="final"], .time-left[data-mark]::before, .row-detail .deadline-grid-row:not(.is-estimate)::before, .row-detail .deadline-grid-row::after, .shapes i, .radar, .radar * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 @media (forced-colors: active) {
   .time-left[data-mark]::before { forced-color-adjust: none; border: 1.75px solid CanvasText; background: CanvasText; }
   .time-left[data-mark="estimate"]::before { background: Canvas; }
   .time-left[data-urgency="final"] { border: 1px solid CanvasText; }
-  .ask-menu::after { forced-color-adjust: none; background: CanvasText; }
-  .tab-toolbar .starred-toggle:has(:checked) { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
   .shapes i:nth-child(n), .row-detail .deadline-grid-row::before { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; box-shadow: none; }
   .row-detail .deadline-grid-row.is-estimate::before { background: Canvas; }
   .row-detail .deadline-grid-row.is-next::before { box-shadow: none; }
-  .row-detail .deadline-grid-row:not(:last-child)::after, .tl-bar { forced-color-adjust: none; background: GrayText; }
-  .tl-mark.tl-mark.tl-mark { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; box-shadow: none; }
-  .tl-mark.tl-mark[data-estimated][data-estimated] { background: Canvas; }
+  .row-detail .deadline-grid-row:not(:last-child)::after { forced-color-adjust: none; background: GrayText; }
+  /* Every arrow is a shape cut out of a background, which the system would take away. */
+  .expand-icon, .filter-disclosure-icon, :is(.status-guide, .about-details, #past-conferences-section, .topic-family) > summary::after, .radar-back::before, .ask-menu::after { forced-color-adjust: none; background: CanvasText; }
+  .radar { --text: CanvasText; --muted: CanvasText; --raised: Canvas; --line: CanvasText; --accent: CanvasText; --accent-dark: Highlight; --soon-mark: Highlight; --tile: Canvas; border: 1px solid CanvasText; }
+  .radar [data-layer="lines"] { opacity: .3; }
+  .radar-key i { forced-color-adjust: none; }
+  /* A pressed button is the one in the system's own selection colours. */
+  :is(.radar-rows button, .chip, .horizon button, .view-switch button)[aria-pressed="true"], .tab-button[aria-selected="true"], .tab-toolbar .starred-toggle:has(:checked), .radar-day { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  :is(.radar-rows button, .chip)[aria-pressed="true"] :is(.radar-n, .chip-n) { color: inherit; }
 }
 
   </style>
@@ -2348,7 +2414,7 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
     /* ADR-058: no rail without scripts, so the tables use the full width. */
     .app-body > .tab-shell { grid-column: 1 / -1 !important; }
     /* ADR-059: controls that need scripts are hidden. */
-    .view-switch, .theme-button, .rail-toggle { display: none !important; }
+    .view-switch, .theme-button, .rail-toggle, .radar { display: none !important; }
   </style></noscript>
 </head>
 <body>
@@ -2436,7 +2502,7 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
       <div class="filter-content">
         <div class="sheet-head"><span class="sheet-title">More filters</span><button class="sheet-close" type="button" data-sheet-close aria-label="Close filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <div class="filter-grid">
-          <fieldset class="topic-filter"><legend>Topics &amp; Subtopics</legend><div class="topic-tree"><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="ml-ai" title="Central conference focus: ML &amp; Data Science"><span>ML &amp; Data Science</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="machine-learning" data-name="Machine Learning"><span>Machine learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="deep-representation-learning" data-name="Deep Representation Learning"><span>Deep learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="learning-theory-statistical-foundations" data-name="Learning Theory &amp; Statistical Foundations"><span>Learning theory</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="probabilistic-causal-uncertainty-ml" data-name="Probabilistic, Causal &amp; Uncertainty ML"><span>Probabilistic &amp; causal ML</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="federated-distributed-learning" data-name="Federated &amp; Distributed Learning"><span>Federated &amp; distributed ML</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="evolutionary-computation-optimization" data-name="Evolutionary Computation &amp; Optimization"><span>Evolutionary computation</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="ml-systems-infrastructure" data-name="ML Systems &amp; Infrastructure"><span>ML systems &amp; infrastructure</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="knowledge-representation-reasoning" data-name="Knowledge Representation &amp; Reasoning"><span>Knowledge &amp; reasoning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="data-mining-data-science" data-name="Data Mining &amp; Data Science"><span>Data mining</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="language-agents-retrieval" title="Central conference focus: NLP, Agents &amp; Retrieval"><span>NLP, Agents &amp; Retrieval</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="natural-language-processing-llms" data-name="Natural Language Processing &amp; LLMs"><span>NLP &amp; LLMs</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="autonomous-agents-multiagent-systems" data-name="Autonomous Agents &amp; Multiagent Systems"><span>Autonomous &amp; multiagent systems</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="llm-agents-tool-use" data-name="LLM Agents &amp; Tool Use"><span>LLM agents &amp; tool use</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="information-retrieval-search" data-name="Information Retrieval &amp; Search"><span>Information retrieval &amp; RAG</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="recommender-systems" data-name="Recommender Systems"><span>Recommender systems</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="signals-vision" title="Central conference focus: Vision &amp; Multimedia"><span>Vision &amp; Multimedia</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="signals-vision" value="computer-vision-pattern-recognition" data-name="Computer Vision &amp; Pattern Recognition"><span>Vision &amp; pattern recognition</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="signals-vision" value="computer-graphics-visualization" data-name="Computer Graphics &amp; Visualization"><span>Graphics &amp; visualization</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="signals-vision" value="multimedia-learning-retrieval" data-name="Multimedia Learning &amp; Retrieval"><span>Multimedia &amp; retrieval</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="rl-control" title="Central conference focus: RL, Robotics &amp; Control"><span>RL, Robotics &amp; Control</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="rl-control" value="reinforcement-learning" data-name="Reinforcement Learning"><span>Reinforcement learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="rl-control" value="control-robotics" data-name="Control &amp; Robotics"><span>Control &amp; robotics</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="rl-control" value="planning-search" data-name="Planning &amp; Search"><span>Planning &amp; search</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="dynamics-control" title="Central conference focus: Complex Systems, Time Series &amp; Signals"><span>Complex Systems, Time Series &amp; Signals</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="nonlinear-dynamics-chaos" data-name="Nonlinear Dynamics &amp; Chaos"><span>Nonlinear dynamics</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="complex-systems-network-science" data-name="Complex Systems &amp; Network Science"><span>Complex systems &amp; networks</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="graphs-graph-learning" data-name="Graphs &amp; Graph Learning"><span>Graphs &amp; graph learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="system-identification-data-driven-dynamics" data-name="System Identification &amp; Data-driven Dynamics"><span>System identification</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="time-series-sequential-data" data-name="Time Series &amp; Sequential Data"><span>Time series</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="signal-processing" data-name="Signal Processing"><span>Signal processing</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="artificial-life-adaptive-systems" data-name="Artificial Life &amp; Adaptive Systems"><span>Artificial life &amp; adaptive systems</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="healthcare" title="Central conference focus: Healthcare &amp; Biometrics"><span>Healthcare &amp; Biometrics</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="healthcare" value="healthcare-clinical-ai" data-name="Healthcare &amp; Clinical AI"><span>Healthcare AI</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="healthcare" value="biomedical-imaging" data-name="Biomedical Imaging"><span>Biomedical imaging</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="healthcare" value="biometrics-human-sensing" data-name="Biometrics &amp; Human Sensing"><span>Biometrics &amp; human sensing</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="neuroscience" title="Central conference focus: Neuroscience &amp; Neurotechnology"><span>Neuroscience &amp; Neurotechnology</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="computational-neuroscience" data-name="Computational Neuroscience"><span>Computational neuroscience</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="eeg-meg-neural-signals" data-name="EEG/MEG &amp; Neural Signals"><span>EEG/MEG &amp; neural signals</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="bci-neurotechnology" data-name="BCI &amp; Neurotechnology"><span>BCI &amp; neurotechnology</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="neuroimaging-brain-mapping" data-name="Neuroimaging &amp; Brain Mapping"><span>Neuroimaging</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="cognitive-science-computational-cognition" data-name="Cognitive Science &amp; Computational Cognition"><span>Cognitive science</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="neuromorphic-brain-inspired-computing" data-name="Neuromorphic &amp; Brain-inspired Computing"><span>Neuromorphic &amp; brain-inspired computing</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="systems-experimental-neuroscience" data-name="Systems &amp; Experimental Neuroscience"><span>Systems &amp; experimental neuroscience</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="responsible-ai" title="Central conference focus: Responsible &amp; Trustworthy AI"><span>Responsible &amp; Trustworthy AI</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="fairness-responsible-ai" data-name="Fairness &amp; Responsible AI"><span>Fairness &amp; accountability</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="explainability-interpretability" data-name="Explainability &amp; Interpretability"><span>Explainability</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="ethics-governance" data-name="Ethics &amp; Governance"><span>Ethics &amp; governance</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="privacy-preserving-ml" data-name="Privacy-preserving ML"><span>Privacy-preserving ML</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="robustness-safety" data-name="Robustness &amp; Safety"><span>Robustness &amp; safety</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="human-ai-interaction-deployment" data-name="Human-AI Interaction &amp; Deployment"><span>Human-AI interaction</span></label></div></details></div></fieldset>
+          <fieldset class="topic-filter"><legend>Topics &amp; Subtopics</legend><div class="topic-tree"><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="ml-ai" title="Central conference focus: ML &amp; Data Science"><span>ML &amp; Data Science</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="machine-learning" data-name="Machine Learning"><span>Machine learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="deep-representation-learning" data-name="Deep Representation Learning"><span>Deep learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="learning-theory-statistical-foundations" data-name="Learning Theory &amp; Statistical Foundations"><span>Learning theory</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="probabilistic-causal-uncertainty-ml" data-name="Probabilistic, Causal &amp; Uncertainty ML" data-short="Probabilistic ML"><span>Probabilistic &amp; causal ML</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="federated-distributed-learning" data-name="Federated &amp; Distributed Learning" data-short="Federated ML"><span>Federated &amp; distributed ML</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="evolutionary-computation-optimization" data-name="Evolutionary Computation &amp; Optimization" data-short="Evolutionary comp."><span>Evolutionary computation</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="ml-systems-infrastructure" data-name="ML Systems &amp; Infrastructure" data-short="ML systems"><span>ML systems &amp; infrastructure</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="knowledge-representation-reasoning" data-name="Knowledge Representation &amp; Reasoning" data-short="KR &amp; reasoning"><span>Knowledge &amp; reasoning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="ml-ai" value="data-mining-data-science" data-name="Data Mining &amp; Data Science"><span>Data mining</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="language-agents-retrieval" title="Central conference focus: NLP, Agents &amp; Retrieval"><span>NLP, Agents &amp; Retrieval</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="natural-language-processing-llms" data-name="Natural Language Processing &amp; LLMs"><span>NLP &amp; LLMs</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="autonomous-agents-multiagent-systems" data-name="Autonomous Agents &amp; Multiagent Systems" data-short="Multiagent systems"><span>Autonomous &amp; multiagent systems</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="llm-agents-tool-use" data-name="LLM Agents &amp; Tool Use" data-short="LLM agents"><span>LLM agents &amp; tool use</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="information-retrieval-search" data-name="Information Retrieval &amp; Search" data-short="Retrieval &amp; RAG"><span>Information retrieval &amp; RAG</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="language-agents-retrieval" value="recommender-systems" data-name="Recommender Systems" data-short="Recommenders"><span>Recommender systems</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="signals-vision" title="Central conference focus: Vision &amp; Multimedia"><span>Vision &amp; Multimedia</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="signals-vision" value="computer-vision-pattern-recognition" data-name="Computer Vision &amp; Pattern Recognition" data-short="Vision &amp; patterns"><span>Vision &amp; pattern recognition</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="signals-vision" value="computer-graphics-visualization" data-name="Computer Graphics &amp; Visualization" data-short="Graphics"><span>Graphics &amp; visualization</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="signals-vision" value="multimedia-learning-retrieval" data-name="Multimedia Learning &amp; Retrieval" data-short="Multimedia"><span>Multimedia &amp; retrieval</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="rl-control" title="Central conference focus: RL, Robotics &amp; Control"><span>RL, Robotics &amp; Control</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="rl-control" value="reinforcement-learning" data-name="Reinforcement Learning" data-short="RL"><span>Reinforcement learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="rl-control" value="control-robotics" data-name="Control &amp; Robotics"><span>Control &amp; robotics</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="rl-control" value="planning-search" data-name="Planning &amp; Search"><span>Planning &amp; search</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="dynamics-control" title="Central conference focus: Complex Systems, Time Series &amp; Signals"><span>Complex Systems, Time Series &amp; Signals</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="nonlinear-dynamics-chaos" data-name="Nonlinear Dynamics &amp; Chaos"><span>Nonlinear dynamics</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="complex-systems-network-science" data-name="Complex Systems &amp; Network Science" data-short="Complex systems"><span>Complex systems &amp; networks</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="graphs-graph-learning" data-name="Graphs &amp; Graph Learning" data-short="Graph learning"><span>Graphs &amp; graph learning</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="system-identification-data-driven-dynamics" data-name="System Identification &amp; Data-driven Dynamics" data-short="System ident."><span>System identification</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="time-series-sequential-data" data-name="Time Series &amp; Sequential Data"><span>Time series</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="signal-processing" data-name="Signal Processing"><span>Signal processing</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="dynamics-control" value="artificial-life-adaptive-systems" data-name="Artificial Life &amp; Adaptive Systems" data-short="Artificial life"><span>Artificial life &amp; adaptive systems</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="healthcare" title="Central conference focus: Healthcare &amp; Biometrics"><span>Healthcare &amp; Biometrics</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="healthcare" value="healthcare-clinical-ai" data-name="Healthcare &amp; Clinical AI"><span>Healthcare AI</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="healthcare" value="biomedical-imaging" data-name="Biomedical Imaging"><span>Biomedical imaging</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="healthcare" value="biometrics-human-sensing" data-name="Biometrics &amp; Human Sensing" data-short="Biometrics"><span>Biometrics &amp; human sensing</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="neuroscience" title="Central conference focus: Neuroscience &amp; Neurotechnology"><span>Neuroscience &amp; Neurotechnology</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="computational-neuroscience" data-name="Computational Neuroscience" data-short="Comp. neuro"><span>Computational neuroscience</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="eeg-meg-neural-signals" data-name="EEG/MEG &amp; Neural Signals" data-short="EEG/MEG signals"><span>EEG/MEG &amp; neural signals</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="bci-neurotechnology" data-name="BCI &amp; Neurotechnology" data-short="BCI &amp; neurotech"><span>BCI &amp; neurotechnology</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="neuroimaging-brain-mapping" data-name="Neuroimaging &amp; Brain Mapping"><span>Neuroimaging</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="cognitive-science-computational-cognition" data-name="Cognitive Science &amp; Computational Cognition"><span>Cognitive science</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="neuromorphic-brain-inspired-computing" data-name="Neuromorphic &amp; Brain-inspired Computing" data-short="Neuromorphic comp."><span>Neuromorphic &amp; brain-inspired computing</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="neuroscience" value="systems-experimental-neuroscience" data-name="Systems &amp; Experimental Neuroscience" data-short="Systems neuro"><span>Systems &amp; experimental neuroscience</span></label></div></details><details class="topic-family"><summary title="Expand or collapse subtopics"><label class="check-option"><input type="checkbox" data-family-toggle="responsible-ai" title="Central conference focus: Responsible &amp; Trustworthy AI"><span>Responsible &amp; Trustworthy AI</span></label></summary><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="fairness-responsible-ai" data-name="Fairness &amp; Responsible AI" data-short="Fairness"><span>Fairness &amp; accountability</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="explainability-interpretability" data-name="Explainability &amp; Interpretability"><span>Explainability</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="ethics-governance" data-name="Ethics &amp; Governance"><span>Ethics &amp; governance</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="privacy-preserving-ml" data-name="Privacy-preserving ML" data-short="Privacy"><span>Privacy-preserving ML</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="robustness-safety" data-name="Robustness &amp; Safety"><span>Robustness &amp; safety</span></label><label class="check-option"><input type="checkbox" data-filter-group="topics" data-topic-family="responsible-ai" value="human-ai-interaction-deployment" data-name="Human-AI Interaction &amp; Deployment" data-short="Human-AI"><span>Human-AI interaction</span></label></div></details></div></fieldset>
           <fieldset class="filter-group"><legend>Size</legend><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="size" value="s"><span>S</span></label><label class="check-option"><input type="checkbox" data-filter-group="size" value="m"><span>M</span></label><label class="check-option"><input type="checkbox" data-filter-group="size" value="l"><span>L</span></label><label class="check-option"><input type="checkbox" data-filter-group="size" value="xl"><span>XL</span></label><label class="check-option"><input type="checkbox" data-filter-group="size" value="xxl"><span>XXL</span></label></div></fieldset>
           <fieldset class="filter-group"><legend><a href="https://portal.core.edu.au/conf-ranks/">ICORE Rank</a></legend><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="icore" value="A*"><span>A*</span></label><label class="check-option"><input type="checkbox" data-filter-group="icore" value="A"><span>A</span></label><label class="check-option"><input type="checkbox" data-filter-group="icore" value="B"><span>B</span></label><label class="check-option"><input type="checkbox" data-filter-group="icore" value="C"><span>C</span></label><label class="check-option"><input type="checkbox" data-filter-group="icore" value="Unranked"><span>Unranked</span></label></div></fieldset>
           <fieldset class="filter-group"><legend><a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml">CCF Rank</a></legend><div class="check-list"><label class="check-option"><input type="checkbox" data-filter-group="ccf" value="A"><span>A</span></label><label class="check-option"><input type="checkbox" data-filter-group="ccf" value="B"><span>B</span></label><label class="check-option"><input type="checkbox" data-filter-group="ccf" value="C"><span>C</span></label><label class="check-option"><input type="checkbox" data-filter-group="ccf" value="Unranked"><span>Unranked</span></label></div></fieldset>
@@ -2482,13 +2548,10 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
         <p id="focus-text" data-focus-text></p>
         <div class="focus-actions"><button class="link-button" type="button" data-focus-star hidden>Star these series</button><button class="link-button" type="button" data-focus-field hidden>Every field</button><button class="link-button" type="button" data-focus-clear>Show all venues</button></div>
       </div>
+      <section class="radar" id="radar" aria-label="Radar: open calls by field and time. The list below holds the same calls."><svg aria-hidden="true" focusable="false"><g data-layer="lines"></g><g data-layer="rings"></g><g data-layer="veil"></g><g data-layer="day"></g><g data-layer="weeks"></g><g data-layer="bars"></g><g data-layer="dots"></g><g data-layer="marks"></g><g data-layer="names"></g><g data-layer="ticks"></g><g data-layer="guide"></g><g data-layer="wayBars"></g><g data-layer="wayMarks"></g><g data-layer="wayNames"></g></svg><ul class="radar-key" data-key-for="calls" aria-hidden="true"><li><i class=""></i>confirmed</li><li><i class="is-weeks"></i>estimated</li><li><i class="is-soon"></i>this week</li><li data-key-registered hidden><i class="is-registered"></i>registered only</li></ul><ul class="radar-key" data-key-for="paths" aria-hidden="true"><li><i class=""></i>submission</li><li><i class="is-decision"></i>decision</li><li><i class="is-conference"></i>meeting</li><li><i class="is-estimate"></i>estimated</li></ul><span class="radar-day" data-radar-day aria-hidden="true" hidden></span><div class="radar-rows" data-radar-rows role="group" aria-label="Fields"><button type="button" data-row="ml-ai" aria-pressed="false" title="Central conference focus: ML &amp; Data Science"><span class="radar-name">ML &amp; Data</span></button><button type="button" data-row="language-agents-retrieval" aria-pressed="false" title="Central conference focus: NLP, Agents &amp; Retrieval"><span class="radar-name">NLP &amp; Agents</span></button><button type="button" data-row="signals-vision" aria-pressed="false" title="Central conference focus: Vision &amp; Multimedia"><span class="radar-name">Vision</span></button><button type="button" data-row="rl-control" aria-pressed="false" title="Central conference focus: RL, Robotics &amp; Control"><span class="radar-name">RL &amp; Control</span></button><button type="button" data-row="dynamics-control" aria-pressed="false" title="Central conference focus: Complex Systems, Time Series &amp; Signals"><span class="radar-name">Complex Systems</span></button><button type="button" data-row="healthcare" aria-pressed="false" title="Central conference focus: Healthcare &amp; Biometrics"><span class="radar-name">Healthcare</span></button><button type="button" data-row="neuroscience" aria-pressed="false" title="Central conference focus: Neuroscience &amp; Neurotechnology"><span class="radar-name">Neuroscience</span></button><button type="button" data-row="responsible-ai" aria-pressed="false" title="Central conference focus: Responsible &amp; Trustworthy AI"><span class="radar-name">Responsible AI</span></button></div></section>
       <p class="field-note" id="field-note" role="status" hidden></p>
 
       <div class="tab-panel" id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines" data-tab-panel="deadlines">
-        <details class="starred-timeline" id="starred-timeline" open hidden>
-          <summary><h2>Timeline of your starred venues</h2></summary>
-          <div data-timeline-body></div>
-        </details>
         <div class="empty-state" id="deadlines-empty" hidden></div>
         <div class="table-wrap">
           <table>
@@ -2719,7 +2782,8 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
             <div class="status-guide-live"><dt><span class="moved-note">was Dec 30</span></dt><dd>The organizers changed a date they had published.</dd></div>
             <div class="status-guide-live"><dt>no hour given</dt><dd>Official day; the cutoff hour is not announced, so the time left counts whole days, and about how many hours on the last day.</dd></div>
             <div><dt>*</dt><dd>Official sources disagree on the cutoff; the earliest stated time is shown, with the note in the opened row.</dd></div>
-            <div><dt class="shapes"><i></i><i></i><i></i></dt><dd>In an opened row: a step of yours, the decision, the meeting. An outline is our estimate.</dd></div>
+            <div><dt class="shapes"><i></i><i></i><i></i></dt><dd>In an opened row and on the radar: a step of yours, the decision, the meeting. An outline is our estimate.</dd></div>
+            <div class="status-guide-live status-guide-radar"><dt>Radar</dt><dd>Today is the edge of the dark field; the further right a mark stands, the later the call closes. Press a field to filter the list, or a mark to open its row. Small grey marks are venues that your filters or your day leave out.</dd></div>
           </dl>
         </details>
       </div>
@@ -3255,17 +3319,19 @@ function initializeTips() {
     const height = bubble.offsetHeight;
     const left = Math.min(Math.max(margin, box.left + box.width / 2 - width / 2), window.innerWidth - width - margin);
     const below = box.bottom + 6;
-    const above = box.top - height - 6;
-    // Timeline marks ask for "above": the lines below are the ones compared (ADR-074).
-    const top = (owner.dataset.tipSide === 'above' || below + height + margin > window.innerHeight) && above > margin ? above : below;
+    const side = owner.dataset.tipSide;  // "above" the mark, or "over" the whole radar (ADR-083)
+    const above = (side === 'over' ? owner.closest('.radar').getBoundingClientRect().top : box.top) - height - 6;
+    const top = (side || below + height + margin > window.innerHeight) && above > margin ? above : below;
     bubble.style.left = `${left}px`;
     bubble.style.top = `${top}px`;
   };
-  const show = (target) => {
+  // A mark of the radar brings its own text, in lines (ADR-083).
+  const show = (target, text = target.dataset.tip) => {
     if (owner === target) return;
     hide();
     owner = target;
-    bubble.textContent = target.dataset.tip;
+    bubble.textContent = text;
+    bubble.classList.toggle('has-title', text !== target.dataset.tip);
     bubble.hidden = false;
     target.setAttribute('aria-describedby', bubble.id);
     place();
@@ -3282,6 +3348,7 @@ function initializeTips() {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });
   window.addEventListener('scroll', () => { if (owner) place(); }, {passive: true, capture: true});
   window.addEventListener('resize', hide);
+  return {show, hide};
 }
 
 // ADR-058: from 1200px the filters form a left rail. Its controls are the
@@ -3852,6 +3919,8 @@ function dayWords(day, now, weekday = false) {
   return dayFormatters.get(key).format(day);
 }
 const officialDay = (step) => Date.parse(`${step.day || new Date(step.time).toISOString().slice(0, 10)}T12:00:00Z`);
+const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
+const fullDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 // The day a row stands for in the list: the official one, or the last day we
 // expect a step whose estimate has passed.
@@ -3873,8 +3942,7 @@ function estimateWindow(step, now) {
   const noon = officialDay(step);
   const from = new Date(Math.max(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12), noon - WINDOW_BEFORE_DAYS * DAY_MS));
   const to = new Date(noon + graceMs(step));
-  const day = (date) => dayWords(date.getTime(), Date.UTC(date.getUTCFullYear(), 6, 1));  // never with a year
-  return `${day(from)} – ${from.getUTCMonth() === to.getUTCMonth() ? to.getUTCDate() : day(to)}`;
+  return `${shortDay.format(from)} – ${from.getUTCMonth() === to.getUTCMonth() ? to.getUTCDate() : shortDay.format(to)}`;
 }
 
 const utcFormatter = new Intl.DateTimeFormat("en", {
@@ -4091,39 +4159,40 @@ function nextDecision(details, now, types) {
   return decisions.find((item) => item.time > now) || decisions[decisions.length - 1] || null;
 }
 
-// ---- Starred venues on one timeline (ADR-074).
-// The dates one edition contributes: what is due, the decision that follows it
-// and the meeting. A paper route ahead comes first, main papers before other
-// tracks; then a paper already sent whose decision is ahead; then any other
-// submission. Null once the meeting has started.
-const MAIN_PAPER_TYPES = ["full_paper", "regular_paper"];
-function timelineDates(details, conferenceStart, confidence, now, submissionTypes, paperTypes) {
-  const start = Date.parse(`${conferenceStart}T00:00:00Z`);
-  if (!(start > now)) return null;
-  const byTime = (a, b) => a.time - b.time;
-  const routes = details.filter((item) => submissionTypes.has(item.type) && !item.gate_for).sort(byTime);
-  const papers = routes.filter((item) => paperTypes.has(item.type));
-  const decisionAfter = (route) => details
-    .filter((item) => /(^|_)notification$/.test(item.type) && item.time > route.time).sort(byTime)[0] || null;
-  const ahead = (list) => list.filter((item) => !stepIsOver(item, now));
-  const awaiting = (list) => list.filter((item) => item.time <= now && decisionAfter(item)?.time > now).at(-1);
-  const submission = ahead(papers).find((item) => MAIN_PAPER_TYPES.includes(item.type)) || ahead(papers)[0]
-    || awaiting(papers) || ahead(routes)[0] || awaiting(routes) || null;
-  const gate = submission && details.filter((item) => item.gate_for === submission.type).sort(byTime)[0];
+// ---- The path of a submission (ADR-083): its required first step, what is due, the
+// decision that follows and the meeting.
+function pathOf(details, submission, conferenceStart, confidence) {
+  const first = (test) => details.filter(test).sort((a, b) => a.time - b.time)[0] || null;
+  const gate = submission && first((item) => item.gate_for === submission.type);
   return {
     submission,
     first: gate && gate.time < submission.time ? gate : null,
-    decision: submission && decisionAfter(submission),
+    decision: submission && first((item) => /(^|_)notification$/.test(item.type) && item.time > submission.time),
     conference: {
-      type: "conference_start", time: start,
+      type: "conference_start", time: Date.parse(`${conferenceStart}T00:00:00Z`),
       estimated: ["estimated", "not_yet_announced", "stale"].includes(confidence),
     },
   };
 }
 
-// The editions of one series worth a line: the next one to submit to and any
-// whose decision is still ahead; otherwise the next meeting.
-function timelineEditions(editions, now) {
+// The path of a venue among others (ADR-074). A paper route ahead comes first, main
+// papers before other tracks; then a paper already sent whose decision is ahead; then
+// any other submission. Null once the meeting has started.
+const MAIN_PAPER_TYPES = ["full_paper", "regular_paper"];
+function venuePath(details, conferenceStart, confidence, now, submissionTypes, paperTypes) {
+  if (!(Date.parse(`${conferenceStart}T00:00:00Z`) > now)) return null;
+  const path = (route) => pathOf(details, route, conferenceStart, confidence);
+  const routes = details.filter((item) => submissionTypes.has(item.type) && !item.gate_for).sort((a, b) => a.time - b.time);
+  const papers = routes.filter((item) => paperTypes.has(item.type));
+  const ahead = (list) => list.filter((item) => !stepIsOver(item, now));
+  const awaiting = (list) => list.filter((item) => item.time <= now && path(item).decision?.time > now).at(-1);
+  return path(ahead(papers).find((item) => MAIN_PAPER_TYPES.includes(item.type)) || ahead(papers)[0]
+    || awaiting(papers) || ahead(routes)[0] || awaiting(routes) || null);
+}
+
+// The editions of one series worth a row: the next one to submit to and any whose
+// decision is still ahead; otherwise the next meeting.
+function comparedEditions(editions, now) {
   const listed = editions.filter((item) => item.dates).sort((a, b) => a.dates.conference.time - b.dates.conference.time);
   const ahead = (item) => item.dates.submission && !stepIsOver(item.dates.submission, now);
   const next = listed.filter(ahead).sort((a, b) => a.dates.submission.time - b.dates.submission.time)[0];
@@ -4131,249 +4200,693 @@ function timelineEditions(editions, now) {
   return chosen.length ? chosen : listed.slice(0, 1);
 }
 
-// Month marks between two instants, thinned until their labels fit.
-function monthTicks(start, end, width, minGap = 64) {
-  const perMonth = width / ((end - start) / (30.44 * DAY_MS));
-  const step = [1, 2, 3, 6, 12].find((months) => months * perMonth >= minGap) || 12;
-  const first = new Date(start);
-  const ticks = [];
-  for (let month = first.getUTCMonth() + 1; ; month += 1) {
-    const time = Date.UTC(first.getUTCFullYear(), month, 1);
-    if (time > end) return ticks;
-    if (new Date(time).getUTCMonth() % step === 0) ticks.push(time);
-  }
+// Where everything stands on the radar (ADR-083): the scale, the rings and the names.
+// No DOM access, so it is unit-tested in Node (tests/js/plot.test.mjs); radar.js draws it.
+
+// Today is the edge on the left and the way to the right is time. Near dates get more
+// room, and a short range is drawn evenly. lead: days until the day of the question;
+// longest: days until the last date of a path.
+function radarView(days, lead = 0, longest = 0) {
+  const range = Math.max(days ? lead + days + 1 : Math.max(365, lead + 185), longest);
+  return { range, exp: range > 300 ? .6 : range > 120 ? .72 : range > 45 ? .85 : 1 };
 }
 
-// Left edges for labels centred on their marks, pushed apart where they would
-// touch and kept inside the track.
-function spreadLabels(centers, widths, total, gap = 6) {
-  const lefts = [];
-  centers.forEach((center, i) => {
-    lefts[i] = Math.max(0, center - widths[i] / 2, i ? lefts[i - 1] + widths[i - 1] + gap : 0);
+// All rings share one centre left of the panel, like the ripples of the logo. A ring is
+// named by its apex, where it crosses the middle; above and below it bends back. With
+// many rows the field on the left is part of a wider circle, or its outer rows would
+// lose their room: they give up 18px at most.
+const tenth = (value) => Math.round(value * 10) / 10;
+function sourceRadius(source, rowsHeight, unit = 1) {
+  return tenth(Math.max(source + 24, (rowsHeight / 2) ** 2 / (36 * unit) + 9 * unit));
+}
+function radarFrame({ width, source, radius = source + 24, margin, top, bottom }, view, now) {
+  const end = width - margin;
+  const centre = source - radius;
+  const apex = (time) => source + (end - source) * Math.max(0, (time - now) / (view.range * DAY_MS)) ** view.exp;
+  const bend = (at, y) => centre + Math.sqrt(Math.max(0, (at - centre) ** 2 - (y - bottom / 2) ** 2));
+  const turn = (at, from, to, clockwise) => {
+    const radius = tenth(at - centre);
+    return `${tenth(bend(at, from))},${tenth(from)}A${radius},${radius} 0 0 ${clockwise} ${tenth(bend(at, to))},${tenth(to)}`;
+  };
+  return {
+    width, source, bottom, apex, bend,
+    row: (index, count) => top + (index + .5) * (bottom - top) / count,
+    arc: (at, from = 0, to = bottom) => `M${turn(at, from, to, 1)}`,
+    sector: (at, until) => `M${turn(until, 0, bottom, 1)}L${turn(at, bottom, 0, 0)}Z`,
+  };
+}
+
+// The rings: the first of every month, or every week in a short range. The ring after
+// one week is always there, because "due this week" ends on it.
+const ringMonth = new Intl.DateTimeFormat("en", { month: "short" });
+const ringDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric" });
+function radarTicks(now, { range }) {
+  const today = new Date(now);
+  const day = (months, days) => new Date(today.getFullYear(), today.getMonth() + months, days);
+  const limit = now + range * DAY_MS;
+  const ticks = [{ time: now + 7 * DAY_MS, label: "1 week" }];
+  if (range > 100) {
+    for (let month = 1; day(month, 1) <= limit; month += 1) {
+      const first = day(month, 1);
+      const year = first.getMonth() === 0;
+      ticks.push({ time: first.getTime(), label: year ? String(first.getFullYear()) : ringMonth.format(first), year });
+    }
+  } else {
+    const step = range > 45 ? 14 : 7;
+    for (let days = 7 + step; day(0, today.getDate() + days) <= limit; days += step) {
+      const date = day(0, today.getDate() + days);
+      ticks.push({ time: date.getTime(), label: ringDay.format(date) });
+    }
+  }
+  return ticks.filter(({ time }) => time <= limit).sort((a, b) => a.time - b.time);
+}
+
+// Labels on one line, centred on their places: those that matter come first, and one
+// that would touch another or leave the line is left out. items: { x, width, first }.
+function fitLabels(items, from, to, gap = 8) {
+  const taken = [];
+  const fits = ({ x, width }) => x - width / 2 >= from && x + width / 2 <= to
+    && taken.every(([start, end]) => x + width / 2 + gap <= start || x - width / 2 - gap >= end);
+  return new Set([...items].sort((a, b) => Boolean(b.first) - Boolean(a.first)).filter((item) => {
+    if (!fits(item)) return false;
+    taken.push([item.x - item.width / 2, item.x + item.width / 2]);
+    return true;
+  }));
+}
+
+// Marks of one row with almost the same date lean apart a little, up and down in turn.
+function leanApart(places, near = 8, lean = 3.4) {
+  let before = null;
+  return places.map((x) => {
+    const shift = before && x - before.x < near ? (before.shift > 0 ? -lean : lean) : 0;
+    before = { x, shift };
+    return shift;
   });
-  for (let i = lefts.length - 1, limit = total; i >= 0; i -= 1) {
-    lefts[i] = Math.max(0, Math.min(lefts[i], limit - widths[i]));
-    limit = lefts[i] - gap;
+}
+
+const meets = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];  // boxes: [left, top, right, bottom]
+
+// A name stands beside its mark where it covers nothing: right, left, above or below.
+// The most important venues choose first. Level 2 and more may stand over up to three
+// marks of a lower level, which step back; in a crowded picture the others only stand
+// on the right, where nobody mistakes a name for a neighbour's. A venue with marks in
+// several rows is named at the first one that has room.
+// names: { marks, width, leftOnly } in order of importance; marks and dots: { x, y, level }.
+function placeNames(names, dots, { frame, unit = 1, key = null }) {
+  const taken = key ? [key] : [];
+  const behind = new Set();
+  const places = new Map();
+  const crowded = names.length > 60;
+  const inside = ([x1, y1, x2, y2]) => x2 <= frame.width - 6 && y1 >= -2 && y2 <= frame.bottom + 3
+    && x1 >= frame.bend(frame.source, (y1 + y2) / 2) + 6;
+  const boxes = dots.map((dot) => [dot, [dot.x - 5.5 * unit, dot.y - 5.5 * unit, dot.x + 5.5 * unit, dot.y + 5.5 * unit]]);
+  names.forEach(({ marks, width, leftOnly }) => marks.some((mark) => {
+    if (behind.has(mark)) return false;
+    const { x, y, level } = mark;
+    const box = (x1, y1, x2, y2) => [x + x1 * unit, y + y1 * unit, x + x2 * unit, y + y2 * unit];
+    const w = width / unit;
+    const right = { box: box(7, -7, 11 + w, 6), x: 8, y: 4.2, anchor: "start" };
+    const left = { box: box(-22 - w, -7, -7, 6), x: -8, y: 4.2, anchor: "end" };
+    const above = { box: box(-4, -19, w, -7), x: -3, y: -8.5, anchor: "start" };
+    const below = { box: box(-4, 7, w, 19), x: -3, y: 16.5, anchor: "start" };
+    const spots = leftOnly ? [left] : level > 1 ? [right, left, above, below] : level ? [right, left] : crowded ? [right] : [right, above, below];
+    let best = null;
+    for (const spot of spots) {
+      if (!inside(spot.box) || taken.some((other) => meets(spot.box, other))) continue;
+      const under = boxes.filter(([dot, own]) => dot !== mark && meets(spot.box, own)).map(([dot]) => dot);
+      if (under.length && (level < 2 || spot === left || under.length > 3 || under.some((dot) => dot.level >= level))) continue;
+      if (!best || under.length < best.under.length) best = { ...spot, under };
+      if (!under.length) break;
+    }
+    if (!best) return false;
+    best.under.forEach((dot) => behind.add(dot));
+    taken.push(best.box);
+    places.set(mark, { x: x + best.x * unit, y: y + best.y * unit, anchor: best.anchor });
+    return true;
+  }));
+  behind.forEach((dot) => places.delete(dot));
+  return { places, behind };
+}
+
+// The dates of a path stand on its own line: right of their mark, or left of it where the
+// next mark or the end of the line is too close, and then well away from the mark before.
+// A date may have a shorter text (widths, the best first); what finds no place is left out.
+// dates: { x, widths, from } in order; from: the first mark, if several share one text.
+function placeDates(dates, start, end, unit = 1) {
+  let used = start + 4 * unit;
+  return dates.map(({ x, widths, from = x }, index) => {
+    const next = dates[index + 1];
+    const until = (next ? next.from ?? next.x : end) - 18 * unit;
+    const which = widths.findIndex((width) => x + width < until || from - 8 * unit - width > used);
+    const right = which >= 0 && x + widths[which] < until;
+    used = x + (right ? widths[which] + 20 * unit : 18 * unit);
+    return which < 0 ? null : { which, x: right ? x + 8 * unit : from - 8 * unit, anchor: right ? "start" : "end" };
+  });
+}
+
+// The dates along the way of the venue that is pointed at stand between the other marks:
+// beside their own, above or below it, where they cover nothing of this venue. What comes
+// after the last ring (far) is written at the right end.
+// dates: { x, width, far }; taken: boxes in use; limits of the row: { y, from, to, bottom }.
+function placeWay(dates, taken, { y, from, to, bottom }, unit = 1) {
+  const used = [...taken];
+  return dates.map(({ x, width, far }) => {
+    const middle = Math.max(from + width / 2, Math.min(x, to - width / 2));
+    const around = (down) => [[middle, down, "middle"], [x - 4 * unit, down, "start"], [x + 4 * unit, down, "end"]];
+    const spots = far ? [[to, 4.2, "end"], [to, -9, "end"], [to, 18, "end"]] : [[x + 8 * unit, 4.2, "start"], ...around(-9), ...around(18)];
+    for (const [at, down, anchor] of spots) {
+      const left = at - { start: 0, middle: width / 2, end: width }[anchor];
+      const box = [left - 4 * unit, y + (down - 10) * unit, left + width + 4 * unit, y + (down + 3) * unit];
+      if (left < from || left + width > to || box[1] < 0 || box[3] > bottom + 4 || used.some((other) => meets(box, other))) continue;
+      used.push(box);
+      return { x: at, y: y + down * unit, anchor, left };
+    }
+    return null;
+  });
+}
+
+// The radar above the list (ADR-083): when every call closes. Its rows are the eight
+// fields, the topics of the one chosen field, or the starred venues with their whole
+// path. The rows are filters with the numbers of the filters; the marks lead to the
+// venues. Everything it shows stands in the list too, so the drawing is hidden from
+// screen readers. plot.js says where things stand; core.js calls renderRadar once per pass.
+const radar = document.querySelector("#radar");
+const radarRows = radar.querySelector("[data-radar-rows]");
+const radarDay = radar.querySelector("[data-radar-day]");
+const radarCanvas = radar.querySelector("svg");
+const radarLayers = Object.fromEntries([...radar.querySelectorAll("[data-layer]")].map((node) => [node.dataset.layer, node]));
+const radarFields = [...radarRows.children];
+const MOST_PATHS = 14;  // more starred venues than this stay in the list
+const JUST_CLOSED_DAYS = 14;  // venues that close so shortly before the chosen day are named
+let scene = null;  // what the radar shows: { mode, rows, calls, view }
+let room = null;   // how large it is: measured when that changes, so a press on a filter costs no layout
+let plot = null;   // where its marks stand, and which of them answer the pointer
+
+// ---- Drawing. One node per key, touched only where it changes.
+function drawLayer(name, tag, items) {
+  const layer = radarLayers[name];
+  const before = layer.nodes || new Map();
+  layer.nodes = new Map(items.map(({ key, text, ...attributes }) => {
+    const node = before.get(key) || layer.appendChild(document.createElementNS("http://www.w3.org/2000/svg", tag));
+    before.delete(key);
+    Object.entries(attributes).forEach(([attribute, value]) => {
+      const own = typeof value === "number" ? String(tenth(value)) : value;
+      if (node.getAttribute(attribute) !== own) node.setAttribute(attribute, own);
+    });
+    if (text !== undefined && node.textContent !== text) node.textContent = text;
+    return [key, node];
+  }));
+  before.forEach((node) => node.remove());
+}
+const shapes = {
+  circle: (x, y, r) => `M${tenth(x - r)},${tenth(y)}a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0Z`,
+  diamond: (x, y, r) => `M${tenth(x - r)},${tenth(y)}l${r},${-r}l${r},${r}l${-r},${r}Z`,
+  square: (x, y, r) => `M${tenth(x - r)},${tenth(y - r)}h${2 * r}v${2 * r}h${-2 * r}Z`,
+};
+const classes = (...names) => names.filter(Boolean).join(" ");
+
+// The styles set every size in the reader's letters, so names grow with their text.
+// unit: how much larger than usual the letters are.
+const radarKeys = Object.fromEntries([...radar.querySelectorAll("[data-key-for]")].map((list) => [list.dataset.keyFor, list]));
+const radarPen = document.createElement("canvas").getContext("2d");
+const textWidths = new Map();
+function textWidth(kind, text) {
+  const id = `${kind}|${text}`;
+  if (!textWidths.has(id)) {
+    radarPen.font = room.fonts[kind];
+    textWidths.set(id, radarPen.measureText(text).width);
   }
-  return lefts;
+  return textWidths.get(id);
+}
+function measureRadar() {
+  textWidths.clear();
+  room = null;
+  if (!radar.clientWidth) return;  // the other tab, or a phone without starred venues
+  const font = (node) => { const { fontWeight, fontSize, fontFamily } = getComputedStyle(node); return `${fontWeight} ${fontSize} ${fontFamily}`; };
+  const fonts = { names: font(radarLayers.names), ticks: font(radarLayers.ticks), day: font(radarDay) };
+  const unit = parseFloat(getComputedStyle(radarLayers.names).fontSize) / 12;
+  const key = Object.values(radarKeys).find((list) => list.offsetWidth);
+  const top = radarRows.offsetTop;
+  const radius = sourceRadius(radarRows.offsetWidth, radarRows.offsetHeight, unit);
+  radar.style.setProperty("--radius", `${radius}px`);
+  room = { width: radar.clientWidth, height: radar.clientHeight, source: radarRows.offsetWidth, radius, top, bottom: top + radarRows.offsetHeight, unit, fonts,
+    margin: (key ? 92 : 14) * unit, key: key ? [key.offsetLeft - 4, 0, radar.clientWidth, key.offsetTop + key.offsetHeight] : null };
 }
 
-// The starred venues on one timeline (ADR-074): which deadlines fall before
-// another venue's decision. Shown above the deadline list from two starred
-// series on; it follows the stars, not the filters. Uses the date rules in
-// logic.js and the rows, stars and tips of core.js and site.js.
-const timelineBox = document.querySelector("#starred-timeline");
-const timelineBody = timelineBox.querySelector("[data-timeline-body]");
-const timelineKey = "venue-radar:timeline";
-const TIMELINE_ROWS = 6;
-const TIMELINE_PAD = 9;  // half a mark, so marks at either end stay inside
-let timelineAll = false;
-
-function timelineNode(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
+// ---- The rows
+const venueName = (row) => row.querySelector("td a").textContent.trim();
+const shortName = (row) => venueName(row).replace(/ 20\d\d( \(.*\))?$/, "");
+function radarButton(key, label, title, year) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.row = key;
+  button.title = title;
+  const name = part("radar-name", label);
+  if (year) name.append(part("radar-year", year));
+  button.append(name);
+  return button;
+}
+function numberOf(button) {
+  if (!button.place) {
+    button.place = venueNumber("radar-n");
+    button.append(button.place.node);
+  }
+  return button.place;
 }
 
-const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
-const fullDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+// Every chosen field keeps its row; a single one opens into its topics.
+function openedField() {
+  const chosen = topicFields.filter(([field]) => field.checked || field.indeterminate);
+  return chosen.length === 1 ? chosen[0] : null;
+}
+function radarScene(context, now) {
+  const paths = comparedPaths(context, now);
+  if (paths) return { mode: "paths", rows: paths.slice(0, MOST_PATHS).map((path) => ({ key: path.id, label: path.name, path })), more: paths.length - MOST_PATHS };
+  const opened = openedField();
+  if (!opened) return { mode: "fields", rows: topicFields.map(([field]) => ({ key: field.dataset.familyToggle, input: field })) };
+  const [field, topics] = opened;
+  return { mode: field.dataset.familyToggle, field, rows: topics.map((topic) => ({ key: topic.value, input: topic, label: topic.dataset.short || topicNames.get(topic.value) })) };
+}
+function renderRows({ mode, field, rows }) {
+  const key = [mode, ...rows.map((row) => row.key)].join("|");
+  if (radarRows.dataset.key !== key) {
+    radarRows.dataset.key = key;
+    const held = radarRows.contains(document.activeElement);
+    const last = document.activeElement?.dataset?.row;
+    radarRows.replaceChildren(...(mode === "fields" ? radarFields : rows.map(({ key: id, label, path }) => {
+      if (!path) return radarButton(id, label, topicNames.get(id));
+      const alone = rows.filter((other) => other.path.row.dataset.seriesSlug === path.row.dataset.seriesSlug).length === 1;
+      const [, name, year] = alone && label.match(/^(.*)( 20\d\d)$/) || [, label, ""];  // a phone has no room for the year
+      return radarButton(id, name, label, year);
+    })));
+    radarRows.setAttribute("aria-label", field ? `Topics of ${fieldNames.get(mode)}` : mode === "paths" ? "Venues and their dates" : "Fields");
+    if (field) radarRows.append(Object.assign(radarButton("", "All fields", ""), { className: "radar-back" }));
+    // The focus goes into the field just opened, and back to its row when it closes.
+    if (held) (radarRows.querySelector(`[data-row="${CSS.escape(last || radarRows.dataset.field || "")}"]`) || radarRows.firstElementChild).focus({ preventScroll: true });
+    radarRows.dataset.field = field?.dataset.familyToggle || "";
+  }
+  const whole = field && rows.every(({ input }) => input.checked);
+  rows.forEach(({ input, path }, index) => {
+    const button = radarRows.children[index];
+    if (path) {
+      button.setAttribute("aria-label", `${path.name}: ${path.marks.map((mark) => mark.text).join(". ")}. Open its row`);
+      return;
+    }
+    const { count, empty } = facetCounts.get(input);
+    setVenueNumber(numberOf(button), count);
+    button.classList.toggle("is-zero", empty);
+    button.setAttribute("aria-pressed", whole ? "false" : input.indeterminate ? "mixed" : String(input.checked));
+  });
+}
 
-function timelineEntry(row, dates, now) {
+// In an opened field all topics count until one is pressed; then the pressed ones do.
+function pressTopic(input) {
+  const own = topicInputs.filter((topic) => topic.dataset.topicFamily === input.dataset.topicFamily);
+  if (own.every((topic) => topic.checked)) own.forEach((topic) => { topic.checked = topic === input; });
+  else input.checked = !input.checked;
+  if (!own.some((topic) => topic.checked)) own.forEach((topic) => { topic.checked = true; });
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+radarRows.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.className === "radar-back") {
+    Object.assign(scene.field, { checked: false, indeterminate: false });
+    scene.field.dispatchEvent(new Event("change", { bubbles: true }));
+    return;
+  }
+  const { input, path } = scene.rows.find((row) => row.key === button.dataset.row);
+  if (path) goToVenue(path.row);
+  else if (scene.field) pressTopic(input);
+  else pressChip(input);
+});
+
+// ---- The calls: one venue with the day of its next step, in every row it belongs to
+const RANK_LEVEL = { "A*": 2, A: 1 };
+const RANK_WEIGHT = { "A*": 30, A: 14, B: 5 };
+const SIZE_WEIGHT = { xxl: 12, xl: 9, l: 5, m: 2 };
+function radarCalls({ mode, field, rows }, context, now) {
+  const pressed = rows.filter(({ input }) => input.checked || input.indeterminate);
+  const all = !pressed.length || (field && pressed.length === rows.length);
+  const belongs = (cache) => rows.flatMap(({ key, input }, index) => {
+    const own = mode === "fields" ? cache.families.has(key)
+      || (wideField && input.checked && topicFields.find(([parent]) => parent === input)[1].some((topic) => cache.topics.has(topic.value))) : cache.topics.has(key);
+    return own ? [{ index, on: all || pressed.includes(rows[index]) }] : [];
+  });
+  return deadlineGroups.flatMap((row) => {
+    const state = stateByRow.get(row);
+    if (!state?.action || state.kind === "past") return [];
+    const places = belongs(rowCache.get(row));
+    if (!places.length) return [];
+    const listed = listedKinds.includes(state.kind) && !row.hidden;
+    const step = state.kind === "early" ? state.last : state.action;
+    const mine = starred.has(row.dataset.seriesSlug);
+    const { icore, size } = row.dataset;
+    const soon = urgencyLevel(step.time, now, step.estimated) !== "calm";
+    // Topics of two fields also find venues that are centred elsewhere; those keep their own rows.
+    const elsewhere = !places.some(({ on }) => on);
+    return [{
+      row, step, listed, mine, soon,
+      places: places.map(({ index, on }) => ({ index, on: listed && (on || elsewhere) })).sort((a, b) => b.on - a.on),
+      registered: state.kind === "registered",
+      justClosed: state.kind === "early" && ask.from - step.time < JUST_CLOSED_DAYS * DAY_MS && rowMatchesFilters(row, { ...context, within: 0 }),
+      level: mine ? 3 : RANK_LEVEL[icore] || 0,
+      weight: (mine ? 100 : 0) + (soon ? 60 : 0) + (RANK_WEIGHT[icore] || 0) + (SIZE_WEIGHT[size] || 0),
+    }];
+  });
+}
+
+// ---- The paths: starred venues, or those of a shared list, with the other filters. A
+// closed venue stays while its decision is ahead.
+function comparedPaths(context, now) {
+  if (!context.starredOnly && focus?.kind !== "list") return null;
+  const bySeries = new Map();
+  deadlineGroups.forEach((row) => {
+    const details = deadlineData.get(row) || [];
+    if (!baseMatchByRow.get(row) || (ask && !listedKinds.includes(stateByRow.get(row).kind))) return;
+    const dates = venuePath(ask?.day ? routesFor(details, ask, ask.types) : details, row.dataset.conferenceStart, row.dataset.confidence, now, ask?.types || submissionTypes, paperTypes);
+    bySeries.set(row.dataset.seriesSlug, [...(bySeries.get(row.dataset.seriesSlug) || []), { row, dates }]);
+  });
+  const paths = [...bySeries.values()].flatMap((editions) => comparedEditions(editions, now)).map(({ row, dates }) => venueMarks(row, dates, now));
+  // What comes next for each venue, in the order of time; without a known deadline, last.
+  const next = ({ marks }) => marks.find(({ passed }) => !passed).time;
+  return paths.length ? paths.sort((a, b) => (a.marks.length === 1) - (b.marks.length === 1) || next(a) - next(b) || a.name.localeCompare(b.name)) : null;
+}
+function venueMarks(row, dates, now) {
   const marks = [
     ["first", dates.first, "First required step"],
     ["submission", dates.submission, "Submission due"],
     ["decision", dates.decision, "Decision"],
     ["conference", dates.conference, "Conference starts"],
-  ].filter(([, item]) => item).map(([kind, item, name]) => {
-    const day = officialDay(item);
-    const passed = isPassed(item, deadlineData.get(row) || [], now);
-    const overdue = !passed && item.time <= now;  // our estimate has passed, not a published date
+  ].filter(([, step]) => step).map(([kind, step, name]) => {
+    const day = officialDay(step);
+    const passed = isPassed(step, deadlineData.get(row) || [], now);
+    const overdue = !passed && step.time <= now;  // our estimate has passed, not a published date
     const words = passed ? (kind === "submission" ? "Submission closed" : "First required step closed") : name;
-    const urgency = ["first", "submission"].includes(kind) && !passed ? urgencyLevel(item.time, now, item.estimated) : "calm";
-    return { kind, time: item.time, passed, estimated: Boolean(item.estimated), urgency,
-      label: overdue ? "any day" : `${item.estimated ? "~" : ""}${shortDay.format(day)}`,
-      text: overdue ? `${words} any day now, estimated for ${fullDay.format(day)}` : `${words} ${fullDay.format(day)}${item.estimated ? " (estimated)" : ""}` };
+    return { kind, time: step.time, passed, estimated: Boolean(step.estimated),
+      soon: ["first", "submission"].includes(kind) && !passed && urgencyLevel(step.time, now, step.estimated) !== "calm",
+      label: overdue ? "any day" : `${step.estimated ? "~" : ""}${shortDay.format(day)}`,
+      text: overdue ? `${words} any day now, estimated for ${fullDay.format(day)}` : `${words} ${fullDay.format(day)}${step.estimated ? " (estimated)" : ""}` };
   });
-  return { id: row.dataset.edition, name: row.querySelector('td[data-label="Conference"] a').textContent.trim(), marks,
-    sort: (dates.submission || dates.conference).time, undated: !dates.submission };
+  return { id: row.dataset.edition, row, name: venueName(row), marks };
 }
 
-function timelineEntries(now) {
-  const missing = [];
-  const entries = [...starred].filter((slug) => seriesNames.has(slug)).flatMap((slug) => {
-    const editions = deadlineGroups.filter((row) => row.dataset.seriesSlug === slug).map((row) => ({ row,
-      dates: timelineDates(deadlineData.get(row), row.dataset.conferenceStart, row.dataset.confidence, now, submissionTypes, paperTypes) }));
-    const chosen = timelineEditions(editions, now);
-    if (!chosen.length) missing.push(seriesNames.get(slug));
-    return chosen.map(({ row, dates }) => timelineEntry(row, dates, now));
-  });
-  entries.sort((a, b) => a.undated - b.undated || a.sort - b.sort || a.name.localeCompare(b.name));
-  return { entries, missing: missing.sort((a, b) => a.localeCompare(b)) };
-}
-
-function timelineRow(entry, x, ticks) {
-  const row = timelineNode("li", "tl-row");
-  const link = timelineNode("a", "tl-name", entry.name);
-  link.href = `#${entry.id}`;
-  link.addEventListener("click", (event) => {
-    // The same address twice fires no hashchange.
-    if (location.hash !== link.hash) return;
-    event.preventDefault();
-    followHash();
-  });
-  const track = timelineNode("div", "tl-track");
-  track.setAttribute("aria-hidden", "true");
-  ticks.forEach((time) => {
-    const line = timelineNode("i", "tl-line");
-    line.style.left = `${x(time)}px`;
-    track.append(line);
-  });
-  const shown = entry.marks.filter((mark) => !mark.passed);
-  const from = entry.marks.find((mark) => mark.kind !== "conference");
-  const to = entry.marks.find((mark) => mark.kind === "decision") || entry.marks.find((mark) => mark.kind === "submission");
-  if (from && to && from !== to) {
-    const bar = timelineNode("span", "tl-bar");
-    const left = from.passed ? 0 : x(from.time);
-    bar.style.left = `${left}px`;
-    bar.style.width = `${x(to.time) - left}px`;
-    track.append(bar);
+function renderRadar(context, now = Date.now()) {
+  const next = radarScene(context, now);
+  const lead = ask?.from ? (ask.from - now) / DAY_MS : 0;
+  const longest = next.mode === "paths" ? Math.max(...next.rows.map(({ path }) => path.marks.at(-1).time - now)) / DAY_MS + 7 : 0;
+  scene = { ...next, now, view: radarView(next.mode === "paths" ? 0 : withinDays, lead, longest),
+    calls: next.mode === "paths" ? [] : radarCalls(next, context, now) };
+  const registered = scene.calls.some((call) => call.listed && call.registered);
+  const shape = [scene.mode === "paths", Boolean(scene.field), scene.rows.length, registered].join("|");
+  if (radar.dataset.shape !== shape) {
+    radar.dataset.shape = shape;
+    radar.classList.toggle("is-paths", scene.mode === "paths");
+    radar.classList.toggle("is-topics", Boolean(scene.field));
+    radar.style.setProperty("--count", String(scene.rows.length));
+    radarKeys.calls.querySelector("[data-key-registered]").hidden = !registered;
+    renderRows(scene);
+    measureRadar();
+  } else {
+    renderRows(scene);
   }
-  shown.forEach((mark) => {
-    const node = timelineNode("span", "tl-mark");
-    node.dataset.kind = mark.kind;
-    // Without the first step in time, only authors who took it can still submit.
-    const closed = mark.kind === "submission" && entry.marks.find((other) => other.kind === "first" && other.passed);
-    node.dataset.tip = closed ? `${closed.text}. ${mark.text}` : mark.text;
-    node.dataset.tipSide = "above";
-    if (mark.estimated) node.dataset.estimated = "";
-    if (mark.urgency !== "calm") node.dataset.urgency = mark.urgency;
-    node.style.left = `${x(mark.time)}px`;
-    track.append(node);
-    if (mark.kind !== "first") {
-      const label = timelineNode("span", "tl-label", mark.label);
-      label.dataset.center = x(mark.time);
-      track.append(label);
+  drawRadar();
+}
+// ---- The picture
+function drawRadar() {
+  if (!scene || !room) return;
+  const held = hot;
+  pointAt(null);
+  const { now, view, rows, mode } = scene;
+  const frame = radarFrame(room, view, now);
+  plot = { frame, unit: room.unit, width: room.width, height: room.height, targets: [] };
+  drawLayer("lines", "line", rows.map((row, index) => {
+    const y = frame.row(index, rows.length);
+    return { key: index, x1: frame.bend(frame.source, y), x2: room.width, y1: y, y2: y };
+  }));
+  drawDay();
+  if (mode === "paths") drawPaths(); else drawCalls();
+  drawAxis();
+  if (held) pointAgain(held);
+}
+
+// The chosen day, or the decision of a Plan B: what lies before it steps back.
+function drawDay() {
+  const plan = planB();
+  const day = ask?.from ? (plan ? plan.decision.time : ask.from) : null;
+  const at = day && plot.frame.apex(day);
+  drawLayer("veil", "path", day ? [{ key: "veil", d: plot.frame.sector(plot.frame.source, at) }] : []);
+  drawLayer("day", "path", day ? [{ key: "day", d: plot.frame.arc(at) }] : []);
+  radarDay.hidden = !day;
+  if (!day) return;
+  const text = plan ? `${plan.title.replace(/ \d{4}.*$/, "")} decides ${plan.decision.estimated ? "~" : ""}${dayWords(officialDay(plan.decision), scene.now)}` : `Ready ${dayWords(ask.day, scene.now)}`;
+  setText(radarDay, text);
+  const half = textWidth("day", text) / 2 + 9 * plot.unit;
+  const edge = plot.frame.bend(plot.frame.source, plot.frame.bottom) + 4;
+  plot.day = { x: Math.min(plot.width - half - 4, Math.max(edge + half, plot.frame.bend(at, plot.frame.bottom))), width: 2 * half, first: true };
+  radarDay.style.left = `${tenth(plot.day.x)}px`;
+}
+
+function drawAxis() {
+  const { frame, unit, width, height, day } = plot;
+  const ticks = radarTicks(scene.now, scene.view).map((tick) => ({ ...tick, at: frame.apex(tick.time) }));
+  drawLayer("rings", "path", ticks.map(({ time, year, at }) => ({ key: time, class: classes(year && "is-year"), d: frame.arc(at) })));
+  const beyond = scene.calls.filter(({ step, listed }) => listed && step.time > scene.now + scene.view.range * DAY_MS).length;
+  const more = scene.more > 0 ? `+${scene.more} more` : beyond ? `+${beyond} later` : "";
+  const label = (text, x, extra) => ({ text, x, width: textWidth("ticks", text), ...extra });
+  const today = label("Today", 0, { first: true });
+  today.x = frame.bend(frame.source, frame.bottom) + 10 * unit + today.width / 2;
+  const later = more && label(more, 0, { first: true });
+  if (later) later.x = width - 10 * unit - later.width / 2;
+  const labels = [day, later, today, ...ticks.map((tick) => label(tick.label, frame.bend(tick.at, frame.bottom), { first: tick.year, key: tick.time }))].filter(Boolean);
+  const fitting = fitLabels(labels, frame.bend(frame.source, frame.bottom), width - 4, 8 * unit);
+  drawLayer("ticks", "text", labels.filter((item) => item.text && fitting.has(item)).map((item) => ({
+    key: item.key || item.text, class: classes(item.first && item !== later && "is-strong"), x: item.x, y: height - 6 * unit, "text-anchor": "middle", text: item.text })));
+}
+
+function drawCalls() {
+  const { frame, unit } = plot;
+  const { calls, rows, now, view } = scene;
+  const dots = calls.filter(({ step }) => step.time <= now + view.range * DAY_MS).flatMap((call) =>
+    call.places.map(({ index, on }) => ({ call, index, on, at: Math.max(frame.source + 6 * unit, frame.apex(call.step.time)), level: call.level, shift: 0 })));
+  rows.forEach((row, index) => {
+    const own = dots.filter((dot) => dot.on && dot.index === index).sort((a, b) => a.at - b.at);
+    leanApart(own.map(({ at }) => at), 8 * unit, 3.4 * unit).forEach((shift, place) => { own[place].shift = shift; });
+  });
+  dots.forEach((dot) => {
+    dot.y = frame.row(dot.index, rows.length) + dot.shift;
+    dot.x = frame.bend(dot.at, dot.y);
+    dot.key = `${dot.call.row.dataset.edition}|${rows[dot.index].key}`;
+  });
+  const seen = dots.filter((dot) => dot.on || dot.call.justClosed);
+  const own = new Map();
+  seen.forEach((dot) => own.set(dot.call, [...(own.get(dot.call) || []), dot]));
+  const named = [...own].sort(([a], [b]) => b.weight - a.weight);
+  const names = [...named.filter(([call]) => call.listed), ...named.filter(([call]) => call.justClosed)]
+    .map(([call, marks]) => ({ marks, text: `${call.mine ? "★ " : ""}${shortName(call.row)}`, leftOnly: call.justClosed }))
+    .map((name) => ({ ...name, width: textWidth("names", name.text) }));
+  const { places, behind } = placeNames(names, seen, { frame, unit, key: room.key });
+  const weeks = dots.filter(({ on, call }) => on && call.step.estimated);
+  drawLayer("weeks", "line", weeks.map((dot) => {
+    const at = (time) => frame.bend(Math.max(frame.source + 4 * unit, frame.apex(time)), dot.y);
+    return { key: dot.key, x1: at(dot.call.step.time - WINDOW_BEFORE_DAYS * DAY_MS), x2: at(dot.call.step.time + graceMs(dot.call.step)), y1: dot.y, y2: dot.y };
+  }));
+  drawLayer("dots", "circle", dots.map((dot) => ({ key: dot.key, cx: dot.x, cy: dot.y, r: (dot.on ? dot.call.mine ? 4.8 : 4 : 1.9) * unit,
+    class: dot.on ? classes(dot.call.step.estimated && "is-estimate", dot.call.soon && "is-soon", dot.call.registered && "is-registered", behind.has(dot) && "is-behind")
+      : classes("is-off", dot.call.justClosed && "is-near") })));
+  drawLayer("names", "text", names.map(({ marks, text }) => ({ text, mark: marks.find((mark) => places.has(mark)) })).filter(({ mark }) => mark).map(({ mark, text }) => {
+    const { x, y, anchor } = places.get(mark);
+    return { key: mark.call.row.dataset.edition, x, y, "text-anchor": anchor, class: classes(mark.call.justClosed && "is-off"), text };
+  }));
+  drawLayer("marks", "path", []);
+  drawLayer("bars", "line", []);
+  plot.targets = dots.filter((dot) => dot.on).map((dot) => ({ ...dot, row: dot.call.row, node: radarLayers.dots.nodes.get(dot.key) }));
+}
+
+// A path: the steps of the author, the decision and the meeting in one line. Returns its
+// marks with their places; passed steps lie before today.
+function pathPlaces(marks, y) {
+  const { frame } = plot;
+  return marks.map((mark) => ({ ...mark, y, x: mark.passed ? frame.bend(frame.source, y) : Math.min(plot.width - 8, frame.bend(Math.max(frame.source + 6 * plot.unit, frame.apex(mark.time)), y)) }));
+}
+function pathBars(id, places) {
+  const own = places.find(({ kind }) => kind !== "conference");
+  const due = places.findLast(({ kind }) => kind === "submission");
+  const decision = places.find(({ kind }) => kind === "decision");
+  const meeting = places.at(-1);
+  const line = (name, from, to) => (from && to ? [{ key: `${id}|${name}`, class: `is-${name}`, x1: from.x, x2: to.x, y1: from.y, y2: to.y }] : []);
+  return [...(decision ? line("review", own, decision) : own !== due ? line("review", own, due) : []), ...line("rest", decision || due, meeting)];
+}
+const pathShape = { first: "circle", submission: "circle", decision: "diamond", conference: "square" };
+function pathMark(id, mark, places) {
+  // The next step is the largest mark; a paper after its first step is a smaller one.
+  const later = mark.kind === "submission" && places.some(({ kind, passed }) => kind === "first" && !passed);
+  const size = { circle: later ? 3 : 4.8, diamond: 5.4, square: 4 }[pathShape[mark.kind]] * plot.unit;
+  return { key: `${id}|${mark.kind}`, class: classes(`is-${mark.kind}`, mark.estimated && "is-estimate", mark.soon && "is-soon"), d: shapes[pathShape[mark.kind]](mark.x, mark.y, tenth(size)) };
+}
+
+// Where the texts of a row end: before the key, if it is as low as their upper edge.
+const rowEnd = (y, above) => (room.key && y - above * plot.unit < room.key[3] ? room.key[0] : plot.width - 4);
+
+function drawPaths() {
+  const { frame, unit } = plot;
+  const all = scene.rows.map(({ path }, index) => ({ path, places: pathPlaces(path.marks, frame.row(index, scene.rows.length)) }));
+  ["weeks", "dots"].forEach((layer) => drawLayer(layer, "line", []));
+  drawLayer("bars", "line", all.flatMap(({ path, places }) => pathBars(path.id, places)));
+  drawLayer("marks", "path", all.flatMap(({ path, places }) => places.filter(({ passed }) => !passed).map((mark) => pathMark(path.id, mark, places))));
+  drawLayer("names", "text", all.flatMap(({ path, places }) => {
+    const { y } = places[0];
+    const labels = places.filter(({ passed }) => !passed).map(({ kind, x, label }) => ({ kind, x, texts: [label] }));
+    // Two steps close together share one label, in the order of their marks: "Jan 14, 22",
+    // or only the first of them, which comes next.
+    const [first, second] = labels;
+    if (second?.kind === "submission" && second.x - first.x <= textWidth("names", first.texts[0]) + 18 * unit) {
+      const [one, two] = [first.texts[0], second.texts[0]];
+      const [month, day] = two.split(" ");
+      const texts = one === two ? [one] : [`${one}, ${one.startsWith(month) ? day : two}`, one];
+      labels.splice(0, 2, { ...second, from: first.x, texts });
     }
-  });
-  row.append(link, track, timelineNode("span", "visually-hidden", `${entry.marks.map((mark) => mark.text).join(". ")}.`));
-  return row;
+    const spots = placeDates(labels.map(({ texts, ...label }) => ({ ...label, widths: texts.map((text) => textWidth("names", text)) })), frame.bend(frame.source, y), rowEnd(y, 9), unit);
+    return labels.map(({ kind, texts }, index) => ({ key: `${path.id}|${kind}`, texts, spot: spots[index] })).filter(({ spot }) => spot)
+      .map(({ key, texts, spot }) => ({ key, x: spot.x, y: y + 4.2 * unit, "text-anchor": spot.anchor, text: texts[spot.which] }));
+  }));
+  plot.targets = all.flatMap(({ path, places }) => places.filter(({ passed }) => !passed).map((mark) =>
+    ({ ...mark, row: path.row, path, node: radarLayers.marks.nodes.get(`${path.id}|${mark.kind}`) })));
 }
 
-function timelineLegend(entries) {
-  const marks = entries.flatMap((entry) => entry.marks.filter((mark) => !mark.passed));
-  const legend = timelineNode("p", "tl-legend");
-  legend.setAttribute("aria-hidden", "true");
-  [["submission", "Submission due"], ["first", "First required step"], ["decision", "Decision"], ["conference", "Conference starts"]]
-    .filter(([kind]) => marks.some((mark) => mark.kind === kind)).forEach(([kind, name]) => {
-      const sample = timelineNode("i", "tl-mark");
-      sample.dataset.kind = kind;
-      const item = timelineNode("span", "", "");
-      item.append(sample, name);
-      legend.append(item);
-    });
-  if (marks.some((mark) => mark.estimated)) {
-    const sample = timelineNode("i", "tl-mark");
-    sample.dataset.kind = "submission";
-    sample.dataset.estimated = "";
-    const item = timelineNode("span", "", "");
-    item.append(sample, "~ Estimated");
-    legend.append(item);
+// ---- Pointing. A mark names its venue and shows the way ahead; a row of the list does
+// the same. Among starred venues, the date is drawn through every row.
+let hot = null;
+function pointAt(target) {
+  if (hot === target) return;
+  hot?.nodes?.forEach((node) => node.classList.remove("is-hot"));
+  hot = target;
+  radar.classList.toggle("has-path", Boolean(target?.call));
+  drawLayer("guide", "path", target && !target.call ? [{ key: "guide", d: plot.frame.arc(plot.frame.apex(target.time)) }] : []);
+  if (!target?.call) {
+    ["wayBars", "wayMarks", "wayNames"].forEach((layer) => drawLayer(layer, "path", []));
+    return;
   }
-  return legend;
+  const { row, call, x, y } = target;
+  const { unit, frame } = plot;
+  const own = plot.targets.filter((other) => other.call === call);
+  const standing = radarLayers.names.nodes.get(row.dataset.edition);
+  target.nodes = [...own.map(({ node }) => node), ...(standing ? [standing] : [])];
+  target.nodes.forEach((node) => node.classList.add("is-hot"));
+  const details = deadlineData.get(row);
+  const submission = details.find((item) => item.type === call.step.gate_for) || call.step;
+  const { marks } = venueMarks(row, pathOf(details, submission, row.dataset.conferenceStart, row.dataset.confidence), scene.now);
+  const places = pathPlaces(marks.filter(({ passed }) => !passed), y);
+  places[0].x = x;
+  // The venue's name, where it has none yet, and the dates of what follows.
+  const text = standing?.textContent || shortName(row);
+  const size = textWidth("names", text);
+  const edge = frame.bend(frame.source, y) + 4;
+  const beside = x - 8 * unit - size >= edge;
+  const name = standing ? { x: Number(standing.getAttribute("x")), y: Number(standing.getAttribute("y")), anchor: standing.getAttribute("text-anchor") }
+    : beside ? { x: x - 8 * unit, y: y + 4.2 * unit, anchor: "end" } : { x: x - 3 * unit, y: y < 24 * unit ? y + 16.5 * unit : y - 8.5 * unit, anchor: "start" };
+  const left = name.anchor === "end" ? name.x - size : name.x;
+  const city = (row.querySelector(".where")?.textContent || "").split(",")[0];
+  const word = { submission: "Paper", decision: "Decision", conference: /^No place|^$/.test(city) ? "Meeting" : city };
+  const say = (mark) => `${word[mark.kind]} ${mark.label}`;
+  const beyond = (mark) => mark.time > scene.now + scene.view.range * DAY_MS;
+  const near = places.slice(1).filter((mark) => !beyond(mark));
+  const far = places.slice(1).filter(beyond);
+  const dates = [...(far.length ? [{ key: "far", far: true, text: far.map(say).join(" · ") }] : []), ...near.map((mark) => ({ key: mark.kind, x: mark.x, text: say(mark) }))]
+    .map((date) => ({ ...date, width: textWidth("names", date.text) }));
+  const spots = placeWay(dates, [
+    [left - 4 * unit, name.y - 10 * unit, left + size + 4 * unit, name.y + 3 * unit],
+    ...[places[0], ...near].map((mark) => [mark.x - 7 * unit, y - 6 * unit, mark.x + 7 * unit, y + 6 * unit]),
+    [x - 130 * unit, ...(isHigh(target) ? [-plot.height, x + 130 * unit, y - 9 * unit] : [y + 9 * unit, x + 130 * unit, plot.height])],  // the tip
+  ], { y, from: edge, to: rowEnd(y, 20) - 4 * unit, bottom: frame.bottom }, unit);
+  target.untold = dates.filter((_, index) => !spots[index]).map(({ text: words }) => words);  // the tip says them
+  // Without a mark of its own, what comes later begins where its text stands.
+  const later = far.length && spots[0];
+  far.forEach((mark) => { mark.x = later && later.y === y + 4.2 * unit ? later.left - 6 * unit : rowEnd(y, 20) - 4 * unit; });
+  const twins = own.length > 1 ? [{ key: "twins", class: "is-twins", d: frame.arc(target.at, Math.min(...own.map((dot) => dot.y)), Math.max(...own.map((dot) => dot.y))) }] : [];
+  drawLayer("wayBars", "path", [...twins, ...pathBars("way", places).map(({ key, class: name, x1, x2, y1 }) => ({ key, class: name, d: `M${tenth(x1)},${tenth(y1)}H${tenth(x2)}` }))]);
+  drawLayer("wayMarks", "path", near.map((mark) => pathMark("way", mark, places)));
+  drawLayer("wayNames", "text", [...(standing ? [] : [{ key: "name", text, spot: name }]), ...dates.map((date, index) => ({ ...date, spot: spots[index] }))].filter(({ spot }) => spot)
+    .map(({ key, text: words, spot }) => ({ key, text: words, x: spot.x, y: spot.y, "text-anchor": spot.anchor })));
+}
+// In the highest row the tip stands above its mark, where no row is. Among paths it stands at
+// the end of the line, over the whole radar, as the other rows are what one compares.
+const isHigh = ({ y }) => y < 24 * plot.unit;
+function showTip(target) {
+  target.node.dataset.tipSide = target.path ? "over" : isHigh(target) ? "above" : "";
+  tips.show(target.node, markTip(target));
+}
+// After a redraw a pointer or a focus that rests goes on pointing, with today's words.
+function pointAgain(held) {
+  const told = held.node.hasAttribute("aria-describedby");
+  const target = plot.targets.find(({ node }) => node === held.node) || null;
+  if (told) tips.hide();
+  pointAt(target);
+  if (told && target) showTip(target);
 }
 
-function drawTimeline({ entries, missing }, start) {
-  const visible = timelineAll ? entries : entries.slice(0, TIMELINE_ROWS);
-  const list = timelineNode("ul", "tl-list");
-  list.setAttribute("role", "list");
-  const axis = timelineNode("div", "tl-axis");
-  axis.setAttribute("aria-hidden", "true");
-  const scale = timelineNode("div", "tl-track");
-  axis.append(scale);
-  const chart = timelineNode("div", "tl-chart");
-  const guide = timelineNode("i", "tl-guide");
-  guide.hidden = true;
-  chart.append(axis, list, guide);
-  timelineBody.replaceChildren(chart);
-  const width = scale.clientWidth;
-  const end = Math.max(start + 90 * DAY_MS, ...visible.flatMap((entry) => entry.marks.map((mark) => mark.time)));
-  const x = (time) => Math.round((TIMELINE_PAD + Math.max(0, time - start) / (end - start) * (width - 2 * TIMELINE_PAD)) * 10) / 10;
-  const ticks = monthTicks(start, end, width);
-  scale.append(timelineNode("span", "tl-today", "Today"));
-  let year = "";
-  ticks.forEach((time) => {
-    const left = x(time);
-    if (left < 40) return;  // room for "Today"
-    const [month, , nextYear] = fullDay.format(time).replace(",", "").split(" ");
-    const tick = timelineNode("span", "tl-tick");
-    tick.style.left = `${left}px`;
-    if (left < width - (nextYear === year ? 26 : 54)) {
-      tick.textContent = nextYear === year ? month : `${month} ${nextYear}`;
-      year = nextYear;
-    }
-    scale.append(tick);
-  });
-  list.append(...visible.map((entry) => timelineRow(entry, x, ticks)));
-  // Measure every label first, then place them: one layout pass.
-  const placed = [...list.querySelectorAll(".tl-track")].map((track) => {
-    const labels = [...track.querySelectorAll(".tl-label")];
-    return [labels, spreadLabels(labels.map((label) => Number(label.dataset.center)), labels.map((label) => label.offsetWidth), width)];
-  });
-  placed.forEach(([labels, lefts]) => labels.forEach((label, i) => { label.style.left = `${lefts[i]}px`; }));
-  const foot = timelineNode("div", "tl-foot");
-  foot.append(timelineLegend(visible));
-  if (entries.length > TIMELINE_ROWS) {
-    const more = actionButton(timelineAll ? "Show fewer" : `Show all ${entries.length}`, () => {
-      timelineAll = !timelineAll;
-      renderTimeline();
-      timelineBody.querySelector(".tl-foot button").focus({ preventScroll: true });
-    });
-    foot.append(more);
+function nearestMark(event, reach) {
+  if (!plot) return null;
+  const box = radar.getBoundingClientRect();
+  const x = event.clientX - box.left;
+  const y = event.clientY - box.top;
+  return plot.targets.map((target) => [Math.hypot(target.x - x, target.y - y), target]).filter(([distance]) => distance < reach * plot.unit)
+    .sort(([a], [b]) => a - b)[0]?.[1] || null;
+}
+function markTip({ row, call, path, kind, text, untold = [] }) {
+  // Without the first step in time, only authors who took it can still submit.
+  const closed = kind === "submission" && path?.marks.find((mark) => mark.kind === "first" && mark.passed);
+  if (path) return [path.name, closed?.text, text].filter(Boolean).join("\n");
+  const { step } = call;
+  const day = `${whenText(step, scene.now)}${step.estimated && !step.overdue ? ` (${estimateWindow(step, scene.now)})` : ""}`;
+  return [venueName(row), `${row.querySelector("[data-next-what]").textContent} · ${day}`, describeRemaining(step, scene.now), untold.join(" · ")].filter(Boolean).join("\n");
+}
+function goToVenue(row) {
+  if (row.hidden) {
+    openOnly = false;  // a starred venue that has closed waits for its decision
+    applyFilters();
   }
-  if (missing.length) foot.append(timelineNode("p", "tl-missing", `No upcoming dates: ${missing.join(", ")}.`));
-  timelineBody.append(foot);
+  showEdition(row);
 }
 
-function renderTimeline(now = Date.now()) {
-  const data = starred.size > 1 ? timelineEntries(now) : { entries: [], missing: [] };
-  timelineBox.hidden = !data.entries.length || data.entries.length + data.missing.length < 2;
-  const width = timelineBox.hidden || !timelineBox.open ? 0 : timelineBody.clientWidth;
-  if (!width) return;  // hidden, collapsed or on the other tab; the observer draws it later
-  const start = Math.floor(now / DAY_MS) * DAY_MS;
-  const key = JSON.stringify([start, width, timelineAll, data]);
-  if (timelineBody.dataset.key === key) return;
-  timelineBody.dataset.key = key;
-  drawTimeline(data, start);
+radarCanvas.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "touch") return;
+  const target = nearestMark(event, 13);
+  radarCanvas.classList.toggle("is-pointing", Boolean(target));
+  if (target === hot) return;
+  pointAt(target);
+  if (target) showTip(target); else tips.hide();
+});
+radarCanvas.addEventListener("pointerleave", () => { pointAt(null); tips.hide(); });
+radarCanvas.addEventListener("click", (event) => {
+  const target = nearestMark(event, event.pointerType === "touch" ? 22 : 13);
+  if (!target) return;
+  tips.hide();
+  goToVenue(target.row);
+});
+// Rows passed on the way to another one draw nothing.
+let rowIntent = 0;
+function pointFromRow(event) {
+  const row = event.target.closest("[data-deadline-group]");
+  clearTimeout(rowIntent);
+  rowIntent = setTimeout(() => {
+    if (!plot || scene.mode === "paths" || radar.getBoundingClientRect().bottom < 40) return;
+    pointAt(plot.targets.find((target) => target.row === row) || null);
+  }, 120);
 }
-
-// Folded at first on phones, where it would push the list off the screen; the
-// reader's own choice is remembered.
-timelineBox.open = !isPhone();
-try {
-  const saved = localStorage.getItem(timelineKey);
-  if (saved) timelineBox.open = saved === "open";
-} catch (error) { /* the default */ }
-timelineBox.querySelector("summary").addEventListener("click", () => {
-  // The click is handled before the panel changes state.
-  try { localStorage.setItem(timelineKey, timelineBox.open ? "closed" : "open"); } catch (error) { /* not remembered */ }
-});
-// Pointing at a mark draws its date through every row, to compare venues.
-timelineBody.addEventListener("pointerover", (event) => {
-  const guide = timelineBody.querySelector(".tl-guide");
-  const mark = event.target.closest(".tl-row .tl-mark");
-  if (!guide) return;
-  guide.hidden = !mark;
-  if (!mark) return;
-  const box = mark.getBoundingClientRect();
-  guide.style.left = `${box.left + box.width / 2 - guide.parentElement.getBoundingClientRect().left}px`;
-  guide.dataset.kind = mark.dataset.kind;
-});
-timelineBody.addEventListener("pointerleave", (event) => {
-  if (event.pointerType === "touch") return;  // a tap keeps its line and tip
-  const guide = timelineBody.querySelector(".tl-guide");
-  if (guide) guide.hidden = true;
-});
+function initializeRadar() {
+  ["pointerover", "focusin"].forEach((type) => deadlinesBody.addEventListener(type, pointFromRow));
+  ["pointerleave", "focusout"].forEach((type) => deadlinesBody.addEventListener(type, () => { clearTimeout(rowIntent); pointAt(null); }));
+  // Another width or larger letters move everything; the page's own font may arrive late.
+  const again = () => { measureRadar(); drawRadar(); };
+  new ResizeObserver(() => { if (room?.width !== radar.clientWidth || room?.height !== radar.clientHeight) again(); }).observe(radar);
+  document.fonts?.ready.then(again);
+  // Paper is not measured: the drawing takes one size that fits every sheet.
+  ["beforeprint", "afterprint"].forEach((type) => addEventListener(type, () => {
+    radar.classList.toggle("is-paper", type === "beforeprint");
+    again();
+  }));
+}
 
 // What the filters find (ADR-081): a number beside every option, the reason a row
 // is listed, and the other venues of a field. core.js calls these once per pass;
@@ -4438,22 +4951,26 @@ const furtherVenues = () => (wideField ? 0 : fieldCounts(filterContext())[2]);
 // ---- A number beside every option: what the list holds with this option and all the
 // other filters. Options of one group add up, so a group does not count its own choices.
 const facets = [];
+const facetCounts = new Map();  // the radar shows the same numbers
 const chipNumbers = new Map();
+function venueNumber(className) {
+  const node = part(className, "");
+  return { node, number: node.appendChild(document.createTextNode("")), unit: node.appendChild(part("visually-hidden", "")) };
+}
+function setVenueNumber({ number, unit }, count) {
+  if (number.data === String(count)) return;
+  number.data = String(count);
+  unit.textContent = count === 1 ? " venue" : " venues";
+}
 function initializeFacets() {
-  const numberIn = (className) => {
-    const node = part(className, "");
-    const number = node.appendChild(document.createTextNode(""));
-    const unit = node.appendChild(part("visually-hidden", ""));
-    return { node, number, unit };
-  };
   [...fieldInputs, ...filters].forEach((input) => {
     const label = input.closest("label");
-    const { node, ...numbers } = numberIn("facet-n");
+    const { node, ...numbers } = venueNumber("facet-n");
     label.append(node);
     facets.push({ input, label, ...numbers });
   });
   document.querySelectorAll(".chip").forEach((chip) => {
-    const { node, ...numbers } = numberIn("chip-n");
+    const { node, ...numbers } = venueNumber("chip-n");
     chip.append(" ", node);
     chipNumbers.set(chip.dataset.chipFamily || "archival", { label: chip, ...numbers });
   });
@@ -4483,33 +5000,40 @@ function renderFacets(context) {
       return topicFamily ? cache.topics.has(input.value) : cache.groups[filterGroup].has(input.value);
     });
     const count = found.filter(isCounted).length;
+    facetCounts.set(input, { count, empty: !found.length });
     const chip = topicFamily ? null : chipNumbers.get(familyToggle || filterGroup);
     [facet, chip].forEach((place) => {
       if (!place) return;
-      if (place.number.data !== String(count)) {
-        place.number.data = String(count);
-        place.unit.textContent = count === 1 ? " venue" : " venues";
-      }
+      setVenueNumber(place, count);
       place.label.classList.toggle("is-zero", !found.length && !input.checked);
     });
   });
+}
+
+// A starred series whose next edition nobody has announced has no row in the list.
+function undatedStars() {
+  const coming = new Set(deadlineGroups.filter((row) => !["past", "ongoing"].includes(stateByRow.get(row)?.kind)).map((row) => row.dataset.seriesSlug));
+  return [...starred].filter((slug) => seriesNames.has(slug) && !coming.has(slug)).map((slug) => seriesNames.get(slug)).sort((a, b) => a.localeCompare(b));
 }
 
 // One message above the list: an empty list and a focus view speak for themselves.
 function renderFieldNote(context) {
   const names = context.topics.entries.filter((entry) => entry.whole).map((entry) => fieldNames.get(entry.family));
   const [centred, all, more] = names.length && !focus ? fieldCounts(context) : [0, 0, 0];
-  fieldNote.hidden = !more || (!wideField && resultCount.dataset.listed === "0");
+  const hint = more && (wideField || resultCount.dataset.listed !== "0");
+  const undated = !hint && context.starredOnly && !document.querySelector("#panel-deadlines").hidden ? undatedStars() : [];
+  fieldNote.hidden = !hint && !undated.length;
   if (fieldNote.hidden) return;
   const [name, it, its] = names.length === 1 ? [names[0], "it", "its"] : ["the chosen fields", "them", "their"];
   const further = all - centred;
   const wide = wideField;
-  const text = wide ? `${all === 1 ? "1 venue that takes" : `All ${all} venues that take`} papers in a topic of ${name}. `
-    : `${centred ? `${centred} venue${centred === 1 ? "" : "s"}` : "No venue"} centred on ${name}. ${further} ${centred ? "more " : ""}take${further === 1 ? "s" : ""} papers in one of ${its} topics. `;
-  const action = !wide ? `Show ${further === 1 ? "it" : "them"}${centred ? " too" : ""}` : centred ? `Only the ${centred} centred on ${it}` : `Hide ${all === 1 ? "it" : "them"} again`;
+  const text = undated.length ? `No upcoming dates: ${undated.join(", ")}.`
+    : wide ? `${all === 1 ? "1 venue that takes" : `All ${all} venues that take`} papers in a topic of ${name}. `
+      : `${centred ? `${centred} venue${centred === 1 ? "" : "s"}` : "No venue"} centred on ${name}. ${further} ${centred ? "more " : ""}take${further === 1 ? "s" : ""} papers in one of ${its} topics. `;
+  const action = !hint ? "" : !wide ? `Show ${further === 1 ? "it" : "them"}${centred ? " too" : ""}` : centred ? `Only the ${centred} centred on ${it}` : `Hide ${all === 1 ? "it" : "them"} again`;
   if (fieldNote.dataset.text === text + action) return;
   fieldNote.dataset.text = text + action;
-  fieldNote.replaceChildren(text, actionButton(action, () => setWideField(!wide)));
+  fieldNote.replaceChildren(text, ...(hint ? [actionButton(action, () => setWideField(!wide))] : []));
 }
 
 function renderAnswers(context) {
@@ -5561,7 +6085,7 @@ function applyFilters() {
   renderQuestion(now);
   renderFocus(context, now);
   renderPlanBButtons(now);
-  renderTimeline(now);
+  renderRadar(context, now);
   writeUrlState();
 }
 
@@ -5581,6 +6105,7 @@ function activateTab(tabId) {
   document.querySelector(".view-switch").hidden = tabId !== "deadlines";
   document.querySelector(".horizon").hidden = tabId !== "deadlines";
   askBox.hidden = tabId !== "deadlines";
+  radar.hidden = tabId !== "deadlines";
   if (ask) renderFocus(context, Date.now());
   updateConferenceMap();
   if (typeof writeUrlState === "function") writeUrlState();
@@ -5925,8 +6450,8 @@ document.querySelectorAll("[data-star]").forEach((button) => {
     saveStarred();
     renderStars();
     applyFilters();
-    // The toolbar controls and the timeline above come and go with the stars;
-    // the row just clicked stays under the pointer (ADR-074).
+    // The toolbar controls come and go with the stars, and the radar may grow;
+    // the row just clicked stays under the pointer.
     if (button.offsetParent) scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
   });
 });
@@ -5979,17 +6504,16 @@ function clearAndSearch() {
 clearFilters.addEventListener("click", clearAndSearch);
 initializeMobileCards();
 initializeCalendarMenu();
-initializeTips();
+const tips = initializeTips();
 initializeMapLoading();
 initializeFacets();
 initializeQuestion();
 initializeFocus();
+initializeRadar();
 renderLocalTimes();
 readUrlState();
 renderStars();
 applyFilters();
-// Opening the timeline, returning to its tab or resizing gives it a new width.
-new ResizeObserver(() => renderTimeline()).observe(timelineBody);
 followHash();
 // A row above the reader may close meanwhile: the rows in view stay where they are,
 // judged by the middle one, as a single row can also take a new place in the order.

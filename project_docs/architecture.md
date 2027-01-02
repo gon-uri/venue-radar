@@ -73,7 +73,8 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/build_site.py` | HTML/table/milestone generation, head metadata, icon sprite, evidence lines and host-zone cutoff instants. Embeds the assets below and a small JSON config. |
 | `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (whole days, hours in the last week, coarse units for estimates; ADR-044/080), the weeks an estimate may fall in, UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
-| `assets/timeline.js` | The timeline of starred venues above the list (ADR-074). Its date rules, month marks and label placing are in `logic.js`. |
+| `assets/plot.js` | Where things stand on the radar: scale, rings, labels and names (ADR-083). No page access; unit-tested in `tests/js/plot.test.mjs`. |
+| `assets/radar.js` | The radar above the list: its rows as filters, the marks of the calls, the paths of starred venues, pointing and pressing (ADR-083). `core.js` calls `renderRadar` once per filter pass. Which dates make a path is in `logic.js` (`pathOf`, `venuePath`, `comparedEditions`). |
 | `assets/matches.js` | What the filters find (ADR-081): a number beside every option, the wider field, the reason a row is listed, marked words and the nearest venue after an empty range. Which words and topics count is in `logic.js` (`findTerm`, `matchReasons`). |
 | `assets/map.js` | The offline map with its city index (token colours). Built with Leaflet and the land shapes into `docs/static/map.js`, which the page loads when the map is first opened (ADR-079). |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, loading the map code, optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
@@ -92,7 +93,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `scripts/build_readme_banner.mjs`, `scripts/build_social_card.mjs` | Optional tools rendering the README banners and link-preview card from `assets/venue-radar.svg` and the embedded fonts (ADR-057). |
 | `scripts/build_readme_images.mjs` | Optional tool rendering the README screenshots (`assets/readme/`) from the committed page, offline and with a pinned clock. |
 | `tests/test_*.py` | Unit/data/rendering/workflow/documentation regressions. |
-| `tests/js/*.test.mjs` | Node built-in-runner tests for `assets/logic.js`. |
+| `tests/js/*.test.mjs` | Node built-in-runner tests for `assets/logic.js` and `assets/plot.js`. |
 | `tests/browser_smoke.mjs` and imported suites | Interactive desktop/mobile, route, map and overflow regressions using a frozen reference date and the frozen catalogue. |
 | `tests/build_fixture_page.py`, `tests/fixtures/catalog/` | Builds the browser suite's page from a frozen copy of `data/`, selected with `VENUE_RADAR_DATA` (ADR-069). Test input only; never current data. |
 | `tests/series_pages.mjs` | Data-independent browser check of every series page. |
@@ -100,9 +101,9 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
 in `logic.js` with a unit test; code that reads or changes the page goes in
-`core.js`, `timeline.js`, `matches.js`, `question.js` or `site.js`. The generator emits markup, the
+`core.js`, `radar.js`, `matches.js`, `question.js` or `site.js`. The generator emits markup, the
 `#venue-config` JSON and the asset contents in this order: map events and site.js,
-config, logic.js, timeline.js, matches.js, question.js and core.js. `map.js` is the only page script outside the page.
+config, logic.js, plot.js, radar.js, matches.js, question.js and core.js. `map.js` is the only page script outside the page.
 Prefer these boundaries; a documentation cleanup is not a reason to move
 behavior.
 
@@ -200,7 +201,8 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
 - Mobile is up to 760px: compact cards put the name and countdown (or dates)
   on the first row with the next milestone and any known rank and rate below,
   plus independent More info disclosures. Desktop keeps its columns under a sticky header, with two topics, one per line, and
-  Size from 1440px. Search and the family/archival chips stay visible; "More
+  Size from 1440px. Search and the family/archival chips stay visible (from 761 to
+  1199px the radar's rows replace the family chips on Upcoming Deadlines, ADR-083); "More
   filters" starts collapsed below 1200px unless the link uses one of its
   filters (ADR-049, ADR-058). Expanded rows add the archival track line and a closed
   "About this venue" disclosure with the scope summary (ADR-050). "Due
@@ -229,8 +231,8 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   Filters, search, match mode, tab and toggles live in the query string; a
   followed hash is dropped once the visitor changes the view. Series
   can be starred per browser (localStorage `venue-radar:starred`), with a
-  Starred only filter, feed shortcuts and, from two on, a shared timeline
-  (ADR-074). Expanded schedules and mobile More
+  Starred filter that turns the radar into their whole paths (ADR-083), and
+  feed shortcuts. Expanded schedules and mobile More
   info show an evidence line: sources, review date, Copy link and a prefilled
   correction form.
 

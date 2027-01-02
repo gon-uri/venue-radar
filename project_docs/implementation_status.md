@@ -54,7 +54,9 @@ additions, not from an older session entry or a filtered website screenshot.
   city and meeting dates under the name (ADR-069, 2026-12-22).
 - The browser suite runs on a frozen catalogue and fails the Build workflow;
   `scripts/release_check.py` runs everything CI runs (ADR-069).
-- An always-visible bar holds search, eight family chips and the archival chip.
+- An always-visible bar holds search, eight family chips and the archival chip. From
+  761 to 1199 px the radar's rows take the place of the chips on Upcoming Deadlines
+  (ADR-083).
   The remaining filters sit in "More filters", collapsed below 1200px unless a
   link uses them (ADR-049), and always open in the rail from 1200px (ADR-058). Compact mobile cards put the name and countdown
   on one row, with the status, archival tag and next step below, and a 44px
@@ -108,6 +110,13 @@ additions, not from an older session entry or a filtered website screenshot.
   spare, due that day, register first, may close first. Plan B is the same question
   for the day after a decision, in the venue's own field or in every field. The page
   head is one line from 761px. Phones keep their head until the phone step.
+- The radar above the list (ADR-083, 2027-01-02): every open call as a mark in its
+  field at the day it closes, today on the left. Its rows are the field and topic
+  filters with their numbers; pointing at a mark or a row draws that venue's way to the
+  decision and the meeting, a press opens its row. With "Starred" on, or in a shared
+  list, the rows are the venues with their whole paths (before: the timeline of
+  ADR-074). It stands still; motion is the next step. Phones only show the starred
+  paths for now.
 - Header actions are Share on X, Star the repo and a Subscribe to calendar menu
   (Google/Apple/copy-link/download for submissions, all events, conference
   dates, any topic or series). Neither social action
@@ -163,9 +172,6 @@ additions, not from an older session entry or a filtered website screenshot.
   the name, one toolbar line from 1280px, 8 full rows on a 1440x900 screen
   (5 before), rank and rate on phone cards. Wording and layout approved
   by the owner.
-- Timeline of starred venues (ADR-074, 2026-12-24): from two starred series, a
-  panel above the deadline list compares submission, decision and meeting dates
-  on one scale. Layout and wording approved by the owner on 2026-12-31.
 - Every ICORE A*/A series has a sourced historical acceptance rate except ICDM
   and ICWSM (no edition-specific organizer figure found) and ACM SIGGRAPH (only
   a rounded total and a conditional list), reviewed 2026-12-24.

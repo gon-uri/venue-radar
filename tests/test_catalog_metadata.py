@@ -30,6 +30,16 @@ class CatalogMetadataTests(unittest.TestCase):
         duplicate['families'][1]['topics'].append(duplicate['families'][0]['topics'][0])
         self.assertTrue(validate_catalog_metadata(self.topics, duplicate, self.cities))
 
+    def test_a_long_topic_has_a_short_name_for_the_radar(self):
+        for change, message in [
+            (lambda families: families['short'].pop('Reinforcement Learning'), 'Reinforcement Learning: a label over 20'),
+            (lambda families: families['short'].update({'Reinforcement Learning': 'A name of more than twenty'}), 'at most 20 characters'),
+            (lambda families: families['short'].update({'No such topic': 'Short'}), 'controlled topics'),
+        ]:
+            families = deepcopy(self.families)
+            change(families)
+            self.assertTrue(any(message in error for error in validate_catalog_metadata(self.topics, families, self.cities)), message)
+
     def test_city_aliases_and_coordinates_are_validated(self):
         cities = deepcopy(self.cities)
         key = next(iter(cities))

@@ -292,6 +292,8 @@ function dayWords(day, now, weekday = false) {
   return dayFormatters.get(key).format(day);
 }
 const officialDay = (step) => Date.parse(`${step.day || new Date(step.time).toISOString().slice(0, 10)}T12:00:00Z`);
+const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
+const fullDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 // The day a row stands for in the list: the official one, or the last day we
 // expect a step whose estimate has passed.
@@ -313,8 +315,7 @@ function estimateWindow(step, now) {
   const noon = officialDay(step);
   const from = new Date(Math.max(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12), noon - WINDOW_BEFORE_DAYS * DAY_MS));
   const to = new Date(noon + graceMs(step));
-  const day = (date) => dayWords(date.getTime(), Date.UTC(date.getUTCFullYear(), 6, 1));  // never with a year
-  return `${day(from)} – ${from.getUTCMonth() === to.getUTCMonth() ? to.getUTCDate() : day(to)}`;
+  return `${shortDay.format(from)} – ${from.getUTCMonth() === to.getUTCMonth() ? to.getUTCDate() : shortDay.format(to)}`;
 }
 
 const utcFormatter = new Intl.DateTimeFormat("en", {
@@ -531,69 +532,43 @@ function nextDecision(details, now, types) {
   return decisions.find((item) => item.time > now) || decisions[decisions.length - 1] || null;
 }
 
-// ---- Starred venues on one timeline (ADR-074).
-// The dates one edition contributes: what is due, the decision that follows it
-// and the meeting. A paper route ahead comes first, main papers before other
-// tracks; then a paper already sent whose decision is ahead; then any other
-// submission. Null once the meeting has started.
-const MAIN_PAPER_TYPES = ["full_paper", "regular_paper"];
-function timelineDates(details, conferenceStart, confidence, now, submissionTypes, paperTypes) {
-  const start = Date.parse(`${conferenceStart}T00:00:00Z`);
-  if (!(start > now)) return null;
-  const byTime = (a, b) => a.time - b.time;
-  const routes = details.filter((item) => submissionTypes.has(item.type) && !item.gate_for).sort(byTime);
-  const papers = routes.filter((item) => paperTypes.has(item.type));
-  const decisionAfter = (route) => details
-    .filter((item) => /(^|_)notification$/.test(item.type) && item.time > route.time).sort(byTime)[0] || null;
-  const ahead = (list) => list.filter((item) => !stepIsOver(item, now));
-  const awaiting = (list) => list.filter((item) => item.time <= now && decisionAfter(item)?.time > now).at(-1);
-  const submission = ahead(papers).find((item) => MAIN_PAPER_TYPES.includes(item.type)) || ahead(papers)[0]
-    || awaiting(papers) || ahead(routes)[0] || awaiting(routes) || null;
-  const gate = submission && details.filter((item) => item.gate_for === submission.type).sort(byTime)[0];
+// ---- The path of a submission (ADR-083): its required first step, what is due, the
+// decision that follows and the meeting.
+function pathOf(details, submission, conferenceStart, confidence) {
+  const first = (test) => details.filter(test).sort((a, b) => a.time - b.time)[0] || null;
+  const gate = submission && first((item) => item.gate_for === submission.type);
   return {
     submission,
     first: gate && gate.time < submission.time ? gate : null,
-    decision: submission && decisionAfter(submission),
+    decision: submission && first((item) => /(^|_)notification$/.test(item.type) && item.time > submission.time),
     conference: {
-      type: "conference_start", time: start,
+      type: "conference_start", time: Date.parse(`${conferenceStart}T00:00:00Z`),
       estimated: ["estimated", "not_yet_announced", "stale"].includes(confidence),
     },
   };
 }
 
-// The editions of one series worth a line: the next one to submit to and any
-// whose decision is still ahead; otherwise the next meeting.
-function timelineEditions(editions, now) {
+// The path of a venue among others (ADR-074). A paper route ahead comes first, main
+// papers before other tracks; then a paper already sent whose decision is ahead; then
+// any other submission. Null once the meeting has started.
+const MAIN_PAPER_TYPES = ["full_paper", "regular_paper"];
+function venuePath(details, conferenceStart, confidence, now, submissionTypes, paperTypes) {
+  if (!(Date.parse(`${conferenceStart}T00:00:00Z`) > now)) return null;
+  const path = (route) => pathOf(details, route, conferenceStart, confidence);
+  const routes = details.filter((item) => submissionTypes.has(item.type) && !item.gate_for).sort((a, b) => a.time - b.time);
+  const papers = routes.filter((item) => paperTypes.has(item.type));
+  const ahead = (list) => list.filter((item) => !stepIsOver(item, now));
+  const awaiting = (list) => list.filter((item) => item.time <= now && path(item).decision?.time > now).at(-1);
+  return path(ahead(papers).find((item) => MAIN_PAPER_TYPES.includes(item.type)) || ahead(papers)[0]
+    || awaiting(papers) || ahead(routes)[0] || awaiting(routes) || null);
+}
+
+// The editions of one series worth a row: the next one to submit to and any whose
+// decision is still ahead; otherwise the next meeting.
+function comparedEditions(editions, now) {
   const listed = editions.filter((item) => item.dates).sort((a, b) => a.dates.conference.time - b.dates.conference.time);
   const ahead = (item) => item.dates.submission && !stepIsOver(item.dates.submission, now);
   const next = listed.filter(ahead).sort((a, b) => a.dates.submission.time - b.dates.submission.time)[0];
   const chosen = listed.filter((item) => item === next || (item.dates.submission && !ahead(item)));
   return chosen.length ? chosen : listed.slice(0, 1);
-}
-
-// Month marks between two instants, thinned until their labels fit.
-function monthTicks(start, end, width, minGap = 64) {
-  const perMonth = width / ((end - start) / (30.44 * DAY_MS));
-  const step = [1, 2, 3, 6, 12].find((months) => months * perMonth >= minGap) || 12;
-  const first = new Date(start);
-  const ticks = [];
-  for (let month = first.getUTCMonth() + 1; ; month += 1) {
-    const time = Date.UTC(first.getUTCFullYear(), month, 1);
-    if (time > end) return ticks;
-    if (new Date(time).getUTCMonth() % step === 0) ticks.push(time);
-  }
-}
-
-// Left edges for labels centred on their marks, pushed apart where they would
-// touch and kept inside the track.
-function spreadLabels(centers, widths, total, gap = 6) {
-  const lefts = [];
-  centers.forEach((center, i) => {
-    lefts[i] = Math.max(0, center - widths[i] / 2, i ? lefts[i - 1] + widths[i - 1] + gap : 0);
-  });
-  for (let i = lefts.length - 1, limit = total; i >= 0; i -= 1) {
-    lefts[i] = Math.max(0, Math.min(lefts[i], limit - widths[i]));
-    limit = lefts[i] - gap;
-  }
-  return lefts;
 }

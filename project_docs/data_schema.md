@@ -174,7 +174,9 @@ behavior without approval.
 ## Companion Files And Stable Identity
 
 - `topic_families.yml`: each family also needs a short `chip` name (at most 18
-  characters) shown in the always-visible filter bar (ADR-049).
+  characters) shown in the filter bar and in the radar (ADR-049, ADR-083). A topic
+  whose label has more than 20 characters needs a name of at most 20 under `short:`,
+  for the radar's rows; the full label is its tip.
 - `conference_families.yml`: mandatory one-to-three central family IDs per exact
   series, not inferred from the presence of a generic ML leaf.
 - `conference_scopes.yml`: optional sourced profile, zero-to-six additional

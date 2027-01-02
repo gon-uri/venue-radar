@@ -262,10 +262,41 @@ Approved by the owner on 2026-11-25.
   latest the day before the meeting). Its tip: "Our
   estimated date has passed, but the organizers had not published one when we
   last checked."
-- Venue page: "<Step>: any day now". Starred timeline: "any day" and "<Submission
+- Venue page: "<Step>: any day now". Starred paths: "any day" and "<Submission
   due> any day now, estimated for <Mon D, YYYY>".
 - Estimated calendar events: "Estimated day only. Check the organizer's call for
   the real date and time." (was "Estimated day only; no cutoff hour stored. ...").
+
+## The Radar (ADR-083, 2027-01-02)
+
+Listed for the owner in the pull request:
+
+- Rows: the names and numbers of the field chips; in a chosen field its topics, 26 of
+  them shortened (`short:` in `data/topic_families.yml`, for example "Probabilistic
+  ML", "KR & reasoning", "Comp. neuro"; the tip gives the full name), and "All fields".
+- Axis: "Today", "1 week", months or days, "+12 later" (beyond the range), "+3 more"
+  (more than 14 starred venues).
+- Key: "confirmed", "estimated", "this week", and when there are any "registered only";
+  with starred venues "submission", "decision", "meeting", "estimated".
+- The chosen day: "Ready Mar 15"; "ICML decides May 3", "AIES decides ~Jul 15" when the
+  decision is our estimate. A year stands only where it is not this one.
+- Beside the marks of one venue: "Paper Jan 22", "Decision May 3", "Rio de Janeiro Jul
+  31" or "Meeting Jul 31". Its tip: "ICML 2027", "Abstract · Thu, Jan 14", "12 days
+  left", and the dates that find no room in the drawing.
+- Beside the marks of a starred venue: "Jan 14, 22", "May 3", "Jul 31", "~May 4, 6", "any
+  day". Its tip: "ICML 2027", "Decision May 3, 2027"; once it is so, "First required step
+  closed Jan 14, 2027".
+- Starred venues, for screen readers: "ICML 2027: First required step Jan 14, 2027.
+  Submission due Jan 22, 2027. Decision May 3, 2027. Conference starts Jul 31, 2027.
+  Open its row" (words of ADR-074).
+- Screen readers hear the section as "Radar: open calls by field and time. The list
+  below holds the same calls." and its rows as "Fields", "Topics of <field>" or "Venues
+  and their dates".
+- Above the list with "Starred" on: "No upcoming dates: <names>." (words of ADR-074).
+- Guide: "Radar" "Today is the edge of the dark field; the further right a mark stands,
+  the later the call closes. Press a field to filter the list, or a mark to open its
+  row. Small grey marks are venues that your filters or your day leave out."; the marks
+  are explained as "In an opened row and on the radar: ...".
 
 ## One Question Above The List (ADR-082, 2027-01-02)
 
@@ -406,18 +437,16 @@ Approved by the owner on 2026-12-24:
 - Phones hide the introduction.
 - Guide below the table: see [Calmer Rows](#calmer-rows-adr-080-2027-01-02).
 
-## Timeline Of Starred Venues (ADR-074)
+## Starred Venues' Dates (ADR-074)
 
-Approved by the owner on 2026-12-31:
+Approved by the owner on 2026-12-31 for the timeline that became part of the radar
+(ADR-083); its title, key and folding are gone:
 
-- Title: "Timeline of your starred venues". Scale: "Today", then months.
-- Key: "Submission due", "First required step", "Decision", "Conference
-  starts", "~ Estimated".
 - Tips and screen-reader text: "Submission due Jan 22, 2027", "Submission
   closed Nov 11, 2026", "First required step Jan 14, 2027", "First required
   step closed Jan 14, 2027", "Decision May 3, 2027", "Conference starts Jul 31,
   2027", plus "(estimated)".
-- Below: "Show all 12" / "Show fewer"; "No upcoming dates: <names>."
+- "No upcoming dates: <names>."
 
 ## Small Finishes (ADR-076)
 

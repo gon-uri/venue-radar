@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {reload} from './ui.mjs';
 
 // Regressions for ADR-059 (identity v2, phase 3): horizon bars, "/" search,
 // theme toggle, rail collapse, phone filter sheet and the Agenda layout.
@@ -57,7 +58,7 @@ export async function checkPhase3(page, url) {
   assert.equal(await theme(), 'dark');
   assert.equal(await body(), 'rgb(16, 28, 31)');
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#101c1f');
-  await page.reload();
+  await reload(page);
   assert.equal(await theme(), 'dark', 'The choice survives a reload');
   assert.equal(await toggle.getAttribute('aria-label'), 'Colour theme: dark. Switch to light');
   await toggle.click();
@@ -77,7 +78,7 @@ export async function checkPhase3(page, url) {
   assert.equal(await page.locator('#rail-count').innerText(), '1');
   const strip = await page.locator('.controls').boundingBox();
   assert(strip.width <= 60, 'The collapsed rail is a thin strip');
-  await page.reload();
+  await reload(page);
   assert.equal(await rail.getAttribute('aria-expanded'), 'false', 'Collapse is remembered');
   await rail.click();
   assert(await page.locator('#search').isVisible());
@@ -122,7 +123,7 @@ export async function checkPhase3(page, url) {
       const first = page.locator('[data-deadline-group]:visible').first();
       assert.match(await first.evaluate(row => getComputedStyle(row, '::before').content), /^"\d{1,2}\\a ?[A-Z][a-z]{2}"$/i);
     }
-    await page.reload();
+    await reload(page);
     assert.equal(await page.locator('.agenda-group').count(), 3, 'The agenda view survives a reload');
     // Closed venues join by their next milestone; the headings stay in order (ADR-078).
     await page.evaluate(() => setOpenOnly(false));

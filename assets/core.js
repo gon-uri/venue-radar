@@ -617,7 +617,7 @@ function applyFilters() {
   renderQuestion(now);
   renderFocus(context, now);
   renderPlanBButtons(now);
-  renderTimeline(now);
+  renderRadar(context, now);
   writeUrlState();
 }
 
@@ -637,6 +637,7 @@ function activateTab(tabId) {
   document.querySelector(".view-switch").hidden = tabId !== "deadlines";
   document.querySelector(".horizon").hidden = tabId !== "deadlines";
   askBox.hidden = tabId !== "deadlines";
+  radar.hidden = tabId !== "deadlines";
   if (ask) renderFocus(context, Date.now());
   updateConferenceMap();
   if (typeof writeUrlState === "function") writeUrlState();
@@ -981,8 +982,8 @@ document.querySelectorAll("[data-star]").forEach((button) => {
     saveStarred();
     renderStars();
     applyFilters();
-    // The toolbar controls and the timeline above come and go with the stars;
-    // the row just clicked stays under the pointer (ADR-074).
+    // The toolbar controls come and go with the stars, and the radar may grow;
+    // the row just clicked stays under the pointer.
     if (button.offsetParent) scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
   });
 });
@@ -1035,17 +1036,16 @@ function clearAndSearch() {
 clearFilters.addEventListener("click", clearAndSearch);
 initializeMobileCards();
 initializeCalendarMenu();
-initializeTips();
+const tips = initializeTips();
 initializeMapLoading();
 initializeFacets();
 initializeQuestion();
 initializeFocus();
+initializeRadar();
 renderLocalTimes();
 readUrlState();
 renderStars();
 applyFilters();
-// Opening the timeline, returning to its tab or resizing gives it a new width.
-new ResizeObserver(() => renderTimeline()).observe(timelineBody);
 followHash();
 // A row above the reader may close meanwhile: the rows in view stay where they are,
 // judged by the middle one, as a single row can also take a new place in the order.

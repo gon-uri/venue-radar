@@ -263,17 +263,19 @@ function initializeTips() {
     const height = bubble.offsetHeight;
     const left = Math.min(Math.max(margin, box.left + box.width / 2 - width / 2), window.innerWidth - width - margin);
     const below = box.bottom + 6;
-    const above = box.top - height - 6;
-    // Timeline marks ask for "above": the lines below are the ones compared (ADR-074).
-    const top = (owner.dataset.tipSide === 'above' || below + height + margin > window.innerHeight) && above > margin ? above : below;
+    const side = owner.dataset.tipSide;  // "above" the mark, or "over" the whole radar (ADR-083)
+    const above = (side === 'over' ? owner.closest('.radar').getBoundingClientRect().top : box.top) - height - 6;
+    const top = (side || below + height + margin > window.innerHeight) && above > margin ? above : below;
     bubble.style.left = `${left}px`;
     bubble.style.top = `${top}px`;
   };
-  const show = (target) => {
+  // A mark of the radar brings its own text, in lines (ADR-083).
+  const show = (target, text = target.dataset.tip) => {
     if (owner === target) return;
     hide();
     owner = target;
-    bubble.textContent = target.dataset.tip;
+    bubble.textContent = text;
+    bubble.classList.toggle('has-title', text !== target.dataset.tip);
     bubble.hidden = false;
     target.setAttribute('aria-describedby', bubble.id);
     place();
@@ -290,6 +292,7 @@ function initializeTips() {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') hide(); });
   window.addEventListener('scroll', () => { if (owner) place(); }, {passive: true, capture: true});
   window.addEventListener('resize', hide);
+  return {show, hide};
 }
 
 // ADR-058: from 1200px the filters form a left rail. Its controls are the

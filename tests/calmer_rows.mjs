@@ -278,7 +278,7 @@ export async function checkMarksEverywhere(page, url) {
     step: '#deadlines-body [data-edition="icml-2027"] [data-deadline-type="full_paper"]::before',
     line: '#deadlines-body [data-edition="icml-2027"] [data-deadline-type="full_paper"]::after',
     guide: '.shapes i:nth-child(1)', decisionGuide: '.shapes i:nth-child(2)',
-    timeline: '.tl-row .tl-mark[data-kind="conference"]:not([data-estimated])', bar: '.tl-row .tl-bar',
+    arrow: '#deadlines-body [data-edition="icml-2027"] .expand-icon', topics: '.topic-family summary::after', menu: '.ask-menu::after',
   };
   const open = async page => {
     await page.evaluate(() => localStorage.setItem('venue-radar:starred', '["icml", "kdd", "aamas"]'));
@@ -300,7 +300,7 @@ export async function checkMarksEverywhere(page, url) {
     }
   });
   await onPage(page, url, {}, async page => {
-    for (const [name, mark] of Object.entries(await open(page))) assert.equal(mark.print, 'exact', `On paper: ${name}`);
+    for (const [name, mark] of Object.entries(await open(page)).filter(([name]) => !['arrow', 'topics', 'menu'].includes(name))) assert.equal(mark.print, 'exact', `On paper: ${name}`);
   });
   await onPage(page, url, {javaScriptEnabled: false}, async page => {
     const placed = await page.locator('#deadlines-body .row-detail:has(.about-archival)').evaluateAll(panels => panels.map(panel => {

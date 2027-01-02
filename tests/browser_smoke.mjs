@@ -23,7 +23,7 @@ import {checkRowTimeline} from './row_timeline.mjs';
 import {checkSearch} from './search.mjs';
 import {checkMapLoading} from './map_loading.mjs';
 import {checkMovedEditions} from './moved_editions.mjs';
-import {checkStarredTimeline} from './starred_timeline.mjs';
+import {checkRadar, checkRadarPaths} from './radar.mjs';
 import {checkMarksEverywhere, checkOneState, checkOpenedRow, checkPaperNotes, checkPhoneRows, checkRowDates, checkRowFit, checkRowLines} from './calmer_rows.mjs';
 import {checkFiltersAnswer} from './filters_answer.mjs';
 import {checkQuestion} from './question.mjs';
@@ -91,9 +91,10 @@ async function lane(...checks) {
 try {
   const lanes = Promise.all([
     lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue, checkFiltersAnswer),
-    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline, checkPassedEstimates),
+    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkRadarPaths, checkPassedEstimates),
     lane(checkMapLoading, checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch, checkQuestion),
     lane(checkRowDates, checkMarksEverywhere, checkPaperNotes, checkOpenedRow, checkPhoneRows, checkRowFit, checkRowLines, checkOneState),
+    lane(checkRadar),
   ]);
   lanes.catch(() => {});  // reported by the await below
   const output = process.env.SCREENSHOT_DIR;
@@ -262,8 +263,9 @@ try {
   await familyChevron();
   // ADR-049: search sits in the always-visible bar above More filters.
   const searchBox = await page.locator('#search').boundingBox();
-  const panelTop = (await filterSummary.boundingBox()).y;
-  assert(searchBox.y + searchBox.height <= panelTop, 'Search sits above the More filters panel');
+  // On the line of "More filters" on a tablet with the radar (ADR-083), above it elsewhere.
+  const panelTop = (await page.locator('.filter-content').boundingBox()).y;
+  assert(searchBox.y + searchBox.height <= panelTop, 'Search sits above the filters of the panel');
   assert(await page.locator('#search').evaluate(input => !input.closest('#filter-details') && !!input.closest('.quick-bar')));
   assert.deepEqual(await page.locator('[data-filter-group="size"]').evaluateAll(inputs => inputs.map(i => i.value)), ['s', 'm', 'l', 'xl', 'xxl']);
   assert.equal(await page.locator('#panel-deadlines .row-calendar-button').count(), 0);

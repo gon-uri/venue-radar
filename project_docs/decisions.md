@@ -37,7 +37,7 @@ explicit refinements take precedence. Current rules live in
 | Numbers beside the filters, the wider field, why a row is listed, Back button, list order in the file | ADR-081 (refines ADR-028/030/040/058/073) |
 | "I have a … ready …", what a row answers, Plan B as the same question, the page head on one line | ADR-082 (refines ADR-034/041/051/059/064/073/078) |
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073, rows since ADR-080 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
-| Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
+| The radar above the list: all calls by field and time, starred venues as whole paths | ADR-083 (replaces ADR-074's panel; refines ADR-049's chips on tablets) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
 | Calendar event times; idle Clear filters, subscribe pickers, counts line | ADR-076 (refines ADR-044's events, ADR-039's pickers, ADR-059's phone sheet) |
 | Per-family submission feeds | ADR-062 (refines ADR-053's combined-feed rule to cover them) |
@@ -1978,8 +1978,10 @@ explicit refinements take precedence. Current rules live in
 
 ## ADR-074: Starred Venues On One Timeline
 
-- Status: Built on 2026-12-24 from the owner-chosen mock-up ("Build the
-  timeline"); the owner approved the result and wording on 2026-12-31.
+- Status: Replaced by ADR-083, which shows the same paths in the radar; its rules
+  for which submission and which decision count (point 3) still hold. Built on
+  2026-12-24 from the owner-chosen mock-up ("Build the timeline"); the owner
+  approved the result and wording on 2026-12-31.
 - Date: 2026-12-24
 - Context: Planning a second submission means knowing which deadlines fall
   before another venue's decision. The list shows one next step per venue, so
@@ -2330,6 +2332,79 @@ explicit refinements take precedence. Current rules live in
   question (51 editions state one, the rest would look unsuitable); a slider only
   (no keyboard or phone way to an exact day; the radar's handle will set the same
   value); keeping Plan B's 24-hour margin (two rules for one question).
+
+## ADR-083: The Radar Above The List
+
+- Status: Accepted direction; step 6 of the build order the owner approved on
+  2027-01-02, after seeing it in the January review's prototype. Replaces ADR-074's
+  panel. Wording and the points that differ from the prototype are listed in the pull
+  request. The radar stands still here; motion is a later step.
+- Date: 2027-01-02
+- Context: The logo is a radar, the page was a table. A reader saw 12 of 137 open
+  calls and had to scroll to learn when the others close or which months are busy in
+  a field. Starred venues had a timeline with its own scale, key and folding
+  (ADR-074), and the chosen day of ADR-082 had no picture. The list says what is next;
+  the radar says when.
+- Decision:
+  1. One picture of all listed calls between the toolbar and the list. Today is the
+     edge of the dark field on the left; the further right a mark stands, the later the
+     call closes. Rings are the first of every month, or every week or two in a short
+     range, and always one week. Near dates get more room (days to the power of 0.6
+     over a year); 30 days are drawn evenly. "Due within" moves the radar closer.
+  2. The rows are filters with the numbers of ADR-081: the eight fields, or the topics
+     of the one chosen field with "All fields" to go back. With two or more chosen
+     fields the eight rows stay. In an opened field the first press leaves only that
+     topic, further ones add or take away, and none left means the whole field again.
+  3. Every listed venue has a mark in each of its central fields, at the date its row
+     counts down to, with the shapes, fills and colours of the list (ADR-080). Small grey
+     dots are venues that the filters or the chosen day leave out, and nothing else: a
+     listed venue that none of the chosen rows holds keeps its colour in its own fields.
+     Names stand where there is room, at the first mark of the venue that has some:
+     starred first, then due this week, rank and size. No name touches another; the name
+     of an A* or starred venue may stand over up to three lesser marks, which step back.
+  4. Pointing at a mark, or at a row of the list with the mouse or the keyboard, draws
+     the venue's way: first step, paper, decision, meeting. Each date stands beside,
+     above or below its mark, where it touches nothing; what lies beyond the last ring is
+     written at the right end, and a date without room is in the tip. A pointer or a
+     focus that rests keeps its way when the minute changes. A press on a mark opens the
+     venue's row.
+  5. The day of ADR-082 is a line with its label ("Ready Mar 15", "ICML decides May 3",
+     "~Jul 15" for an estimate), also among starred venues. What closes before it is
+     grey; venues that close in the 14 days before it keep their name.
+  6. With "Starred" on, or in a shared list, the rows are the venues, each with its
+     whole path, in the order of what comes next. All filters count, except that a
+     range does not cut a path. At most 14 rows; the axis says "+3 more". The next date
+     of a row is always written; two steps close together share one label ("Jan 14, 22").
+     Pointing at a date draws it through every row, with its tip at the upper end of the
+     line, off the rows one compares. Which edition, submission and decision count
+     is ADR-074's rule (`comparedEditions`, `venuePath`). A starred series without a
+     coming edition is named above the list.
+  7. Everything the radar shows stands in the list too, so the drawing is hidden from
+     screen readers. The rows are ordinary buttons; a starred venue's button reads its
+     dates as a sentence. All measures follow the reader's letters. High contrast uses
+     the system's colours, and pressed buttons its selection colours; the arrows of the
+     whole page, which vanished in that mode, show again. Paper gets one drawing that
+     fits every sheet (43rem). Without JavaScript there is no radar.
+  8. Phones show only the paths of starred venues until the phone step. From 761 to
+     1199 px the rows take the place of the field chips on this tab, and the search, the
+     archival option and "More filters" share one line.
+  9. The frame with its height is in the page, so the list does not move when the
+     scripts start. `plot.js` (no page access, unit-tested) says where things stand,
+     `radar.js` draws. A topic label over 20 characters needs a name under `short:` in
+     `topic_families.yml`.
+- Changes to earlier decisions: ADR-074 (the panel, its fold state, "Show all N" and
+  the automatic start with two stars go), ADR-049 (field chips on tablets stay on
+  Conferences & Map only).
+- Consequences: On a 1440 x 900 screen the first row starts at 370 px and nine rows are in
+  sight, against 172 px and twelve without the radar, and 234 px and eleven before the
+  January steps. A filter pass takes about 2 ms longer on a laptop (7.5 ms with the
+  processor slowed four times). Sizes are measured only when the radar's own size
+  changes, so a press on a filter costs no page layout. Tests:
+  `tests/js/plot.test.mjs`, `tests/radar.mjs`.
+- Alternatives considered: a round radar in place of the list, and a turning sweep
+  (names unreadable, nothing gained; dropped in the review); the path in every row
+  (137 paths at once say nothing); naming every mark (names would touch); a canvas (no
+  tokens, no high contrast, one more drawing for print).
 
 ## ADR-076: Events End At The Deadline, And Small Finishes
 

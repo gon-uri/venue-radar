@@ -80,6 +80,17 @@ class PageFeatureTests(unittest.TestCase):
             self.assertNotRegex(name, r"est\.|[Ee]stimated|[()]")
         self.assertNotIn("time est.", self.html)
 
+    def test_radar_frame_stands_before_the_list_without_any_claim(self) -> None:
+        # ADR-083: rows and key come with the page, so the list never moves; the scripts
+        # draw the marks. The numbers and dates are never printed, they would be old.
+        frame = re.search(r'<section class="radar" id="radar".*?</section>', self.html, re.S).group(0)
+        self.assertLess(self.html.index('id="radar"'), self.html.index('id="deadlines-body"'))
+        rows = re.findall(r'<button type="button" data-row="([^"]+)" aria-pressed="false"[^>]*><span class="radar-name">([^<]+)</span></button>', frame)
+        self.assertEqual(rows, [(family["id"], family["chip"].replace("&", "&amp;")) for family in TOPIC_CATALOG["families"]])
+        self.assertIn('<svg aria-hidden="true" focusable="false">', frame)
+        self.assertNotRegex(frame, r"\d{4}|<circle|<path")
+        self.assertRegex(self.html, r"<noscript><style>[^<]*\.radar[^<]*display:\s*none")
+
     def test_head_has_search_and_preview_metadata(self) -> None:
         self.assertIn(f"<title>{PAGE_TITLE.replace('&', '&amp;')}</title>", self.html)
         self.assertIn(f'<meta property="og:image" content="{SOCIAL_CARD_URL}">', self.html)

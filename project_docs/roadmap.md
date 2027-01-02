@@ -48,7 +48,7 @@ below are history, not instructions to reimplement old designs.
   3. calmer rows, estimates shown with their likely weeks, "Registered papers
   only"; 4. filters with live numbers, the matched topic first, a working Back
   button; 5. "I have a <paper> ready on <day>", with Plan B on the same rule (ADR-082);
-  6. a still radar that takes over the starred timeline; 7. motion, only within
+  6. a still radar that takes over the starred timeline (ADR-083); 7. motion, only within
   4 ms per frame of today's page; 8. the phone layout as one package; 9. venue
   pages that open with the answer, then one page per field.
 - Completed filter/sharing polish: always-visible Clear filters aligned with

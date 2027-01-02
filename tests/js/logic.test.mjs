@@ -10,10 +10,10 @@ const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), '
 // A function, because the formatters keep the time zone in which they were made.
 const load = () => {
   const context = vm.createContext({Intl, Date});
-  vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, ownTime, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
+  vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, ownTime, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, pathOf, venuePath, comparedEditions};`, context);
   return context.api;
 };
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels} = load();
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, pathOf, venuePath, comparedEditions} = load();
 const MIN = 60e3;
 const HOUR = 60 * MIN;
 const DAY = 24 * HOUR;
@@ -379,12 +379,12 @@ test('countdown urgency: final under 48 h, soon under 7 days, estimates stay cal
   assert.equal(urgencyLevel(now - hour, now), 'calm');
 });
 
-test('timeline: the paper route ahead, then a sent paper, then other submissions (ADR-074)', () => {
+test('path of a venue: the paper route ahead, then a sent paper, then other submissions (ADR-074)', () => {
   const now = Date.UTC(2026, 11, 24);
   const at = (month, day) => Date.UTC(2027, month - 1, day);
   const past = Date.UTC(2026, 10, 1);
   const papers = new Set(['full_paper', 'regular_paper', 'short_paper']);
-  const dates = (details, start = '2027-07-01', confidence = 'confirmed') => timelineDates(details, start, confidence, now, TYPES, papers);
+  const dates = (details, start = '2027-07-01', confidence = 'confirmed') => venuePath(details, start, confidence, now, TYPES, papers);
   const type = (item) => item && item.type;
   // The main paper wins over an earlier short one, with its own gate and the decision after it.
   const full = dates([{type: 'short_paper', time: at(1, 5)}, {type: 'full_paper', time: at(2, 1)},
@@ -407,10 +407,10 @@ test('timeline: the paper route ahead, then a sent paper, then other submissions
   assert.equal(dates([], '2026-12-24'), null, 'a meeting that has started is left out');
 });
 
-test('timeline: one line per edition to submit to or waiting for (ADR-074)', () => {
+test('compared venues: one line per edition to submit to or waiting for (ADR-074)', () => {
   const now = 100;
   const edition = (id, submission, conference) => ({id, dates: {submission: submission && {time: submission}, conference: {time: conference}}});
-  const ids = (list) => [...timelineEditions(list, now)].map((item) => item.id).join();
+  const ids = (list) => [...comparedEditions(list, now)].map((item) => item.id).join();
   assert.equal(ids([edition('b', 400, 500), edition('a', 50, 200), edition('c', 700, 800)]), 'a,b');
   assert.equal(ids([edition('b', null, 500), edition('a', null, 200)]), 'a', 'no submission at all: the next meeting');
   assert.equal(ids([{id: 'x', dates: null}]), '');
@@ -419,13 +419,16 @@ test('timeline: one line per edition to submit to or waiting for (ADR-074)', () 
   assert.equal(ids([overdue, edition('b', 400, 500)]), 'o', 'an estimate that has just passed is still the next one');
 });
 
-test('timeline: month marks thin out and labels never touch (ADR-074)', () => {
-  const start = Date.UTC(2026, 11, 24);
-  const end = Date.UTC(2027, 8, 27);
-  const months = (width) => [...monthTicks(start, end, width)].map((time) => new Date(time).getUTCMonth() + 1);
-  assert.deepEqual(months(900), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
-  assert.deepEqual(months(340), [1, 3, 5, 7, 9]);
-  assert.deepEqual([...spreadLabels([50, 150], [40, 40], 200)], [30, 130], 'centred when there is room');
-  assert.deepEqual([...spreadLabels([50, 60, 195], [40, 40, 40], 200)], [30, 76, 160]);
-  assert.deepEqual([...spreadLabels([190, 195], [40, 40], 200)], [114, 160], 'pushed back from the edge');
+test('path of a submission: its own first step and the decision that follows (ADR-083)', () => {
+  const at = (month, day) => Date.UTC(2027, month - 1, day);
+  const paper = {type: 'full_paper', time: at(1, 22)};
+  const gate = {type: 'abstract', time: at(1, 14), gate_for: 'full_paper'};
+  const early = {type: 'notification', time: at(1, 10)};
+  const decision = {type: 'notification', time: at(5, 3)};
+  const path = pathOf([decision, paper, early, gate, {type: 'final_notification', time: at(6, 1)}], paper, '2027-07-31', 'confirmed');
+  assert.deepEqual([path.first, path.submission, path.decision, path.conference.time], [gate, paper, decision, at(7, 31)]);
+  // A step that only follows the paper is no first step; without a decision or a date the rest remains.
+  const other = pathOf([paper, {...gate, time: at(2, 1)}], paper, '2027-07-31', 'estimated');
+  assert.deepEqual([other.first, other.decision, other.conference.estimated], [null, null, true]);
+  assert.equal(pathOf([gate], null, '2027-07-31', 'confirmed').submission, null);
 });

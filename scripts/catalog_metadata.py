@@ -50,6 +50,14 @@ def validate_catalog_metadata(topics: set[str], families: dict, cities: dict) ->
     labels = families.get('labels', {})
     if not isinstance(labels, dict) or set(labels) != topics or not all(isinstance(value, str) and value.strip() for value in labels.values()):
         errors.append('Every controlled topic must have one display label')
+    # A row of the radar holds 20 characters: a longer label needs a short name (ADR-083).
+    short = families.get('short', {})
+    if not isinstance(short, dict) or not set(short) <= topics \
+            or not all(isinstance(value, str) and 0 < len(value.strip()) <= 20 for value in short.values()):
+        errors.append('Short topic names must belong to controlled topics and have at most 20 characters')
+    elif isinstance(labels, dict):
+        errors.extend(f'{topic}: a label over 20 characters needs a name under short:' for topic, label in labels.items()
+                      if len(str(label)) > 20 and topic not in short)
     locations = set()
     for key, city in cities.items():
         if not isinstance(city, dict):

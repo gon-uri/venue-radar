@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clearFilters, showClosed, tokenColor} from './ui.mjs';
+import {clearFilters, openMap, showClosed, tokenColor} from './ui.mjs';
 
 
 
@@ -21,7 +21,7 @@ export async function checkDynamicsNeuroscience(page) {
   assert(await row('iccn-2026').isVisible());
   assert.equal(await row('iccn-2026').locator('[data-submission-status]').getAttribute('data-kind'), 'unknown');
   assert(!(await row('nodycon-2026').isVisible()));
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   assert(await page.locator('.city-marker[title^="Rochester, New York"]').isVisible());
   assert.equal(await page.locator('.city-marker[title*="ICCN 2026"]').count(),0);
   if (!(await page.locator('#filter-details').evaluate(d=>d.open))) {

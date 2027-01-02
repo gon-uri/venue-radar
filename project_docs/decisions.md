@@ -18,7 +18,7 @@ explicit refinements take precedence. Current rules live in
 | Direct ranks and historical rates | ADR-012/014/018/025 |
 | Eight central families and curated leaves/scopes | ADR-028/030/036; ADR-020's earlier seven-family matching is superseded |
 | Submission action/status/countdown/ordering | ADR-032 refines ADR-013 and supersedes the relevant parts of ADR-016 |
-| Offline confirmed-city map | ADR-021; tab naming refined by ADR-034 |
+| Offline confirmed-city map | ADR-021; tab naming refined by ADR-034; loaded on demand since ADR-079 |
 | Brand, licensing, copy and community | ADR-022/023/026/034; ADR-041 (README showcase, dark banner and the current subtitle; refines ADR-034) |
 | Filters and default opportunities | ADR-025/033; responsive defaults refined by ADR-035; ADR-049 adds the always-visible bar (search, family and archival chips) and a collapsed More filters panel at all widths; ADR-051 adds "Due within" time-range buttons |
 | Mobile cards and visual hierarchy | ADR-035 and its approved 36px refinement; ADR-039 adds the mobile next-step line; ADR-049 replaces the full-width More info bar with a 44px corner chevron and puts the archival tag beside the status |
@@ -2093,6 +2093,28 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: listing passed estimates first (they would push real
   deadlines down); no time limit (stale guesses would pile up); changing the
   stored estimate automatically (dates are only changed after a source check).
+
+## ADR-079: Load The Map Code When The Map Is Opened
+
+- Status: Accepted. Step 2 of the build order the owner approved on 2027-01-02.
+- Date: 2027-01-02
+- Context: The page stood at 493 KB gzipped, close to the project's 500 KB
+  limit, and the next design steps need room. Leaflet, the land shapes and the
+  map code were 84 KB of it, but only the second tab uses them.
+- Decision: `build_site.py` writes them to `docs/static/map.js` and `map.css`.
+  The page loads both when a reader points at the Conferences & Map tab,
+  reaches it with the keyboard or opens it, and when a shared link starts there.
+  A hash of each file's content in its address replaces an old cached copy. The
+  files hold no conference data: what the map shows stays in the page, so page
+  and map cannot disagree. While they load, the map's space reads "Loading the
+  map…"; if they cannot load, the existing message points to the table below.
+- Consequences: The first visit downloads 84 KB less. A saved copy of
+  `index.html` alone has no map, only its table. The page's own styles still
+  come after Leaflet's. Tests: `tests/map_loading.mjs`,
+  `tests/test_site_assets.py`.
+- Alternatives considered: loading the map after the page has finished (every
+  visitor would still download it); replacing the `:has()` style rules by
+  classes (measured: under 0.5 ms per action, not worth the code).
 
 ## ADR-076: Events End At The Deadline, And Small Finishes
 

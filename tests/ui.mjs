@@ -11,6 +11,12 @@ export async function clearFilters(page) {
   await showClosed(page, true);
 }
 
+// The map code loads when the tab is first opened (ADR-079).
+export async function openMap(page) {
+  await page.locator('#tab-conferences').click();
+  await page.waitForFunction(() => mapCode === 'ready');
+}
+
 // Resolve a theme token to the computed colour, so checks follow the tokens (ADR-057).
 export async function tokenColor(page, name) {
   return page.evaluate(token => {

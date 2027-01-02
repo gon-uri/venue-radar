@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import base64
+import hashlib
 import re
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -1105,6 +1106,25 @@ def _topic_filter() -> str:
     return '<fieldset class="topic-filter"><legend>Topics &amp; Subtopics</legend><div class="topic-tree">' + ''.join(families) + '</div></fieldset>'
 
 
+def _map_files() -> dict[str, str]:
+    """Code and styles that only the map needs, by file name in docs/static/.
+    The page loads them when the map is first opened (ADR-079). They hold no
+    conference data, so a data update does not change them."""
+    vendor = {name: (ASSETS_DIR / 'vendor' / name).read_text(encoding='utf-8').strip()
+              for name in ('Leaflet-LICENSE', 'Lucide-LICENSE', 'leaflet.js', 'leaflet.css', 'world-land.geojson', 'globe.svg')}
+    notice = f"/* Leaflet\n\n{vendor['Leaflet-LICENSE']}\n*/"
+    icon_notice = f"/* Globe icon: Lucide\n\n{vendor['Lucide-LICENSE']}\n*/"
+    land = json.dumps(_round_coordinates(json.loads(vendor['world-land.geojson'])), separators=(',', ':'))
+    return {
+        'map.css': f"{notice}\n{vendor['leaflet.css']}\n",
+        'map.js': '\n'.join([
+            notice, vendor['leaflet.js'],
+            f'const VENUE_MAP_LAND = {land};', icon_notice,
+            f"const VENUE_MAP_RESET_ICON = {json.dumps(vendor['globe.svg'])};",
+            (ASSETS_DIR / 'map.js').read_text(encoding='utf-8')]),
+    }
+
+
 def build_site(
     data_path: Path = DATA_PATH,
     docs_dir: Path = DOCS_DIR,
@@ -1161,8 +1181,6 @@ def build_site(
     # Base layout/component styles, then site.css brand and responsive overrides.
     base_css = (ASSETS_DIR / 'base.css').read_text(encoding='utf-8')
     custom_css = (ASSETS_DIR / 'site.css').read_text(encoding='utf-8')
-    leaflet_css = (ASSETS_DIR / 'vendor' / 'leaflet.css').read_text(encoding='utf-8')
-    leaflet_js = (ASSETS_DIR / 'vendor' / 'leaflet.js').read_text(encoding='utf-8')
     custom_js = (ASSETS_DIR / 'site.js').read_text(encoding='utf-8')
     # Core client logic lives in assets/ (pure helpers first) instead of this template.
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
@@ -1173,11 +1191,13 @@ def build_site(
                                'planBTypes': sorted(PLAN_B_TYPES),
                                'decisionTypes': sorted(DECISION_TYPES),
                                'movedEditions': moved}, separators=(',', ':')).replace('</', '<\\/')
-    map_data = json.dumps({
-        'events': map_events(listed, cities),
-        'land': _round_coordinates(json.loads((ASSETS_DIR / 'vendor' / 'world-land.geojson').read_text())),
-        'resetIcon': (ASSETS_DIR / 'vendor' / 'globe.svg').read_text(encoding='utf-8'),
-    }, separators=(',', ':')).replace('</', '<\\/')
+    map_data = json.dumps(map_events(listed, cities), separators=(',', ':')).replace('</', '<\\/')
+    (docs_dir / 'static').mkdir(exist_ok=True)
+    map_links = {}
+    for name, text in _map_files().items():
+        (docs_dir / 'static' / name).write_text(text, encoding='utf-8')
+        # Browsers may cache the files, so their address changes with them.
+        map_links[name] = f"static/{name}?v={hashlib.sha256(text.encode()).hexdigest()[:8]}"
     calendar_icon = (ASSETS_DIR / 'vendor' / 'calendar-plus.svg').read_text(encoding='utf-8')
     calendar_menu = _calendar_menu(conferences, calendar_icon)
     successors = _successors(conferences)
@@ -1191,7 +1211,7 @@ def build_site(
     star_icon = (ASSETS_DIR / 'vendor' / 'star.svg').read_text(encoding='utf-8')
     vendor_notices = '\n\n'.join(
         (ASSETS_DIR / 'vendor' / name).read_text(encoding='utf-8')
-        for name in ['Leaflet-LICENSE', 'Lucide-LICENSE', 'Sora-OFL.txt', 'Inter-OFL.txt', 'GeistMono-OFL.txt']
+        for name in ['Lucide-LICENSE', 'Sora-OFL.txt', 'Inter-OFL.txt', 'GeistMono-OFL.txt']
     ).replace('--', '- -')
     vendor_notices = '\n'.join(line.rstrip() for line in vendor_notices.splitlines())
 
@@ -1224,7 +1244,7 @@ def build_site(
   <meta name="twitter:image" content="{_attr(SOCIAL_CARD_URL)}">
   <link rel="icon" type="image/svg+xml" sizes="any" href="{favicon}">
   <style>
-{base_css}    {leaflet_css}
+{base_css}
     @font-face {{ font-family: Sora; font-style: normal; font-weight: 600; font-display: swap;
       src: url(data:font/woff2;base64,{fonts['sora-latin-600']}) format('woff2'); }}
     @font-face {{ font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap;
@@ -1372,7 +1392,7 @@ def build_site(
       </div>
 
       <div class="tab-panel" id="panel-conferences" role="tabpanel" aria-labelledby="tab-conferences" data-tab-panel="conferences" hidden>
-        <section class="map-section" aria-label="Confirmed upcoming conference locations">
+        <section class="map-section" aria-label="Confirmed upcoming conference locations" data-map-script="{_attr(map_links['map.js'])}" data-map-style="{_attr(map_links['map.css'])}">
           <div class="map-layout">
             <div id="conference-map" aria-label="World map of confirmed upcoming conferences"></div>
             <div class="city-index" id="city-index">
@@ -1446,15 +1466,13 @@ def build_site(
       <div class="author-links"><a href="https://www.su.se/profiles/g/gour8957">University profile</a><a href="https://scholar.google.com/citations?user=q5sweuIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/gon-uri">GitHub</a><a href="changes/">Recent deadline changes</a><a href="conferences.json">Download the data (JSON)</a><a href="https://github.com/gon-uri/venue-radar/blob/main/LICENSE">Code: MIT</a><a href="https://github.com/gon-uri/venue-radar/blob/main/CONTENT-LICENSE.md">Original content: CC BY 4.0</a></div>
     </footer>
   </main>
-  <script>const venueMapData = {map_data};
+  <script>const venueMapEvents = {map_data};
   {custom_js}</script>
   <script type="application/json" id="venue-config">{venue_config}</script>
   <script>{visits_js}</script>
   <script>{logic_js}
 {timeline_js}
 {core_js}</script>
-  <script>{leaflet_js}
-  updateConferenceMap();</script>
 </body>
 </html>
 """

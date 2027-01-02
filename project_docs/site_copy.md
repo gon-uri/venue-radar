@@ -323,6 +323,7 @@ Approved by the owner on 2026-12-31:
 - Calendar events: "Deadline: January 14, 2027 23:59 AoE, when this event ends";
   for notifications "Expected by: ...".
 - Subscribe pickers: "Choose a field…", "Choose a topic…", "Choose a series…".
+- Conferences & Map, while the map code arrives (ADR-079): "Loading the map…".
 - Conferences & Map: "125 confirmed on the map" (was "125 confirmed editions in
   94 cities").
 - Phone filter sheet: "Clear filters" (existing words, second place).

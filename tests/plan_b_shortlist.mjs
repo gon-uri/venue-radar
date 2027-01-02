@@ -43,21 +43,50 @@ export async function checkPlanBAndShortlist(page, url) {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-deadlines', 'The focus stays near the list');
   assert.doesNotMatch(page.url(), /after=/);
   // ADR-078: rows show what is left after the decision. ICME's main papers close
-  // before ICASSP answers, so its row offers the workshop papers instead.
+  // before ICASSP answers, so its row offers the workshop papers instead, and says so
+  // although main papers are still open today (ADR-080).
   const icme = page.locator('[data-deadline-group][data-edition="icme-2027"]');
   const step = () => icme.locator('[data-next-what]').innerText();
+  const note = icme.locator('[data-papers-note]:visible');
   const usual = await step();
+  assert.equal(await note.count(), 0);
   const follow = async (edition) => {
     await page.goto(`${base}?after=${edition}`);
     await freeze();
   };
   await follow('icassp-2027');
-  assert.match(await step(), /^Workshop paper/);
+  assert.equal(await step(), 'Workshop paper');
   assert.notEqual(await step(), usual);
+  assert.deepEqual(await note.allInnerTexts(), ['Main papers closed']);
+  assert.match(await note.getAttribute('data-tip'), /^Main papers close Dec 30, before that decision\./);
   const early = () => page.evaluate(() => deadlineGroups.filter(row => !row.hidden && stateByRow.get(row).action.time <= focus.decision.time).length);
   assert.equal(await early(), 0, 'No row in a Plan B is dated before the decision');
   await banner.locator('[data-focus-clear]').click();
   assert.equal(await step(), usual, 'Leaving the Plan B restores the usual step');
+  assert.equal(await note.count(), 0);
+  // Papers registered in time are no Plan B: AAMAS's Blue Sky abstract closed on
+  // November 5, after WSDM's decision; only its registered papers are still due.
+  await follow('wsdm-2027');
+  await page.evaluate(() => { Date.now = () => Date.parse('2026-11-07T12:00:00Z'); focus = planBFocus('wsdm-2027'); applyFilters(); });
+  assert(!(await visible()).includes('aamas-2027'));
+  await banner.locator('[data-focus-clear]').click();
+  assert((await visible()).includes('aamas-2027'));
+  // The same in a tab that stays open while a first step closes: IJCAI's abstract on January 5.
+  const setDay = (edition, time) => page.evaluate(([edition, time]) => { Date.now = () => Date.parse(time); focus = planBFocus(edition); applyFilters(); }, [edition, time]);
+  await setDay('aaai-2027', '2027-01-05T11:58:00Z');
+  assert((await visible()).includes('ijcai-2027'));
+  await page.evaluate(() => { Date.now = () => Date.parse('2027-01-05T12:00:00Z'); refreshInPlace(); });
+  const kept = await visible();
+  assert(!kept.includes('ijcai-2027'));
+  await page.evaluate(() => { focus = planBFocus('aaai-2027'); applyFilters(); });
+  assert.deepEqual(kept, await visible(), 'As after a reload');
+  assert.equal(await page.locator('#result-count').getAttribute('title'), '', 'Nothing is listed that does not count as open');
+  // After the decision the rows speak of today: the note stands beside the step that is left.
+  const interspeech = page.locator('[data-deadline-group][data-edition="interspeech-2027"] [data-papers-note]:visible');
+  await setDay('icassp-2027', '2027-03-04T12:00:00Z');
+  assert.match(await interspeech.getAttribute('data-tip'), /^Main papers closed \w{3} \d+( \(estimated\))?\./);
+  await banner.locator('[data-focus-clear]').click();
+  await freeze();
   // A link to an open venue outside the Plan B leaves it, without listing closed venues.
   await follow('pakdd-2027');
   await page.evaluate(() => { location.hash = '#icml-2027'; });
@@ -127,5 +156,5 @@ export async function checkPlanBAndShortlist(page, url) {
   }
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
   await page.setViewportSize({width: 1440, height: 1000});
-  console.log(`Plan B and shortlist passed: ${rows.length} Plan B venues for PAKDD 2027, paper routes only, share link, star these, both tabs, phones.`);
+  console.log(`Plan B and shortlist passed: ${rows.length} Plan B venues for PAKDD 2027, paper routes only, no registered papers, share link, star these, both tabs, phones.`);
 }

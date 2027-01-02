@@ -69,7 +69,8 @@ Approved with ADR-039 (implementation proposal; adjust wording here first):
   Subscribe from web, then paste a copied link. Google can take up to a day to
   refresh. Single-edition files are in the Conferences & Map table.
 - Cutoffs: "October 30, 2026 · 20:00 UTC", then "Your time: ...".
-- Closed rows: "Next: <successor short title> · ~<Mon YYYY> (est.)".
+- Closed rows: "Next: <successor short title> · around <Mon YYYY>", without "around"
+  when that date is published (ADR-080; was "~<Mon YYYY> (est.)").
 - Empty deadlines view: "No open or upcoming submission options match these
   filters. N matching conferences are closed or have no announced deadline."
   with Show them, Clear filters and Request a conference; otherwise "No
@@ -85,11 +86,7 @@ Approved with ADR-040:
   "Conference deadlines for machine learning, AI, neuroscience, healthcare,
   complex systems and control, with live countdowns, rankings, acceptance rates
   and auto-updating calendars." The same text feeds the Open Graph and X tags.
-- Status guide (now "What do the tags mean?", below the table; ADR-073). It
-  defines each tag, "~3 weeks" ("Estimated countdown."; estimates use one coarse
-  unit since ADR-044), "(time est.)" ("Official day; the cutoff hour is not
-  announced.") and "*" ("Official sources disagree on the cutoff; the earliest
-  stated time is shown, with the note in the opened row.").
+- Status guide, below the table: see [Calmer Rows](#calmer-rows-adr-080-2027-01-02).
 - Evidence line: "Call for papers" or "Previous call", "Dates source" or
   "Previous dates" (a link to an older year's page says Previous), "Checked
   <Mon D, YYYY>", Hybrid/Online, "Dates estimated", "Copy link", "Report
@@ -208,16 +205,15 @@ Approved by the owner on 2026-11-25.
 - Chevron accessible name: "Show schedule and sources for <name>" /
   "Hide schedule and sources for <name>"; its column heading is "Details"
   (screen readers only).
-- The collapsed Next milestone cell shows a short label: long parenthetical
-  qualifiers (16+ characters) move to the opened timeline.
+- The collapsed Next milestone cell shows the step's short name (ADR-080).
 - The opened timeline marks passed stops "Passed"; a phone card's schedule is
   headed "Schedule".
 
 ## Search And Deadline Rows (ADR-069, approved 2026-12-22)
 
-- Under each name on Upcoming Deadlines: "<place>" and "<Jul 13–17, 2027>",
-  plus "(est.)" (tooltip "Conference dates estimated") when estimated, and
-  "Location to be announced" when the place is unknown.
+- Under each name on Upcoming Deadlines: dates, then place, "Jul 13–17 · Xiamen,
+  China" since ADR-080, plus "(est.)" (tooltip "Conference dates estimated") when
+  estimated, and "No place yet" when the place is unknown.
 - Search with no match: "No conferences match "<search>"." with the button
   "Search for "<closest word>"" when one is close.
 
@@ -261,14 +257,65 @@ Approved by the owner on 2026-11-25.
 ## Passed Estimates (ADR-078, 2027-01-02)
 
 - Time left: "any day"; screen readers: "Any day now, estimated".
-- Next deadline: "Expected by <Month D, YYYY>" (our estimate plus two weeks, at
-  the latest the day before the meeting) with the tag "Estimated". Its tip: "Our
+- Next deadline: "Expected by <Mon D>" (our estimate plus two weeks, at the
+  latest the day before the meeting). Its tip: "Our
   estimated date has passed, but the organizers had not published one when we
   last checked."
 - Venue page: "<Step>: any day now". Starred timeline: "any day" and "<Submission
   due> any day now, estimated for <Mon D, YYYY>".
 - Estimated calendar events: "Estimated day only. Check the organizer's call for
   the real date and time." (was "Estimated day only; no cutoff hour stored. ...").
+
+## Calmer Rows (ADR-080, 2027-01-02)
+
+Listed for the owner in the pull request:
+
+- Time left: "9 days", "3 d 20 h", "5 h 12 min", "~7 h" (the last day before a
+  cutoff whose hour is not published), "~3 weeks", "any day", "Closed". Below it "Tue 12:59 your time"
+  on the reader's own clock. Screen readers hear whole sentences, such as "6 days
+  left, exact hour unannounced".
+- Next milestone: "Mon, Jan 4" with "23:59 AoE" or "no hour given"; "Around May 4 ·
+  Apr 13 – May 18"; "was Dec 30". The year appears only when it is not this one. Tip
+  of the window: "Not confirmed by the organizers yet; usually our estimate from
+  earlier editions. About 8 of 10 official dates fell in such a window. Check the
+  organizers' call."
+- Step names: short ("Full paper", "Abstract", "Mandatory abstract"), from
+  `short_label` or from the label; the full label is the tooltip.
+- Notes beside the step: "Main papers closed", tip "Main papers closed Oct 23,
+  2026. The rank and the acceptance rate describe main papers.", with "(estimated)"
+  after a day that is our estimate, "Papers registered in time are due Jan 11."
+  while that is ahead, and "Main papers close <day>, before that decision." in a
+  Plan B while that day is ahead; "Registered papers only", tip "The
+  required first step closed on Jan 4. Only papers registered by then can still be
+  submitted.", and "Open to: papers registered in time" in the opened row.
+- Count: "136 open"; its tooltip and the screen-reader text add ", and 1 for
+  registered papers only".
+- Opened row: "8 days" or "~3 months" between two steps; "Add to calendar" (tip
+  "All dates of <name>, as a calendar file"); "Topics: …"; "Size: …" on narrow
+  tables. Otherwise the words of ADR-050, ADR-073 and ADR-075.
+- Guide, "What do the marks and tags mean?": filled mark "The organizers published
+  this date."; ring "Not confirmed by the organizers yet; usually our estimate from
+  earlier editions. The row names the day we expect and the weeks it may fall in;
+  about 8 of 10 official dates fell in such a window."; amber "Due within seven
+  days. In the last two days the time stands in an amber box."; "any day"
+  "Our estimated date is less than a week away, or passed in the last two weeks.";
+  "Open now" "The submission site is confirmed open."; "Opens Jan 5" "The organizers
+  announced when submissions open."; "Main papers closed" "Only other tracks still
+  take new work. The rank and the acceptance rate describe main papers.";
+  "Registered papers only" "A required first step has closed. Papers registered by
+  then can still be submitted."; "Deadline unannounced" "The meeting is known but no
+  call is published yet."; "Non-archival" "Accepted work is not published in
+  proceedings."; "was Dec 30" "The organizers changed a date they had published.";
+  "no hour given" "Official day; the cutoff hour is not announced, so the time left
+  counts whole days, and about how many hours on the last day."; "*" "Official sources disagree on the cutoff; the earliest
+  stated time is shown, with the note in the opened row."; circle, diamond, square
+  "In an opened row: a step of yours, the decision, the meeting. An outline is our
+  estimate."
+- Small texts: "No place yet", "Europe, no city yet", "Mexico or Central America, no
+  city yet"; a single "–" with the tip "No ICORE 2026 main-track rank and no direct
+  CCF 2026 rank" (screen readers: "Unranked"). Venue pages: "<Step> (registered
+  papers only): 5 d 23 h left" once its required first step has closed.
+- README question: "What do "~", "Around" and "no hour given" mean?"
 
 ## Deadline Changes (ADR-072)
 
@@ -286,8 +333,8 @@ Approved by the owner on 2026-12-24:
 
 Approved by the owner on 2026-12-24:
 
-- Row tags: "Estimated", "Open now", "Opens Jan 26", "Deadline unannounced"
-  (existing) and "Non-archival" (existing). Confirmed dates carry no tag.
+- Row tags: "Open now", "Opens Jan 26", "Deadline unannounced" and
+  "Non-archival". "Estimated" went with ADR-080: the date itself says it.
 - Opened row: "Deadline: confirmed" or "estimated"; "Submission site: open",
   "opens Jan 26" or "opening not verified".
 - Toolbar: "137 open"; "Show 42 closed" / "Hide closed", with the tooltip
@@ -297,11 +344,7 @@ Approved by the owner on 2026-12-24:
   cards shorten the label to "Accept.".
 - Header: "Auto-updating .ics feeds · Recent deadline changes". Phones hide this
   line and the introduction.
-- Guide below the table, "What do the tags mean?": "Projected from the previous
-  edition or not yet confirmed by the organizers. Dates without this tag are
-  confirmed."; "The submission site is confirmed open."; "The organizers
-  announced when submissions open."; "The meeting is known but no call is
-  published yet."; "Accepted work is not published in proceedings."
+- Guide below the table: see [Calmer Rows](#calmer-rows-adr-080-2027-01-02).
 
 ## Timeline Of Starred Venues (ADR-074)
 

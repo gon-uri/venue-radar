@@ -15,6 +15,7 @@ export async function checkVenueFeatures(page, url) {
   // Confirmed exact cutoffs show their recorded clock; estimates never do.
   const mlsysSummary = row('mlsys-2027').locator('.next-summary');  // ADR-068 collapsed summary
   // MLSys: CFP says 20:00 UTC, homepage 12:00 PDT; the earliest instant is stored with a note.
+  assert.equal(await mlsysSummary.locator('[data-next-when]').innerText(), 'Fri, Oct 30 12:00 UTC-7*');
   assert.equal(await mlsysSummary.locator('.deadline-clock').innerText(), '12:00 UTC-7');
   assert.equal(await mlsysSummary.locator('.cutoff-note-mark').innerText(), '*');
   const [markBox, clockBox] = await Promise.all([mlsysSummary.locator('.cutoff-note-mark'), mlsysSummary.locator('.deadline-clock')]
@@ -35,7 +36,11 @@ export async function checkVenueFeatures(page, url) {
   assert.equal(await ida.locator('.cutoff-notes p').count(), 1, 'A note shared by several milestones appears once');
   assert(await ida.locator('.cutoff-note-mark').count() > 1, 'Each affected date keeps its asterisk');
   await ida.locator('.deadline-toggle').click();
+  // ADR-080: an estimate names the day we expect and the weeks it may fall in; a day without an hour says so.
+  const when = id => row(id).locator('[data-next-when] > span').allInnerTexts();
+  assert.deepEqual(await when('uai-2027'), ['Around Feb 25, 2027', 'Feb 4 – Mar 11']);
   assert.equal(await row('uai-2027').locator('.deadline-clock').count(), 0, 'Estimated rows have no clock');
+  assert.deepEqual(await when('ifac-sysid-2027'), ['Sun, Oct 11', 'no hour given']);
   assert.equal(await row('ifac-sysid-2027').locator('.next-summary .deadline-clock').count(), 0,
     'Date-only cutoffs have no clock');
   assert.match(await row('aamas-2027').locator('.next-summary .deadline-clock').innerText(), /^23:59 AoE$/);
@@ -65,24 +70,25 @@ export async function checkVenueFeatures(page, url) {
 
   // An empty filtered view explains hidden closed rows and offers to show them.
   await showClosed(page, false);
-  await search('aistats 2027');
+  await search('iclr 2027');
   assert(await page.locator('#deadlines-empty').isVisible());
   assert.match(await page.locator('#deadlines-empty').innerText(), /1 matching conference is closed/);
   assert(await page.locator('#show-hidden').isVisible());
   await page.locator('#deadlines-empty').getByRole('button', {name: 'Show it'}).click();
   assert(!(await onlyOpen(page)));
   assert(await page.locator('#show-hidden').evaluate(input => document.activeElement === input), 'Focus stays on a stable control');
-  assert(await row('aistats-2027').isVisible());
+  assert(await row('iclr-2027').isVisible());
   assert(!(await page.locator('#deadlines-empty').isVisible()));
-  const successor = row('aistats-2027').locator('[data-successor-link]');
+  const successor = row('iclr-2027').locator('[data-successor-link]');
   assert(await successor.isVisible(), 'Closed editions link their tracked successor');
-  assert.match(await successor.innerText(), /^Next: AISTATS 2028 · ~Sep 2027 \(est\.\)$/);
+  assert.equal(await successor.innerText(), 'Next: ICLR 2028 · around Sep 2027');
+  assert.equal(await row('ieee-cdc-2026').locator('[data-successor-link]').textContent(), 'Next: IEEE CDC 2027 · Mar 2027', 'A published date needs no "around"');
   // The successor row is hidden by the "2027" search; following the link reveals it.
-  assert(!(await row('aistats-2028').isVisible()));
+  assert(!(await row('iclr-2028').isVisible()));
   await successor.click();
-  assert(await row('aistats-2028').isVisible(), 'Successor link reveals a filtered-out successor');
-  assert(await row('aistats-2028').locator('td a').first().evaluate(link => document.activeElement === link));
-  assert.equal(await row('aistats-2028').getAttribute('data-expanded'), 'true', 'The row opens, as after any link to an edition');
+  assert(await row('iclr-2028').isVisible(), 'Successor link reveals a filtered-out successor');
+  assert(await row('iclr-2028').locator('td a').first().evaluate(link => document.activeElement === link));
+  assert.equal(await row('iclr-2028').getAttribute('data-expanded'), 'true', 'The row opens, as after any link to an edition');
   await search('');
   await showClosed(page, false);
 
@@ -148,28 +154,29 @@ export async function checkVenueFeatures(page, url) {
   await page.setViewportSize({width: 390, height: 844});
   const nextStep = row('mlsys-2027').locator('.next-summary');
   assert(await nextStep.isVisible());
-  assert.match(await nextStep.innerText(), /October 30, 2026 12:00 UTC-7\*/);
-  assert.match(await nextStep.innerText(), /Research and industrial paper submission/);
+  assert.match(await nextStep.innerText(), /^Fri, Oct 30 12:00 UTC-7\*$/m);
+  assert.match(await nextStep.innerText(), /^Research & industrial paper$/m);
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'Mobile next step fits');
   await showClosed(page, true);
-  const milestoneCell = row('aistats-2027').locator('td[data-label="Next milestone"]');
+  const milestoneCell = row('iclr-2027').locator('td[data-label="Next milestone"]');
   const summary = await milestoneCell.locator('.next-summary').boundingBox();
   const next = await milestoneCell.locator('[data-successor-link]').boundingBox();
   assert(Math.abs(next.x - summary.x) < 2 && next.y > summary.y, 'Mobile successor link sits under the milestone');
   await showClosed(page, false);
   await page.setViewportSize({width: 1440, height: 1000});
 
-  // Tablet: headers, names and status pills wrap between words, never inside
-  // them (the previous build split "Size" and 78 cells at 768px).
+  // Tablet: headers, names, places, dates and notes wrap between words, never inside
+  // them (an earlier build split "Size" and 78 cells at 768px).
+  const texts = ['th:not(.toggle-col)', 'td[data-label="Conference"] a', '.where', '.own-clock', '.day', '.window', '.deadline-clock', '.no-hour', '.next-what', '.status-tag', '.papers-note', '.archival-tag'];
   for (const width of [768, 820, 900]) {
     await page.setViewportSize({width, height: 1024});
-    const splits = await page.locator(
-      '#panel-deadlines th:not(.toggle-col), #panel-deadlines .status-tag:visible, #panel-deadlines td[data-label="Conference"] a',
-    ).evaluateAll(elements => elements.filter(element => {
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      return range.getClientRects().length > element.textContent.trim().split(/\s+/).length;
-    }).map(element => element.textContent.trim()));
+    const splits = await page.locator(texts.map(part => `#panel-deadlines ${part}:visible`).join()).evaluateAll(elements => elements.flatMap(element =>
+      [...element.textContent.matchAll(/[^\s–/-]+[–/-]?/g)].filter(word => {
+        const range = document.createRange();
+        range.setStart(element.firstChild, word.index);
+        range.setEnd(element.firstChild, word.index + word[0].length);
+        return range.getClientRects().length > 1;
+      }).map(word => `${word[0]} in ${element.textContent}`)));
     assert.deepEqual(splits, [], `No mid-word breaks at ${width}px`);
   }
   await page.setViewportSize({width: 1440, height: 1000});
@@ -180,7 +187,9 @@ export async function checkVenueFeatures(page, url) {
   assert(await fallback.locator('#panel-conferences').isVisible());
   assert(await fallback.locator('#upcoming-conferences-body [data-edition="neurips-2026"] td[data-label="Dates"]').isVisible());
   assert(await fallback.locator('.noscript-note').isVisible());
-  assert(!(await fallback.locator('.status-tag').first().isVisible()), 'No live tags without scripts');
+  assert.equal(await fallback.locator(':is(.status-tag, .papers-note, .own-clock, .time-left):visible').count(), 0, 'No live tags, notes or countdowns without scripts');
+  assert(await fallback.locator('[data-deadline-group][data-edition="icml-2027"] .tag').evaluateAll(tags =>
+    tags.length === 4 && tags.every(tag => tag.getBoundingClientRect().width > 40)), 'Without scripts the row itself names every topic (ADR-080)');
   assert(!(await fallback.locator('#panel-deadlines th', {hasText: 'Time left'}).isVisible()), 'No empty live columns');
   await fallback.locator('#calendar-menu > summary').click();
   assert(await fallback.locator('[data-feed-download]').first().isVisible());

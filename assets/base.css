@@ -28,8 +28,8 @@
       --open-bg: #dff7eb;
       --open-dot: #1a9064;
       --soon: #90540f;
-      --final: #aa373c;
-      --final-dot: #c85c62;
+      --urgent: #9a5212;
+      --on-urgent: #ffffff;
       --closed: #546369;
       --closed-bg: #e7eced;
       --rank-bg: #eff5f6;
@@ -43,7 +43,6 @@
       --shadow: rgba(24, 37, 42, .14);
       --star: #a87400;
       --map-water: #ffffff;
-      --track: #dfe6e7;
       --rank-astar-bg: #1d6b47;
       --rank-astar-fg: #ffffff;
       --rank-a-bg: #dcf2e4;
@@ -52,9 +51,7 @@
       --rank-b-fg: #6e5300;
       --rank-c-bg: #fde4d2;
       --rank-c-fg: #8f4410;
-      --calm-bar: #8aa4aa;
-      --soon-bar: #b76b27;
-      --final-bar: #c85c62;
+      --soon-mark: #b76b27;
       --map-land: #dce5e6;
       --map-coast: #bbc7ca;
       --mark-tile: #0d6064;
@@ -93,8 +90,8 @@
       --open-bg: #163b2c;
       --open-dot: #56cb98;
       --soon: #f7c56d;
-      --final: #f99e9b;
-      --final-dot: #e47b7c;
+      --urgent: #eba941;
+      --on-urgent: #241703;
       --closed: #a6b4b7;
       --closed-bg: #283538;
       --rank-bg: #1b2b2e;
@@ -112,7 +109,6 @@
       --map-coast: #415457;
       --mark-tile: #22989d;
       --mark-blip: #e8787d;
-      --track: #2f3d41;
       --rank-astar-bg: #56c08c;
       --rank-astar-fg: #06211a;
       --rank-a-bg: #173826;
@@ -121,9 +117,7 @@
       --rank-b-fg: #f1cf68;
       --rank-c-bg: #45291a;
       --rank-c-fg: #f6a979;
-      --calm-bar: #61797f;
-      --soon-bar: #eba941;
-      --final-bar: #e47b7c;
+      --soon-mark: #eba941;
     }
     body {
       margin: 0;
@@ -490,7 +484,7 @@
       color: var(--faint);
     }
     .milestone-estimate {
-      color: var(--warn);
+      color: var(--muted);
       font-size: .75rem;
       flex: 0 0 auto;
     }

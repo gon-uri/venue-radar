@@ -18,6 +18,7 @@ from archival_options import ARCHIVAL_PATH, archival_label, load_archival_option
 from paper_facts import load_paper_facts, paper_rules_html, validate_paper_facts, with_paper_facts
 from conference_scopes import SCOPES_PATH, all_topics, load_scopes, validate_scopes, with_scopes
 from deadline_changes import load_changes, moved_from
+from step_names import shorten, step_name
 
 from validate import (
     DATA_DIR,
@@ -83,6 +84,7 @@ SHARE_TEXT = (
     "and check historical acceptance rates."
 )
 
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 MONTHS = [
     "January",
     "February",
@@ -216,11 +218,38 @@ def _short_dates(start_value: Any, end_value: Any) -> str:
     return f"{first}–{last}, {end.year}"
 
 
-def _where_when(conference: dict[str, Any]) -> str:
-    """Host city and meeting dates under the name on Upcoming Deadlines (ADR-069)."""
-    location = str(conference.get("location") or "")
+US_STATES = {
+    "Alabama": "AL", "Alaska": "AK", "Arizona": "AZ", "Arkansas": "AR", "California": "CA", "Colorado": "CO",
+    "Connecticut": "CT", "Delaware": "DE", "Florida": "FL", "Georgia": "GA", "Hawaii": "HI", "Idaho": "ID",
+    "Illinois": "IL", "Indiana": "IN", "Iowa": "IA", "Kansas": "KS", "Kentucky": "KY", "Louisiana": "LA",
+    "Maine": "ME", "Maryland": "MD", "Massachusetts": "MA", "Michigan": "MI", "Minnesota": "MN",
+    "Mississippi": "MS", "Missouri": "MO", "Montana": "MT", "Nebraska": "NE", "Nevada": "NV",
+    "New Hampshire": "NH", "New Jersey": "NJ", "New Mexico": "NM", "New York": "NY", "North Carolina": "NC",
+    "North Dakota": "ND", "Ohio": "OH", "Oklahoma": "OK", "Oregon": "OR", "Pennsylvania": "PA",
+    "Rhode Island": "RI", "South Carolina": "SC", "South Dakota": "SD", "Tennessee": "TN", "Texas": "TX",
+    "Utah": "UT", "Vermont": "VT", "Virginia": "VA", "Washington": "WA", "West Virginia": "WV",
+    "Wisconsin": "WI", "Wyoming": "WY",
+}
+
+
+def _short_place(location: str) -> str:
+    """City and country for a deadline row (ADR-080). In the United States the
+    state stays, as its postal code; two host cities stay two."""
     if location.casefold() in {"", "tbd", "to be announced"}:
-        location = "Location to be announced"
+        return "No place yet"
+    place = re.sub(r"\s*\(city to be announced\)|;? city to be announced", ", no city yet", location, flags=re.I)
+    place = place.replace("United Kingdom", "UK")
+    if re.search(r" and |;|\(", place):
+        return re.sub(r"\s*\([^)]*\)", "", place).replace(" and ", " + ")
+    parts = place.split(", ")
+    if len(parts) != 3:
+        return place
+    city, region, country = parts
+    return f"{city}, {US_STATES.get(region, region)}, USA" if country == "USA" else f"{city}, {country}"
+
+
+def _where_when(conference: dict[str, Any]) -> str:
+    """Meeting dates and host city under the name on Upcoming Deadlines (ADR-069, ADR-080)."""
     estimate = ""
     if conference["confidence"] in {"estimated", "not_yet_announced", "stale"}:
         estimate = ' <span class="milestone-estimate" title="Conference dates estimated">(est.)</span>'
@@ -229,10 +258,11 @@ def _where_when(conference: dict[str, Any]) -> str:
     years = set(re.findall(r"\b\d{4}\b", dates))
     if len(years) == 1 and years <= set(re.findall(r"\d{4}", conference["short_title"])):
         dates = re.sub(r", \d{4}$", "", dates)
-    # Month and day stay together; narrow columns may break before the year.
+    # Month and day stay together; narrow columns may break before the place.
     dates = re.sub(r"([A-Z][a-z]{2}) ", "\\1&nbsp;", escape(dates))
     return (f'<span class="where-when"><span class="visually-hidden">Meeting: </span>'
-            f'<span class="where">{escape(location)}</span> <span class="when">{dates}{estimate}</span></span>')
+            f'<span class="when">{dates}{estimate}</span> '
+            f'<span class="where">{escape(_short_place(str(conference.get("location") or "")))}</span></span>')
 
 
 def _search_text(conference: dict[str, Any], extra: list[str] | None = None) -> str:
@@ -300,6 +330,9 @@ def _ranking_cell(
     ccf_page: str,
 ) -> str:
     ccf_entry = ccf.get(conference["series"])
+    if not ccf_entry and conference["series"] not in icore:
+        return ('<span class="rank-empty" title="No ICORE 2026 main-track rank and no direct CCF 2026 rank">'
+                '<span aria-hidden="true">&ndash;</span><span class="visually-hidden">Unranked</span></span>')
     if ccf_entry:
         rank = ccf_entry["rank"]
         ccf_html = (
@@ -360,10 +393,17 @@ def _icon(name: str) -> str:
 
 
 def _icon_sprite() -> str:
-    symbols = "".join(_icon_symbol(name) for name in ("chevron-down", "download", "star"))
+    symbols = "".join(_icon_symbol(name) for name in ("calendar-plus", "chevron-down", "download", "star"))
     return ('<!-- Icons: lucide-static v0.468.0, ISC (assets/vendor/Lucide-LICENSE) -->'
             '<svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">'
             f'{symbols}</svg>')
+
+
+def _calendar_file_link(conference: dict[str, Any]) -> str:
+    """The button of an opened row (ADR-080)."""
+    return (f'<a class="to-calendar" href="{_attr(_conference_calendar_href(conference))}" download '
+            f'title="All dates of {_attr(conference["short_title"])}, as a calendar file">'
+            f'{_icon("calendar-plus")}Add to calendar</a>')
 
 
 def _conference_calendar_link(conference: dict[str, Any]) -> str:
@@ -426,6 +466,12 @@ def _archival_tag(conference: dict[str, Any]) -> str:
     classes = "archival-tag" + ("" if value["archival"] else " archival-tag-no")
     tip_attrs = f' tabindex="0" data-tip="{_attr(tip)}"' if tip else ""
     return f'<span class="{classes}"{tip_attrs}>{escape(label)}</span>'
+
+
+def _size_fact(conference: dict[str, Any]) -> str:
+    """Size in the opened row, where the table has no column for it (ADR-080)."""
+    size = conference.get("size")
+    return f'<p class="submission-facts fact-size"><span><b>Size:</b> {escape(size)}</span></p>' if size else ""
 
 
 def _about_venue(conference: dict[str, Any]) -> str:
@@ -549,6 +595,25 @@ def _utf16_length(text: str) -> int:
     return len(text.encode("utf-16-le")) // 2
 
 
+def _deadline_facts(conference: dict[str, Any], deadline: dict[str, Any]) -> dict[str, Any]:
+    """One deadline as the scripts read it: `at` is the instant it closes, `day`
+    the day the organizers published, in their own time zone (ADR-080)."""
+    opens = deadline.get("opens_at")
+    facts = {
+        "type": deadline["type"],
+        "at": _effective_cutoff(conference, deadline)[0],
+        "day": parse_datetime(deadline["datetime"]).date().isoformat(),
+        "gate_for": deadline.get("gate_for"),
+        "opens_at": opens and _deadline_iso_utc(opens),
+        "opens_day": opens and parse_datetime(opens).date().isoformat(),
+        "open_observed_on": deadline.get("open_observed_on") and str(deadline["open_observed_on"]),
+        "estimated": deadline.get("confidence", conference["confidence"]) != "confirmed",
+        "approximate_time": deadline.get("time_precision") == "date",
+        "grace": grace_days(conference, deadline),
+    }
+    return {name: value for name, value in facts.items() if value}
+
+
 def _filter_attributes(
     conference: dict[str, Any],
     search_text: str | None,
@@ -563,20 +628,7 @@ def _filter_attributes(
         if rate and rate.get("percent") is not None
         else rate.get("band", "Unknown") if rate else "Unknown"
     )
-    deadlines = [
-        {
-            "type": deadline["type"],
-            "label": _display_deadline_label(deadline["label"]),
-            "at": _effective_cutoff(conference, deadline)[0],
-            "gate_for": deadline.get("gate_for"),
-            "opens_at": _deadline_iso_utc(deadline["opens_at"]) if deadline.get("opens_at") else None,
-            "open_observed_on": str(deadline["open_observed_on"]) if deadline.get("open_observed_on") else None,
-            "estimated": deadline.get("confidence", conference["confidence"]) != "confirmed",
-            "approximate_time": deadline.get("time_precision") == "date",
-            **({"grace": grace} if (grace := grace_days(conference, deadline)) else {}),
-        }
-        for deadline in conference.get("deadlines", [])
-    ]
+    deadlines = [_deadline_facts(conference, deadline) for deadline in conference.get("deadlines", [])]
     return (
         f'data-filter-row data-edition="{_attr(conference["id"])}" '
         f'data-series-slug="{_attr(series_slug(conference["series"]))}" '
@@ -656,6 +708,7 @@ def _milestones(conference: dict[str, Any],
             "moved_from": None if estimated else MOVED.get((conference.get("id"), deadline["type"], str(deadline["datetime"])[:10])),
             "type": deadline["type"],
             "label": _milestone_label(deadline["label"], estimated),
+            "short": step_name(deadline),
             "datetime": deadline["datetime"],
             "estimated": deadline.get("confidence", conference["confidence"]) != "confirmed",
             "approximate_time": deadline.get("time_precision") == "date",
@@ -705,9 +758,24 @@ PLAN_B_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "worksho
 DECISION_TYPES = frozenset({"notification", "second_cycle_notification", "final_notification"})
 
 
+def _step_gap(milestone: dict[str, Any], following: dict[str, Any]) -> str:
+    """How long a step lasts, written on the line to the next one: in days between
+    two published dates, in round weeks next to an estimate, in months from 60 days."""
+    first, last = (parse_datetime(item["datetime"]).date() for item in (milestone, following))
+    days = (last - first).days
+    about = "~" if milestone["estimated"] or following["estimated"] else ""
+    if days <= 0:
+        return ""
+    amount, unit = ((round(days / 30.4), "month") if days >= 60 else
+                    (round(days / 7), "week") if about and days >= 14 else (days, "day"))
+    return f"{about}{amount} {unit}{'' if amount == 1 else 's'}"
+
+
 def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edition: str = "") -> str:
     rows = []
     for index, milestone in enumerate(milestones):
+        gap = _step_gap(milestone, milestones[index + 1]) if index + 1 < len(milestones) else ""
+        gap = f'<span class="step-gap" aria-hidden="true">{gap}</span>' if gap else ""
         deadline_utc = milestone.get("instant") or _deadline_iso_utc(milestone["datetime"])
         row_hidden = ""
         estimate = ' <span class="milestone-estimate" title="Estimated date">(est.)</span>' if milestone["estimated"] else ""
@@ -742,19 +810,20 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
                      f'<a href="{_attr(milestone["previous"]["url"])}">{escape(milestone["previous"]["date"])}</a></span>')
         if milestone.get("moved_from"):
             # The organizers changed this date (ADR-072); the collapsed row repeats it.
-            basis += f'<span class="deadline-basis" data-moved>{_moved_text(milestone["moved_from"])}</span>'
+            basis += (f'<span class="deadline-basis" data-moved="{_attr(milestone["moved_from"])}">'
+                      f'{_moved_text(milestone["moved_from"])}</span>')
         if milestone["type"] in DECISION_TYPES and edition:
             # Plan B (ADR-064): venues in the same field still open after this
             # decision. Script-only, so it starts hidden; core.js reveals it.
             basis += (f'<span class="plan-b-line" hidden><button class="link-button" type="button" '
                       f'data-plan-b="{_attr(edition)}">{escape(PLAN_B_BUTTON)}</button></span>')
         rows.append(
-            f'<div class="deadline-grid-row" data-deadline-row data-entry-index="{index}" '
+            f'<div class="deadline-grid-row{" is-estimate" if milestone["estimated"] else ""}" data-deadline-row data-entry-index="{index}" '
             f'data-deadline-type="{_attr(milestone["type"])}"{_grace_attr(milestone)}{row_hidden}>'
             f"{when}{clock}{estimate}"
-            f'<span class="deadline-milestone" data-short="{_attr(_short_label(milestone["label"]))}">'
+            f'<span class="deadline-milestone"{_short_attr(milestone)}>'
             f"{escape(milestone['label'])}</span>{basis}{local}"
-            f'<span class="deadline-passed" data-deadline-passed="{_attr(deadline_utc)}"></span>'
+            f'<span class="deadline-passed" data-deadline-passed="{_attr(deadline_utc)}"></span>{gap}'
             "</div>"
         )
     grid_attr = f' id="{_attr(grid_id)}"' if grid_id else ""
@@ -769,25 +838,42 @@ def _moved_text(day: str) -> str:
     return f'Moved from {_display_deadline_datetime(f"{day}T00:00:00Z")}'
 
 
+def _milestone_name(milestone: dict[str, Any]) -> str:
+    return milestone.get("short") or shorten(milestone["label"])
+
+
+def _short_attr(milestone: dict[str, Any]) -> str:
+    """The name a closed row shows, where it differs from the label (ADR-080)."""
+    name = _milestone_name(milestone)
+    return f' data-short="{_attr(name)}"' if name != milestone["label"] else ""
+
+
 def _short_label(label: str) -> str:
-    """Collapsed-row label (ADR-068): long parenthetical qualifiers move to the
-    opened schedule; short ones such as "(extended)" stay."""
+    """Label in the log of changed dates: long parenthetical qualifiers go,
+    short ones such as "(extended)" stay."""
     short = re.sub(r"\s*\([^()]{16,}\)", "", label).strip()
     return short or label
 
 
+def _day_text(milestone: dict[str, Any], year: int) -> str:
+    """"Mon, Jan 4", or "Around May 4" for our own estimate; the year only when it is not `year`."""
+    day = parse_datetime(milestone["datetime"]).date()
+    text = f"{MONTHS[day.month - 1][:3]} {day.day}" + (f", {day.year}" if day.year != year else "")
+    return f"Around {text}" if milestone["estimated"] else f"{WEEKDAYS[day.weekday()]}, {text}"
+
+
 def _next_summary(milestones: list[dict[str, Any]], tags: str = "") -> str:
-    """The milestone cell of a collapsed row: one milestone, short label, and
-    the tags that qualify it (ADR-073). The first milestone is the static
-    fallback; core.js shows the current one."""
+    """The milestone cell of a closed row (ADR-080): the official day and hour,
+    or our estimate, then the step's short name with the tags that qualify it.
+    The first milestone is the static fallback; core.js shows the current one."""
     first = milestones[0]
-    when = escape(_display_deadline_datetime(first["datetime"]))
     clock = f' <span class="deadline-clock">{escape(_clock_label(first["datetime"]))}</span>' if _shows_clock(first) else ""
-    estimate = ' <span class="milestone-estimate">(est.)</span>' if first["estimated"] else ""
-    return (f'<div class="next-summary"><div class="next-line"><strong class="next-when" data-next-when>{when}{clock}</strong>'
-            f'<span class="status-tag" data-submission-status hidden></span></div>'
-            f'<div class="next-line"><span class="next-what" data-next-what>{estimate}{escape(_short_label(first["label"]))}</span>{tags}</div>'
-            '<div class="next-rest" data-next-rest></div></div>')
+    return ('<div class="next-summary"><div class="next-line"><strong class="next-when" data-next-when>'
+            f'<span class="day">{escape(_day_text(first, feed_reference_date().year))}</span>{clock}</strong>'
+            '<span class="status-tag" data-submission-status hidden></span><span class="moved-note" data-next-moved hidden></span></div>'
+            f'<div class="next-line"><span class="next-what" data-next-what>{escape(_milestone_name(first))}</span>'
+            f'<span class="papers-note" data-papers-note hidden>Main papers closed</span>{tags}</div>'
+            '<span class="next-local" data-next-local hidden></span></div>')
 
 
 def _cutoff_notes(milestones: list[dict[str, Any]]) -> str:
@@ -815,6 +901,9 @@ def _mobile_row_disclosure(title: str, columns: int = 8) -> str:
 def glance(known: bool) -> str:
     """Class for a rank or rate that collapsed phone cards show (ADR-073)."""
     return " mobile-glance" if known else ""
+
+
+LONG_NAME = 24  # characters; longer names are set slightly smaller, to stay on one line
 
 
 def _deadline_group_rows(
@@ -856,6 +945,7 @@ def _deadline_group_rows(
         # venues is in the opened row. Phones show known ranks and rates on the card.
         archival = _archival_tag(conference) if conference.get("_archival") and not conference["_archival"]["archival"] else ""
         ranked = conference["series"] in icore or conference["series"] in ccf
+        long_name = ' class="long-name"' if len(conference["short_title"]) > LONG_NAME else ""
         successor_html = ""
         following = successors.get(conference["id"])
         if following:
@@ -870,11 +960,11 @@ def _deadline_group_rows(
             f'data-search-base="{_utf16_length(base_text)}" '
             f'data-deadline-group="{_attr(group_id)}" data-expanded="false">'
             f"{toggle_html}"
-            f"<td data-label=\"Conference\"><a href=\"{_attr(conference['website'])}\">{escape(conference['short_title'])}</a>{_star_button(conference)}{_where_when(conference)}</td>"
+            f'<td data-label="Conference"><a{long_name} href="{_attr(conference["website"])}">{escape(conference["short_title"])}</a>{_star_button(conference)}{_where_when(conference)}</td>'
             '<td data-label="Time left"><div class="time-left-cell">'
-            '<span class="time-left" data-time-left aria-hidden="true">&mdash;</span>'
+            '<span class="time-left" data-time-left aria-hidden="true">&ndash;</span>'
             '<span class="visually-hidden" data-time-left-sr></span>'
-            f'<span class="time-estimate" data-time-estimate hidden title="{_attr(TIME_ESTIMATE_TOOLTIP)}">(time est.)</span>'
+            '<span class="own-clock" data-own-clock hidden></span>'
             '</div></td>'
             f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones, archival)}{successor_html}</td>'
             f'<td class="mobile-detail{glance(ranked)}" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
@@ -884,7 +974,8 @@ def _deadline_group_rows(
             f'<td class="row-detail mobile-detail" id="{_attr(detail_id)}" colspan="8" data-label="Schedule">'
             f'<div class="row-detail-inner"><div class="detail-schedule">'
             f'{_deadline_grid_rows(milestones, grid_id, conference["id"])}{_cutoff_notes(milestones)}</div>'
-            f'<div class="detail-facts"><p class="submission-facts" data-submission-facts hidden></p>{_about_venue(conference)}{_evidence_line(conference)}</div></div></td>'
+            f'<div class="detail-facts{"" if conference.get("_paper_facts") else " no-rules"}"><p class="submission-facts" data-submission-facts hidden></p><p class="submission-facts fact-topics" data-topics-fact></p>'
+            f'{_size_fact(conference)}{_about_venue(conference)}<div class="detail-links">{_calendar_file_link(conference)}{_evidence_line(conference)}</div></div></div></td>'
             f"{_mobile_row_disclosure(conference['short_title'], 8)}"
             "</tr>"
         )
@@ -1258,8 +1349,6 @@ def build_site(
   <noscript><style>
     /* Without JavaScript, show every table, date and milestone (no live status). */
     #panel-conferences[hidden] {{ display: block !important; }}
-    .evidence-line {{ display: flex !important; }}
-    .about-venue, .deadline-basis, .cutoff-notes {{ display: block !important; }}
     .status-guide-live {{ display: none !important; }}
     .table-tabs, .horizon, .toolbar-actions, .filter-section, .map-section,
     .deadline-toggle, .calendar-menu > .calendar-panel .feed-picker, [data-copy-feed] {{ display: none !important; }}
@@ -1267,7 +1356,14 @@ def build_site(
     #panel-deadlines td.row-toggle-cell, #panel-deadlines td.deadline-combined-cell, #panel-deadlines td[data-label="Time left"] {{ display: none !important; }}
     /* ADR-068: the opened panel (schedule and sources) shows under every row. */
     #panel-deadlines .row-detail {{ display: block !important; }}
-    @media (min-width: 761px) {{ #panel-deadlines tr {{ grid-template-columns: minmax(0, 14fr) minmax(0, 8fr) minmax(0, 9fr) minmax(0, 18fr) minmax(0, 5fr) !important; }} }}
+    @media (min-width: 761px) {{
+      #panel-deadlines tr {{ grid-template-columns: minmax(0, 14fr) minmax(0, 8fr) minmax(0, 9fr) minmax(0, 18fr) minmax(0, 5fr) !important; }}
+      #panel-deadlines th:nth-child(2), #panel-deadlines td[data-label="Conference"] {{ padding-left: 14px !important; }}
+      /* ADR-080: a script names the other topics in the opened row, so all stand here. */
+      #panel-deadlines .topic-tags[data-more]::after {{ content: none !important; }}
+      #panel-deadlines .topic-tags .tag {{ position: static !important; width: auto !important; height: auto !important; max-width: 100% !important; clip: auto !important; }}
+      #panel-deadlines .topic-tags .tag:nth-child(n+2):not(:last-child)::after {{ content: "\\00a0\\00b7" !important; }}
+    }}
     .noscript-note {{ display: block !important; }}
     /* ADR-058: no rail without scripts, so the tables use the full width. */
     .app-body > .tab-shell {{ grid-column: 1 / -1 !important; }}
@@ -1377,16 +1473,22 @@ def build_site(
           </table>
         </div>
         <details class="status-guide">
-          <summary>What do the tags mean?</summary>
+          <summary>What do the marks and tags mean?</summary>
           <dl>
-            <div class="status-guide-live"><dt><span class="status-tag" data-kind="estimated">Estimated</span></dt><dd>Projected from the previous edition or not yet confirmed by the organizers. Dates without this tag are confirmed.</dd></div>
+            <div class="status-guide-live"><dt><span class="time-left" data-mark="sure" data-range="far"><b>9</b><small> days</small></span></dt><dd>The organizers published this date.</dd></div>
+            <div class="status-guide-live"><dt><span class="time-left" data-mark="estimate" data-range="far"><b>~4</b><small> months</small></span></dt><dd>Not confirmed by the organizers yet; usually our estimate from earlier editions. The row names the day we expect and the weeks it may fall in; about 8 of 10 official dates fell in such a window.</dd></div>
+            <div class="status-guide-live"><dt><span class="time-left" data-mark="sure" data-range="far" data-urgency="soon"><b>3</b><small> d 20 h</small></span></dt><dd>Due within seven days. In the last two days the time stands in an amber box.</dd></div>
+            <div class="status-guide-live"><dt><span class="time-left" data-mark="estimate" data-range="far"><b>any</b><small> day</small></span></dt><dd>Our estimated date is less than a week away, or passed in the last two weeks.</dd></div>
             <div class="status-guide-live"><dt><span class="status-tag" data-kind="open">Open now</span></dt><dd>The submission site is confirmed open.</dd></div>
             <div class="status-guide-live"><dt><span class="status-tag" data-kind="scheduled">Opens Jan 5</span></dt><dd>The organizers announced when submissions open.</dd></div>
+            <div class="status-guide-live"><dt><span class="papers-note">Main papers closed</span></dt><dd>Only other tracks still take new work. The rank and the acceptance rate describe main papers.</dd></div>
+            <div class="status-guide-live"><dt><span class="papers-note">Registered papers only</span></dt><dd>A required first step has closed. Papers registered by then can still be submitted.</dd></div>
             <div class="status-guide-live"><dt><span class="status-tag" data-kind="unknown">Deadline unannounced</span></dt><dd>The meeting is known but no call is published yet.</dd></div>
             <div><dt><span class="archival-tag archival-tag-no">Non-archival</span></dt><dd>Accepted work is not published in proceedings.</dd></div>
-            <div class="status-guide-live"><dt>~3 weeks</dt><dd>Estimated countdown.</dd></div>
-            <div><dt>(time est.)</dt><dd>Official day; the cutoff hour is not announced.</dd></div>
+            <div class="status-guide-live"><dt><span class="moved-note">was Dec 30</span></dt><dd>The organizers changed a date they had published.</dd></div>
+            <div class="status-guide-live"><dt>no hour given</dt><dd>Official day; the cutoff hour is not announced, so the time left counts whole days, and about how many hours on the last day.</dd></div>
             <div><dt>*</dt><dd>Official sources disagree on the cutoff; the earliest stated time is shown, with the note in the opened row.</dd></div>
+            <div><dt class="shapes"><i></i><i></i><i></i></dt><dd>In an opened row: a step of yours, the decision, the meeting. An outline is our estimate.</dd></div>
           </dl>
         </details>
       </div>
@@ -1461,7 +1563,7 @@ def build_site(
       <strong>Database last updated {escape(last_updated)}.</strong>
       The calendar is reviewed regularly as organizers publish new schedules. An estimated submission status or date means the information is uncertain. Some estimated dates use prior-edition timing as a proxy until organizers publish the next schedule.
       <div>ICORE 2026 and CCF 2026 ranks are separate assessments of main-track full papers; a dash means no direct rank is shown. Historical acceptance rates refer to the linked year and track, not the next edition's expected outcome. Unknown means no defensible rate is available.</div>
-      <div>Size is a qualitative scale, not a verified attendance count. A time-estimated milestone has a published day but no confirmed cutoff hour. Always check the organizer's call before submitting.</div>
+      <div>Size is a qualitative scale, not a verified attendance count. "No hour given" means that the organizers published the day but not the hour. Always check the organizer's call before submitting.</div>
       <div class="author">Created and maintained by <strong>Gonzalo Uribarri</strong>.</div>
       <div class="author-links"><a href="https://www.su.se/profiles/g/gour8957">University profile</a><a href="https://scholar.google.com/citations?user=q5sweuIAAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/gon-uri">GitHub</a><a href="changes/">Recent deadline changes</a><a href="conferences.json">Download the data (JSON)</a><a href="https://github.com/gon-uri/venue-radar/blob/main/LICENSE">Code: MIT</a><a href="https://github.com/gon-uri/venue-radar/blob/main/CONTENT-LICENSE.md">Original content: CC BY 4.0</a></div>
     </footer>

@@ -9,6 +9,8 @@ from typing import Any
 
 import yaml
 
+from step_names import NAME_LIMIT, missing_name, valid_short_label
+
 
 ROOT = Path(__file__).resolve().parents[1]
 # The canonical data. The browser tests build a page from a frozen copy instead
@@ -374,6 +376,9 @@ def validate_conferences(
                     ):
                         errors.append(f"{deadline_label}: cutoff_note must be a non-empty string of at most 200 characters")
 
+                    if "short_label" in deadline and not valid_short_label(deadline["short_label"]):
+                        errors.append(f"{deadline_label}: short_label must be a name of at most {NAME_LIMIT} characters without brackets")
+
                     if "confidence" in deadline and deadline["confidence"] not in {"confirmed", "estimated"}:
                         errors.append(f"{deadline_label}: confidence must be confirmed or estimated")
 
@@ -586,6 +591,18 @@ def validate_acceptance_rates(
     return errors
 
 
+def missing_step_names(conferences: list[dict[str, Any]], today: date | None = None) -> list[str]:
+    """Submission steps of editions still ahead whose name in the list would be
+    too long, or would drop who may submit (ADR-080)."""
+    today = today or datetime.now(timezone.utc).date()
+    return [
+        f"{conference['id']}: {deadline['type']}: {problem}; add a short_label"
+        for conference in conferences if parse_date(conference["conference_end"]) >= today
+        for deadline in conference["deadlines"]
+        if (deadline["type"] in SUBMISSION_TYPES or deadline.get("gate_for")) and (problem := missing_name(deadline))
+    ]
+
+
 def main() -> int:
     from catalog_metadata import CITIES_PATH, CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, load_mapping, validate_catalog_metadata, validate_conference_families
     from conference_scopes import load_scopes, validate_scopes
@@ -619,6 +636,7 @@ def main() -> int:
     errors.extend(validate_changes(load_changes(), conferences))
     errors.extend(validate_archival_options(conferences, archival_options))
     errors.extend(validate_paper_facts(conferences, paper_facts))
+    errors = errors or missing_step_names(conferences)
     if errors:
         print("Validation failed:", file=sys.stderr)
         for error in errors:

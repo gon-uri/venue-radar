@@ -65,12 +65,13 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | --- | --- |
 | `scripts/validate.py` | Edition/rank/rate validation, date parsing (review days such as `last_checked` may not be in the future), slugs, supported submission types and acceptance bands. Its CLI also validates families/cities/scopes. |
 | `scripts/catalog_metadata.py` | Family/city and complete series-family validation; confirmed-city event payload; `successor_map` shared by the site's "Next:" links and the review queue (ADR-046/048). |
+| `scripts/step_names.py` | The short name of a submission step in the list, from `short_label` or `label`, and the checks behind `validate.py` (ADR-080). |
 | `scripts/paper_facts.py` | Submission-rules loading, validation and HTML block (ADR-075). |
 | `scripts/archival_options.py` | Archival-option loading, validation, per-row value and "(est.)" rule, tag and feed labels (ADR-047). |
 | `scripts/conference_scopes.py` | Profile validation, deduplicated topic union and missing/stale/prior-edition scope queue. |
 | `scripts/build_ics.py` | Escaped/folded VCALENDAR output, stable ordering/UIDs, exact and all-day deadline events. |
 | `scripts/build_site.py` | HTML/table/milestone generation, head metadata, icon sprite, evidence lines and host-zone cutoff instants. Embeds the assets below and a small JSON config. |
-| `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
+| `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (whole days, hours in the last week, coarse units for estimates; ADR-044/080), the weeks an estimate may fall in, UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/timeline.js` | The timeline of starred venues above the list (ADR-074). Its date rules, month marks and label placing are in `logic.js`. |
 | `assets/map.js` | The offline map with its city index (token colours). Built with Leaflet and the land shapes into `docs/static/map.js`, which the page loads when the map is first opened (ADR-079). |
@@ -169,18 +170,23 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   still open after the decision (`routesAfter`).
   Exact status/evidence rules are in [data schema](data_schema.md#public-status-contract).
 - Upcoming Deadlines lists open, scheduled, confirmed opening-unverified and
-  estimated routes; "Show N closed" adds the rest and "Hide closed" removes
+  estimated routes, and venues open to registered papers only; "Show N closed" adds the rest and "Hide closed" removes
   them (`openOnly` in `core.js`). Clear filters returns to that default list.
 - Deadline columns: Conference, Time left, Next milestone, ICORE / CCF,
-  Accept. rate, Topics, Size. Status appears as a tag beside the date, only for
-  exceptions; closed rows show two topics and "+N" (ADR-073).
+  Accept. rate, Topics, and Size from 1440px (below it in the opened row). A row
+  has two lines, its marks say published or estimated, and it shows one state,
+  the first that applies: closed, registered papers only, any day, main papers
+  closed, open now or opens on a date (ADR-073, ADR-080).
+- A required first step that has passed closes a route to new papers. When its date
+  was published and the paper follows within 31 days, the venue stays listed as
+  `registered` (`registeredRoutes` in `logic.js`), never counted as open.
 - At meeting start, the edition leaves Upcoming Deadlines and the future table;
   ongoing/past editions remain in a separate collapsible conference table.
   Map markers require confirmed/announced, mapped, non-online future meetings.
 - Mobile is up to 760px: compact cards put the name and countdown (or dates)
   on the first row with the next milestone and any known rank and rate below,
-  plus independent More info disclosures. Desktop keeps all columns under a sticky header, with topics on
-  one wrapped line. Search and the family/archival chips stay visible; "More
+  plus independent More info disclosures. Desktop keeps its columns under a sticky header, with two topics, one per line, and
+  Size from 1440px. Search and the family/archival chips stay visible; "More
   filters" starts collapsed below 1200px unless the link uses one of its
   filters (ADR-049, ADR-058). Expanded rows add the archival track line and a closed
   "About this venue" disclosure with the scope summary (ADR-050). "Due
@@ -194,7 +200,8 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
   filter row with visible description, `archival=1` in the link, and a
   result-line count of conferences hidden as not checked yet.
 - Confirmed exact cutoffs show their stored clock ("23:59 AoE", "20:00 UTC")
-  and the viewer's local time; estimated/date-only ones never show an hour.
+  and, in the last 31 days, the viewer's local time; estimated/date-only ones
+  never show an hour.
   Mobile cards show the counted-down action under the name (ADR-073).
 - Search is accent-insensitive and requires every word; short words match word
   starts. Empty views explain hidden closed/unannounced matches; closed rows

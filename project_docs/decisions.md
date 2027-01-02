@@ -33,7 +33,8 @@ explicit refinements take precedence. Current rules live in
 | Traffic statistics (GoatCounter, no cookies) | ADR-071 (replaces ADR-056's Google tag) |
 | Deadline-change log, page and feed | ADR-072 |
 | What counts as still open: search descriptions, Plan B rows, passed estimates, estimated events | ADR-078 (refines ADR-032/059/064/070/076) |
-| Deadline list layout, status tags, one toolbar line, phone card content | ADR-073 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
+| Deadline rows: two lines, marks, whole days, windows for estimates, registered papers, short step names; the opened row | ADR-080 (refines ADR-032/044/059/068/069/073) |
+| Deadline list layout, status tags, one toolbar line, phone card content | ADR-073, rows since ADR-080 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
 | Calendar event times; idle Clear filters, subscribe pickers, counts line | ADR-076 (refines ADR-044's events, ADR-039's pickers, ADR-059's phone sheet) |
@@ -2115,6 +2116,78 @@ explicit refinements take precedence. Current rules live in
 - Alternatives considered: loading the map after the page has finished (every
   visitor would still download it); replacing the `:has()` style rules by
   classes (measured: under 0.5 ms per action, not worth the code).
+
+## ADR-080: Calmer Rows And Honest Estimates
+
+- Status: Accepted direction; step 3 of the build order the owner approved on
+  2027-01-02, after seeing it in the January review's prototype. The exact
+  wording is listed in the pull request.
+- Date: 2027-01-02
+- Context: A row was usually 83 px high, and date, hour, own time, two ranks, a
+  rate and topics all asked for attention at once. 72 of 137 open venues had an
+  estimated next date on 2027-01-01, printed like an exact day with a small tag. Once a required
+  first step had closed, the venue left the list, also for authors who had
+  registered and still owed a paper.
+- Decision:
+  1. Two lines per row. Name, then dates and place ("Aug 17–22 · Kyoto, Japan";
+     US states abbreviated, "No place yet" when unknown; names over 24 characters slightly smaller). Time left, then the same
+     moment on the reader's clock ("Tue 12:59 your time"; published hours in the
+     next 31 days). The official day ("Mon, Jan 4 23:59 AoE"), then the step's
+     short name. Two topics, one per line, with "+N". A single "–" when a venue has
+     neither rank. A third line appears only where a long name, place or note needs it
+     (at 1440 px, 9 of 137 places).
+  2. Time left is a number with its unit: whole days until the last week, then
+     "3 d 20 h"; a day without a published hour counts whole days until the last
+     day, then about how many hours.
+     Under 30 days it is large, over 90 days small. The 90-day bar is gone.
+  3. One set of marks. Before the number, in the schedule and on the starred
+     timeline: a circle is a step of the author, a diamond a decision, a square the meeting; filled is published, an
+     outline is our estimate. Amber means a step of the author due within seven days and nothing
+     else, in all three places; in the last two days the time stands in an amber box. Notes such as "was Dec 30" are grey. Paper and high contrast keep the marks.
+  4. An estimate reads "Around May 4 · Apr 13 – May 18": 21 days before to 14 days
+     after the expected day, never starting in the past. In this repository's history
+     66 of 81 estimates fell in such a window. In the last week before that day the
+     time left reads "any day", and it stays so, with "Expected by", during the extra
+     days of ADR-078. Estimated decisions and meetings count down instead. No "Estimated", "(est.)" or "(time est.)" tag in the row; meeting
+     dates keep "(est.)".
+  5. Registered papers only: when a published required first step has passed and its
+     paper is still ahead, at most 31 days after that step, the venue stays listed
+     under the paper's date with this note. It is not counted as open and never in a
+     Plan B. A longer gap means a review in between (RSS 2027's invited second
+     stage, 133 days), so the venue counts as closed. An estimated first step closes
+     the venue after its extra days, as before.
+  6. Main papers closed: shown when a venue had a full, regular or journal paper
+     track and only other tracks still take new work. The tooltip gives the day, and
+     when papers registered in time are due, and says "(estimated)" when that day is
+     ours. In a Plan B it is judged at the decision, and once that is out, today.
+  7. A row shows one state, the first that applies: closed, registered papers only,
+     any day, main papers closed, open now or opens on a date. "was Dec 30" (ADR-072)
+     and "Non-archival" may stand beside it, and the opened row names the rest. Venue
+     pages follow the same rules, with "(registered papers only)" after the step.
+  8. Step names fit one line. `short_label` in `conferences.yml` names a step by hand;
+     otherwise `step_name` shortens the label. `validate.py` stops when a listed
+     edition's name is longer than 34 characters, unclear, or would drop a limit such
+     as "members only". The full label is the tooltip and stays in the opened row.
+  9. An opened row shows its schedule across the full width with the time between
+     two steps ("8 days", "~3 months"), and below it the venue, the submission rules
+     and the links with "Add to calendar". The row above keeps its height; the panel
+     names every topic.
+  10. Below 1440 px the size moves into the opened row. From 1480 px the page is up
+      to 1560 px wide.
+- Changes to earlier decisions: ADR-032 (a closed first step no longer always
+  hides the venue), ADR-044 (whole days instead of "9d 20h"), ADR-059 (no horizon
+  bar), ADR-068 (schedule above the facts), ADR-069 (dates before the place),
+  ADR-073 (no Estimated tag; topics on two lines), ADR-074 (marks of the timeline). Feeds, UIDs, addresses, filters
+  and ordering rules are unchanged.
+- Consequences: At 1440 px a row is usually 56 px high instead of 83 px. A new or
+  changed label may need a `short_label`. Phones get the new texts and marks but keep
+  their cards until the phone step. Tests: `tests/js/logic.test.mjs`,
+  `tests/test_step_names.py`, `tests/test_feeds_and_display.py`,
+  `tests/calmer_rows.mjs`, `tests/row_timeline.mjs`.
+- Alternatives considered: one line per row (hides the step or the place); the
+  estimate as a bare month (hides that it may be next week); keeping the date to the
+  hour all year (precise, but nobody plans May by the hour); deriving all short names
+  by rule (59 of them lost a limit or read badly).
 
 ## ADR-076: Events End At The Deadline, And Small Finishes
 

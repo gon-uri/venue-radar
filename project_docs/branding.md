@@ -49,11 +49,11 @@ Notices are in `assets/vendor/*-OFL.txt`, the generated HTML and
 ## Colour
 
 Tokens live in `assets/base.css` (`:root`, then a `prefers-color-scheme: dark`
-block); components use tokens only. Teal marks interaction; status has its own
-palette and every status pill carries a shape: filled dot (open), ring
-(scheduled), half dot (opportunity), dashed ring and outline (estimated), bar
-(closed), dotted ring (unannounced). Countdowns turn amber with a clock under
-7 days and coral with a dot under 48 hours (`data-urgency`). Ranks use a colour
+block); components use tokens only. Teal marks interaction. Dates share one set of
+marks (ADR-080): a circle is a step of the author, a diamond the decision, a square
+the meeting; filled is published, an outline is our estimate. Amber means due within
+7 days and nothing else; under 48 hours the time stands in an amber box
+(`data-urgency`). Paper and high contrast keep the marks. Ranks use a colour
 scale (ADR-060): A* solid dark green, A green, B yellow, C orange. `tests/test_site_assets.py` checks WCAG AA for
 the documented text pairs in both themes.
 

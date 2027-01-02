@@ -226,6 +226,8 @@ opening evidence are independent. In particular:
   they pass. Independent abstracts do not gate unrelated papers.
 - "Open now" and "Opens <date>" need evidence. An unknown opening shows no tag,
   and the opened row says "opening not verified" (ADR-073).
+- After a new or changed `label`, look at the step's name in the list. Add a
+  `short_label` when `validate.py` asks for one or the name reads badly (ADR-080).
 - Workshop proposals, commitments, revisions and camera-ready dates remain
   schedule details, not fresh research-contribution countdowns.
 - Record the main track's decision date as a `notification` milestone
@@ -237,6 +239,8 @@ opening evidence are independent. In particular:
 - Project an estimate from the deadline an edition first published, not from an
   extension of it: an extension is granted once the call is out and says little
   about the next call. Say in `notes` which date was used.
+- When only a month is announced, store its 16th or 17th as `estimated`: the weeks
+  beside the date (21 days before to 14 after) then cover the whole month (ADR-080).
 - The estimate of a submission step stays visible as "any day" for 14 days after
   it has passed, fewer right before the meeting (ADR-078). Look for the call in
   that time and replace or move the estimate; after it the venue counts as closed.

@@ -66,7 +66,7 @@ a field, or changing its meaning, raises the version.
 | Field | Meaning |
 | --- | --- |
 | `type` | Step type; see the [data schema](data_schema.md). |
-| `label` | Name shown on the site. |
+| `label` | Full name of the step; the site's list may show a shorter one. |
 | `date` | Calendar day in the time zone the organizers use. |
 | `datetime` | Exact cutoff with UTC offset, only when confirmed with an hour. |
 | `confirmed` | False when the date is an estimate from earlier editions. |

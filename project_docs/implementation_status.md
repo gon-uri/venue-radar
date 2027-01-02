@@ -30,11 +30,12 @@ additions, not from an older session entry or a filtered website screenshot.
   ordered by meeting date and ongoing/past editions separately accessible.
 - Status, countdown and collapsed milestone identify the same next eligible
   contribution action, including mandatory abstract/registration gates.
-  Rows carry a tag only for exceptions (Estimated, Open now, Opens <date>,
-  Deadline unannounced, Non-archival); opened rows state the rest. Closed rows
-  say Closed, not time until camera-ready. Expanded schedules retain other steps.
-- Upcoming Deadlines lists the four eligible states; "Show N closed" adds the
-  rest. Clear filters returns to that list, even when the panel is collapsed. See [the status contract](data_schema.md#public-status-contract).
+  Rows carry a tag only for exceptions (Open now, Opens <date>, Main papers
+  closed, Registered papers only, Deadline unannounced, Non-archival); opened
+  rows state the rest. Closed rows say Closed, not time until camera-ready.
+  Expanded schedules retain other steps.
+- Upcoming Deadlines lists the four eligible states and venues open to registered
+  papers only (ADR-080); "Show N closed" adds the rest. Clear filters returns to that list, even when the panel is collapsed. See [the status contract](data_schema.md#public-status-contract).
 - Shared topics, search, sizes, independent ICORE/CCF and acceptance filters
   affect both views/map. Whole families use central identities; individual
   leaves use curated main/additional topics. Tables keep four main tags.
@@ -62,18 +63,18 @@ additions, not from an older session entry or a filtered website screenshot.
   "Due within" buttons (30 days, 90 days, 6 months, Any) limit Upcoming
   Deadlines to submission steps due in that window, kept as `within=` in the
   link (ADR-051).
-  Desktop tables stay complete
-  under a sticky header. Disclosure state survives filters/tabs/resizing; no-JS keeps
+  Desktop tables keep their columns
+  under a sticky header; Size moves into the opened row below 1440px. Disclosure state survives filters/tabs/resizing; no-JS keeps
   full metadata accessible. Mobile visual refinement is covered by ADR-035.
 - Venue Radar branding is identity v2 (ADR-057, 2026-11-21): the SVG Ping tile
   mark and matching favicon, a Sora wordmark, Inter interface text and Geist
   Mono countdowns (embedded OFL fonts), one petrol-teal token scale, a dark
-  theme on request (light by default, ADR-067), shaped status pills, amber/coral
-  countdown urgency, neutral rank badges and one chevron disclosure style.
+  theme on request (light by default, ADR-067), one set of marks with amber for the
+  last seven days (ADR-080), neutral rank badges and one chevron disclosure style.
   A token contrast test and light/dark browser checks guard it. From 1200 px
   the filters form a sticky left rail beside the tables (ADR-058; phones and
-  narrower screens keep the ADR-049 bar). Phase 3 (ADR-059) adds horizon
-  bars under countdowns, a "/" search shortcut, a light/dark theme
+  narrower screens keep the ADR-049 bar). Phase 3 (ADR-059) adds
+  a "/" search shortcut, a light/dark theme
   toggle (ADR-067), a rail collapse button, a full-screen phone filter sheet and an
   optional Agenda layout; "About this venue" now shows under a phone card's
   More info. Fixes (ADR-060): cutoff notes show once below the schedule when a
@@ -84,9 +85,18 @@ additions, not from an older session entry or a filtered website screenshot.
   words, phone cards open the whole schedule, the agenda is evenly spaced, and
   Community links are buttons with comments that follow the theme. Deadline
   rows (ADR-068) open from anywhere on the row or a leading chevron into a
-  full-width panel: venue facts beside a horizontal schedule timeline (a
-  vertical line of dots on phones); the collapsed cell keeps one short
-  milestone.
+  full-width panel: a horizontal schedule timeline (a vertical line of dots on
+  phones) above the venue facts, the submission rules and the links; the
+  collapsed cell keeps one short milestone.
+- Calmer rows (ADR-080, 2027-01-02): two lines per row, so a laptop shows 11 rows
+  instead of 8. Time left counts whole days until the last week; an estimate reads
+  "Around May 4 · Apr 13 – May 18" with a ring instead of an exact day with a tag;
+  the reader's own time stands under the countdown for the next 31 days. A venue
+  whose published first step has passed stays listed for registered papers, and
+  venues whose main papers closed say so. 59 steps have a hand-written short name.
+  An opened row shows its schedule across the full width with the time between two
+  steps, and offers the edition's calendar file. Phone cards get the new texts and
+  marks; their layout is a later step of the January review.
 - Header actions are Share on X, Star the repo and a Subscribe to calendar menu
   (Google/Apple/copy-link/download for submissions, all events, conference
   dates, any topic or series), with its caption below. Neither social action

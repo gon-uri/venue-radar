@@ -27,9 +27,11 @@ export async function checkReviewFixes(page, url) {
   const pair = await ida.locator('.rank-pair').boundingBox();
   assert(pair.height < 30, 'ICORE / CCF stays on one line');
 
-  // 3. Small tablets: two topics plus "+N", and the rate word is not split.
+  // 3. Small tablets: two topics, one per line (ADR-080), plus "+N", and the rate word is not split.
   await page.setViewportSize({width: 768, height: 1024});
   assert.equal(await ida.locator('.topic-tags').evaluate(node => getComputedStyle(node, '::after').content), '"+2"');
+  const topics = await ida.locator('.tag').evaluateAll(tags => tags.map(tag => tag.getBoundingClientRect()).filter(box => box.width > 1).map(box => box.y));
+  assert(topics.length === 2 && topics[1] > topics[0] + 10, 'Two topics below each other');
   const rate = ida.locator('td[data-label="Accept. rate"] strong');
   assert.equal(await rate.evaluate(node => { const r = document.createRange(); r.selectNodeContents(node); return r.getClientRects().length; }), 1, 'The rate word stays whole');
 

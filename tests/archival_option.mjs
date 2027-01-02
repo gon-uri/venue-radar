@@ -13,8 +13,8 @@ export async function checkArchivalOption(page, url) {
   await freeze();
 
   // The Conference cell never holds the tag (owner, 2026-11-05). Deadline rows
-  // tag only non-archival venues, beside the milestone (ADR-073); Conferences
-  // tags both kinds under the dates.
+  // tag only non-archival venues, beside the name of the next step (ADR-073,
+  // ADR-080); Conferences tags both kinds under the dates.
   const tag = id => row(id).locator('td[data-label="Next milestone"] .archival-tag');
   assert.equal(await page.locator('[data-filter-row] td[data-label="Conference"] .archival-tag').count(), 0);
   assert.equal(await tag('neurips-2027').count(), 0);
@@ -22,6 +22,7 @@ export async function checkArchivalOption(page, url) {
   const meeting = id => page.locator(`#conference-${id} td[data-label="Dates"] .archival-tag`);
   assert.equal(await meeting('neurips-2027').textContent(), 'Archival option (est.)');
   assert.equal(await tag('cosyne-2027').textContent(), 'Non-archival');
+  assert.equal(await row('cosyne-2027').locator('.next-line:has([data-next-what]) > .archival-tag').count(), 1);
   assert.equal(await page.locator('#conference-aaai-2027 td[data-label="Dates"] .archival-tag').textContent(), 'Archival option');
   assert.equal(await page.locator('[data-filter-row][data-archival=""] .archival-tag').count(), 0, 'No tag when not checked yet');
   assert.equal(await page.locator('#panel-deadlines th:not(.toggle-col)').count(), 7, 'No status or archival column (the ADR-068 chevron column holds no data)');

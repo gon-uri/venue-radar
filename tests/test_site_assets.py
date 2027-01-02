@@ -6,6 +6,7 @@ import re
 import struct
 import sys
 import unittest
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,7 +16,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from build_site import ASSETS_DIR, SHARE_TEXT, SITE_URL, build_site
+from build_site import ASSETS_DIR, LONG_NAME, SHARE_TEXT, SITE_URL, build_site
 from validate import load_conferences
 
 
@@ -263,10 +264,16 @@ class SiteAssetTests(unittest.TestCase):
             "not an official Stockholm University service."
         ))
 
-    def test_conference_names_are_semibold_without_size_or_color_overrides(self) -> None:
+    def test_conference_names_are_semibold_and_only_long_ones_are_smaller(self) -> None:
         with TemporaryDirectory() as directory:
             html = build_site(docs_dir=Path(directory)).read_text(encoding="utf-8")
         self.assertIn('td[data-label="Conference"] > a { font-weight: 600; }', html)
+        # ADR-080: a long name is slightly smaller in the deadline list, so it stays on one line.
+        names = re.findall(r'data-deadline-group="[^"]*"[^>]*>.*?<td data-label="Conference"><a( class="long-name")? href="[^"]*">([^<]*)</a>', html)
+        self.assertEqual(len(names), html.count('data-deadline-group="'))
+        self.assertTrue(any(marked for marked, _ in names))
+        for marked, name in names:
+            self.assertEqual(bool(marked), len(unescape(name)) > LONG_NAME, name)
 
     def test_fonts_are_embedded_with_their_licenses(self) -> None:
         with TemporaryDirectory() as directory:
@@ -319,7 +326,7 @@ class SiteAssetTests(unittest.TestCase):
         text_pairs = [("text", "bg"), ("text", "raised"), ("muted", "bg"), ("muted", "raised"), ("faint", "raised"),
                       ("accent-dark", "bg"), ("accent-dark", "raised"), ("on-accent", "accent-dark"),
                       ("open", "open-bg"), ("open", "raised"), ("closed", "closed-bg"), ("warn", "warn-bg"),
-                      ("soon", "raised"), ("final", "raised"), ("rank-fg", "rank-bg"), ("rank-top-fg", "rank-top-bg"),
+                      ("soon", "raised"), ("on-urgent", "urgent"), ("rank-fg", "rank-bg"), ("rank-top-fg", "rank-top-bg"),
                       ("tip-text", "tip-bg"), ("tag-text", "tag"),
                       ("rank-astar-fg", "rank-astar-bg"), ("rank-a-fg", "rank-a-bg"),
                       ("rank-b-fg", "rank-b-bg"), ("rank-c-fg", "rank-c-bg")]
@@ -327,6 +334,10 @@ class SiteAssetTests(unittest.TestCase):
             for fg, bg in text_pairs:
                 self.assertGreaterEqual(ratio(tokens[fg], tokens[bg]), 4.5, f"{name}: --{fg} on --{bg}")
             self.assertGreaterEqual(ratio(tokens["control-border"], tokens["raised"]), 3, f"{name}: control border")
+            # ADR-080: the mark before the time left says published or estimated, and amber within seven days.
+            for mark in ("accent", "soon-mark", "muted"):
+                for bg in ("raised", "hover"):
+                    self.assertGreaterEqual(ratio(tokens[mark], tokens[bg]), 3, f"{name}: a --{mark} mark on --{bg}")
 
 if __name__ == "__main__":
     unittest.main()

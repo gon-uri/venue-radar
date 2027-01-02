@@ -29,9 +29,12 @@ function initializeMobileCards() {
   document.documentElement.classList.add('mobile-cards-ready');
 }
 
+// The box of each field with those of its topics. They never change, and every pass over
+// the list asks for them.
+const topicFields = [...document.querySelectorAll('[data-family-toggle]')].map((parent) =>
+  [parent, [...document.querySelectorAll(`[data-topic-family="${parent.dataset.familyToggle}"]`)]]);
 function syncTopicParents() {
-  document.querySelectorAll('[data-family-toggle]').forEach((parent) => {
-    const children = [...document.querySelectorAll(`[data-topic-family="${parent.dataset.familyToggle}"]`)];
+  topicFields.forEach(([parent, children]) => {
     const selected = children.filter((child) => child.checked).length;
     parent.checked = selected === children.length;
     parent.indeterminate = selected > 0 && selected < children.length;
@@ -40,18 +43,12 @@ function syncTopicParents() {
 
 // Selected families and leaves, read once per filter pass.
 function topicFilterContext() {
-  const families = new Map();
-  document.querySelectorAll('[data-topic-family]:checked').forEach((input) => {
-    const group = families.get(input.dataset.topicFamily) || [];
-    group.push(input.value);
-    families.set(input.dataset.topicFamily, group);
-  });
   return {
-    entries: [...families.entries()].map(([family, leaves]) => ({
-      family,
-      leaves,
-      whole: document.querySelector(`[data-family-toggle="${family}"]`).checked,
-    })),
+    entries: topicFields.map(([parent, children]) => ({
+      family: parent.dataset.familyToggle,
+      leaves: children.filter((child) => child.checked).map((child) => child.value),
+      whole: parent.checked,
+    })).filter((entry) => entry.leaves.length),
     all: document.querySelector('#topic-match').value === 'all',
   };
 }
@@ -400,8 +397,8 @@ document.addEventListener('keydown', (event) => {
   const phone = matchMedia('(max-width: 760px)');
   const isSheet = () => phone.matches && details.open;
   const label = () => {
-    const shown = (resultCount?.textContent || '').match(/^(\d+)/);
-    apply.textContent = shown ? `Show ${shown[1]} conference${shown[1] === '1' ? '' : 's'}` : 'Show results';
+    const shown = resultCount?.dataset.listed;
+    apply.textContent = shown ? `Show ${shown} conference${shown === '1' ? '' : 's'}` : 'Show results';
   };
   const sync = (focusInside) => {
     const open = isSheet();
@@ -458,13 +455,13 @@ document.addEventListener('keydown', (event) => {
     const rows = [...body.querySelectorAll('[data-deadline-group]')];
     const seen = new Set();
     rows.forEach((row) => {
-      const time = row.querySelector('[data-next-when]') || row.querySelector('[data-deadline-row] time');
-      const [month = '', day = ''] = (time?.textContent || '').replace(/^Expected by /, '').replace(',', '').split(' ');
-      row.dataset.agendaDay = day;
-      row.dataset.agendaMonth = month.slice(0, 3);
       if (row.hidden) return;
       // The date that sorts the row, so closed rows join the list by their next milestone.
-      const left = latestTime(stateByRow.get(row)?.milestone) - now;
+      const { milestone } = stateByRow.get(row);
+      const [month, day] = dayWords(listedDay(milestone), now).replace(',', '').split(' ');
+      row.dataset.agendaDay = day;
+      row.dataset.agendaMonth = month;
+      const left = latestTime(milestone) - now;
       const [key, label] = groups.find(([, , limit]) => left < limit) || groups[groups.length - 1];
       if (seen.has(key)) return;
       seen.add(key);

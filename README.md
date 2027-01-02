@@ -27,8 +27,9 @@ neuroscience, healthcare, complex systems, and control.
 - **In your time zone.** A countdown to each conference's next submission
   deadline and, once the cutoff hour is confirmed, the exact time with its zone
   (such as 23:59 AoE) and the same moment in your own time.
-- **Honest about uncertainty.** Estimated dates are marked "~" and "(est.)". When
-  official sources disagree, the earliest cutoff is shown with a note.
+- **Honest about uncertainty.** An estimated date reads "Around May 4" with an empty
+  mark and the weeks it may fall in. When official sources disagree, the earliest
+  cutoff is shown with a note.
 - **Filtered to your field.** Topics and subtopics, conference size, ICORE and CCF
   rank, and historical acceptance rate. Any filtered view can be shared as a link.
 - **Your shortlist.** Star the series you follow and show only those. Stars stay
@@ -83,11 +84,12 @@ labelled as estimates, never shown as confirmed. Venue Radar helps you plan, but
 call for papers has the final word: please double-check it before you submit.
 
 <details>
-<summary><b>What do "~", "(est.)" and "(time est.)" mean?</b></summary>
+<summary><b>What do "~", "Around" and "no hour given" mean?</b></summary>
 
-"~" and "(est.)" mark an estimated countdown or date: projected from the previous
-edition or not yet confirmed by the organizers. "(time est.)" means the day is
-official but the cutoff hour has not been announced.
+"~", "Around", "(est.)" and an empty mark show an estimate: projected from the
+previous edition or not yet confirmed by the organizers. The weeks beside it show
+where the official date may fall. "no hour given" means the day is official but the
+cutoff hour has not been announced.
 
 </details>
 

@@ -7,9 +7,16 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), 'utf8');
-const context = vm.createContext({Intl, Date});
-vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels} = context.api;
+// A function, because the formatters keep the time zone in which they were made.
+const load = () => {
+  const context = vm.createContext({Intl, Date});
+  vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, ownTime, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
+  return context.api;
+};
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels} = load();
+const MIN = 60e3;
+const HOUR = 60 * MIN;
+const DAY = 24 * HOUR;
 const TYPES = new Set(['abstract', 'discussion_paper', 'extended_abstract', 'full_paper', 'journal_paper',
   'late_abstract', 'poster', 'regular_paper', 'resource_paper', 'short_paper', 'special_session_paper', 'workshop_paper']);
 
@@ -62,50 +69,123 @@ test('a misspelt search suggests the closest known word', () => {
   assert.equal(suggestSearch('neurips', rows, names), null);
 });
 
-test('exact countdowns sharpen to minutes on the last day', () => {
+test('time left: whole days until the last week, then hours, then minutes (ADR-080)', () => {
   const now = Date.parse('2026-10-01T00:00:00Z');
-  assert.equal(formatRemaining(now + (2 * 24 + 5) * 3600e3, now), '2d 5h');
-  assert.equal(formatRemaining(now + (5 * 60 + 20) * 60e3 + 30e3, now), '5h 20m');
-  assert.equal(formatRemaining(now + 3 * 3600e3, now), '3h 0m');
-  assert.equal(formatRemaining(now + 43 * 60e3 + 59e3, now), '43 min');
-  assert.equal(formatRemaining(now + 30e3, now), '<1 min');
-  assert.equal(formatRemaining(now - 60e3, now), '<1 min', 'never negative');
-  assert.equal(describeRemaining(now + (5 * 60 + 1) * 60e3, now), '5 hours 1 minute left');
-  assert.equal(describeRemaining(now + 43 * 60e3, now), '43 minutes left');
-  assert.equal(describeRemaining(now + 20e3, now), 'less than a minute left');
+  const left = (ms, extra) => countdownText({time: now + ms, ...extra}, now);
+  for (const [ms, text] of [[98 * DAY + 23 * HOUR, '98 days'], [7 * DAY, '7 days'], [7 * DAY - 1, '6 d 23 h'],
+    [3 * DAY + 20 * HOUR + 59 * MIN, '3 d 20 h'], [2 * DAY, '2 d 0 h'], [2 * DAY - 1, '1 d 23 h'], [DAY, '1 d 0 h'],
+    [DAY - 1, '23 h 59 min'], [HOUR, '1 h 0 min'], [HOUR - 1, '59 min'], [MIN, '1 min'], [MIN - 1, '<1 min']]) assert.equal(left(ms), text);
+  assert.equal(left(-HOUR), '<1 min', 'never negative');
+  // A published day without an hour: whole days, and only about right on the last one.
+  for (const [ms, text] of [[9 * DAY + 5 * HOUR, '9 days'], [7 * DAY - 1, '6 days'], [2 * DAY - 1, '1 day'], [DAY, '1 day'],
+    [DAY - 1, '~23 h'], [HOUR, '~1 h'], [HOUR - 1, '<1 h']]) assert.equal(left(ms, {approximate_time: true}), text);
+  // The page sets the number large and its unit small.
+  const parts = (ms, extra) => [...countdownParts({time: now + ms, ...extra}, now)];
+  assert.deepEqual(parts(9 * DAY), ['9', 'days']);
+  assert.deepEqual(parts(3 * DAY + 20 * HOUR), ['3', 'd 20 h']);
+  assert.deepEqual(parts(120 * DAY, {estimated: true}), ['~4', 'months']);
+  assert.deepEqual(parts(DAY, {estimated: true}), ['any', 'day']);
 });
 
-test('estimated countdowns use one coarse unit', () => {
+test('estimated countdowns use one coarse unit, and "any day" in the last week', () => {
   const now = Date.parse('2026-10-01T00:00:00Z');
-  const days = (count) => now + count * 24 * 3600e3 + 5 * 3600e3;
-  assert.equal(countdownText(days(5), now, true), '~5 days');
-  assert.equal(countdownText(days(1), now, true), '~1 day');
-  assert.equal(countdownText(days(21), now, true), '~3 weeks');
-  assert.equal(countdownText(days(150), now, true), '~5 months');
-  assert.equal(countdownText(days(616), now, true), '~20 months');
-  assert.equal(countdownText(days(800), now, true), '~2 years');
-  assert.equal(countdownText(now + 3 * 3600e3, now, true), '~3 hours');
-  assert.equal(countdownText(now + 30 * 60e3, now, true), '~1 hour', 'an estimate never claims minutes');
-  assert.equal(describeRemaining(now + 30 * 60e3, now, true), 'about 1 hour left, estimated');
-  assert.equal(describeRemaining(days(21), now, true), 'about 3 weeks left, estimated');
-  // A confirmed day with an unannounced hour keeps exact units behind the tilde.
-  assert.equal(countdownText(days(4), now, false, true), '~4d 5h');
-  assert.equal(countdownText(days(4), now), '4d 5h');
+  const left = (ms, extra) => countdownText({time: now + ms, estimated: true, ...extra}, now);
+  for (const [ms, text] of [[800 * DAY, '~2 years'], [616 * DAY, '~20 months'], [150 * DAY, '~5 months'], [56 * DAY, '~2 months'],
+    [56 * DAY - 1, '~8 weeks'], [21 * DAY, '~3 weeks'], [14 * DAY, '~2 weeks'], [14 * DAY - 1, '~13 days'], [7 * DAY, '~7 days'],
+    [7 * DAY - 1, 'any day'], [30 * MIN, 'any day']]) assert.equal(left(ms), text);
+  assert.equal(left(-3 * DAY, {overdue: true}), 'any day');
+  assert.equal(left(3 * DAY, {theirs: true}), '~3 days', 'an estimated decision or meeting counts down');
+  assert.equal(left(3 * HOUR, {theirs: true}), '~1 day', 'and never says zero');
+  assert.equal(left(21 * DAY, {approximate_time: true}), '~3 weeks', 'an hour we do not know changes nothing');
 });
 
-test('row tags name exceptions and the opened row states both facts (ADR-073)', () => {
-  const action = {opens_at: '2026-10-10T12:00:00Z'};
+test('screen readers hear the time left as a sentence', () => {
+  const now = Date.parse('2026-10-01T00:00:00Z');
+  const says = (ms, extra) => describeRemaining({time: now + ms, ...extra}, now);
+  assert.equal(says(9 * DAY + 5 * HOUR), '9 days left');
+  assert.equal(says(DAY + HOUR), '1 day 1 hour left');
+  assert.equal(says(5 * HOUR + MIN), '5 hours 1 minute left');
+  assert.equal(says(43 * MIN), '43 minutes left');
+  assert.equal(says(MIN - 1), 'less than a minute left');
+  const day = {approximate_time: true};
+  assert.equal(says(6 * DAY + 5 * HOUR, day), '6 days left, exact hour unannounced');
+  assert.equal(says(7 * HOUR, day), 'about 7 hours left, exact hour unannounced');
+  assert.equal(says(HOUR - 1, day), 'less than an hour left, exact hour unannounced');
+  assert.equal(says(21 * DAY, {estimated: true}), 'about 3 weeks left, estimated');
+  assert.equal(says(7 * DAY - 1, {estimated: true}), 'Any day now, estimated');
+  assert.equal(says(-3 * DAY, {estimated: true, overdue: true}), 'Any day now, estimated');
+});
+
+// A moment on the reader's own clock, so these tests give the same result in every time zone.
+const on = (...date) => new Date(...date).getTime();
+const stepOn = (day, extra = {}) => ({day, time: Date.parse(`${day}T23:59:00-12:00`), ...extra});
+const guessOn = (day, grace = 14) => stepOn(day, {estimated: true, grace});
+
+test('a row writes the day the organizers published, with its year only when it is not this year (ADR-080)', () => {
+  const paper = stepOn('2027-01-04');  // January 5 in UTC
+  assert.equal(whenText(paper, on(2027, 0, 1, 0, 0)), 'Mon, Jan 4');
+  assert.equal(whenText(paper, on(2026, 11, 31, 23, 59)), 'Mon, Jan 4, 2027');
+  assert.equal(whenText(guessOn('2027-05-04'), on(2027, 0, 2)), 'Around May 4');
+  assert.equal(whenText(guessOn('2027-05-04'), on(2026, 11, 2)), 'Around May 4, 2027');
+  // A passed estimate names the last day we expect it, which may be in the next year.
+  const passed = {...guessOn('2026-12-28'), overdue: true};
+  assert.equal(whenText(passed, on(2026, 11, 30)), 'Expected by Jan 11, 2027');
+  assert.equal(whenText(passed, on(2027, 0, 2)), 'Expected by Jan 11');
+  assert.equal(listedDay(passed) - officialDay(passed), 14 * DAY);
+  assert.equal(listedDay(paper), officialDay(paper));
+  // A meeting has no stored day of its own: its start is midnight in UTC.
+  assert.equal(dayWords(officialDay({time: Date.parse('2027-08-17T00:00:00Z')}), on(2027, 0, 2)), 'Aug 17');
+});
+
+test('an estimate names the weeks it may fall in (ADR-080)', () => {
+  const may = guessOn('2027-05-04');
+  assert.equal(estimateWindow(may, on(2027, 0, 2)), 'Apr 13 – May 18', '21 days before to 14 after');
+  assert.equal(estimateWindow(may, on(2027, 3, 13, 23, 59)), 'Apr 13 – May 18');
+  assert.equal(estimateWindow(may, on(2027, 3, 14)), 'Apr 14 – May 18', 'it never starts in the past');
+  assert.equal(estimateWindow(may, on(2027, 4, 3)), 'May 3 – 18', 'one month is named once');
+  assert.equal(estimateWindow(guessOn('2027-01-05'), on(2026, 9, 1)), 'Dec 15 – Jan 19', 'no year, also where it changes');
+  assert.equal(estimateWindow(guessOn('2027-05-04', 5), on(2027, 0, 2)), 'Apr 13 – May 9', 'fewer extra days before a meeting');
+  assert.equal(estimateWindow(guessOn('2027-05-25', 0), on(2027, 0, 2)), 'May 4 – 25');
+});
+
+test("the reader's own time is in English, with the usual name of the zone (ADR-080)", () => {
+  const at = Date.parse('2027-01-05T11:59:00Z');
+  const zone = process.env.TZ;
+  try {
+    for (const [name, text] of [['Europe/Stockholm', 'Tue, Jan 5, 12:59 CET'], ['America/New_York', 'Tue, Jan 5, 06:59 EST'],
+      ['Asia/Tokyo', 'Tue, Jan 5, 20:59 GMT+9'], ['Etc/GMT+12', 'Mon, Jan 4, 23:59 GMT-12']]) {
+      process.env.TZ = name;
+      const there = load();
+      assert.equal(there.ownTime(at), text);
+      assert.equal(there.describeInstant(at), `Jan 5, 2027, 11:59 UTC (your time: ${text})`);
+    }
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
+});
+
+test('row tags name exceptions and the opened row states both facts (ADR-073, ADR-080)', () => {
+  const today = on(2026, 9, 7);
+  // October 10 where the organizers are, October 11 in UTC.
+  const action = {opens_at: '2026-10-11T04:00:00Z', opens_day: '2026-10-10'};
   const plain = {action: {}};
-  assert.equal(submissionTag({kind: 'opportunity', ...plain}), '');
-  assert.equal(submissionTag({kind: 'closed'}), '');
-  assert.equal(submissionTag({kind: 'estimated', ...plain}), 'Estimated');
-  assert.equal(submissionTag({kind: 'open', ...plain}), 'Open now');
-  assert.equal(submissionTag({kind: 'scheduled', action}), 'Opens Oct 10');
-  assert.equal(submissionTag({kind: 'unknown'}), 'Deadline unannounced');
-  const facts = (state) => [...submissionFacts(state)].map((pair) => pair.join(': '));
+  assert.equal(submissionTag({kind: 'opportunity', ...plain}, today), '');
+  assert.equal(submissionTag({kind: 'closed'}, today), '');
+  assert.equal(submissionTag({kind: 'estimated', ...plain}, today), '', '"Around" in the date already says it');
+  assert.equal(submissionTag({kind: 'registered', ...plain}, today), '', 'the note beside the step says it');
+  assert.equal(submissionTag({kind: 'open', ...plain}, today), 'Open now');
+  assert.equal(submissionTag({kind: 'scheduled', action}, today), 'Opens Oct 10');
+  assert.equal(submissionTag({kind: 'scheduled', action}, on(2025, 11, 1)), 'Opens Oct 10, 2026');
+  assert.equal(submissionTag({kind: 'unknown'}, today), 'Deadline unannounced');
+  const facts = (state) => [...submissionFacts(state, today)].map((pair) => pair.join(': '));
   assert.deepEqual(facts({kind: 'opportunity', ...plain}), ['Deadline: confirmed', 'Submission site: opening not verified']);
-  assert.deepEqual(facts({kind: 'estimated', ...plain}), ['Deadline: estimated', 'Submission site: opening not verified']);
+  assert.deepEqual(facts({kind: 'estimated', action: {estimated: true}}), ['Deadline: estimated', 'Submission site: opening not verified']);
+  assert.equal(facts({kind: 'estimated', ...plain})[0], 'Deadline: confirmed', 'a published first step before an estimated paper');
+  assert.deepEqual(facts({kind: 'open', ...plain}), ['Deadline: confirmed', 'Submission site: open']);
   assert.deepEqual(facts({kind: 'scheduled', action}), ['Deadline: confirmed', 'Submission site: opens Oct 10']);
+  assert.deepEqual(facts({kind: 'registered', ...plain}), ['Deadline: confirmed', 'Open to: papers registered in time']);
+  assert.deepEqual(facts({kind: 'registered', action: {estimated: true}}), ['Deadline: estimated', 'Open to: papers registered in time']);
   assert.deepEqual(facts({kind: 'closed'}), []);
 });
 
@@ -131,8 +211,9 @@ const fixtures = [
   ['mandatory abstract', [gate(), paper()], 'opportunity', 'abstract'],
   ['gate opening unknown despite paper opening', [gate(), paper({opens_at: pastOpening})], 'opportunity', 'abstract'],
   ['mandatory gate scheduled', [gate({opens_at: futureOpening}), paper()], 'scheduled', 'abstract'],
-  ['passed mandatory abstract', [gate({time: now - 1}), paper()], 'closed', null],
-  ['exactly expired abstract', [gate({time: now}), paper()], 'closed', null],
+  ['passed mandatory abstract', [gate({time: now - 1}), paper()], 'registered', 'full_paper'],
+  ['exactly expired abstract', [gate({time: now}), paper()], 'registered', 'full_paper'],
+  ['expired abstract and paper', [gate({time: now - 1}), paper({time: now})], 'closed', null],
   ['expired paper', [paper({time: now})], 'closed', null],
   ['independent paper track', [gate({time: now - 1}), paper(), makeDeadline('short_paper', '2026-11-12T12:00:00Z')], 'opportunity', 'short_paper'],
   ['organizer and production milestones first', [makeDeadline('workshop_proposal', '2026-10-08T12:00:00Z'), makeDeadline('camera_ready', '2026-10-09T12:00:00Z'), paper()], 'opportunity', 'full_paper'],
@@ -161,15 +242,14 @@ test('a passed estimate stays open for two weeks, a passed deadline does not (AD
   const guess = state(paper(ago(3, guessed)));
   assert.deepEqual([guess.kind, guess.action.overdue, guess.action.time], ['estimated', true, now - 3 * day]);
   assert.match(guess.description, /^Our estimated date has passed/);
-  assert.equal(submissionTag(guess), 'Estimated');
+  assert.equal(countdownText(guess.action, now), 'any day');
   assert.equal(latestTime(guess.milestone), now + 11 * day, 'the list places it at the end of the two weeks');
   assert.equal(state(paper(ago(14, guessed))).kind, 'closed');
   assert.equal(state(paper(ago(3))).kind, 'closed', 'a published deadline is over at once');
   // A required first step follows the same rule.
   const first = state(gate(ago(3, guessed)), paper(guessed));
   assert.deepEqual([first.kind, first.action.type, first.action.overdue], ['estimated', 'abstract', true]);
-  assert.equal(state(gate(ago(15, guessed)), paper()).kind, 'closed');
-  assert.equal(state(gate(ago(3)), paper(guessed)).kind, 'closed');
+  assert.equal(state(gate(ago(15, guessed)), paper()).kind, 'closed', 'nobody knows whether anyone could register');
   // It gives way to another track that is due before those two weeks end.
   const other = (days, extra = {}) => makeDeadline('workshop_paper', new Date(now + days * day).toISOString(), extra);
   assert.equal(state(paper(ago(3, guessed)), other(3)).action.type, 'workshop_paper');
@@ -185,11 +265,80 @@ test('a passed estimate stays open for two weeks, a passed deadline does not (AD
   assert(!isPassed(passedPaper, [firstStep(1), passedPaper], now), 'both are still expected any day');
   assert(isPassed(passedPaper, [firstStep(15), passedPaper], now), 'without the required first step nobody can submit');
   assert(!isPassed({...passedPaper, time: now + 1}, [firstStep(15)], now), 'a day ahead has not passed');
+  assert(!isPassed(passedPaper, [{...firstStep(15), estimated: false, grace: 0}], now), 'authors who registered in time can still submit');
   assert(!isPassed({time: now, grace: 1}, [{type: 'poster', time: 0}], now), 'an unrelated step closes nothing');
   // Close to the meeting the generator allows fewer days.
   assert.equal(latestTime(state(paper(ago(2, {estimated: true, grace: 4}))).action), now + 2 * day);
   assert.equal(state(paper(ago(4, {estimated: true, grace: 4}))).kind, 'closed');
   assert.equal(latestTime(null), Infinity);
+});
+
+test('papers registered in time keep a venue listed (ADR-080)', () => {
+  const state = (...details) => computeSubmissionState(details, '2027-06-01', '2027-06-03', 'confirmed', now, TYPES);
+  const kind = (...details) => state(...details).kind;
+  const passed = (days, extra = {}) => gate({time: now - days * DAY, ...extra});
+  const due = (days, extra = {}) => paper({time: now + days * DAY, ...extra});
+  // The venue stands under the date of the paper; the description names the day of the first step.
+  const left = state(passed(2, {day: '2026-10-04'}), due(5));
+  assert.deepEqual([left.kind, left.action.type, left.action.time, left.action.overdue], ['registered', 'full_paper', now + 5 * DAY, false]);
+  assert.equal(left.description, 'The required first step closed on Oct 4. Only papers registered by then can still be submitted.');
+  // At most 31 days lie between the two steps; a longer gap means a review in between.
+  assert.equal(kind(passed(10), due(21)), 'registered');
+  assert.equal(kind(passed(10), due(22)), 'closed');
+  assert.equal(kind(passed(1 / 24), due(8 / 24)), 'registered', 'both steps on the same day');
+  // Our own estimate of a first step is no evidence that anyone could register.
+  const guessed = {estimated: true, grace: 14};
+  assert.equal(kind(passed(15, guessed), due(5)), 'closed');
+  assert.equal(kind(passed(3, guessed), due(5)), 'estimated', 'within its extra days it is still to come');
+  // An estimated paper date keeps its extra days.
+  assert.equal(kind(passed(3), due(5, guessed)), 'registered');
+  const late = state(passed(10), due(-3, guessed));
+  assert.deepEqual([late.kind, late.action.overdue, countdownText(late.action, now), latestTime(late.action)], ['registered', true, 'any day', now + 11 * DAY]);
+  assert.equal(kind(passed(20), due(-14, guessed)), 'closed');
+  // A track that is open to everyone comes first, also when it is due later.
+  const short = (days, extra = {}) => makeDeadline('short_paper', new Date(now + days * DAY).toISOString(), extra);
+  assert.deepEqual([state(passed(2), due(5), short(60)).action.type, kind(passed(2), due(5), short(60))], ['short_paper', 'opportunity']);
+  // Two such papers: the one due first. Each goes with its own first step.
+  const shortGate = (days) => makeDeadline('late_abstract', new Date(now - days * DAY).toISOString(), {gate_for: 'short_paper'});
+  assert.equal(state(passed(2), due(5), shortGate(1), short(4)).action.type, 'short_paper');
+  const routes = registeredRoutes([passed(2), due(5), shortGate(40), short(4)], now, TYPES);
+  assert.deepEqual([...routes].map((route) => [route.type, route.gate.type].join()), ['full_paper,abstract']);
+});
+
+test('papers with several required first steps (ADR-080)', () => {
+  const kind = (...details) => computeSubmissionState(details, '2027-06-01', '2027-06-03', 'confirmed', now, TYPES).kind;
+  const title = (days) => makeDeadline('registration', new Date(now + days * DAY).toISOString(), {gate_for: 'full_paper'});
+  const abstract = (days) => gate({time: now + days * DAY});
+  const due = paper({time: now + 5 * DAY});
+  assert.equal(kind(title(1), abstract(3), due), 'opportunity');
+  assert.equal(kind(title(-1), abstract(3), due), 'registered', 'one of them has closed');
+  assert.equal(kind(title(-4), abstract(-1), due), 'registered');
+  // The order in which the data lists the steps means nothing.
+  assert.equal(kind(title(-40), abstract(-1), due), kind(abstract(-1), title(-40), due));
+});
+
+test('main papers closed: only other tracks still take new work (ADR-080)', () => {
+  const closedBy = (...details) => mainPapersClosedBy(details, (step) => stepIsOver(step, now))?.type ?? null;
+  const ago = (days, extra = {}) => ({time: now - days * DAY, ...extra});
+  const workshop = makeDeadline('workshop_paper', '2026-12-01T12:00:00Z');
+  const track = (type, extra) => makeDeadline(type, '2026-11-20T12:00:00Z', extra);
+  assert.equal(closedBy(paper(), workshop), null);
+  assert.equal(closedBy(paper(ago(1)), workshop), 'full_paper');
+  assert.equal(closedBy(gate(ago(1)), paper(), workshop), 'abstract', 'a paper goes with its first step');
+  assert.equal(closedBy(gate(ago(8)), paper(ago(1)), workshop), 'abstract', 'the first of the two closed it');
+  assert.equal(closedBy(makeDeadline('short_paper', '2026-10-01T12:00:00Z'), workshop), null, 'a venue without main papers');
+  // Full, regular and journal papers all count; the last one to close gives the day.
+  assert.equal(closedBy(paper(ago(1)), track('journal_paper'), workshop), null);
+  assert.equal(closedBy(paper(ago(1)), track('regular_paper'), workshop), null);
+  assert.equal(closedBy(paper(ago(3)), track('journal_paper', ago(1)), track('regular_paper', ago(2)), workshop), 'journal_paper');
+  // An estimated main paper is still to come in its extra days.
+  assert.equal(closedBy(paper(ago(3, {estimated: true, grace: 14})), workshop), null);
+  assert.equal(closedBy(paper(ago(14, {estimated: true, grace: 14})), workshop), 'full_paper');
+  // A Plan B asks for the day of the decision, when nothing gets extra days.
+  const after = (day, ...details) => mainPapersClosedBy(details, (step) => step.time <= Date.parse(day))?.type ?? null;
+  assert.equal(after('2026-10-25T12:00:00Z', gate(), paper(), workshop), 'abstract');
+  assert.equal(after('2026-10-25T12:00:00Z', paper(), workshop), null);
+  assert.equal(after('2026-11-03T12:00:00Z', paper({estimated: true, grace: 14}), workshop), 'full_paper');
 });
 
 test('Plan B keeps what a paper can still go to after the decision (ADR-064, ADR-078)', () => {
@@ -206,6 +355,10 @@ test('Plan B keeps what a paper can still go to after the decision (ADR-064, ADR
   const open = makeDeadline('workshop_paper', '2026-12-01T12:00:00Z', {open_observed_on: '2026-10-05'});
   const state = computeSubmissionState(routesAfter([gate(), paper(), open], decision, papers), '2027-06-01', '2027-06-03', 'confirmed', now, papers);
   assert.deepEqual([state.kind, state.action.type], ['open', 'workshop_paper']);
+  // A rejected paper was never registered, so a first step that has closed ends the route (ADR-080).
+  const registered = [gate({time: now - DAY}), paper({time: now + 20 * DAY})];
+  assert.equal(computeSubmissionState(registered, '2027-06-01', '2027-06-03', 'confirmed', now, papers).kind, 'registered');
+  assert.equal(kept(...registered), '');
 });
 
 test('the decision to wait for is the next one ahead', () => {
@@ -244,15 +397,6 @@ test('countdown urgency: final under 48 h, soon under 7 days, estimates stay cal
   assert.equal(urgencyLevel(now + 7 * 24 * hour, now), 'calm');
   assert.equal(urgencyLevel(now + 5 * hour, now, true), 'calm');
   assert.equal(urgencyLevel(now - hour, now), 'calm');
-});
-
-test('horizon bar: share of a 90-day window left, clamped', () => {
-  const now = Date.UTC(2026, 10, 21, 12);
-  const day = 24 * 3600 * 1000;
-  assert.equal(horizonFraction(now + 45 * day, now), 0.5);
-  assert.equal(horizonFraction(now + 200 * day, now), 1);
-  assert.equal(horizonFraction(now - day, now), 0);
-  assert.equal(horizonFraction(NaN, now), 0);
 });
 
 test('timeline: the paper route ahead, then a sent paper, then other submissions (ADR-074)', () => {

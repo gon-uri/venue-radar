@@ -87,7 +87,7 @@ class LogTests(unittest.TestCase):
         self.assertIn('<strong>January 27, 2027</strong>. Moved from January 20, 2027', page)
         self.assertIn('Moved from January 20, 2027', (ROOT / 'docs/series/rldm/index.html').read_text(encoding='utf-8'))
         main = (ROOT / 'docs/index.html').read_text(encoding='utf-8')
-        self.assertIn('data-moved>Moved from January 20, 2027</span>', main)
+        self.assertIn('data-moved="2027-01-20">Moved from January 20, 2027</span>', main)
         self.assertIn('href="changes/"', main)
 
 

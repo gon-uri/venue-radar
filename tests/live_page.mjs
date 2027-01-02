@@ -22,9 +22,14 @@ async function check([width, height]) {
   const rows = page.locator('[data-deadline-group]:visible');
   const count = await rows.count();
   assert(count > 0, `Open deadlines are listed ${at}`);
-  assert(await page.locator('#result-count').innerText() === `${count} open`, `The count matches the rows ${at}`);
-  assert(await rows.evaluateAll(items => items.every(row => row.querySelector('[data-submission-status]').dataset.kind
-    && row.querySelector('.where').textContent.trim() && row.querySelector('.when').textContent.trim())), `Every row has a status, place and dates ${at}`);
+  // Venues listed for registered papers only are not counted as open; hidden text and a tooltip name them (ADR-080).
+  const registered = await rows.locator('[data-papers-note]:visible').filter({hasText: /^Registered papers only$/}).count();
+  const counter = [`${count - registered} open`, registered ? `, and ${registered} for registered papers only` : ''];
+  assert.deepEqual(await page.locator('#result-count').evaluate(node => [node.firstChild.data, node.textContent, node.title]),
+    [counter[0], counter.join(''), registered ? counter.join('') : ''], `The count matches the rows ${at}`);
+  assert.deepEqual(await rows.evaluateAll(items => items.filter(row => !row.querySelector('[data-submission-status]').dataset.kind
+    || ['[data-time-left]', '[data-time-left-sr]', '[data-next-when] .day', '[data-next-what]', '.where', '.when'].some(part => !row.querySelector(part)?.textContent.trim()))
+    .map(row => row.dataset.edition)), [], `Every row has a status, time left, next step, place and dates ${at}`);
   assert(await fits(), `Deadlines fit ${at}`);
   // Next steps are in time order, a passed estimate at the end of its extra days (ADR-078).
   const times = await rows.evaluateAll(items => items.map(row => latestTime(stateByRow.get(row).milestone)));
@@ -50,7 +55,7 @@ async function check([width, height]) {
 
 try {
   const counts = await Promise.all([[1440, 900], [900, 1000], [390, 844]].map(check));
-  console.log(`Live page passed: ${counts[0]} open rows; order, search, open row, map and layout at 1440/900/390px.`);
+  console.log(`Live page passed: ${counts[0]} listed rows; order, search, open row, map and layout at 1440/900/390px.`);
 } finally {
   await browser.close();
 }

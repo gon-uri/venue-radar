@@ -264,6 +264,7 @@
   deadlines:
     - type: "full_paper"
       label: "Submission deadline"
+      short_label: "Paper"
       datetime: "2027-01-29T23:59:00-12:00"
       source_url: "https://learningtheory.org/colt2027/cfp.html"
     - type: "notification"
@@ -803,6 +804,7 @@
       source_url: "https://biomedicalimaging.org/2027/"
     - type: "workshop_paper"
       label: "Workshop paper submission deadline (check individual workshop call)"
+      short_label: "Workshop paper, dates vary"
       datetime: "2027-01-26T23:59:00-05:00"
       source_url: "https://biomedicalimaging.org/2027/"
     - type: "notification"
@@ -1216,6 +1218,7 @@
   deadlines:
     - type: "abstract"
       label: "Abstract submission deadline (poster/oral)"
+      short_label: "Poster or talk abstract"
       datetime: "2027-01-15T23:59:00-12:00"
       source_url: "https://bcisociety.org/bci-meeting/abstract-submission/"
       time_precision: "date"
@@ -1524,6 +1527,7 @@
       source_url: "https://ecai2027.org/calls/tutorials.html"
     - type: "abstract"
       label: "Abstract registration (mandatory; author list final)"
+      short_label: "Mandatory abstract"
       datetime: "2027-04-26T23:59:00-12:00"
       gate_for: "full_paper"
       source_url: "https://ecai2027.org/calls/main-track.html"
@@ -1610,6 +1614,7 @@
   deadlines:
     - type: "regular_paper"
       label: "Applied Data Science, Survey and LLM/Agentic AI track paper submission deadline (extended)"
+      short_label: "Applied, survey or LLM-track paper"
       datetime: "2026-12-04T23:59:00-12:00"
       source_url: "https://pakdd2027.org/pages/dates"
     - type: "full_paper"
@@ -2275,6 +2280,7 @@
       source_url: "https://ssl.linklings.net/conferences/SSCI/?args=tUbb0XfQbGCfffzztC9M9aTAprcnt3DxGzQArsf0IQ3THQP0Aprcnt3DxfGzb0sprcnt3Dyprcnt3DUI0HQP0Aprcnt3Dxf"
     - type: "late_abstract"
       label: "Late-breaking paper, poster-only abstract and J2C submission deadline (not in proceedings)"
+      short_label: "Late-breaking, not in proceedings"
       datetime: "2026-11-01T23:59:00-12:00"
       open_observed_on: "2026-10-28"
       source_url: "https://ssl.linklings.net/conferences/SSCI/?args=tUbb0XfQbGCfffzztC9M9aTAprcnt3DxGzQArsf0IQ3THQP0Aprcnt3DxfGzb0sprcnt3Dyprcnt3DUI0HQP0Aprcnt3Dxf"
@@ -2780,7 +2786,7 @@
   deadlines:
     - {type: full_paper, label: Conference paper submission (extended), datetime: '2026-11-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
     - {type: journal_paper, label: Joint journal/conference submission, datetime: '2026-10-11T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
-    - {type: discussion_paper, label: Discussion papers (non-archival), datetime: '2027-01-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
+    - {type: discussion_paper, label: Discussion papers (non-archival), short_label: "Discussion papers, non-archival", datetime: '2027-01-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
     - {type: dissemination, label: Published IFAC journal presentations, datetime: '2027-01-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
     - {type: notification, label: Acceptance notification, datetime: '2027-02-15T23:59:00-12:00', time_precision: date, source_url: 'https://conferences.ifac-control.org/sysid2027/participate/'}
   last_checked: '2026-12-31'
@@ -2897,7 +2903,7 @@
   relevance: high
   deadlines:
     - {type: full_paper, label: Regular paper submission, datetime: '2027-03-31T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
-    - {type: journal_paper, label: Joint L-CSS and CDC submission, datetime: '2027-03-17T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
+    - {type: journal_paper, label: Joint L-CSS and CDC submission, short_label: Joint L-CSS & CDC paper, datetime: '2027-03-17T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
     - {type: workshop, label: Workshop proposals, datetime: '2027-04-30T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
     - {type: notification, label: Acceptance notification, datetime: '2027-07-15T23:59:00-12:00', time_precision: date, source_url: 'https://cdc2027.ieeecss.org/authors/call-for-papers'}
   last_checked: '2026-12-31'
@@ -2976,7 +2982,7 @@
   relevance: high
   deadlines:
     - {type: minisymposium, label: Minisymposium proposals, datetime: '2026-10-26T23:59:00-04:00', cutoff_note: 'siam.org pages state Oct 26, 2026, 11:59 pm ET; the SIAM submission system listed Oct 28. Earliest stated cutoff stored.', source_url: 'https://www.siam.org/conferences-events/siam-conferences/ds27/submissions/'}
-    - {type: abstract, label: Contributed lecture and poster abstracts, datetime: '2026-11-23T23:59:00-05:00', open_observed_on: '2026-10-30', source_url: 'https://www.siam.org/conferences-events/siam-conferences/ds27/submissions/'}
+    - {type: abstract, label: Contributed lecture and poster abstracts, short_label: "Lecture or poster abstract", datetime: '2026-11-23T23:59:00-05:00', open_observed_on: '2026-10-30', source_url: 'https://www.siam.org/conferences-events/siam-conferences/ds27/submissions/'}
   last_checked: '2026-11-20'
   confidence: confirmed
   notes: 'Biennial SIAM dynamical-systems meeting. Submissions are presentation abstracts, not archival full papers. Official deadlines specify 11:59 pm Eastern Time, accounting for daylight saving. Rechecked 2026-10-30: contributed lecture and poster abstracts (Nov 23) are open in the SIAM submission system with no extension. Size is an editorial category.'
@@ -3080,6 +3086,7 @@
   deadlines:
   - type: journal_paper
     label: Journal Track last submission (MLJ / DAMI; capped intake, may close earlier)
+    short_label: "Journal track, may close early"
     datetime: '2027-01-31T23:59:00-12:00'
     source_url: https://ecmlpkdd.org/2027/submissions-journal-track/
     open_observed_on: '2026-12-22'
@@ -3189,6 +3196,7 @@
   deadlines:
   - type: full_paper
     label: Full submission deadline
+    short_label: "Full paper"
     datetime: '2027-04-16T23:59:00-12:00'
     time_precision: date
     source_url: https://mlhc.org/
@@ -3231,6 +3239,7 @@
   deadlines:
   - type: full_paper
     label: Submissions due
+    short_label: "Paper"
     datetime: '2027-02-03T23:59:00-12:00'
     time_precision: date
     source_url: https://chil.ahli.cc/submit/call-for-papers/
@@ -3470,11 +3479,13 @@
   deadlines:
   - type: full_paper_abstract
     label: 8-page proceedings paper abstract deadline
+    short_label: "Paper abstract, 8-page track"
     datetime: '2027-02-01T23:59:00-12:00'
     gate_for: full_paper
     source_url: https://2027.ccneuro.org/
   - type: full_paper
     label: 8-page proceedings full paper submission deadline
+    short_label: "Full paper, 8-page track"
     datetime: '2027-02-04T23:59:00-12:00'
     source_url: https://2027.ccneuro.org/
   - type: extended_abstract
@@ -3564,6 +3575,7 @@
     confidence: estimated
   - type: late_abstract
     label: Late-breaking poster abstract deadline (tentative)
+    short_label: "Late-breaking poster, tentative"
     datetime: '2027-06-04T23:59:00-12:00'
     time_precision: date
     source_url: https://www.cnsorg.org/cns-2027-dates
@@ -3730,7 +3742,7 @@
   deadlines:
   - type: full_paper
     label: Paper submission deadline
-    datetime: '2028-01-03T23:59:00-12:00'
+    datetime: '2028-01-17T23:59:00-12:00'
     source_url: https://icpr2028.org/wp-content/uploads/2026/08/ICPR-2028-CALL-FOR-PAPERS.pdf
     confidence: estimated
   - type: notification
@@ -3743,7 +3755,7 @@
   confidence: confirmed
   notes: The official 30th ICPR preliminary CFP confirms the International Convention
     Centre Sydney, Aug 20-24, 2028, and gives the paper deadline only as "January 2028";
-    the stored Jan 3 AoE cutoff is an early-month placeholder, not an announced day.
+    the stored Jan 17 AoE cutoff is a middle-of-the-month estimate, not an announced day.
     As of 2026-10-28 the important-dates page says "Will be available soon"; papers use
     15-page LNCS format.
 - id: s-sspr-2028
@@ -4133,10 +4145,12 @@
       source_url: https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/
     - type: full_paper
       label: Main papers (registered abstracts only) deadline
+      short_label: "Main paper"
       datetime: '2026-10-08T23:59:00-12:00'
       source_url: https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/call-for-main-track/
     - type: late_abstract
       label: Blue Sky Ideas abstract registration deadline
+      short_label: "Blue Sky Ideas abstract"
       datetime: '2026-11-05T23:59:00-12:00'
       gate_for: short_paper
       open_observed_on: '2026-10-30'
@@ -4282,6 +4296,7 @@
   - type: journal_paper
     label: OJ-SP paper submission (8 pages + 1 reference page; published in IEEE Open
       Journal of Signal Processing)
+    short_label: "OJ-SP journal paper"
     datetime: '2027-03-31T23:59:00-12:00'
     time_precision: date
     source_url: https://2027.ieeeicip.org/call-for-papers/
@@ -4622,6 +4637,7 @@
   deadlines:
   - type: abstract
     label: Main-track contribution registration deadline
+    short_label: "Main-track paper registration"
     datetime: '2027-03-25T23:59:00-12:00'
     time_precision: date
     gate_for: full_paper
@@ -5481,6 +5497,7 @@
   deadlines:
   - type: full_paper
     label: Direct paper submission deadline
+    short_label: "Paper, direct submission"
     datetime: '2027-03-18T23:59:00-12:00'
     source_url: https://www.conll.org/2027
     confidence: confirmed
@@ -6093,6 +6110,7 @@
     gate_for: full_paper
   - type: full_paper
     label: Stage 2 final paper deadline (invited authors only)
+    short_label: "Final paper, invited authors only"
     datetime: '2027-04-16T23:59:00-12:00'
     source_url: https://roboticsconference.org/information/cfp/
   - type: notification
@@ -6182,10 +6200,12 @@
   deadlines:
   - type: full_paper
     label: Regular, special-session and workshop papers
+    short_label: "Regular, session or workshop paper"
     datetime: '2027-04-08T23:59:00-12:00'
     source_url: https://ieee-smc2027.org/submissions
   - type: short_paper
     label: Estimated work-in-progress paper deadline (not in the 2027 call so far)
+    short_label: "Work-in-progress, not in call yet"
     datetime: '2027-04-12T23:59:00-12:00'
     source_url: https://www.ieeesmc2026.org/Important-Dates
     confidence: estimated
@@ -6373,6 +6393,7 @@
     source_url: https://alife.vscht.cz/call-papers
   - type: extended_abstract
     label: Research summary submission (2 pages; not in the proceedings)
+    short_label: "Research summary, not published"
     datetime: '2027-02-21T23:59:00-12:00'
     source_url: https://alife.vscht.cz/call-papers
   - type: notification
@@ -7150,6 +7171,7 @@
   deadlines:
   - type: journal_paper
     label: Joint ACC and L-CSS submission
+    short_label: "Joint ACC & L-CSS paper"
     datetime: '2027-09-10T23:59:00-12:00'
     time_precision: date
     cutoff_note: CFP PDF says L-CSS submissions are due Sep 10, 2027; Author Information
@@ -7976,6 +7998,7 @@
   deadlines:
   - type: full_paper
     label: Research or applied track full paper submission
+    short_label: "Research or applied paper"
     datetime: '2027-06-06T23:59:00-12:00'
     source_url: https://icdm2027.org/dates/
     confidence: estimated
@@ -8596,6 +8619,7 @@
     source_url: https://aiih.cc/important-dates/
   - type: abstract
     label: Abstract submission (poster or spotlight talk)
+    short_label: "Poster or spotlight abstract"
     datetime: '2027-04-09T23:59:00-07:00'
     cutoff_note: 'Dates page says 11.59PM Pacific Time (GMT-8), but Pacific clocks are on GMT-7 (PDT) on this date. Earliest instant stored.'
     source_url: https://aiih.cc/important-dates/
@@ -8611,6 +8635,7 @@
     source_url: https://aiih.cc/important-dates/
   - type: late_abstract
     label: Late-breaking abstract and STARS survey submission
+    short_label: "Late-breaking abstract or survey"
     datetime: '2027-07-02T23:59:00-07:00'
     cutoff_note: 'Dates page says 11.59PM Pacific Time (GMT-8), but Pacific clocks are on GMT-7 (PDT) on this date. Earliest instant stored.'
     source_url: https://aiih.cc/important-dates/
@@ -9164,6 +9189,7 @@
   deadlines:
   - type: abstract
     label: Full and perspective paper abstract (mandatory, max. 250 words)
+    short_label: "Mandatory abstract"
     datetime: '2026-10-08T23:59:00-12:00'
     source_url: https://chiir2027.github.io/full-papers.html
     gate_for: full_paper
@@ -9228,6 +9254,7 @@
   deadlines:
   - type: abstract
     label: Full and perspective paper abstract (mandatory)
+    short_label: "Mandatory abstract"
     datetime: '2027-10-08T23:59:00-12:00'
     source_url: https://chiir2027.github.io/full-papers.html
     gate_for: full_paper
@@ -9345,6 +9372,7 @@
   - type: abstract
     label: Poster abstract submission, incl. Sketchpad Series (current CNS members
       only)
+    short_label: "Poster abstract, members only"
     datetime: '2026-11-03T23:59:00-12:00'
     source_url: https://www.cogneurosociety.org/submit-a-poster/
   - type: notification
@@ -9354,6 +9382,7 @@
     source_url: https://www.cogneurosociety.org/dates-and-deadlines/
   - type: late_abstract
     label: Late-breaking poster abstract submission (current CNS members only)
+    short_label: "Late-breaking poster, members only"
     datetime: '2027-01-19T23:59:00-12:00'
     source_url: https://www.cogneurosociety.org/submit-a-poster/
   last_checked: '2026-12-31'
@@ -9405,6 +9434,7 @@
     source_url: https://copa-conference.com/
   - type: poster
     label: Poster submission (2-page extended abstract, published in PMLR)
+    short_label: "Poster, 2-page extended abstract"
     datetime: '2027-07-01T23:59:00-12:00'
     time_precision: date
     source_url: https://copa-conference.com/
@@ -9502,11 +9532,13 @@
   deadlines:
   - type: abstract
     label: 'Research, Resources and In-Use tracks: mandatory abstract submission'
+    short_label: "Mandatory abstract"
     datetime: '2026-12-10T23:59:00-12:00'
     source_url: https://2027.eswc-conferences.org/important-dates/
     gate_for: full_paper
   - type: full_paper
     label: 'Research, Resources and In-Use tracks: full paper submission (15 pages, LNCS)'
+    short_label: "Research, resource or in-use paper"
     datetime: '2026-12-17T23:59:00-12:00'
     source_url: https://2027.eswc-conferences.org/important-dates/
   - type: workshop_proposal
@@ -9536,10 +9568,12 @@
     source_url: https://2027.eswc-conferences.org/important-dates/
   - type: poster
     label: Posters and demos submission (4 pages, LNCS; dates subject to change)
+    short_label: "Posters or demos, tentative"
     datetime: '2027-03-18T23:59:00-12:00'
     source_url: https://2027.eswc-conferences.org/calls/poster-demo/
   - type: extended_abstract
     label: Industry track extended abstracts (4 pages; at least one non-academic author required)
+    short_label: "Industry extended abstract"
     datetime: '2027-03-18T23:59:00-12:00'
     source_url: https://2027.eswc-conferences.org/calls/industry-track/
   last_checked: '2026-12-31'
@@ -9582,6 +9616,7 @@
   deadlines:
   - type: abstract
     label: Estimated regular poster-abstract submission deadline (paid Forum registration required)
+    short_label: "Poster abstract, paid registration"
     datetime: '2028-02-05T23:59:00+01:00'
     source_url: https://fensforum.org/abstract-submission/
     confidence: estimated
@@ -9740,6 +9775,7 @@
     source_url: https://attend.ieee.org/icdl-2027/call-for-papers/
   - type: late_abstract
     label: Late-breaking result submission (1-2 pages, poster; not in IEEE Xplore)
+    short_label: "Late-breaking result, non-archival"
     datetime: '2027-06-11T23:59:00-12:00'
     source_url: https://attend.ieee.org/icdl-2027/call-for-papers/
   last_checked: '2026-12-31'
@@ -9857,6 +9893,7 @@
   deadlines:
   - type: abstract
     label: Abstract deadline for contributed talks and posters
+    short_label: "Talk or poster abstract"
     datetime: '2027-01-22T23:59:00-12:00'
     time_precision: date
     confidence: confirmed
@@ -10108,16 +10145,19 @@
     confidence: confirmed
   - type: regular_paper
     label: 'Round 3 (final for 2027): new full papers (also R&Rs from September 2026)'
+    short_label: "Full paper, last round for 2027"
     datetime: '2027-01-15T23:59:00-12:00'
     source_url: https://www.icwsm.org/2027/submit/
     confidence: confirmed
   - type: poster
     label: Poster papers (January round only)
+    short_label: "Poster papers, January round"
     datetime: '2027-01-15T23:59:00-12:00'
     source_url: https://www.icwsm.org/2027/submit/
     confidence: confirmed
   - type: resource_paper
     label: Dataset papers (January round only; dataset DOI required)
+    short_label: "Dataset papers, January round"
     datetime: '2027-01-15T23:59:00-12:00'
     source_url: https://www.icwsm.org/2027/submit/
     confidence: confirmed
@@ -10325,6 +10365,7 @@
   deadlines:
   - type: full_paper
     label: Estimated long and short paper direct submission
+    short_label: "Paper, direct submission"
     datetime: '2027-07-15T23:59:59-12:00'
     source_url: https://2026.inlgmeeting.org/calls.html
     confidence: estimated
@@ -10378,6 +10419,7 @@
   - type: abstract
     label: Regular-paper intention to submit (mandatory CMT registration of title, structured abstract and authors;
       no extension)
+    short_label: "Mandatory intention to submit"
     datetime: '2026-10-23T23:59:00-07:00'
     source_url: https://sites.google.com/view/ipcai2027/conference-timeline
     gate_for: full_paper
@@ -10395,6 +10437,7 @@
     source_url: https://sites.google.com/view/ipcai2027/conference-timeline
   - type: late_abstract
     label: 'Long abstract Track 1: late-breaking research (up to 4 pages, unpublished work; no extension)'
+    short_label: "Long abstract, unpublished work"
     datetime: '2027-01-15T23:59:00-08:00'
     source_url: https://sites.google.com/view/ipcai2027/conference-timeline
   - type: journal_presentation
@@ -10619,6 +10662,7 @@
     source_url: https://iui.acm.org/2027/call-for-workshops/
   - type: abstract
     label: Papers mandatory abstract registration (PCS)
+    short_label: "Mandatory abstract"
     datetime: '2026-08-13T23:59:00-12:00'
     source_url: https://iui.acm.org/2027/call-for-papers/
     gate_for: full_paper
@@ -10770,6 +10814,7 @@
   deadlines:
   - type: abstract
     label: Full-paper abstract submission (required first step)
+    short_label: "Abstract, required first"
     datetime: '2027-03-28T23:59:00-12:00'
     source_url: https://web.archive.org/web/20260203041035/https://iva.acm.org/2026/
     gate_for: full_paper
@@ -10903,6 +10948,7 @@
     source_url: https://uwaterloo.ca/international-symposium-mathematical-theory-networks-systems/key-dates
   - type: extended_abstract
     label: Extended abstract submission (not published)
+    short_label: "Extended abstract, not published"
     datetime: '2028-02-14T23:59:00-12:00'
     time_precision: date
     confidence: estimated
@@ -10949,6 +10995,7 @@
   deadlines:
   - type: abstract
     label: One-page abstract for talk/poster selection (meeting registration required first)
+    short_label: "Abstract, register to attend first"
     datetime: '2027-07-09T23:59:00-12:00'
     time_precision: date
     source_url: https://meetings.cshl.edu/meetings.aspx?meet=NAISYS&year=27
@@ -10989,6 +11036,7 @@
   deadlines:
   - type: abstract
     label: Individual oral abstracts (NCM members only; team session submissions close the same day)
+    short_label: "Oral abstract, members only"
     datetime: '2026-12-03T23:59:00-08:00'
     source_url: https://ncm-society.org/submission/
   - type: notification
@@ -10998,6 +11046,7 @@
     source_url: https://ncm-society.org/key-dates/
   - type: poster
     label: Poster abstracts (NCM members only)
+    short_label: "Poster abstract, members only"
     datetime: '2027-02-22T23:59:00-08:00'
     source_url: https://ncm-society.org/submission/
   last_checked: '2026-12-31'
@@ -11288,6 +11337,7 @@
   - type: full_paper
     label: Estimated RLJ submission cutoff for RLC 2027 (rolling submissions; must
       be accepted by May 1)
+    short_label: "RLJ submission cutoff"
     datetime: '2027-03-05T23:59:00-12:00'
     source_url: https://rl-conference.cc/2027/index.html
     confidence: estimated
@@ -11586,6 +11636,7 @@
     confidence: estimated
   - type: abstract
     label: Slide/poster abstract submission (first author must be an SNL member)
+    short_label: "Abstract, SNL members only"
     datetime: '2027-05-17T23:59:00-12:00'
     source_url: https://2026.neurolang.org/abstract-submissions/
     confidence: estimated
@@ -11765,6 +11816,7 @@
   deadlines:
   - type: abstract
     label: Abstract submission, required before the paper
+    short_label: "Abstract, required first"
     datetime: '2027-04-14T23:59:00-12:00'
     source_url: https://waspaa.com/
     gate_for: full_paper
@@ -11879,6 +11931,7 @@
     source_url: https://conference2026.eaamo.org/cfp/
   - type: full_paper
     label: Paper submission (archival or non-archival option)
+    short_label: "Paper, archival or not"
     datetime: '2027-05-07T23:59:00-12:00'
     confidence: estimated
     source_url: https://conference2026.eaamo.org/cfp/
@@ -11890,6 +11943,7 @@
     confidence: estimated
   - type: poster
     label: Work-in-progress poster (title and abstract; non-archival)
+    short_label: "Work-in-progress, non-archival"
     datetime: '2027-09-06T23:59:00-12:00'
     confidence: estimated
     source_url: https://conference2026.eaamo.org/call_for_posters/
@@ -11995,6 +12049,7 @@
     source_url: https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG
   - type: discussion_paper
     label: Estimated late-breaking/discussion paper deadline (1-4 pages, preprints only, non-archival)
+    short_label: "Late-breaking paper, non-archival"
     datetime: '2029-01-13T23:59:00-12:00'
     time_precision: date
     confidence: estimated
@@ -12141,6 +12196,7 @@
     source_url: https://2027.ieeeasli.org/important-dates/
   - type: short_paper
     label: Challenge paper submission deadline (challenge participants; format not yet published)
+    short_label: "Challenge participants' paper"
     datetime: '2027-06-17T23:59:00-12:00'
     source_url: https://2027.ieeeasli.org/important-dates/
     time_precision: date

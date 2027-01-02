@@ -246,21 +246,16 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
   const opportunities = submissions.flatMap((deadline) => {
     const gates = details.filter((item) => item.gate_for === deadline.type);
     if ([deadline, ...gates].some((step) => stepIsOver(step, now))) return [];
-    const action = gates.sort((a, b) => a.time - b.time)[0] || deadline;
-    return [{
-      action,
-      estimated: deadline.estimated || gates.some((gate) => gate.estimated),
-    }];
-  }).sort((a, b) => a.action.time - b.action.time);
-  const next = opportunities[0];
-  if (next) {
-    const estimated = next.estimated;
-    const opensAt = Date.parse(next.action.opens_at);
+    const step = gates.sort((a, b) => a.time - b.time)[0] || deadline;
+    return [{ ...step, estimated: deadline.estimated || gates.some((gate) => gate.estimated), overdue: step.time <= now }];
+  }).sort((a, b) => latestTime(a) - latestTime(b));  // a passed estimate never hides a track that is due sooner
+  const action = opportunities[0];
+  if (action) {
+    const { estimated, overdue } = action;
+    const opensAt = Date.parse(action.opens_at);
     const scheduled = opensAt > now;
     const open = !scheduled && (opensAt <= now ||
-      (next.action.open_observed_on && Date.parse(`${next.action.open_observed_on}T00:00:00Z`) <= now));
-    const overdue = next.action.time <= now;
-    const action = { ...next.action, estimated, overdue };
+      (action.open_observed_on && Date.parse(`${action.open_observed_on}T00:00:00Z`) <= now));
     return {
       kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
       description: overdue ? "Our estimated date has passed, but the organizers had not published one when we last checked."

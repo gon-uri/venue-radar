@@ -278,21 +278,16 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
   const opportunities = submissions.flatMap((deadline) => {
     const gates = details.filter((item) => item.gate_for === deadline.type);
     if ([deadline, ...gates].some((step) => stepIsOver(step, now))) return [];
-    const action = gates.sort((a, b) => a.time - b.time)[0] || deadline;
-    return [{
-      action,
-      estimated: deadline.estimated || gates.some((gate) => gate.estimated),
-    }];
-  }).sort((a, b) => a.action.time - b.action.time);
-  const next = opportunities[0];
-  if (next) {
-    const estimated = next.estimated;
-    const opensAt = Date.parse(next.action.opens_at);
+    const step = gates.sort((a, b) => a.time - b.time)[0] || deadline;
+    return [{ ...step, estimated: deadline.estimated || gates.some((gate) => gate.estimated), overdue: step.time <= now }];
+  }).sort((a, b) => latestTime(a) - latestTime(b));  // a passed estimate never hides a track that is due sooner
+  const action = opportunities[0];
+  if (action) {
+    const { estimated, overdue } = action;
+    const opensAt = Date.parse(action.opens_at);
     const scheduled = opensAt > now;
     const open = !scheduled && (opensAt <= now ||
-      (next.action.open_observed_on && Date.parse(`${next.action.open_observed_on}T00:00:00Z`) <= now));
-    const overdue = next.action.time <= now;
-    const action = { ...next.action, estimated, overdue };
+      (action.open_observed_on && Date.parse(`${action.open_observed_on}T00:00:00Z`) <= now));
     return {
       kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
       description: overdue ? "Our estimated date has passed, but the organizers had not published one when we last checked."
@@ -403,24 +398,25 @@ document.querySelectorAll(".schedule").forEach((table) => {
   const featured = table.closest(".is-featured");
   let next = null;
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
-    if (stepIsOver({ time: Date.parse(row.dataset.until), estimated: "estimated" in row.dataset }, now)) {
+    const { instant, until } = row.dataset;
+    // The two extra weeks of an estimate (ADR-078) are for single dates, not for the days of a meeting.
+    const overdue = Date.parse(until) <= now;
+    if (overdue && (instant !== until || stepIsOver({ time: Date.parse(until), estimated: "estimated" in row.dataset }, now))) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
     } else if (!next) {
-      next = row;
+      next = { row, overdue, start: Date.parse(instant) };
     }
   });
   if (!featured || !next) return;
-  const start = Date.parse(next.dataset.instant);
-  const estimated = "estimated" in next.dataset;
-  const overdue = estimated && Date.parse(next.dataset.until) <= now;
-  const left = overdue ? "any day now" : start <= now ? "now" : countdownText(start, now, estimated, "dayOnly" in next.dataset);
-  next.classList.add("is-next");
-  next.querySelector(".state").textContent = "Next";
+  const { row, overdue, start } = next;
+  const left = overdue ? "any day now" : start <= now ? "now" : countdownText(start, now, "estimated" in row.dataset, "dayOnly" in row.dataset);
+  row.classList.add("is-next");
+  row.querySelector(".state").textContent = "Next";
   const line = featured.querySelector(".next");
   const time = document.createElement("span");
   time.textContent = left;
-  line.append(`${next.querySelector("th").textContent}: `, time, start <= now ? "" : " left");
+  line.append(`${row.querySelector("th").textContent}: `, time, start <= now ? "" : " left");
   line.hidden = false;
 });
 

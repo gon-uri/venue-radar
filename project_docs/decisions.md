@@ -2043,11 +2043,16 @@ explicit refinements take precedence. Current rules live in
   passed closed the venue, although no official date existed yet.
 - Decision:
   1. Search descriptions (`next_steps` in `build_series.py`) name the next
-     submission that has not closed on the dataset's review date, main papers
-     first. A required first step leads, in its own words ("Abstract",
-     "Paper registration", "Submission form"), and stays named after it has
-     passed, because the later date is then not open to everyone. With nothing
-     ahead there is no deadline sentence.
+     submission that is not over on the dataset's review date, main papers
+     first, with the list's rule for estimates (point 3: "expected by <date + 14
+     days>"). A required first step leads, in its own words ("Abstract",
+     "Paper registration", "Submission form"). It stays named, as "(closed)",
+     while the paper date is ahead, because that date is then not open to
+     everyone. A smaller track keeps the organizers' name where its stored type
+     would mislead (an industry paper is a `short_paper`). When the nearest
+     edition's call has closed, the next edition with a step ahead is named.
+     With nothing ahead, or once the meeting has begun, there is no deadline
+     sentence.
   2. With a Plan B active, a row shows the first paper step still open a day
      after the decision (`routesAfter` in `logic.js`). Countdown and "Open now"
      still count from today. The set of venues is unchanged. The decision day is
@@ -2056,8 +2061,9 @@ explicit refinements take precedence. Current rules live in
   3. An estimated submission step stays open for 14 days after its date
      (`stepIsOver`). The row says "any day" and "Expected by <date + 14 days>";
      list order, time ranges and the agenda use that date, the opened schedule
-     keeps the estimate. Venue pages and the starred timeline follow the same
-     rule. A confirmed date still closes at once. In this repository's history
+     keeps the estimate. Another track due before that date comes first. Venue
+     pages and the starred timeline follow the same rule. Confirmed dates and
+     estimated meetings get no extra days. In this repository's history
      75 estimates were replaced by an official date: 18 matched, 37 were earlier
      and 20 later, 15 of them by at most 14 days.
   4. Estimated milestones export all-day events, even when the record keeps an

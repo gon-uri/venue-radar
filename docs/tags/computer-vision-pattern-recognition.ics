@@ -727,12 +727,12 @@ DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
  : confirmed\, checked 2026-12-31\nDeadline: January 11\, 2027 23:59 AoE\,
   when this event ends\nFormat: Long and short papers / face\, gesture\, a
- nd body recognition\; Archival option: Yes\nOfficial source: https://fg20
- 27.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.github.io/ven
- ue-radar/#fg-2027
+ nd body recognition\; Archival option: Yes\nOfficial source: https://life
+ -fg.github.io/call-for-papers.html\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#fg-2027
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Deep Representation Learning,Machine Learning
-URL:https://fg2027.ieee-biometrics.org/dates/
+URL:https://life-fg.github.io/call-for-papers.html
 END:VEVENT
 BEGIN:VEVENT
 UID:isbi-2027-deadline-notification@scientific-conference-calendar
@@ -1478,10 +1478,13 @@ DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
   and 30 (from October 9 and 16)\; cutoffs are AoE. Workshop and tutorial 
  proposals were extended from October 20 to November 14\, with notificatio
  n moved to November 18. The full event includes April 26/30 workshops\; m
- ain sessions are April 27-29. Demo (January 4)\, Doctoral Consortium (Feb
- ruary 15) and competition steps are not tracked. CMT opening was announce
- d for September 25 without an exact hour\; no portal-open observation is 
- fabricated. M is an editorial estimate.
+ ain sessions are April 27-29. Each workshop sets its own paper deadline: 
+ LIFE-FG\, BELL\, CD-MARTA\, SD-FGA and LFA all give January 11\, 2027 on 
+ their own pages (read 2027-01-02\, when the FG site itself could not be r
+ ead)\; LIFE-FG states 23:59 AoE. Demo (January 4)\, Doctoral Consortium (
+ February 15) and competition steps are not tracked. CMT opening was annou
+ nced for September 25 without an exact hour\; no portal-open observation 
+ is fabricated. M is an editorial estimate.
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Deep Representation Learning,Machine Learning
 URL:https://fg2027.ieee-biometrics.org/dates/
@@ -1538,6 +1541,22 @@ DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
 CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
  ential Data,Explainability & Interpretability
 URL:https://neurips.cc/Conferences/2026/Dates
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270506T105900Z
+DTEND:20270506T115900Z
+SUMMARY:EUVIP 2027 · Regular paper submission deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: May 5\, 2027 23:59 AoE\, when this event ends\nFormat
+ : Paper-based / visual information processing\; Archival option: Yes (est
+ .)\nOfficial source: https://euvip.org/2027/information/important-dates/\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-deadline-full-paper@scientific-conference-calendar
@@ -1839,6 +1858,23 @@ CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
 URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
+UID:euvip-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:EUVIP 2027 · Regular paper notification
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Paper-based / visual information
+  processing\; Archival option: Yes (est.)\nOfficial source: https://euvip
+ .org/2027/information/important-dates/\nVenue Radar: https://gon-uri.gith
+ ub.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
+END:VEVENT
+BEGIN:VEVENT
 UID:miccai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270611
@@ -1854,23 +1890,6 @@ DESCRIPTION:International Conference on Medical Image Computing and Compute
 CATEGORIES:Biomedical Imaging,Healthcare & Clinical AI,Deep Representation 
  Learning,Neuroimaging & Brain Mapping
 URL:https://conferences.miccai.org/2027/en/IMPORTANT-DATES.html
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:EUVIP 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / visual information processing\; Archival option: Yes 
- (est.)\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:iros-2027-deadline-notification@scientific-conference-calendar
@@ -2034,6 +2053,22 @@ URL:https://roboticsconference.org/
 LOCATION:Athens\, Greece
 END:VEVENT
 BEGIN:VEVENT
+UID:euvip-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270706T105900Z
+DTEND:20270706T115900Z
+SUMMARY:EUVIP 2027 · Camera-ready deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: July 5\, 2027 23:59 AoE\, when this event ends\nForma
+ t: Paper-based / visual information processing\; Archival option: Yes (es
+ t.)\nOfficial source: https://euvip.org/2027/information/important-dates/
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
+END:VEVENT
+BEGIN:VEVENT
 UID:acm-mm-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270709
@@ -2148,23 +2183,6 @@ DESCRIPTION:International Conference of the Biometrics Special Interest Gro
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Robustness & Safety,Privacy-preserving ML
 URL:https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270718
-DTEND;VALUE=DATE:20270719
-SUMMARY:EUVIP 2027 (est.) · Regular paper notification
-DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / visual information processing\; Archival option: Yes 
- (est.)\nPrevious edition's page: https://euvip2026.github.io/C4P.pdf\nVen
- ue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/C4P.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2028-deadline-abstract@scientific-conference-calendar
@@ -2487,6 +2505,23 @@ CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
 URL:https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
 END:VEVENT
 BEGIN:VEVENT
+UID:icassp-2028-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:ICASSP 2028 (est.) · Paper submission deadline
+DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
+ l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
+  on it.\nEstimated day only. Check the organizer's call for the real date
+  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
+ dition's page: https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#icassp-2028
+CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
+ ,Computer Vision & Pattern Recognition
+URL:https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php
+END:VEVENT
+BEGIN:VEVENT
 UID:iclr-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270918
@@ -2502,23 +2537,6 @@ DESCRIPTION:International Conference on Learning Representations\nMeeting:
 CATEGORIES:Deep Representation Learning,Machine Learning,Explainability & I
  nterpretability,Robustness & Safety
 URL:https://iclr.cc/Conferences/2027/Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:icassp-2028-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270923
-DTEND;VALUE=DATE:20270924
-SUMMARY:ICASSP 2028 (est.) · Paper submission deadline
-DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
- l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
-  on it.\nEstimated day only. Check the organizer's call for the real date
-  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://cmsworkshops.com/ICASSP2027/papers.php\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#icassp-2028
-CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
- ,Computer Vision & Pattern Recognition
-URL:https://cmsworkshops.com/ICASSP2027/papers.php
 END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-deadline-notification@scientific-conference-calendar
@@ -2606,26 +2624,6 @@ URL:https://conferences.miccai.org/2027/en/default.asp
 LOCATION:Auckland\, New Zealand
 END:VEVENT
 BEGIN:VEVENT
-UID:euvip-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270928
-DTEND;VALUE=DATE:20271002
-SUMMARY:EUVIP 2027 (est.) · Conference
-DESCRIPTION:European Conference on Visual Information Processing\nStatus: e
- stimated\, checked 2026-10-07. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: No organizer
- -confirmed 2027 edition\; 2026-10-28 review found no successor on the EUV
- IP 2026 site or programme. Meeting and paper timing are annual proxies fr
- om 2026's final extended deadline\; the first 2027 deadline may be earlie
- r. Website and timezone belong to the 2026 edition\; location is unannoun
- ced.
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
-LOCATION:To be announced
-END:VEVENT
-BEGIN:VEVENT
 UID:iccv-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20271003
@@ -2684,6 +2682,29 @@ DESCRIPTION:International Conference of the Biometrics Special Interest Gro
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Robustness & Safety,Privacy-preserving ML
 URL:https://biosig.de/fileadmin/TG/BIOSIG/BIOSIG2027/BIOSIG-2027-CfP.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271022
+SUMMARY:EUVIP 2027 · Conference
+DESCRIPTION:European Conference on Visual Information Processing\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://euvip.org/2027/\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: Th
+ e EUVIP 2027 site (euvip.org\, online since late December 2026\; read 202
+ 7-01-02) gives Oct 18-21\, 2027 in Paris\, papers May 5\, notification Ju
+ n 10 and camera-ready Jul 5\, all 23:59 AoE\; its call (PDF) has the same
+  dates. Its chair founded the series and the host is Université Sorbonne
+  Paris Nord\; the 2026 site does not link to it yet. Not stated: venue\, 
+ format (in-person is assumed)\, special-session paper date\, submission l
+ ink. Organizers' routes: tutorial proposals Mar 1\, special-session propo
+ sals Apr 1. The 2025 and 2026 paper deadlines both moved to Jun 15 (2026 
+ from May 21)\, so check again in late April.
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/
+LOCATION:Paris\, France
 END:VEVENT
 BEGIN:VEVENT
 UID:acpr-2027-conference@scientific-conference-calendar
@@ -2775,7 +2796,7 @@ DTEND;VALUE=DATE:20271112
 SUMMARY:ICASSP 2028 (est.) · Satellite workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
  l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
   on it.\nEstimated day only. Check the organizer's call for the real date
   and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
  dition's page: https://2027.ieeeicassp.org/call-for-satellite-workshops/\
@@ -3000,7 +3021,7 @@ DTEND;VALUE=DATE:20280114
 SUMMARY:ICASSP 2028 (est.) · Paper acceptance notification
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
  l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
   on it.\nEstimated day only. Check the organizer's call for the real date
   and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
  dition's page: https://2027.ieeeicassp.org/important-dates/\nVenue Radar:
@@ -3017,7 +3038,7 @@ DTEND;VALUE=DATE:20280128
 SUMMARY:ICASSP 2028 (est.) · Final paper deadline
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
  l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
   on it.\nEstimated day only. Check the organizer's call for the real date
   and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
  dition's page: https://2027.ieeeicassp.org/important-dates/\nVenue Radar:
@@ -3196,14 +3217,16 @@ DTSTART;VALUE=DATE:20280528
 DTEND;VALUE=DATE:20280603
 SUMMARY:ICASSP 2028 · Conference
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
- l Processing\nStatus: confirmed\, checked 2026-11-18\nOfficial source: ht
+ l Processing\nStatus: confirmed\, checked 2027-01-02\nOfficial source: ht
  tps://2028.ieeeicassp.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#icassp-2028\nNotes: ICASSP 2028 dates (28 May - 2 June 2028) and c
  ity (Tokyo\, Japan) are published on the official 2028.ieeeicassp.org sit
  e\; no venue\, call for papers or important dates were posted as of 2026-
- 11-18. All deadlines are 1-year cadence projections from ICASSP 2027 and 
- the cfp_url and deadline sources still refer to the 2027 edition. Mode as
- sumed in-person as in prior editions.
+ 11-18. The IEEE SPS listing ends the meeting on June 3 instead. All deadl
+ ines are 1-year cadence projections from ICASSP 2027 and the cfp_url and 
+ deadline sources still refer to the 2027 edition\; the paper date follows
+  the first deadline of September 16\, 2026\, not its extension to Septemb
+ er 23. Mode assumed in-person as in prior editions.
 CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
  ,Computer Vision & Pattern Recognition
 URL:https://2028.ieeeicassp.org/

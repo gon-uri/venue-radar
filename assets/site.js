@@ -587,7 +587,7 @@ document.addEventListener('keydown', (event) => {
     const seen = new Set();
     rows.forEach((row) => {
       const time = row.querySelector('[data-next-when]') || row.querySelector('[data-deadline-row] time');
-      const [month = '', day = ''] = (time?.textContent || '').replace(',', '').split(' ');
+      const [month = '', day = ''] = (time?.textContent || '').replace(/^Expected by /, '').replace(',', '').split(' ');
       row.dataset.agendaDay = day;
       row.dataset.agendaMonth = month.slice(0, 3);
       if (row.hidden) return;

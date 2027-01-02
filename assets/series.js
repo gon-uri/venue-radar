@@ -5,24 +5,25 @@ document.querySelectorAll(".schedule").forEach((table) => {
   const featured = table.closest(".is-featured");
   let next = null;
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
-    if (stepIsOver({ time: Date.parse(row.dataset.until), estimated: "estimated" in row.dataset }, now)) {
+    const { instant, until } = row.dataset;
+    // The two extra weeks of an estimate (ADR-078) are for single dates, not for the days of a meeting.
+    const overdue = Date.parse(until) <= now;
+    if (overdue && (instant !== until || stepIsOver({ time: Date.parse(until), estimated: "estimated" in row.dataset }, now))) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
     } else if (!next) {
-      next = row;
+      next = { row, overdue, start: Date.parse(instant) };
     }
   });
   if (!featured || !next) return;
-  const start = Date.parse(next.dataset.instant);
-  const estimated = "estimated" in next.dataset;
-  const overdue = estimated && Date.parse(next.dataset.until) <= now;
-  const left = overdue ? "any day now" : start <= now ? "now" : countdownText(start, now, estimated, "dayOnly" in next.dataset);
-  next.classList.add("is-next");
-  next.querySelector(".state").textContent = "Next";
+  const { row, overdue, start } = next;
+  const left = overdue ? "any day now" : start <= now ? "now" : countdownText(start, now, "estimated" in row.dataset, "dayOnly" in row.dataset);
+  row.classList.add("is-next");
+  row.querySelector(".state").textContent = "Next";
   const line = featured.querySelector(".next");
   const time = document.createElement("span");
   time.textContent = left;
-  line.append(`${next.querySelector("th").textContent}: `, time, start <= now ? "" : " left");
+  line.append(`${row.querySelector("th").textContent}: `, time, start <= now ? "" : " left");
   line.hidden = false;
 });
 

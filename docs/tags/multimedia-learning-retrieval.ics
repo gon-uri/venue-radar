@@ -684,15 +684,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270414
-DTEND;VALUE=DATE:20270415
-SUMMARY:WASPAA 2027 (est.) · Abstract submission\, required before the pap
- er
+DTSTART:20270415T105900Z
+DTEND:20270415T115900Z
+SUMMARY:WASPAA 2027 · Abstract submission\, required before the paper
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: April 14\, 2027 23:59 AoE\, when
+  this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pa
  st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
  ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#waspaa-2027
@@ -720,14 +718,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270421
-DTEND;VALUE=DATE:20270422
-SUMMARY:WASPAA 2027 (est.) · Final 4+1-page paper submission
+DTSTART:20270422T105900Z
+DTEND:20270422T115900Z
+SUMMARY:WASPAA 2027 · Final 4+1-page paper submission
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: April 21\, 2027 23:59 AoE\, when
+  this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pa
  st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
  ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#waspaa-2027
@@ -768,6 +765,22 @@ DESCRIPTION:ACM International Conference on Research and Development in Inf
 CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/pages/submit-full.html
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270506T105900Z
+DTEND:20270506T115900Z
+SUMMARY:EUVIP 2027 · Regular paper submission deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: May 5\, 2027 23:59 AoE\, when this event ends\nFormat
+ : Paper-based / visual information processing\; Archival option: Yes (est
+ .)\nOfficial source: https://euvip.org/2027/information/important-dates/\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:icme-2027-deadline-camera-ready@scientific-conference-calendar
@@ -841,6 +854,23 @@ CATEGORIES:Computer Vision & Pattern Recognition,Deep Representation Learni
 URL:https://iccv.thecvf.com/Conferences/2027/Dates
 END:VEVENT
 BEGIN:VEVENT
+UID:euvip-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:EUVIP 2027 · Regular paper notification
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Paper-based / visual information
+  processing\; Archival option: Yes (est.)\nOfficial source: https://euvip
+ .org/2027/information/important-dates/\nVenue Radar: https://gon-uri.gith
+ ub.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
+END:VEVENT
+BEGIN:VEVENT
 UID:conll-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270613T105900Z
@@ -856,23 +886,6 @@ CATEGORIES:Natural Language Processing & LLMs,Cognitive Science & Computati
  onal Cognition,Computational Neuroscience,Explainability & Interpretabili
  ty
 URL:https://www.conll.org/2027
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:EUVIP 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / visual information processing\; Archival option: Yes 
- (est.)\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:asli-2027-deadline-short-paper@scientific-conference-calendar
@@ -954,20 +967,36 @@ END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270702
-DTEND;VALUE=DATE:20270703
-SUMMARY:WASPAA 2027 (est.) · Acceptance notification
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:WASPAA 2027 · Acceptance notification
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
- st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
- ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
- ps://gon-uri.github.io/venue-radar/#waspaa-2027
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nCutoff time unannounced: official deadline
+  day only. Verify the organizer's submission portal.\nFormat: Paper-based
+  / 4+1-page double-blind papers\; past editions in IEEE Xplore (2027 publ
+ ication not yet stated)\; Archival option: Yes (est.)\nOfficial source: h
+ ttps://waspaa.com/\nVenue Radar: https://gon-uri.github.io/venue-radar/#w
+ aspaa-2027
 CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
  al
 URL:https://waspaa.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270706T105900Z
+DTEND:20270706T115900Z
+SUMMARY:EUVIP 2027 · Camera-ready deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: July 5\, 2027 23:59 AoE\, when this event ends\nForma
+ t: Paper-based / visual information processing\; Archival option: Yes (es
+ t.)\nOfficial source: https://euvip.org/2027/information/important-dates/
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:colm-2027-deadline-notification@scientific-conference-calendar
@@ -1046,6 +1075,23 @@ URL:https://2027.ieeeicme.org/
 LOCATION:Xiamen\, China
 END:VEVENT
 BEGIN:VEVENT
+UID:waspaa-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270715T105900Z
+DTEND:20270715T115900Z
+SUMMARY:WASPAA 2027 · Camera-ready deadline
+DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: July 14\, 2027 23:59 AoE\, when 
+ this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pas
+ t editions in IEEE Xplore (2027 publication not yet stated)\; Archival op
+ tion: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#waspaa-2027
+CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
+ al
+URL:https://waspaa.com/
+END:VEVENT
+BEGIN:VEVENT
 UID:inlg-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270715
@@ -1060,24 +1106,6 @@ DESCRIPTION:International Natural Language Generation Conference\nMeeting:
  ue Radar: https://gon-uri.github.io/venue-radar/#inlg-2027
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://2026.inlgmeeting.org/calls.html
-END:VEVENT
-BEGIN:VEVENT
-UID:waspaa-2027-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270716
-DTEND;VALUE=DATE:20270717
-SUMMARY:WASPAA 2027 (est.) · Camera-ready deadline
-DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
- st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
- ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
- ps://gon-uri.github.io/venue-radar/#waspaa-2027
-CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
- al
-URL:https://waspaa.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:sigir-2027-conference@scientific-conference-calendar
@@ -1101,21 +1129,21 @@ URL:https://sigir2027.org/
 LOCATION:San Jose\, California\, USA
 END:VEVENT
 BEGIN:VEVENT
-UID:euvip-2027-deadline-notification@scientific-conference-calendar
+UID:waspaa-2027-deadline-registration@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270718
-DTEND;VALUE=DATE:20270719
-SUMMARY:EUVIP 2027 (est.) · Regular paper notification
-DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / visual information processing\; Archival option: Yes 
- (est.)\nPrevious edition's page: https://euvip2026.github.io/C4P.pdf\nVen
- ue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/C4P.pdf
+DTSTART:20270727T105900Z
+DTEND:20270727T115900Z
+SUMMARY:WASPAA 2027 · Author registration deadline
+DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: July 26\, 2027 23:59 AoE\, when 
+ this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pas
+ t editions in IEEE Xplore (2027 publication not yet stated)\; Archival op
+ tion: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#waspaa-2027
+CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
+ al
+URL:https://waspaa.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:asli-2027-deadline-notification@scientific-conference-calendar
@@ -1281,44 +1309,26 @@ UID:waspaa-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270923
-SUMMARY:WASPAA 2027 (est.) · Conference
+SUMMARY:WASPAA 2027 · Conference
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nStatus: estimated\, checked 2026-11-14. Check the organizer's
-  call before relying on it.\nOfficial source: https://waspaa.com/\nVenue 
- Radar: https://gon-uri.github.io/venue-radar/#waspaa-2027\nNotes: waspaa.
- com gives Levi\, Finland (first WASPAA in Europe)\, Sep 19-22\, 2027\, in
-  a tentative schedule subject to small changes: abstract Apr 14\, final p
- aper Apr 21\, notification Jul 2\, camera-ready Jul 16. The IEEE SPS list
- ing gives the same place and dates\, paper deadline TBD. All stay estimat
- ed until the call is posted (waspaa.com/call-for-papers/ returned 404 on 
- 2026-10-31). No hour or zone is posted\; 23:59 AoE follows 2025. The abst
- ract is treated as a mandatory gate\, as the 2025 initial CMT entry was. 
- Held every odd year since 1995. Size is an editorial estimate (169 attend
- ees\, 95 papers in 2025).
+  Acoustics\nStatus: confirmed\, checked 2027-01-02\nOfficial source: http
+ s://waspaa.com/\nVenue Radar: https://gon-uri.github.io/venue-radar/#wasp
+ aa-2027\nNotes: waspaa.com (read 2027-01-02) gives Levi\, Finland (first 
+ WASPAA in Europe)\, Sep 19-22\, 2027\; abstract Apr 14\, final paper Apr 
+ 21\, camera-ready Jul 14 and author registration Jul 26\, all 23:59 AoE\,
+  and notification Jun 30. Until mid-December 2026 the page called its sch
+ edule tentative\, with notification Jul 2 and camera-ready Jul 16\; that 
+ wording is gone. The IEEE SPS listing gives the same place\, meeting date
+ s and paper deadline. No 2027 page says that the abstract is required\; i
+ t is treated as a mandatory gate because the 2025 dates page asked author
+ s to create the CMT entry by the first deadline. There is no call-for-pap
+ ers page yet\, and more details are promised for the beginning of 2027. H
+ eld every odd year since 1995. Size is an editorial estimate (169 attende
+ es\, 95 papers in 2025).
 CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
  al
 URL:https://waspaa.com/
 LOCATION:Levi\, Finland
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270928
-DTEND;VALUE=DATE:20271002
-SUMMARY:EUVIP 2027 (est.) · Conference
-DESCRIPTION:European Conference on Visual Information Processing\nStatus: e
- stimated\, checked 2026-10-07. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: No organizer
- -confirmed 2027 edition\; 2026-10-28 review found no successor on the EUV
- IP 2026 site or programme. Meeting and paper timing are annual proxies fr
- om 2026's final extended deadline\; the first 2027 deadline may be earlie
- r. Website and timezone belong to the 2026 edition\; location is unannoun
- ced.
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
-LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
 UID:iccv-2027-conference@scientific-conference-calendar
@@ -1405,6 +1415,29 @@ DESCRIPTION:International Natural Language Generation Conference\nStatus: e
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://inlgmeeting.org/
 LOCATION:To be announced
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271022
+SUMMARY:EUVIP 2027 · Conference
+DESCRIPTION:European Conference on Visual Information Processing\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://euvip.org/2027/\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: Th
+ e EUVIP 2027 site (euvip.org\, online since late December 2026\; read 202
+ 7-01-02) gives Oct 18-21\, 2027 in Paris\, papers May 5\, notification Ju
+ n 10 and camera-ready Jul 5\, all 23:59 AoE\; its call (PDF) has the same
+  dates. Its chair founded the series and the host is Université Sorbonne
+  Paris Nord\; the 2026 site does not link to it yet. Not stated: venue\, 
+ format (in-person is assumed)\, special-session paper date\, submission l
+ ink. Organizers' routes: tutorial proposals Mar 1\, special-session propo
+ sals Apr 1. The 2025 and 2026 paper deadlines both moved to Jun 15 (2026 
+ from May 21)\, so check again in late April.
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/
+LOCATION:Paris\, France
 END:VEVENT
 BEGIN:VEVENT
 UID:lrec-2028-deadline-full-paper@scientific-conference-calendar

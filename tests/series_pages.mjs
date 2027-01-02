@@ -28,8 +28,8 @@ async function worker() {
     }
     const state = await page.evaluate(() => {
       const featured = document.querySelector('.is-featured');
-      // An estimated step counts as passed two weeks after its date (ADR-078).
-      const until = row => Date.parse(row.dataset.until) + ('estimated' in row.dataset ? 14 * 864e5 : 0);
+      // An estimated step counts as passed two weeks after its date (ADR-078), a meeting when it ends.
+      const until = row => Date.parse(row.dataset.until) + ('estimated' in row.dataset && row.dataset.instant === row.dataset.until ? 14 * 864e5 : 0);
       const passed = [...document.querySelectorAll('.schedule tr[data-until]')]
         .filter(row => until(row) < Date.now() - 60000);
       return {next: document.querySelectorAll('.is-next').length,

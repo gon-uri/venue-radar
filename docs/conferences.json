@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "last_updated": "2026-12-31",
+ "last_updated": "2027-01-02",
  "documentation": "https://github.com/gon-uri/venue-radar/blob/main/project_docs/public_data.md",
  "license": "CC BY 4.0 for original content; ICORE and CCF ranks belong to their publishers",
  "credit": "Based on Venue Radar by Gonzalo Uribarri and contributors, https://github.com/gon-uri/venue-radar, CC BY 4.0.",
@@ -5970,7 +5970,7 @@
       {
        "type": "full_paper",
        "label": "Contributed paper submission deadline",
-       "date": "2027-11-09",
+       "date": "2027-10-31",
        "datetime": null,
        "confirmed": false,
        "required_for": null,
@@ -5980,7 +5980,7 @@
       {
        "type": "special_session_proposal",
        "label": "Invited session proposal deadline",
-       "date": "2027-11-09",
+       "date": "2027-10-31",
        "datetime": null,
        "confirmed": false,
        "required_for": null,
@@ -6038,7 +6038,7 @@
        "source_url": "https://ecc27.euca-ecc.org/call-for-papers/"
       }
      ],
-     "last_checked": "2026-10-30",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/ecc-2028.ics"
     }
    ]
@@ -6996,36 +6996,46 @@
      "id": "euvip-2027",
      "year": 2027,
      "short_title": "EUVIP 2027",
-     "website": "https://euvip2026.github.io/",
-     "call_url": "https://euvip2026.github.io/C4P.pdf",
-     "location": "To be announced",
+     "website": "https://euvip.org/2027/",
+     "call_url": "https://euvip.org/2027/media/docs/EUVIP2027-CfP.pdf",
+     "location": "Paris, France",
      "mode": "in-person",
-     "start": "2027-09-28",
-     "end": "2027-10-01",
-     "dates_confirmed": false,
+     "start": "2027-10-18",
+     "end": "2027-10-21",
+     "dates_confirmed": true,
      "deadlines": [
       {
        "type": "full_paper",
        "label": "Regular paper submission deadline",
-       "date": "2027-06-15",
-       "datetime": null,
-       "confirmed": false,
+       "date": "2027-05-05",
+       "datetime": "2027-05-05T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://euvip2026.github.io/"
+       "source_url": "https://euvip.org/2027/information/important-dates/"
       },
       {
        "type": "notification",
        "label": "Regular paper notification",
-       "date": "2027-07-18",
+       "date": "2027-06-10",
        "datetime": null,
-       "confirmed": false,
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://euvip2026.github.io/C4P.pdf"
+       "source_url": "https://euvip.org/2027/information/important-dates/"
+      },
+      {
+       "type": "camera_ready",
+       "label": "Camera-ready deadline",
+       "date": "2027-07-05",
+       "datetime": "2027-07-05T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://euvip.org/2027/information/important-dates/"
       }
      ],
-     "last_checked": "2026-10-07",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/euvip-2027.ics"
     }
    ]
@@ -7153,7 +7163,7 @@
        "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://fg2027.ieee-biometrics.org/dates/"
+       "source_url": "https://life-fg.github.io/call-for-papers.html"
       },
       {
        "type": "camera_ready",
@@ -7668,12 +7678,12 @@
       {
        "type": "full_paper",
        "label": "Paper submission deadline",
-       "date": "2027-09-23",
+       "date": "2027-09-16",
        "datetime": null,
        "confirmed": false,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://cmsworkshops.com/ICASSP2027/papers.php"
+       "source_url": "https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php"
       },
       {
        "type": "workshop_paper",
@@ -7706,7 +7716,7 @@
        "source_url": "https://2027.ieeeicassp.org/important-dates/"
       }
      ],
-     "last_checked": "2026-11-18",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icassp-2028.ics"
     }
    ]
@@ -8784,33 +8794,33 @@
      "id": "icons-2027",
      "year": 2027,
      "short_title": "ICONS 2027",
-     "website": "https://iconsneuromorphic.cc/",
-     "call_url": "https://iconsneuromorphic.cc/calls-2026/",
-     "location": "To be announced",
+     "website": "https://iconsneuromorphic.cc/2027/",
+     "call_url": "https://iconsneuromorphic.cc/2027/",
+     "location": "Knoxville, Tennessee, USA",
      "mode": "hybrid",
-     "start": "2027-08-04",
-     "end": "2027-08-06",
-     "dates_confirmed": false,
+     "start": "2027-07-26",
+     "end": "2027-07-29",
+     "dates_confirmed": true,
      "deadlines": [
       {
        "type": "full_paper",
-       "label": "Full paper submission (up to 8 pages)",
-       "date": "2027-04-08",
-       "datetime": null,
-       "confirmed": false,
+       "label": "Full paper submission",
+       "date": "2027-04-01",
+       "datetime": "2027-04-01T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://iconsneuromorphic.cc/calls-2026/"
+       "source_url": "https://iconsneuromorphic.cc/2027/"
       },
       {
        "type": "short_paper",
        "label": "Short paper submission (up to 4 pages)",
-       "date": "2027-04-08",
+       "date": "2027-04-01",
        "datetime": null,
        "confirmed": false,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://iconsneuromorphic.cc/calls-2026/"
+       "source_url": "https://iconsneuromorphic.cc/2027/"
       },
       {
        "type": "notification",
@@ -8820,17 +8830,17 @@
        "confirmed": false,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://iconsneuromorphic.cc/calls-2026/"
+       "source_url": "https://iconsneuromorphic.cc/2026/call-for-papers/"
       },
       {
        "type": "camera_ready",
        "label": "Camera-ready papers due",
-       "date": "2027-06-24",
-       "datetime": null,
-       "confirmed": false,
+       "date": "2027-06-11",
+       "datetime": "2027-06-11T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://iconsneuromorphic.cc/calls-2026/"
+       "source_url": "https://iconsneuromorphic.cc/2027/"
       },
       {
        "type": "student_poster_competition",
@@ -8840,10 +8850,10 @@
        "confirmed": false,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://iconsneuromorphic.cc/Students-2026/"
+       "source_url": "https://iconsneuromorphic.cc/2026/students/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/icons-2027.ics"
     }
    ]
@@ -14103,36 +14113,46 @@
      "id": "nolta-2027",
      "year": 2027,
      "short_title": "NOLTA 2027",
-     "website": "https://www.ieice.org/nolta/conferences/symposium/",
-     "call_url": "https://nolta2026.org/",
-     "location": "To be announced",
+     "website": "https://nolta2027.org/",
+     "call_url": "https://nolta2027.org/call4papers/nolta27cfp.pdf",
+     "location": "Perth, Australia",
      "mode": "in-person",
-     "start": "2027-11-16",
-     "end": "2027-11-19",
+     "start": "2027-11-30",
+     "end": "2027-12-04",
      "dates_confirmed": false,
      "deadlines": [
       {
        "type": "full_paper",
        "label": "Regular and special-session papers",
-       "date": "2027-04-29",
+       "date": "2027-06-01",
        "datetime": null,
-       "confirmed": false,
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://nolta2026.org/"
+       "source_url": "https://nolta2027.org/important-dates.html"
       },
       {
        "type": "notification",
-       "label": "Estimated notification of paper acceptance",
-       "date": "2027-06-29",
+       "label": "Notification of paper acceptance",
+       "date": "2027-08-01",
        "datetime": null,
-       "confirmed": false,
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://nolta2026.org/"
+       "source_url": "https://nolta2027.org/important-dates.html"
+      },
+      {
+       "type": "camera_ready",
+       "label": "Camera-ready deadline",
+       "date": "2027-08-28",
+       "datetime": null,
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://nolta2027.org/important-dates.html"
       }
      ],
-     "last_checked": "2026-10-29",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/nolta-2027.ics"
     }
    ]
@@ -15877,28 +15897,28 @@
      "id": "smc-2027",
      "year": 2027,
      "short_title": "SMC 2027",
-     "website": "https://www.ieeesmc.org/conferences/calendar/",
-     "call_url": "https://www.ieeesmc2026.org/Important-Dates",
+     "website": "https://ieee-smc2027.org/",
+     "call_url": "https://ieee-smc2027.org/submissions",
      "location": "Ho Chi Minh City, Vietnam",
      "mode": "in-person",
-     "start": "2027-10-07",
+     "start": "2027-10-06",
      "end": "2027-10-10",
-     "dates_confirmed": false,
+     "dates_confirmed": true,
      "deadlines": [
       {
        "type": "full_paper",
-       "label": "Estimated regular paper submission deadline",
-       "date": "2027-05-03",
-       "datetime": null,
-       "confirmed": false,
+       "label": "Regular, special-session and workshop papers",
+       "date": "2027-04-08",
+       "datetime": "2027-04-08T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://www.ieeesmc2026.org/Important-Dates"
+       "source_url": "https://ieee-smc2027.org/submissions"
       },
       {
        "type": "short_paper",
-       "label": "Estimated work-in-progress paper deadline",
-       "date": "2027-05-17",
+       "label": "Estimated work-in-progress paper deadline (not in the 2027 call so far)",
+       "date": "2027-04-12",
        "datetime": null,
        "confirmed": false,
        "required_for": null,
@@ -15907,16 +15927,26 @@
       },
       {
        "type": "notification",
-       "label": "Estimated regular paper acceptance notification",
-       "date": "2027-06-28",
+       "label": "Paper acceptance notification",
+       "date": "2027-05-30",
        "datetime": null,
-       "confirmed": false,
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
-       "source_url": "https://www.ieeesmc2026.org/Important-Dates"
+       "source_url": "https://ieee-smc2027.org/"
+      },
+      {
+       "type": "camera_ready",
+       "label": "Camera-ready deadline",
+       "date": "2027-07-15",
+       "datetime": "2027-07-15T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://ieee-smc2027.org/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/smc-2027.ics"
     }
    ]
@@ -16552,14 +16582,14 @@
      "mode": "in-person",
      "start": "2027-09-19",
      "end": "2027-09-22",
-     "dates_confirmed": false,
+     "dates_confirmed": true,
      "deadlines": [
       {
        "type": "abstract",
        "label": "Abstract submission, required before the paper",
        "date": "2027-04-14",
-       "datetime": null,
-       "confirmed": false,
+       "datetime": "2027-04-14T23:59:00-12:00",
+       "confirmed": true,
        "required_for": "full_paper",
        "opens_at": null,
        "source_url": "https://waspaa.com/"
@@ -16568,8 +16598,8 @@
        "type": "full_paper",
        "label": "Final 4+1-page paper submission",
        "date": "2027-04-21",
-       "datetime": null,
-       "confirmed": false,
+       "datetime": "2027-04-21T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
        "source_url": "https://waspaa.com/"
@@ -16577,9 +16607,9 @@
       {
        "type": "notification",
        "label": "Acceptance notification",
-       "date": "2027-07-02",
+       "date": "2027-06-30",
        "datetime": null,
-       "confirmed": false,
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
        "source_url": "https://waspaa.com/"
@@ -16587,15 +16617,25 @@
       {
        "type": "camera_ready",
        "label": "Camera-ready deadline",
-       "date": "2027-07-16",
-       "datetime": null,
-       "confirmed": false,
+       "date": "2027-07-14",
+       "datetime": "2027-07-14T23:59:00-12:00",
+       "confirmed": true,
+       "required_for": null,
+       "opens_at": null,
+       "source_url": "https://waspaa.com/"
+      },
+      {
+       "type": "registration",
+       "label": "Author registration deadline",
+       "date": "2027-07-26",
+       "datetime": "2027-07-26T23:59:00-12:00",
+       "confirmed": true,
        "required_for": null,
        "opens_at": null,
        "source_url": "https://waspaa.com/"
       }
      ],
-     "last_checked": "2026-11-14",
+     "last_checked": "2027-01-02",
      "calendar_url": "https://gon-uri.github.io/venue-radar/conferences/waspaa-2027.ics"
     }
    ]

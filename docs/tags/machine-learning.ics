@@ -1753,12 +1753,12 @@ DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
  ognition\nMeeting: 2027-04-26 to 2027-04-30\, Marrakesh\, Morocco\nStatus
  : confirmed\, checked 2026-12-31\nDeadline: January 11\, 2027 23:59 AoE\,
   when this event ends\nFormat: Long and short papers / face\, gesture\, a
- nd body recognition\; Archival option: Yes\nOfficial source: https://fg20
- 27.ieee-biometrics.org/dates/\nVenue Radar: https://gon-uri.github.io/ven
- ue-radar/#fg-2027
+ nd body recognition\; Archival option: Yes\nOfficial source: https://life
+ -fg.github.io/call-for-papers.html\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#fg-2027
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Deep Representation Learning,Machine Learning
-URL:https://fg2027.ieee-biometrics.org/dates/
+URL:https://life-fg.github.io/call-for-papers.html
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcai-2027-deadline-full-paper@scientific-conference-calendar
@@ -3845,6 +3845,41 @@ CATEGORIES:Computational Neuroscience,Deep Representation Learning,Neuroima
 URL:https://2027.ccneuro.org/
 END:VEVENT
 BEGIN:VEVENT
+UID:icons-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270402T105900Z
+DTEND:20270402T115900Z
+SUMMARY:ICONS 2027 · Full paper submission
+DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
+ 2027-07-26 to 2027-07-29\, Knoxville\, Tennessee\, USA\nStatus: confirmed
+ \, checked 2027-01-02\nDeadline: April 1\, 2027 23:59 AoE\, when this eve
+ nt ends\nFormat: Paper-based / ACM Digital Library proceedings (full and 
+ short papers)\; students-only poster competition\; Archival option: Yes (
+ est.)\nOfficial source: https://iconsneuromorphic.cc/2027/\nVenue Radar: 
+ https://gon-uri.github.io/venue-radar/#icons-2027
+CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
+ ure,Machine Learning
+URL:https://iconsneuromorphic.cc/2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:icons-2027-deadline-short-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+SUMMARY:ICONS 2027 (est.) · Short paper submission (up to 4 pages)
+DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
+ 2027-07-26 to 2027-07-29\, Knoxville\, Tennessee\, USA\nStatus: estimated
+ \, checked 2027-01-02. Check the organizer's call before relying on it.\n
+ Estimated day only. Check the organizer's call for the real date and time
+ .\nFormat: Paper-based / ACM Digital Library proceedings (full and short 
+ papers)\; students-only poster competition\; Archival option: Yes (est.)\
+ nOfficial source: https://iconsneuromorphic.cc/2027/\nVenue Radar: https:
+ //gon-uri.github.io/venue-radar/#icons-2027
+CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
+ ure,Machine Learning
+URL:https://iconsneuromorphic.cc/2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:icmr-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270401
@@ -3989,40 +4024,20 @@ CATEGORIES:Evolutionary Computation & Optimization,Machine Learning
 URL:https://ieeecec.org/2027/authors/call-for-papers
 END:VEVENT
 BEGIN:VEVENT
-UID:icons-2027-deadline-full-paper@scientific-conference-calendar
+UID:smc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270408
-DTEND;VALUE=DATE:20270409
-SUMMARY:ICONS 2027 (est.) · Full paper submission (up to 8 pages)
-DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
- 2027-08-04 to 2027-08-06 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / ACM Digital Library proceedings (full and short paper
- s)\; students-only poster competition\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://iconsneuromorphic.cc/calls-2026/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#icons-2027
-CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
- ure,Machine Learning
-URL:https://iconsneuromorphic.cc/calls-2026/
-END:VEVENT
-BEGIN:VEVENT
-UID:icons-2027-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270408
-DTEND;VALUE=DATE:20270409
-SUMMARY:ICONS 2027 (est.) · Short paper submission (up to 4 pages)
-DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
- 2027-08-04 to 2027-08-06 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / ACM Digital Library proceedings (full and short paper
- s)\; students-only poster competition\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://iconsneuromorphic.cc/calls-2026/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#icons-2027
-CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
- ure,Machine Learning
-URL:https://iconsneuromorphic.cc/calls-2026/
+DTSTART:20270409T105900Z
+DTEND:20270409T115900Z
+SUMMARY:SMC 2027 · Regular\, special-session and workshop papers
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nDeadline: April 8\, 2027 23:59 AoE\, wh
+ en this event ends\nFormat: Paper-based\; Archival option: Yes (est.)\nOf
+ ficial source: https://ieee-smc2027.org/submissions\nVenue Radar: https:/
+ /gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/submissions
 END:VEVENT
 BEGIN:VEVENT
 UID:aiih-2027-deadline-abstract@scientific-conference-calendar
@@ -4178,6 +4193,24 @@ CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory &
 URL:https://ijcnn.org/2027/authors/initial-author-instructions
 END:VEVENT
 BEGIN:VEVENT
+UID:smc-2027-deadline-short-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline (not in the 2027
+  call so far)
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : estimated\, checked 2027-01-02. Check the organizer's call before relyi
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious
+  edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenue Radar
+ : https://gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://www.ieeesmc2026.org/Important-Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:ieee-cec-2027-deadline-short-paper-notification@scientific-conference-c
  alendar
 DTSTAMP:19700101T000000Z
@@ -4231,15 +4264,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270414
-DTEND;VALUE=DATE:20270415
-SUMMARY:WASPAA 2027 (est.) · Abstract submission\, required before the pap
- er
+DTSTART:20270415T105900Z
+DTEND:20270415T115900Z
+SUMMARY:WASPAA 2027 · Abstract submission\, required before the paper
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: April 14\, 2027 23:59 AoE\, when
+  this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pa
  st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
  ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#waspaa-2027
@@ -4460,14 +4491,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:waspaa-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270421
-DTEND;VALUE=DATE:20270422
-SUMMARY:WASPAA 2027 (est.) · Final 4+1-page paper submission
+DTSTART:20270422T105900Z
+DTEND:20270422T115900Z
+SUMMARY:WASPAA 2027 · Final 4+1-page paper submission
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: April 21\, 2027 23:59 AoE\, when
+  this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pa
  st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
  ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
  ps://gon-uri.github.io/venue-radar/#waspaa-2027
@@ -4506,10 +4536,13 @@ DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
   and 30 (from October 9 and 16)\; cutoffs are AoE. Workshop and tutorial 
  proposals were extended from October 20 to November 14\, with notificatio
  n moved to November 18. The full event includes April 26/30 workshops\; m
- ain sessions are April 27-29. Demo (January 4)\, Doctoral Consortium (Feb
- ruary 15) and competition steps are not tracked. CMT opening was announce
- d for September 25 without an exact hour\; no portal-open observation is 
- fabricated. M is an editorial estimate.
+ ain sessions are April 27-29. Each workshop sets its own paper deadline: 
+ LIFE-FG\, BELL\, CD-MARTA\, SD-FGA and LFA all give January 11\, 2027 on 
+ their own pages (read 2027-01-02\, when the FG site itself could not be r
+ ead)\; LIFE-FG states 23:59 AoE. Demo (January 4)\, Doctoral Consortium (
+ February 15) and competition steps are not tracked. CMT opening was annou
+ nced for September 25 without an exact hour\; no portal-open observation 
+ is fabricated. M is an editorial estimate.
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Deep Representation Learning,Machine Learning
 URL:https://fg2027.ieee-biometrics.org/dates/
@@ -4958,23 +4991,6 @@ CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
 URL:https://kdd2027.kdd.org/research-track-call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:smc-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:SMC 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only. Check the organizer's call for the 
- real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nP
- revious edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#smc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:neurips-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270504
@@ -4990,6 +5006,22 @@ DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
 CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
  ential Data,Explainability & Interpretability
 URL:https://neurips.cc/Conferences/2026/Dates
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270506T105900Z
+DTEND:20270506T115900Z
+SUMMARY:EUVIP 2027 · Regular paper submission deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: May 5\, 2027 23:59 AoE\, when this event ends\nFormat
+ : Paper-based / visual information processing\; Archival option: Yes (est
+ .)\nOfficial source: https://euvip.org/2027/information/important-dates/\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:colt-2027-deadline-workshop@scientific-conference-calendar
@@ -5233,23 +5265,6 @@ DESCRIPTION:ACM SIGKDD Conference on Knowledge Discovery and Data Mining\nM
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Federated & Distributed Learning
 URL:https://kdd2027.kdd.org/research-track-call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:smc-2027-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270517
-DTEND;VALUE=DATE:20270518
-SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only. Check the organizer's call for the 
- real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nP
- revious edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#smc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:neural-interfaces-2027-conference@scientific-conference-calendar
@@ -5519,6 +5534,22 @@ CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
 END:VEVENT
 BEGIN:VEVENT
+UID:smc-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:SMC 2027 · Paper acceptance notification
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nCutoff time unannounced: official deadl
+ ine day only. Verify the organizer's submission portal.\nFormat: Paper-ba
+ sed\; Archival option: Yes (est.)\nOfficial source: https://ieee-smc2027.
+ org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:acpr-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270601
@@ -5663,16 +5694,16 @@ DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:ICONS 2027 (est.) · Final notification of acceptance
 DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
- 2027-08-04 to 2027-08-06 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / ACM Digital Library proceedings (full and short paper
- s)\; students-only poster competition\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://iconsneuromorphic.cc/calls-2026/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#icons-2027
+ 2027-07-26 to 2027-07-29\, Knoxville\, Tennessee\, USA\nStatus: estimated
+ \, checked 2027-01-02. Check the organizer's call before relying on it.\n
+ Estimated day only. Check the organizer's call for the real date and time
+ .\nFormat: Paper-based / ACM Digital Library proceedings (full and short 
+ papers)\; students-only poster competition\; Archival option: Yes (est.)\
+ nPrevious edition's page: https://iconsneuromorphic.cc/2026/call-for-pape
+ rs/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icons-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
  ure,Machine Learning
-URL:https://iconsneuromorphic.cc/calls-2026/
+URL:https://iconsneuromorphic.cc/2026/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
 UID:icmr-2027-conference@scientific-conference-calendar
@@ -5799,6 +5830,23 @@ CATEGORIES:Signal Processing,Machine Learning,Deep Representation Learning,
 URL:https://interspeech2027.org/calls/call_show_and_tell/
 END:VEVENT
 BEGIN:VEVENT
+UID:euvip-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:EUVIP 2027 · Regular paper notification
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Paper-based / visual information
+  processing\; Archival option: Yes (est.)\nOfficial source: https://euvip
+ .org/2027/information/important-dates/\nVenue Radar: https://gon-uri.gith
+ ub.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
+END:VEVENT
+BEGIN:VEVENT
 UID:ieee-biocas-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270611
@@ -5850,6 +5898,23 @@ DESCRIPTION:IEEE International Conference on Development and Learning\nMeet
 CATEGORIES:Cognitive Science & Computational Cognition,Control & Robotics,M
  achine Learning
 URL:https://attend.ieee.org/icdl-2027/call-for-papers/
+END:VEVENT
+BEGIN:VEVENT
+UID:icons-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270612T105900Z
+DTEND:20270612T115900Z
+SUMMARY:ICONS 2027 · Camera-ready papers due
+DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
+ 2027-07-26 to 2027-07-29\, Knoxville\, Tennessee\, USA\nStatus: confirmed
+ \, checked 2027-01-02\nDeadline: June 11\, 2027 23:59 AoE\, when this eve
+ nt ends\nFormat: Paper-based / ACM Digital Library proceedings (full and 
+ short papers)\; students-only poster competition\; Archival option: Yes (
+ est.)\nOfficial source: https://iconsneuromorphic.cc/2027/\nVenue Radar: 
+ https://gon-uri.github.io/venue-radar/#icons-2027
+CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
+ ure,Machine Learning
+URL:https://iconsneuromorphic.cc/2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:ieee-mlsp-2027-deadline-full-paper@scientific-conference-calendar
@@ -5942,23 +6007,6 @@ DESCRIPTION:Symposium on Conformal and Probabilistic Prediction with Applic
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Learning Theory & Statis
  tical Foundations,Machine Learning
 URL:https://copa-conference.com/
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270615
-DTEND;VALUE=DATE:20270616
-SUMMARY:EUVIP 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / visual information processing\; Archival option: Yes 
- (est.)\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
 END:VEVENT
 BEGIN:VEVENT
 UID:asli-2027-deadline-short-paper@scientific-conference-calendar
@@ -6110,24 +6158,6 @@ DESCRIPTION:International Conference on Artificial Neural Networks\nMeeting
 CATEGORIES:Machine Learning,Deep Representation Learning,Computational Neur
  oscience,Signal Processing
 URL:https://e-nns.org/icann2027/call-for-papers/
-END:VEVENT
-BEGIN:VEVENT
-UID:icons-2027-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270624
-DTEND;VALUE=DATE:20270625
-SUMMARY:ICONS 2027 (est.) · Camera-ready papers due
-DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
- 2027-08-04 to 2027-08-06 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / ACM Digital Library proceedings (full and short paper
- s)\; students-only poster competition\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://iconsneuromorphic.cc/calls-2026/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#icons-2027
-CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
- ure,Machine Learning
-URL:https://iconsneuromorphic.cc/calls-2026/
 END:VEVENT
 BEGIN:VEVENT
 UID:icaps-2027-conference@scientific-conference-calendar
@@ -6368,23 +6398,6 @@ URL:https://pakdd2027.org/
 LOCATION:Wellington\, New Zealand
 END:VEVENT
 BEGIN:VEVENT
-UID:smc-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270628
-DTEND;VALUE=DATE:20270629
-SUMMARY:SMC 2027 (est.) · Regular paper acceptance notification
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only. Check the organizer's call for the 
- real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nP
- revious edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#smc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:kr-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270630
@@ -6400,6 +6413,24 @@ DESCRIPTION:International Conference on Principles of Knowledge Representat
 CATEGORIES:Knowledge Representation & Reasoning,Explainability & Interpreta
  bility
 URL:https://kr.org/KR2027/dates.html
+END:VEVENT
+BEGIN:VEVENT
+UID:waspaa-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:WASPAA 2027 · Acceptance notification
+DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nCutoff time unannounced: official deadline
+  day only. Verify the organizer's submission portal.\nFormat: Paper-based
+  / 4+1-page double-blind papers\; past editions in IEEE Xplore (2027 publ
+ ication not yet stated)\; Archival option: Yes (est.)\nOfficial source: h
+ ttps://waspaa.com/\nVenue Radar: https://gon-uri.github.io/venue-radar/#w
+ aspaa-2027
+CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
+ al
+URL:https://waspaa.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:bernstein-conference-2027-deadline-abstract@scientific-conference-calen
@@ -6492,24 +6523,6 @@ CATEGORIES:Healthcare & Clinical AI,Machine Learning,Time Series & Sequenti
 URL:https://mlhc.org/
 END:VEVENT
 BEGIN:VEVENT
-UID:waspaa-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270702
-DTEND;VALUE=DATE:20270703
-SUMMARY:WASPAA 2027 (est.) · Acceptance notification
-DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
- st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
- ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
- ps://gon-uri.github.io/venue-radar/#waspaa-2027
-CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
- al
-URL:https://waspaa.com/
-END:VEVENT
-BEGIN:VEVENT
 UID:icons-2027-deadline-student-poster-competition@scientific-conference-ca
  lendar
 DTSTAMP:19700101T000000Z
@@ -6518,16 +6531,16 @@ DTEND;VALUE=DATE:20270704
 SUMMARY:ICONS 2027 (est.) · Student poster competition submission (student
  s only)
 DESCRIPTION:ACM International Conference on Neuromorphic Systems\nMeeting: 
- 2027-08-04 to 2027-08-06 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / ACM Digital Library proceedings (full and short paper
- s)\; students-only poster competition\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://iconsneuromorphic.cc/Students-2026/\nVenue R
- adar: https://gon-uri.github.io/venue-radar/#icons-2027
+ 2027-07-26 to 2027-07-29\, Knoxville\, Tennessee\, USA\nStatus: estimated
+ \, checked 2027-01-02. Check the organizer's call before relying on it.\n
+ Estimated day only. Check the organizer's call for the real date and time
+ .\nFormat: Paper-based / ACM Digital Library proceedings (full and short 
+ papers)\; students-only poster competition\; Archival option: Yes (est.)\
+ nPrevious edition's page: https://iconsneuromorphic.cc/2026/students/\nVe
+ nue Radar: https://gon-uri.github.io/venue-radar/#icons-2027
 CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
  ure,Machine Learning
-URL:https://iconsneuromorphic.cc/Students-2026/
+URL:https://iconsneuromorphic.cc/2026/students/
 END:VEVENT
 BEGIN:VEVENT
 UID:aime-2027-conference@scientific-conference-calendar
@@ -6614,6 +6627,22 @@ CATEGORIES:Time Series & Sequential Data,Data Mining & Data Science,Machine
   Learning,Explainability & Interpretability
 URL:https://github.com/ecml-aaltd/aaltd2026/blob/613230594828d57741c10f6d4a
  86d8f9c3315533/dates.md
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270706T105900Z
+DTEND:20270706T115900Z
+SUMMARY:EUVIP 2027 · Camera-ready deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: July 5\, 2027 23:59 AoE\, when this event ends\nForma
+ t: Paper-based / visual information processing\; Archival option: Yes (es
+ t.)\nOfficial source: https://euvip.org/2027/information/important-dates/
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:ifac-sysid-2027-conference@scientific-conference-calendar
@@ -6839,6 +6868,39 @@ CATEGORIES:Knowledge Representation & Reasoning,Explainability & Interpreta
 URL:https://kr.org/KR2027/dates.html
 END:VEVENT
 BEGIN:VEVENT
+UID:waspaa-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270715T105900Z
+DTEND:20270715T115900Z
+SUMMARY:WASPAA 2027 · Camera-ready deadline
+DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: July 14\, 2027 23:59 AoE\, when 
+ this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pas
+ t editions in IEEE Xplore (2027 publication not yet stated)\; Archival op
+ tion: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#waspaa-2027
+CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
+ al
+URL:https://waspaa.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:smc-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270716T105900Z
+DTEND:20270716T115900Z
+SUMMARY:SMC 2027 · Camera-ready deadline
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nDeadline: July 15\, 2027 23:59 AoE\, wh
+ en this event ends\nFormat: Paper-based\; Archival option: Yes (est.)\nOf
+ ficial source: https://ieee-smc2027.org/\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:ecai-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270716
@@ -6853,24 +6915,6 @@ DESCRIPTION:European Conference on Artificial Intelligence\nMeeting: 2027-1
 CATEGORIES:Machine Learning,Deep Representation Learning,Learning Theory & 
  Statistical Foundations,Fairness & Responsible AI
 URL:https://ecai2027.org/calls/main-track.html
-END:VEVENT
-BEGIN:VEVENT
-UID:waspaa-2027-deadline-camera-ready@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270716
-DTEND;VALUE=DATE:20270717
-SUMMARY:WASPAA 2027 (est.) · Camera-ready deadline
-DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nMeeting: 2027-09-19 to 2027-09-22 (est.)\, Levi\, Finland\nSt
- atus: estimated\, checked 2026-11-14. Check the organizer's call before r
- elying on it.\nEstimated day only. Check the organizer's call for the rea
- l date and time.\nFormat: Paper-based / 4+1-page double-blind papers\; pa
- st editions in IEEE Xplore (2027 publication not yet stated)\; Archival o
- ption: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: htt
- ps://gon-uri.github.io/venue-radar/#waspaa-2027
-CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
- al
-URL:https://waspaa.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:alife-2027-conference@scientific-conference-calendar
@@ -6932,23 +6976,6 @@ CATEGORIES:Information Retrieval & Search,Recommender Systems,Natural Langu
  age Processing & LLMs,Machine Learning
 URL:https://sigir2027.org/
 LOCATION:San Jose\, California\, USA
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270718
-DTEND;VALUE=DATE:20270719
-SUMMARY:EUVIP 2027 (est.) · Regular paper notification
-DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based / visual information processing\; Archival option: Yes 
- (est.)\nPrevious edition's page: https://euvip2026.github.io/C4P.pdf\nVen
- ue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/C4P.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:aaai-2028-deadline-abstract@scientific-conference-calendar
@@ -7066,6 +7093,50 @@ CATEGORIES:Computational Neuroscience,Deep Representation Learning,Neuroima
  ging & Brain Mapping,Machine Learning
 URL:https://2027.ccneuro.org/
 LOCATION:Edinburgh\, United Kingdom
+END:VEVENT
+BEGIN:VEVENT
+UID:icons-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270730
+SUMMARY:ICONS 2027 · Conference
+DESCRIPTION:ACM International Conference on Neuromorphic Systems\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://iconsneuromorphic
+ .cc/2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icons-2027
+ \nNotes: The ICONS 2027 site (read 2027-01-02) gives Jul 26-29\, 2027 in 
+ Knoxville\, Tennessee (building to be announced)\, papers Apr 1 and camer
+ a-ready Jun 11\, all AoE\; notification is still "TBD". It names no separ
+ ate short-paper date\, so Apr 1 is assumed for it from 2026\, when both s
+ hared one deadline. Notification (Jun 5) and the students-only poster com
+ petition (Jul 3) are one-year proxies from 2026. Organizers' routes: spec
+ ial-session proposals Jan 15 and tutorial proposals Apr 1\; an accepted s
+ pecial session may ask for papers by Apr 1. The paper deadline moved in e
+ ach of the last three years (Apr 30 to May 3 in 2024\, Apr 15 to May 4 in
+  2025\, Apr 1 to Apr 8 in 2026)\, so check again in late March. Hybrid mo
+ de (2022-2026) and ACM proceedings (2026) are assumed to continue. The st
+ udents-only poster competition is schedule-only\, like other student-only
+  routes. Size is an editorial estimate.
+CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
+ ure,Machine Learning
+URL:https://iconsneuromorphic.cc/2027/
+LOCATION:Knoxville\, Tennessee\, USA
+END:VEVENT
+BEGIN:VEVENT
+UID:waspaa-2027-deadline-registration@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270727T105900Z
+DTEND:20270727T115900Z
+SUMMARY:WASPAA 2027 · Author registration deadline
+DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
+  Acoustics\nMeeting: 2027-09-19 to 2027-09-22\, Levi\, Finland\nStatus: c
+ onfirmed\, checked 2027-01-02\nDeadline: July 26\, 2027 23:59 AoE\, when 
+ this event ends\nFormat: Paper-based / 4+1-page double-blind papers\; pas
+ t editions in IEEE Xplore (2027 publication not yet stated)\; Archival op
+ tion: Yes (est.)\nOfficial source: https://waspaa.com/\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#waspaa-2027
+CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
+ al
+URL:https://waspaa.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:cogsci-2027-conference@scientific-conference-calendar
@@ -7291,30 +7362,6 @@ DESCRIPTION:IEEE/IAPR International Joint Conference on Biometrics\nMeeting
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Deep Representation Learning,Privacy-preserving ML
 URL:https://ijcb2027.ieee-biometrics.org/important-dates/
-END:VEVENT
-BEGIN:VEVENT
-UID:icons-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270804
-DTEND;VALUE=DATE:20270807
-SUMMARY:ICONS 2027 (est.) · Conference
-DESCRIPTION:ACM International Conference on Neuromorphic Systems\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nOfficial source: https://iconsneuromorphic.cc/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#icons-2027\nNotes: On 2026-10-31 icons
- neuromorphic.cc still presents ICONS 2026\; no 2027 dates\, host\, call o
- r EasyChair page were found. ICONS has met annually since 2018 in late Ju
- ly or early August. Meeting dates\, the Apr 8 AoE full/short paper deadli
- ne\, the Jul 3 student poster deadline\, notification and camera-ready ar
- e one-year proxies from ICONS 2026. Recent paper cutoffs moved (final May
-  3 in 2024\, May 4 in 2025\, Apr 8 in 2026)\, so check early. Hybrid mode
-  (2022-2026) and ACM proceedings (2026\; 2024 was IEEE/ACM) are assumed t
- o continue. The students-only poster competition is schedule-only\, like 
- other student-only routes. Size is an editorial estimate.
-CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
- ure,Machine Learning
-URL:https://iconsneuromorphic.cc/
-LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcai-2027-conference@scientific-conference-calendar
@@ -8078,6 +8125,23 @@ CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
 URL:https://www.acml-conf.org/2026/
 END:VEVENT
 BEGIN:VEVENT
+UID:icassp-2028-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:ICASSP 2028 (est.) · Paper submission deadline
+DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
+ l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
+  on it.\nEstimated day only. Check the organizer's call for the real date
+  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
+ dition's page: https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#icassp-2028
+CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
+ ,Computer Vision & Pattern Recognition
+URL:https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php
+END:VEVENT
+BEGIN:VEVENT
 UID:ais-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270919
@@ -8103,20 +8167,22 @@ UID:waspaa-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270923
-SUMMARY:WASPAA 2027 (est.) · Conference
+SUMMARY:WASPAA 2027 · Conference
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nStatus: estimated\, checked 2026-11-14. Check the organizer's
-  call before relying on it.\nOfficial source: https://waspaa.com/\nVenue 
- Radar: https://gon-uri.github.io/venue-radar/#waspaa-2027\nNotes: waspaa.
- com gives Levi\, Finland (first WASPAA in Europe)\, Sep 19-22\, 2027\, in
-  a tentative schedule subject to small changes: abstract Apr 14\, final p
- aper Apr 21\, notification Jul 2\, camera-ready Jul 16. The IEEE SPS list
- ing gives the same place and dates\, paper deadline TBD. All stay estimat
- ed until the call is posted (waspaa.com/call-for-papers/ returned 404 on 
- 2026-10-31). No hour or zone is posted\; 23:59 AoE follows 2025. The abst
- ract is treated as a mandatory gate\, as the 2025 initial CMT entry was. 
- Held every odd year since 1995. Size is an editorial estimate (169 attend
- ees\, 95 papers in 2025).
+  Acoustics\nStatus: confirmed\, checked 2027-01-02\nOfficial source: http
+ s://waspaa.com/\nVenue Radar: https://gon-uri.github.io/venue-radar/#wasp
+ aa-2027\nNotes: waspaa.com (read 2027-01-02) gives Levi\, Finland (first 
+ WASPAA in Europe)\, Sep 19-22\, 2027\; abstract Apr 14\, final paper Apr 
+ 21\, camera-ready Jul 14 and author registration Jul 26\, all 23:59 AoE\,
+  and notification Jun 30. Until mid-December 2026 the page called its sch
+ edule tentative\, with notification Jul 2 and camera-ready Jul 16\; that 
+ wording is gone. The IEEE SPS listing gives the same place\, meeting date
+ s and paper deadline. No 2027 page says that the abstract is required\; i
+ t is treated as a mandatory gate because the 2025 dates page asked author
+ s to create the CMT entry by the first deadline. There is no call-for-pap
+ ers page yet\, and more details are promised for the beginning of 2027. H
+ eld every odd year since 1995. Size is an editorial estimate (169 attende
+ es\, 95 papers in 2025).
 CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
  al
 URL:https://waspaa.com/
@@ -8201,23 +8267,6 @@ CATEGORIES:Robustness & Safety,Privacy-preserving ML,Fairness & Responsible
 URL:https://satml.org/call-for-papers/
 END:VEVENT
 BEGIN:VEVENT
-UID:icassp-2028-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270923
-DTEND;VALUE=DATE:20270924
-SUMMARY:ICASSP 2028 (est.) · Paper submission deadline
-DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
- l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
-  on it.\nEstimated day only. Check the organizer's call for the real date
-  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://cmsworkshops.com/ICASSP2027/papers.php\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#icassp-2028
-CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
- ,Computer Vision & Pattern Recognition
-URL:https://cmsworkshops.com/ICASSP2027/papers.php
-END:VEVENT
-BEGIN:VEVENT
 UID:neurips-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270924
@@ -8293,26 +8342,6 @@ DESCRIPTION:International Conference on Automated Machine Learning\nStatus:
 CATEGORIES:Machine Learning,Evolutionary Computation & Optimization,Deep Re
  presentation Learning,Learning Theory & Statistical Foundations
 URL:https://2026.automl.cc/
-LOCATION:To be announced
-END:VEVENT
-BEGIN:VEVENT
-UID:euvip-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270928
-DTEND;VALUE=DATE:20271002
-SUMMARY:EUVIP 2027 (est.) · Conference
-DESCRIPTION:European Conference on Visual Information Processing\nStatus: e
- stimated\, checked 2026-10-07. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: No organizer
- -confirmed 2027 edition\; 2026-10-28 review found no successor on the EUV
- IP 2026 site or programme. Meeting and paper timing are annual proxies fr
- om 2026's final extended deadline\; the first 2027 deadline may be earlie
- r. Website and timezone belong to the 2026 edition\; location is unannoun
- ced.
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
 LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
@@ -8476,21 +8505,25 @@ END:VEVENT
 BEGIN:VEVENT
 UID:smc-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20271007
+DTSTART;VALUE=DATE:20271006
 DTEND;VALUE=DATE:20271011
-SUMMARY:SMC 2027 (est.) · Conference
+SUMMARY:SMC 2027 · Conference
 DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nStatus: estimated\, checked 2026-11-14. Check the organizer's call bef
- ore relying on it.\nOfficial source: https://www.ieeesmc.org/conferences/
- calendar/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-2027\n
- Notes: As of 2026-10-28 the society calendar lists SMC 2027 in Ho Chi Min
- h City without dates or a website\; October 7-10 appears only in the host
- ing proposal\, so remains provisional. ieeesmc2027.org is a parked domain
-  for sale\, not an official site. Deadlines are one-year proxies from 202
- 6 with unannounced cutoff hours. Size is an editorial estimate.
+ s\nStatus: confirmed\, checked 2027-01-02\nOfficial source: https://ieee-
+ smc2027.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-202
+ 7\nNotes: The SMC 2027 site (ieee-smc2027.org\, linked from PaperCept\; r
+ ead 2027-01-02) gives Oct 6-10\, 2027 in Ho Chi Minh City (workshops and 
+ tutorials on Oct 6)\, papers Apr 8 and camera-ready Jul 15\, both 23:59 A
+ oE\, and notification May 30\; its call (PDF) has the same dates. Proposa
+ ls for special sessions\, workshops and tutorials are due Feb 15. Neither
+  names a work-in-progress track: that row is a one-year proxy from 2026's
+  first date (Apr 12) and may have to go. The registration dates on the si
+ te contradict each other and are not stored. The 2026 paper deadline move
+ d twice (Mar 22 to Apr 19 to May 3)\, so check again around Apr 8. ieeesm
+ c2027.org is a parked domain for sale. Size is an editorial estimate.
 CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
  rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc.org/conferences/calendar/
+URL:https://ieee-smc2027.org/
 LOCATION:Ho Chi Minh City\, Vietnam
 END:VEVENT
 BEGIN:VEVENT
@@ -8620,6 +8653,29 @@ DESCRIPTION:International Conference on Complex Networks\nMeeting: 2028-03-
 CATEGORIES:Complex Systems & Network Science,Graphs & Graph Learning,Nonlin
  ear Dynamics & Chaos,Computational Neuroscience
 URL:https://complenet.github.io/cfp.html
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271022
+SUMMARY:EUVIP 2027 · Conference
+DESCRIPTION:European Conference on Visual Information Processing\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://euvip.org/2027/\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: Th
+ e EUVIP 2027 site (euvip.org\, online since late December 2026\; read 202
+ 7-01-02) gives Oct 18-21\, 2027 in Paris\, papers May 5\, notification Ju
+ n 10 and camera-ready Jul 5\, all 23:59 AoE\; its call (PDF) has the same
+  dates. Its chair founded the series and the host is Université Sorbonne
+  Paris Nord\; the 2026 site does not link to it yet. Not stated: venue\, 
+ format (in-person is assumed)\, special-session paper date\, submission l
+ ink. Organizers' routes: tutorial proposals Mar 1\, special-session propo
+ sals Apr 1. The 2025 and 2026 paper deadlines both moved to Jun 15 (2026 
+ from May 21)\, so check again in late April.
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/
+LOCATION:Paris\, France
 END:VEVENT
 BEGIN:VEVENT
 UID:cosyne-2028-deadline-abstract@scientific-conference-calendar
@@ -8848,7 +8904,7 @@ DTEND;VALUE=DATE:20271112
 SUMMARY:ICASSP 2028 (est.) · Satellite workshop paper submission deadline
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
  l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
   on it.\nEstimated day only. Check the organizer's call for the real date
   and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
  dition's page: https://2027.ieeeicassp.org/call-for-satellite-workshops/\
@@ -9313,7 +9369,7 @@ DTEND;VALUE=DATE:20280114
 SUMMARY:ICASSP 2028 (est.) · Paper acceptance notification
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
  l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
   on it.\nEstimated day only. Check the organizer's call for the real date
   and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
  dition's page: https://2027.ieeeicassp.org/important-dates/\nVenue Radar:
@@ -9347,7 +9403,7 @@ DTEND;VALUE=DATE:20280128
 SUMMARY:ICASSP 2028 (est.) · Final paper deadline
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
  l Processing\nMeeting: 2028-05-28 to 2028-06-02\, Tokyo\, Japan\nStatus: 
- estimated\, checked 2026-11-18. Check the organizer's call before relying
+ estimated\, checked 2027-01-02. Check the organizer's call before relying
   on it.\nEstimated day only. Check the organizer's call for the real date
   and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
  dition's page: https://2027.ieeeicassp.org/important-dates/\nVenue Radar:
@@ -9673,14 +9729,16 @@ DTSTART;VALUE=DATE:20280528
 DTEND;VALUE=DATE:20280603
 SUMMARY:ICASSP 2028 · Conference
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
- l Processing\nStatus: confirmed\, checked 2026-11-18\nOfficial source: ht
+ l Processing\nStatus: confirmed\, checked 2027-01-02\nOfficial source: ht
  tps://2028.ieeeicassp.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#icassp-2028\nNotes: ICASSP 2028 dates (28 May - 2 June 2028) and c
  ity (Tokyo\, Japan) are published on the official 2028.ieeeicassp.org sit
  e\; no venue\, call for papers or important dates were posted as of 2026-
- 11-18. All deadlines are 1-year cadence projections from ICASSP 2027 and 
- the cfp_url and deadline sources still refer to the 2027 edition. Mode as
- sumed in-person as in prior editions.
+ 11-18. The IEEE SPS listing ends the meeting on June 3 instead. All deadl
+ ines are 1-year cadence projections from ICASSP 2027 and the cfp_url and 
+ deadline sources still refer to the 2027 edition\; the paper date follows
+  the first deadline of September 16\, 2026\, not its extension to Septemb
+ er 23. Mode assumed in-person as in prior editions.
 CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
  ,Computer Vision & Pattern Recognition
 URL:https://2028.ieeeicassp.org/

@@ -67,10 +67,12 @@ class VisionAIAdditionTests(unittest.TestCase):
             self.assertEqual(CADENCE_YEARS[series], 2 if series in {'ECCV', 'ICCV'} else 1)
         future = rollover_candidates([self.records['eccv-2026']], date(2026, 10, 7))
         self.assertEqual(future[0]['year'], 2028)
-        for key in ['eccv-2028', 'euvip-2027']:
-            item = self.records[key]
-            self.assertEqual(item['confidence'], 'estimated')
-            self.assertTrue(all(d['confidence'] == 'estimated' for d in item['deadlines']))
+        item = self.records['eccv-2028']
+        self.assertEqual(item['confidence'], 'estimated')
+        self.assertTrue(all(d['confidence'] == 'estimated' for d in item['deadlines']))
+        # EUVIP 2027 left this group on 2027-01-02: its own site publishes every date.
+        euvip = self.records['euvip-2027']
+        self.assertEqual((euvip['confidence'], euvip['location']), ('confirmed', 'Paris, France'))
         # ACM MM 2027's dates are confirmed (2026-11-14); its call is not, so the
         # paper proxies stay explicitly estimated.
         mm = self.records['acm-mm-2027']

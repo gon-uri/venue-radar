@@ -113,9 +113,10 @@ additions, not from an older session entry or a filtered website screenshot.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
 - Only steps still open (ADR-078, 2027-01-02): search descriptions name a
-  required abstract first and skip passed dates; a Plan B row shows the first
-  step after the decision; an estimate that passes reads "any day" for 14 days
-  before the venue counts as closed; estimated calendar events last a whole day.
+  required abstract first, skip closed tracks and turn to the next edition when
+  a call has closed; a Plan B row shows the first step after the decision; an
+  estimate that passes reads "any day" for 14 days before the venue counts as
+  closed; estimated calendar events last a whole day.
 - Small finishes (ADR-076, 2026-12-31): timed calendar events end at the
   deadline instead of starting there and state it; Clear filters is disabled
   while there is nothing to clear and also sits in the phone filter sheet; the
@@ -129,6 +130,12 @@ additions, not from an older session entry or a filtered website screenshot.
 - Reader corrections (issues 19 and 20) checked against the official pages on
   2026-12-31: ICME 2027 moved regular papers to Jan 10, 2027 (no hour given);
   ECAI 2027's call sets a mandatory abstract on Apr 26 and papers on Apr 30.
+- Official 2027 calls replace estimates (2027-01-02, each page read by two
+  independent readers): EUVIP (Paris, papers May 5), ICONS (Knoxville, Apr 1),
+  NOLTA (Perth, Jun 1), SMC (Apr 8) and WASPAA (Levi; Apr 14 and 21 confirmed,
+  decision Jun 30). ECC 2028 and ICASSP 2028 are projected from the first
+  deadline of their last call, not from its extension. SMC's work-in-progress
+  row is a guess that the 2027 call does not support.
 - Denser deadline list (ADR-073, 2026-12-24): time left and next deadline follow
   the name, one toolbar line from 1280px, 8 full rows on a 1440x900 screen
   (5 before), rank and rate on phone cards. Wording and layout approved

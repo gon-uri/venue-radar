@@ -353,6 +353,40 @@ CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
 URL:https://cdc2027.ieeecss.org/authors/call-for-papers
 END:VEVENT
 BEGIN:VEVENT
+UID:smc-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270409T105900Z
+DTEND:20270409T115900Z
+SUMMARY:SMC 2027 · Regular\, special-session and workshop papers
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nDeadline: April 8\, 2027 23:59 AoE\, wh
+ en this event ends\nFormat: Paper-based\; Archival option: Yes (est.)\nOf
+ ficial source: https://ieee-smc2027.org/submissions\nVenue Radar: https:/
+ /gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/submissions
+END:VEVENT
+BEGIN:VEVENT
+UID:smc-2027-deadline-short-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline (not in the 2027
+  call so far)
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : estimated\, checked 2027-01-02. Check the organizer's call before relyi
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious
+  edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenue Radar
+ : https://gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://www.ieeesmc2026.org/Important-Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:rss-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270417T105900Z
@@ -366,40 +400,6 @@ DESCRIPTION:Robotics: Science and Systems\nMeeting: 2027-07-06 to 2027-07-1
 CATEGORIES:Control & Robotics,Reinforcement Learning,System Identification 
  & Data-driven Dynamics,Computer Vision & Pattern Recognition
 URL:https://roboticsconference.org/information/cfp/
-END:VEVENT
-BEGIN:VEVENT
-UID:smc-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:SMC 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only. Check the organizer's call for the 
- real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nP
- revious edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#smc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:smc-2027-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270517
-DTEND;VALUE=DATE:20270518
-SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only. Check the organizer's call for the 
- real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nP
- revious edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#smc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:corl-2027-deadline-abstract@scientific-conference-calendar
@@ -510,11 +510,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ecc-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20271109
-DTEND;VALUE=DATE:20271110
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
 SUMMARY:ECC 2028 (est.) · Contributed paper submission deadline
 DESCRIPTION:European Control Conference\nMeeting: 2028-06-20 to 2028-06-23\
- , Rimini\, Italy\nStatus: estimated\, checked 2026-10-30. Check the organ
+ , Rimini\, Italy\nStatus: estimated\, checked 2027-01-02. Check the organ
  izer's call before relying on it.\nEstimated day only. Check the organize
  r's call for the real date and time.\nFormat: Paper-based\; Archival opti
  on: Yes (est.)\nOfficial source: https://ecc27.euca-ecc.org/call-for-pape

@@ -13,10 +13,10 @@ import json
 import re
 import shutil
 import sys
-from datetime import date
+from datetime import date, timedelta
 from html import escape
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 from urllib.parse import urlencode
 
 from archival_options import archival_label, load_archival_options, with_archival
@@ -74,6 +74,20 @@ MAIN_PAPER_TYPES = frozenset({"full_paper", "regular_paper"})
 ROUTE_NAMES = {"extended_abstract": "Extended abstract", "late_abstract": "Late-breaking abstract", "resource_paper": "Resource paper",
                "short_paper": "Short paper", "special_session_paper": "Special-session paper", "workshop_paper": "Workshop paper",
                "journal_paper": "Journal-track paper", "discussion_paper": "Discussion paper"}
+# The same type holds different tracks (an industry paper is stored as a short paper):
+# without this word in its label, a track keeps the organizers' own name.
+ROUTE_WORDS = {"short_paper": r"short", "extended_abstract": r"extended abstract", "late_abstract": r"abstract",
+               "abstract": r"^(?!.*(?:paper|late-breaking))"}
+ESTIMATE_GRACE = timedelta(days=14)  # ESTIMATE_GRACE_MS in logic.js
+
+
+def _route_name(deadline: dict[str, Any]) -> str:
+    """What authors send on a route other than the main papers."""
+    words = " ".join(re.sub(r"\([^()]*\)|^Estimated ", "", deadline["label"]).split())
+    if re.search(ROUTE_WORDS.get(deadline["type"], ""), words.casefold()):
+        return ROUTE_NAMES.get(deadline["type"], str(deadline["type"]).capitalize())
+    own = re.split(r",| submissions?\b| deadline\b", words)[0].strip()
+    return own[:1].upper() + own[1:]
 
 
 def _first_step_name(label: str) -> str:
@@ -86,38 +100,54 @@ def _first_step_name(label: str) -> str:
     return "Submission form" if "form" in words else "Paper registration"
 
 
-def next_steps(conference: dict[str, Any], reference: date) -> list[tuple[str, dict[str, Any]]]:
+def next_steps(conference: dict[str, Any], reference: date) -> list[tuple[str, str]]:
     """The dates named in a search result (ADR-078): the next submission that
-    has not closed, main papers first, led by its required first step. Each is
-    (name, deadline); empty when nothing is ahead."""
+    is not over, main papers first, led by its required first step. Each is
+    (name, date in words); empty when nothing is ahead or the meeting has begun."""
+    if parse_date(conference["conference_start"]) <= reference:
+        return []
     deadlines = sorted(conference.get("deadlines", []), key=lambda item: parse_datetime(item["datetime"]))
-    ahead = [item for item in deadlines if item["type"] in SUBMISSION_TYPES and not item.get("gate_for")
-             and parse_datetime(item["datetime"]).date() >= reference]
+    estimated = lambda item: item.get("confidence", conference["confidence"]) != "confirmed"
+    day = lambda item: parse_datetime(item["datetime"]).date()
+    over = lambda item: day(item) + (ESTIMATE_GRACE if estimated(item) else timedelta()) < reference
+    first_step = lambda route: next((item for item in deadlines if item.get("gate_for") == route["type"]), None)
+
+    def when(item: dict[str, Any]) -> str:
+        if estimated(item) and day(item) < reference:
+            return f"expected by {_display_deadline_datetime((day(item) + ESTIMATE_GRACE).isoformat())}"
+        return _display_deadline_datetime(item["datetime"]) + (" (estimated)" if estimated(item) else " (closed)" if over(item) else "")
+
+    ahead = [item for item in deadlines if item["type"] in SUBMISSION_TYPES and not item.get("gate_for") and not over(item)]
+    # Our own guess at a first step that is long past leaves nothing to say about its paper.
+    ahead = [item for item in ahead if not (first_step(item) and estimated(first_step(item)) and over(first_step(item)))]
     route = next((item for types in (MAIN_PAPER_TYPES, PLAN_B_TYPES, SUBMISSION_TYPES) for item in ahead if item["type"] in types), None)
     if not route:
         return []
-    first = next((item for item in deadlines if item.get("gate_for") == route["type"]), None)
-    main = route["type"] in MAIN_PAPER_TYPES
-    name = ROUTE_NAMES.get(route["type"], str(route["type"]).capitalize())
-    if first:
-        return [(f"{_first_step_name(first['label'])} deadline", first), ("Full paper" if main else name, route)]
-    return [("Submission deadline" if main else f"{name} deadline", route)]
+    first, main = first_step(route), route["type"] in MAIN_PAPER_TYPES
+    if not first:
+        return [("Submission deadline" if main else f"{_route_name(route)} deadline", when(route))]
+    steps = [(f"{_first_step_name(first['label'])} deadline", when(first)), ("Full paper" if main else _route_name(route), when(route))]
+    return steps[:1] if "expected by" in steps[0][1] else steps
 
 
-def describe(name: str, edition: dict[str, Any], past: bool, reference: date) -> str:
-    """Search-result text for one series."""
+def describe(name: str, edition: dict[str, Any], past: bool, reference: date, later: Iterable[dict[str, Any]] = ()) -> str:
+    """Search-result text for one series. When the call of `edition` has closed,
+    the first later edition with a step ahead is named as well."""
     dates = _display_conference_dates(edition["conference_start"], edition["conference_end"])
     place = _location(edition)
     where = "" if "to be announced" in place.casefold() else f" in {place}"
-    if past:
-        text = f"{edition['short_title']} took place{where}, {dates}."
-    elif _is_estimated(edition):
-        text = f"{edition['short_title']} is expected around {dates}{where} (estimated)."
+    if _is_estimated(edition):
+        text = f"{edition['short_title']} {'was' if past else 'is'} expected around {dates}{where} (estimated)."
     else:
-        text = f"{edition['short_title']} takes place{where}, {dates}."
-    for step, deadline in [] if past else next_steps(edition, reference):
-        estimated = deadline.get("confidence", edition["confidence"]) != "confirmed"
-        text += f" {step}: {_display_deadline_datetime(deadline['datetime'])}{' (estimated)' if estimated else ''}."
+        text = f"{edition['short_title']} {'took' if past else 'takes'} place{where}, {dates}."
+    for item in [] if past else [edition, *later]:
+        steps = next_steps(item, reference)
+        for index, (step, when) in enumerate(steps):
+            if item is not edition and index == 0:  # "AAAI 2028 abstract deadline", but "ICSLP 2028 Show & Tell paper"
+                step = f"{item['short_title']} {step if re.match(r'[A-Z]{2}|[^ ]+ (?:& )?[A-Z]', step) else step[0].lower() + step[1:]}"
+            text += f" {step}: {when}."
+        if steps:
+            break
     return f"{text} All {name} dates, past editions, ranks and calendar feed."
 
 
@@ -232,7 +262,7 @@ def series_page(slug: str, group: dict[str, Any], context: dict[str, Any]) -> st
     url = f"{SITE_URL}series/{slug}/"
     title = (f"{lead['short_title']} deadlines, dates and location | Venue Radar" if future
              else f"{name} dates and past editions | Venue Radar")
-    description = describe(name, lead, not future, reference)
+    description = describe(name, lead, not future, reference, future[1:])
     report = REPOSITORY_URL + "/issues/new?" + urlencode({
         "template": "correction.yml", "edition": lead["id"], "title": f"Correction: {lead['short_title']}"})
     editions = "".join(_edition(c, previous, False, c is lead) for c in future)

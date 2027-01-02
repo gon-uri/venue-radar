@@ -169,6 +169,11 @@ test('a passed estimate stays open for two weeks, a passed deadline does not (AD
   assert.deepEqual([first.kind, first.action.type, first.action.overdue], ['estimated', 'abstract', true]);
   assert.equal(state(gate(ago(15, {estimated: true})), paper()).kind, 'closed');
   assert.equal(state(gate(ago(3)), paper({estimated: true})).kind, 'closed');
+  // It gives way to another track that is due before those two weeks end.
+  const other = (days, extra = {}) => makeDeadline('workshop_paper', new Date(now + days * day).toISOString(), extra);
+  assert.equal(state(paper(ago(3, {estimated: true})), other(3)).action.type, 'workshop_paper');
+  assert.equal(state(paper(ago(3, {estimated: true})), other(3, {estimated: true})).action.type, 'workshop_paper');
+  assert.equal(state(paper(ago(3, {estimated: true})), other(12)).action.type, 'full_paper');
   // Ahead of time nothing changes.
   const ahead = state(paper({estimated: true}));
   assert.deepEqual([ahead.action.overdue, latestTime(ahead.milestone)], [false, ahead.action.time]);

@@ -124,8 +124,9 @@ export async function checkMobileCards(page, url, output) {
     await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
     assert(Math.abs((await fifth.boundingBox()).y + 20) <= 1, `The opened card stays put at ${width}px`);
     // A linked edition opens its card and shows its name (calendar events and venue pages use these links).
+    // From a blank page: reloading in mid-scroll lets the browser restore the old place instead.
+    await page.goto('about:blank');
     await page.goto(`${url.split('#')[0]}#icml-2027`);
-    await page.reload();
     const linked = page.locator('#deadline-icml-2027');
     assert.equal(await linked.getAttribute('data-mobile-expanded'), 'true', `The linked card is open at ${width}px`);
     assert(await linked.locator('.row-detail').isVisible());

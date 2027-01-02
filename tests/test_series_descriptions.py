@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_ics import feed_reference_date, is_past_edition, series_groups
-from build_series import MAIN_PAPER_TYPES, _first_step_name, describe
+from build_series import MAIN_PAPER_TYPES, _first_step_name, _route_name, describe
 from validate import load_conferences
 
 
@@ -16,11 +16,14 @@ def step(kind, day, label="Paper", **extra):
     return {"type": kind, "label": label, "datetime": f"{day}T23:59:00-12:00", **extra}
 
 
-def dates(day, *deadlines, past=False):
+def edition(year, *deadlines, **extra):
+    return {"short_title": f"X {year}", "conference_start": f"{year}-08-01", "conference_end": f"{year}-08-03",
+            "location": "Oslo, Norway", "confidence": "confirmed", "deadlines": list(deadlines), **extra}
+
+
+def dates(day, *deadlines, past=False, later=()):
     """The deadline sentences of a description written on the given day."""
-    edition = {"short_title": "X 2027", "conference_start": "2027-08-01", "conference_end": "2027-08-03",
-               "location": "Oslo, Norway", "confidence": "confirmed", "deadlines": list(deadlines)}
-    text = describe("X", edition, past, date.fromisoformat(day))
+    text = describe("X", edition(2027, *deadlines), past, date.fromisoformat(day), later)
     return text.split("August 1-3, 2027.", 1)[1].split("All X dates")[0].strip()
 
 
@@ -34,7 +37,8 @@ class SearchDescriptionTests(unittest.TestCase):
 
     def test_a_required_first_step_leads_and_stays_named(self):
         self.assertEqual(dates("2027-01-02", self.paper, self.gate, self.poster), self.both)
-        self.assertEqual(dates("2027-01-08", self.paper, self.gate, self.poster), self.both,
+        self.assertEqual(dates("2027-01-08", self.paper, self.gate, self.poster),
+                         "Abstract deadline: January 4, 2027 (closed). Full paper: January 11, 2027.",
                          "the paper date alone would look open to everyone")
         self.assertEqual(dates("2027-01-02", self.gate, dict(self.paper, confidence="estimated")),
                          "Abstract deadline: January 4, 2027. Full paper: January 11, 2027 (estimated).")
@@ -44,6 +48,45 @@ class SearchDescriptionTests(unittest.TestCase):
         self.assertEqual(dates("2027-01-12", self.paper, self.gate, self.poster), "Poster deadline: March 1, 2027.")
         self.assertEqual(dates("2027-03-02", self.paper, self.gate, self.poster), "")
         self.assertEqual(dates("2027-01-02", self.paper, past=True), "")
+
+    def test_our_own_estimate_stays_for_two_weeks(self):
+        guess = dict(self.paper, confidence="estimated")
+        self.assertEqual(dates("2027-01-11", guess), "Submission deadline: January 11, 2027 (estimated).")
+        for day in ("2027-01-12", "2027-01-25"):
+            self.assertEqual(dates(day, guess, self.poster), "Submission deadline: expected by January 25, 2027.",
+                             "another track would make the main call look closed")
+        self.assertEqual(dates("2027-01-26", guess, self.poster), "Poster deadline: March 1, 2027.")
+        first = dict(self.gate, confidence="estimated")
+        self.assertEqual(dates("2027-01-08", first, guess), "Abstract deadline: expected by January 18, 2027.")
+        self.assertEqual(dates("2027-01-19", first, guess, self.poster), "Poster deadline: March 1, 2027.")
+        late = step("late_abstract", "2027-07-25", "Late-breaking abstract submission", confidence="estimated")
+        self.assertEqual(dates("2027-07-31", late), "Late-breaking abstract deadline: expected by August 8, 2027.")
+        self.assertEqual(dates("2027-08-01", late), "", "nothing is due once the meeting has begun")
+
+    def test_a_closed_call_gives_way_to_the_next_edition(self):
+        later = [edition(2028, step("full_paper", "2027-01-01")), edition(2029, self.gate, self.paper)]
+        self.assertEqual(dates("2027-01-02", step("full_paper", "2026-12-01"), later=later),
+                         "X 2029 abstract deadline: January 4, 2027. Full paper: January 11, 2027.")
+        self.assertEqual(dates("2027-01-02", self.poster, later=later), "Poster deadline: March 1, 2027.")
+        demo = edition(2028, step("short_paper", "2027-03-09", "Show & Tell paper and video submission deadline"))
+        self.assertEqual(dates("2027-01-02", later=[demo]), "X 2028 Show & Tell paper and video deadline: March 9, 2027.")
+
+    def test_a_meeting_that_was_never_confirmed_does_not_read_as_a_fact(self):
+        for past, words in ((True, "X 2027 was expected around"), (False, "X 2027 is expected around")):
+            text = describe("X", edition(2027, confidence="estimated"), past, date(2027, 1, 2))
+            self.assertTrue(text.startswith(f"{words} August 1-3, 2027 in Oslo, Norway (estimated). All X"), text)
+
+    def test_other_tracks_keep_the_organizers_name_where_the_type_would_mislead(self):
+        for kind, label, name in (("short_paper", "Industry track paper submission (4 pp plus 1 p references)", "Industry track paper"),
+                                  ("short_paper", "Estimated work-in-progress paper deadline", "Work-in-progress paper"),
+                                  ("short_paper", "Short-paper submission deadline (independent route)", "Short paper"),
+                                  ("abstract", "Paper or abstract submission deadline", "Paper or abstract"),
+                                  ("abstract", "Late-breaking abstract submission", "Late-breaking abstract"),
+                                  ("abstract", "1-page abstract submission deadline", "Abstract"),
+                                  ("extended_abstract", "Research summary submission (2 pages; not in the proceedings)", "Research summary"),
+                                  ("late_abstract", "Late-breaking result submission (1-2 pages, poster)", "Late-breaking result"),
+                                  ("poster", "Posters submission deadline", "Poster")):
+            self.assertEqual(_route_name({"type": kind, "label": label}), name)
 
     def test_main_papers_come_before_other_routes(self):
         self.assertEqual(dates("2027-01-02", step("short_paper", "2027-01-05"), self.paper), "Submission deadline: January 11, 2027.")

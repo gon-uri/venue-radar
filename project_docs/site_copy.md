@@ -227,13 +227,23 @@ Approved by the owner on 2026-11-25.
   "<ASRU> dates and past editions | Venue Radar" with nothing upcoming.
 - Description: "<ICML 2027> takes place in <place>, <dates>. Submission
   deadline: <date>. All <ICML> dates, past editions, ranks and calendar feed."
-  Estimated editions say "is expected around <dates> (estimated)".
-  Since ADR-078 (2027-01-02), with a required first step: "Abstract deadline:
-  <date>. Full paper: <date>." ("Paper registration deadline", "Submission form
-  deadline" or "Extended abstract deadline" where that is what authors send).
-  When only another track is left: "Poster deadline: <date>.", "Late-breaking
-  abstract deadline", "Workshop paper deadline" and so on. "(estimated)" follows
-  each estimated date. Nothing left: no deadline sentence.
+  Estimated editions say "is expected around <dates> in <place> (estimated)";
+  past ones "took place in <place>, <dates>" or "was expected around ...".
+  Since ADR-078 (2027-01-02):
+  - With a required first step: "Abstract deadline: <date>. Full paper: <date>."
+    ("Paper registration deadline", "Submission form deadline" or "Extended
+    abstract deadline" where that is what authors send). Once that step has
+    passed it reads "Abstract deadline: <date> (closed)."
+  - Where the abstract is the submission: "Abstract deadline: <date>.",
+    "Extended abstract deadline: <date>." or "Paper or abstract deadline: <date>."
+  - When only another track is left: "Poster deadline: <date>.", "Late-breaking
+    abstract deadline", "Workshop paper deadline", "Industry track paper
+    deadline" and so on.
+  - "(estimated)" follows each estimated date; for two weeks after it has passed
+    the text is "Submission deadline: expected by <our date plus two weeks>."
+  - When this edition's call has closed: "<AAAI 2028> abstract deadline: <date>
+    (estimated). Full paper: <date> (estimated)." Nothing left: no deadline
+    sentence.
 - Estimate note: "Dates marked (est.) are based on earlier editions. The
   organizers have not published them yet."
 - Nothing upcoming: "No upcoming <ASRU> edition is listed. It continues as

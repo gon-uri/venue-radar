@@ -37,6 +37,9 @@ export async function checkPassedEstimates(page, url) {
   await page.evaluate(() => { setWithin(0); applyFilters(); });
   await page.locator('.view-switch [data-view="agenda"]').click();
   assert.deepEqual(await page.locator('.agenda-group th').allTextContents(), ['This week', 'Next 30 days', 'Later']);
+  assert.deepEqual(await row.evaluate(item => [item.dataset.agendaDay, item.dataset.agendaMonth]), ['28', 'Apr'], 'The margin holds a date');
+  assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#deadlines-body > [data-deadline-group]:not([hidden])')]
+    .filter(item => !/^\d+$/.test(item.dataset.agendaDay)).map(item => item.dataset.edition)), []);
   await page.locator('.view-switch [data-view="table"]').click();
   // Two weeks on, the venue counts as closed; a published deadline closes at once.
   await day('2027-04-29');
@@ -54,11 +57,19 @@ export async function checkPassedEstimates(page, url) {
   const line = page.locator('.tl-row').filter({hasText: 'RecSys'});
   assert.match(await line.locator('.visually-hidden').textContent(), /First required step any day now, estimated for Apr 14, 2027/);
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
-  const own = await page.context().browser().newPage();
-  await own.addInitScript(() => { Date.now = () => Date.parse('2027-04-20T12:00:00Z'); });
-  await own.goto(new URL('series/recsys/index.html', base.endsWith('/') ? base : base.replace(/[^/]*$/, '')).href);
-  assert.match(await own.locator('.is-featured .next').innerText(), /: any day now$/);
-  await own.close();
+  const folder = base.endsWith('/') ? base : base.replace(/[^/]*$/, '');
+  const venueLine = async (series, text) => {
+    const own = await page.context().browser().newPage();
+    await own.addInitScript((text) => { Date.now = () => Date.parse(`${text}T12:00:00Z`); }, text);
+    await own.goto(new URL(`series/${series}/index.html`, folder).href);
+    const line = await own.locator('.is-featured .next').textContent();
+    await own.close();
+    return line;
+  };
+  assert.match(await venueLine('recsys', '2027-04-20'), /: any day now$/);
+  // The two weeks are for submission steps and other single dates, not for a meeting that has ended.
+  assert.match(await venueLine('aaltd', '2027-08-31'), /^Conference: .* left$/);
+  assert.equal(await venueLine('aaltd', '2027-09-07'), '');
   await page.goto(base);
   console.log('Passed estimates passed: any day for two weeks, list order, schedule, ranges, agenda, starred timeline and venue page.');
 }

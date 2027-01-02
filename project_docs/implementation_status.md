@@ -42,6 +42,8 @@ additions, not from an older session entry or a filtered website screenshot.
   evidence remains Unknown; ranks are independent, not predicted acceptance.
 - Confirmed/announced future, non-online meetings in known cities appear on an
   offline Leaflet/Natural Earth map. Estimates remain in tables, not the map.
+  The map code loads when the map is first opened (ADR-079, 2027-01-02); the
+  page is about 409 KB gzipped instead of 493.
 - Every series has its own static page with all its editions, listed in
   `sitemap.xml`; the catalogue is public as `conferences.json` (ADR-070,
   2026-12-23). The main page keeps current editions plus the latest edition of

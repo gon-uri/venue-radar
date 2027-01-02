@@ -988,6 +988,7 @@ clearFilters.addEventListener("click", clearAndSearch);
 initializeMobileCards();
 initializeCalendarMenu();
 initializeTips();
+initializeMapLoading();
 renderLocalTimes();
 readUrlState();
 renderStars();

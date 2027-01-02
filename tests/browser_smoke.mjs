@@ -21,9 +21,10 @@ import {checkPlanBAndShortlist} from './plan_b_shortlist.mjs';
 import {checkReviewFixes} from './review_fixes.mjs';
 import {checkRowTimeline} from './row_timeline.mjs';
 import {checkSearch} from './search.mjs';
+import {checkMapLoading} from './map_loading.mjs';
 import {checkMovedEditions} from './moved_editions.mjs';
 import {checkStarredTimeline} from './starred_timeline.mjs';
-import {clearFilters, onlyOpen, showClosed, tokenColor} from './ui.mjs';
+import {clearFilters, onlyOpen, openMap, showClosed, tokenColor} from './ui.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
 async function visibleCenter(locator) {
@@ -88,7 +89,7 @@ try {
   const lanes = Promise.all([
     lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue),
     lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline, checkPassedEstimates),
-    lane(checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
+    lane(checkMapLoading, checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
   ]);
   lanes.catch(() => {});  // reported by the await below
   const output = process.env.SCREENSHOT_DIR;
@@ -366,7 +367,7 @@ try {
   });
   await filterSummary.click();
 
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   assert(!(await page.locator('#show-hidden').isVisible()));
   assert.equal(await page.locator('#map-count').innerText(), '155 confirmed on the map');  // 2026-11-14: ACM MM 2027 (Hong Kong), ISWC 2027 (new Montevideo marker) and ICMLA 2027 (new Miami marker) are confirmed.
   assert.equal(await page.locator('.city-marker').count(), 117);
@@ -397,7 +398,7 @@ try {
   // stay searchable on Upcoming Deadlines only, as before the deduplication.
   await page.locator('#search').fill('registered abstracts only');
   assert(await page.locator('[data-deadline-group][data-edition="aamas-2027"]').isVisible());
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   assert(!(await page.locator('#upcoming-conferences-body [data-edition="aamas-2027"]').isVisible()));
   await page.locator('#search').fill('autonomous agents');
   assert(await page.locator('#upcoming-conferences-body [data-edition="aamas-2027"]').isVisible());
@@ -410,7 +411,7 @@ try {
   assert(await automlDeadline.isVisible(), 'Additional curated tags must participate in topic filtering');
   assert.equal(await automlDeadline.locator('[data-label="Topics"] .tag').count(), 4);
   assert(!(await automlDeadline.locator('[data-label="Topics"]').innerText()).includes('Probabilistic'));
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   assert(await page.locator('#upcoming-conferences-body [data-edition="automl-2027"]').isVisible());
   await clearFilters(page);
   await probabilityInput.evaluate(input => input.closest('details').open = false);
@@ -431,7 +432,7 @@ try {
   await page.locator('[data-filter-group="ccf"][value="Unranked"]').check();
   assert(await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.length > 0 && rows.every(row => row.dataset.ccf === 'Unranked')));
   await clearFilters(page);
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   for (const [family, topic, expected] of [
     ['ml-ai', 'evolutionary-computation-optimization', 'gecco-2027'],
     ['neuroscience', 'cognitive-science-computational-cognition', 'cogsci-2027'],
@@ -608,7 +609,7 @@ try {
       assert(await page.locator('#search').isVisible() && await page.locator('#clear-filters').isVisible());
       assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `Rail overflow at ${width}px`);
       if (output) await page.screenshot({path: path.join(output, `filters-${width}.png`)});
-      await page.locator('#tab-conferences').click();
+      await openMap(page);
     } else {
       await showClosed(page, true);
       assert(!(await page.locator('#filter-details').evaluate(details => details.open)));
@@ -659,7 +660,7 @@ try {
       if (output) await page.screenshot({path: path.join(output, `filters-${width}.png`)});
       if (width <= 760) await page.keyboard.press('Escape');  // ADR-059: the phone sheet closes with Escape
       else await filterSummary.click();
-      await page.locator('#tab-conferences').click();
+      await openMap(page);
     }
   }
   await checkDynamicsNeuroscience(page);

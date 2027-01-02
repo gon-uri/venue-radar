@@ -11,7 +11,7 @@
 - Leaflet 1.9.4: Copyright 2010-2023 Vladimir Agafonkin and contributors,
   BSD-2-Clause. [Source](https://github.com/Leaflet/Leaflet/tree/v1.9.4),
   license in `assets/vendor/Leaflet-LICENSE`. JavaScript/CSS are bundled into
-  the generated page; its copyright banner is preserved.
+  `docs/static/map.js` and `map.css`, each with the license text.
 - Lucide static 0.468.0 download, globe and calendar-plus icons: ISC license, including the MIT-licensed
   Feather-derived material identified in `assets/vendor/Lucide-LICENSE`.
   [Source](https://github.com/lucide-icons/lucide/tree/0.468.0).

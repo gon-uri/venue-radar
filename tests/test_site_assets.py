@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import re
 import struct
 import sys
@@ -280,6 +281,26 @@ class SiteAssetTests(unittest.TestCase):
         self.assertNotIn("Audiowide", html)
         self.assertNotIn("fonts.googleapis.com", html)
         self.assertNotIn("fonts.gstatic.com", html)
+
+    def test_map_code_stays_out_of_the_page_and_keeps_its_licenses(self) -> None:
+        with TemporaryDirectory() as directory:
+            html = build_site(docs_dir=Path(directory)).read_text(encoding="utf-8")
+            files = {name: (Path(directory) / "static" / name).read_bytes() for name in ("map.js", "map.css")}
+        page = PageElements()
+        page.feed(html)
+        section = next(attrs for _, attrs in page.elements if attrs.get("class") == "map-section")
+        for name, attribute in (("map.js", "data-map-script"), ("map.css", "data-map-style")):
+            # A new address for changed content, so a cached old copy is never used (ADR-079).
+            self.assertEqual(section[attribute], f"static/{name}?v={hashlib.sha256(files[name]).hexdigest()[:8]}")
+            self.assertIn(b"Copyright (c) 2010-2023, Volodymyr Agafonkin", files[name])
+        script = files["map.js"].decode("utf-8")
+        self.assertIn("ISC License", script)
+        for code in ("L.DomUtil", "function drawConferenceMap", '"MultiPolygon"'):
+            self.assertIn(code, script)
+            self.assertNotIn(code, html)
+        # What the map shows is data and stays in the page; the files never go stale with it.
+        self.assertIn("const venueMapEvents = [", html)
+        self.assertNotIn("const venueMapEvents", script)
 
     def test_theme_tokens_meet_contrast_in_light_and_dark(self) -> None:
         css = (ASSETS_DIR / "base.css").read_text(encoding="utf-8")

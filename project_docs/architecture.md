@@ -73,7 +73,8 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (exact units, minutes on the last day, coarse units for estimates; ADR-044), UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/timeline.js` | The timeline of starred venues above the list (ADR-074). Its date rules, month marks and label placing are in `logic.js`. |
-| `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, offline map (token colours), optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
+| `assets/map.js` | The offline map with its city index (token colours). Built with Leaflet and the land shapes into `docs/static/map.js`, which the page loads when the map is first opened (ADR-079). |
+| `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, loading the map code, optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
 | `data/deadline_changes.yml`, `scripts/deadline_changes.py`, `scripts/record_changes.py`, `scripts/build_changes.py` | The deadline-change log, its checks, and its page and feed (ADR-072). |
 | `assets/visits.js` | The cookie-free visit counter on every page (ADR-071). |
 | `assets/base.css`, `assets/site.css` | Base tokens and layout, then brand/mobile/feature styling; embedded in that order. |
@@ -97,16 +98,20 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
 in `logic.js` with a unit test; code that reads or changes the page goes in
 `core.js`, `timeline.js` or `site.js`. The generator emits markup, the `#venue-config` JSON and
-the asset contents in this order: map data and site.js, config, logic.js,
-timeline.js and core.js, then Leaflet. Prefer these boundaries; a documentation cleanup is not a
-reason to move behavior.
+the asset contents in this order: map events and site.js, config, logic.js,
+timeline.js and core.js. `map.js` is the only page script outside the page.
+Prefer these boundaries; a documentation cleanup is not a reason to move
+behavior.
 
 ## Generated Outputs And Identity
 
-- `docs/index.html`: standalone HTML with the inlined SVG mark, SVG favicon,
-  embedded Sora/Inter/Geist Mono fonts, light and dark tokens, CSS/JS, pinned Leaflet and Natural Earth land geometry. Its
-  link-preview image is `assets/branding/social-card.png`, served from the
+- `docs/index.html`: HTML with the inlined SVG mark, SVG favicon, embedded
+  Sora/Inter/Geist Mono fonts, light and dark tokens and CSS/JS; complete
+  without other files except for the map. Its link-preview image is `assets/branding/social-card.png`, served from the
   repository's `main` branch because `docs/` holds only generated output.
+- `docs/static/map.js`, `docs/static/map.css`: pinned Leaflet, Natural Earth land
+  geometry and the map code, without conference data. The page asks for them
+  with a hash of their content in the address (ADR-079).
 - `docs/calendar-all.ics`: meeting dates plus recorded deadlines.
 - `docs/deadlines.ics`: recorded deadlines, including schedule-only steps.
 - `docs/conferences.ics`: meeting dates only.

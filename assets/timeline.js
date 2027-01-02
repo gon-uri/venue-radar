@@ -193,7 +193,7 @@ function renderTimeline(now = Date.now()) {
 
 // Folded at first on phones, where it would push the list off the screen; the
 // reader's own choice is remembered.
-timelineBox.open = !phoneMap();
+timelineBox.open = !isPhone();
 try {
   const saved = localStorage.getItem(timelineKey);
   if (saved) timelineBox.open = saved === "open";

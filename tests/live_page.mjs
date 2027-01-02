@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
+import {openMap} from './ui.mjs';
 
 // Checks the published page with today's data and clock (ADR-069). Nothing here
 // names a conference, date or count, so a data update can only fail it by
@@ -38,7 +39,7 @@ async function check([width, height]) {
   assert(await rows.locator('[data-label="Conference"] > a').allInnerTexts().then(names => names.includes(name)), `Search finds ${name} ${at}`);
   await page.locator('#search').fill('');
   assert.equal(await rows.count(), count);
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   assert(await page.locator('[data-conference-row]:visible').count() > 0, `Conferences are listed ${at}`);
   assert(await page.locator('.city-marker').count() > 0, `The map has markers ${at}`);
   assert(await fits(), `Conferences fit ${at}`);

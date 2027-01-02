@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {openMap} from './ui.mjs';
 
 // Regressions for ADR-066 (design review fixes, 2026-11-25).
 export async function checkReviewFixes(page, url) {
@@ -90,7 +91,7 @@ export async function checkReviewFixes(page, url) {
 
   // One line holds both counts on Conferences & Map; Upcoming Deadlines has one.
   assert(await page.locator('#map-count').isHidden());
-  await page.locator('#tab-conferences').click();
+  await openMap(page);
   assert.match(await page.locator('#map-count').innerText(), /^\d+ confirmed on the map$/);
   assert(Math.abs((await page.locator('#map-count').boundingBox()).y - (await page.locator('#result-count').boundingBox()).y) < 2);
   await page.locator('#tab-deadlines').click();

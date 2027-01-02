@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {reload} from './ui.mjs';
 
 // Regressions for ADR-078: when our own estimate passes and the organizers have
 // published nothing, the step is "any day" for two weeks instead of closed.
@@ -52,7 +53,7 @@ export async function checkPassedEstimates(page, url) {
 
   // The same words on the starred timeline and on the venue's own page.
   await page.evaluate(() => localStorage.setItem('venue-radar:starred', JSON.stringify(['recsys', 'kdd'])));
-  await page.reload();
+  await reload(page);
   await day('2027-04-20');
   const line = page.locator('.tl-row').filter({hasText: 'RecSys'});
   assert.match(await line.locator('.visually-hidden').textContent(), /First required step any day now, estimated for Apr 14, 2027/);

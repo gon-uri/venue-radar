@@ -5626,7 +5626,10 @@ function showEdition(target) {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Centred, an open card taller than the screen would hide its own name.
   const tall = target.getBoundingClientRect().height > innerHeight * .8;
-  target.scrollIntoView({ block: tall ? "start" : "center", behavior: reduceMotion ? "auto" : "smooth" });
+  const place = (behavior) => target.scrollIntoView({ block: tall ? "start" : "center", behavior });
+  place(reduceMotion ? "auto" : "smooth");
+  // On a slow device the page's fonts arrive later and change the height of all rows above.
+  if (document.fonts?.status === "loading") document.fonts.ready.then(() => place("instant"));
   target.classList.add("is-linked");
   setTimeout(() => target.classList.remove("is-linked"), 2400);
   target.querySelector("td a")?.focus({ preventScroll: true });

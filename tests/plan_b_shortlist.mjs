@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clearFilters} from './ui.mjs';
+import {clearFilters, reload} from './ui.mjs';
 
 // Regressions for ADR-064 (Plan B after a rejection) and ADR-065 (shareable
 // shortlist link). Both are focus views: one banner, a URL parameter, and a
@@ -13,7 +13,7 @@ export async function checkPlanBAndShortlist(page, url) {
   await page.goto(base);
   await freeze();
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
-  await page.reload();
+  await reload(page);
   await freeze();
   const everything = await visible();
 

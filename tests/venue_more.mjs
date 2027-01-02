@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {clearFilters, onlyOpen, showClosed} from './ui.mjs';
+import {clearFilters, onlyOpen, showClosed, reload} from './ui.mjs';
 
 // Regressions for ADR-040: deep links and URL state, evidence line and
 // correction form, starred series, status guide and spoken countdowns,
@@ -64,7 +64,7 @@ export async function checkMoreFeatures(page, url) {
   if (!(await page.locator('#filter-details').evaluate(details => details.open))) await page.locator('#filter-details > summary').click();
   await page.locator('[data-filter-group="size"][value="s"]').check();
   assert.equal(await page.evaluate(() => location.hash), '');
-  await page.reload();
+  await reload(page);
   await freeze();
   assert(await page.locator('[data-filter-group="size"][value="s"]').isChecked(), 'A reload keeps the newer filters');
 

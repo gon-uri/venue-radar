@@ -22,3 +22,16 @@ export async function tokenColor(page, name) {
     return value;
   }, name);
 }
+
+// Reload the page with what it remembers. Chrome stores that in the background and, on a
+// busy processor, can lose it when the page goes away at once: then it is put back.
+export async function reload(page) {
+  const remembered = () => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const before = await remembered();
+  for (let tries = 0; tries < 3; tries += 1) {
+    await page.waitForTimeout(200);
+    await page.reload();
+    if (await remembered() === before) return;
+    await page.evaluate(entries => JSON.parse(entries).forEach(([key, value]) => localStorage.setItem(key, value)), before);
+  }
+}

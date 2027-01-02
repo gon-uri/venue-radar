@@ -63,7 +63,6 @@ td a { text-underline-offset: 3px; }
 td[data-label="Conference"] > a { font-weight: 600; }
 .mobile-row-disclosure { display: none; }
 .time-left, time, .rank-pair { font-variant-numeric: tabular-nums; }
-.time-estimate { display: block; margin-top: 3px; color: var(--warn); font-size: .75rem; line-height: 1.25; }
 .deadline-grid-row { gap: 6px; }
 .deadline-milestone { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; }
 .deadline-grid-row time { font-size: .75rem; }
@@ -211,7 +210,6 @@ input[type="search"], select { border-color: var(--control-border); }
   th, td { overflow-wrap: break-word; padding-left: 6px; padding-right: 6px; }
   th { white-space: normal; }
   .acceptance-cell a { white-space: normal; }
-  .time-left { white-space: normal; }
   .rank-pair { flex-wrap: wrap; gap: 0 2px; }
   #panel-conferences col:nth-child(1) { width: 14% !important; }
   #panel-conferences col:nth-child(2) { width: 14% !important; }
@@ -256,7 +254,6 @@ input[type="search"], select { border-color: var(--control-border); }
   .mobile-cards-ready tr[data-filter-row] .successor-link { color: var(--accent-dark); }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Conference"] { grid-column: 1; grid-row: 1; padding: 10px 12px 4px; border-radius: 7px 0 0 0; font-size: 1rem; }
   .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Time left"], [data-label="Dates"]) { grid-column: 2; grid-row: 1; padding: 10px 12px 4px; border-radius: 0 7px 0 0; text-align: right; }
-  .mobile-cards-ready tr[data-filter-row] > td[data-label="Time left"] .time-left { font-size: 1rem; }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Dates"] { max-width: 48vw; font-size: .8125rem; }
   .mobile-cards-ready tr[data-filter-row] > td:is([data-label="Next milestone"], [data-label="Location"]) { grid-row: 2; padding: 2px 12px 10px; }
   .mobile-cards-ready tr[data-filter-row] > td[data-label="Location"] { color: var(--muted); font-size: .8125rem; }
@@ -267,14 +264,10 @@ input[type="search"], select { border-color: var(--control-border); }
 /* ADR-040: evidence line (sources, review date, copy link, correction form).
    Desktop shows it with the expanded schedule; mobile cards inside More info. */
 .milestone-stack { display: grid; gap: 6px; min-width: 0; width: 100%; }
-.evidence-line { display: none; flex-wrap: wrap; align-items: baseline; gap: 2px 0; color: var(--muted); font-size: .75rem; line-height: 1.45; }
+.evidence-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; color: var(--muted); font-size: .75rem; line-height: 1.45; }
 .evidence-line > * + *::before { content: "\00b7"; margin: 0 6px; color: var(--muted); text-decoration: none; display: inline-block; }
 .evidence-line a, .evidence-line .link-button { font-size: inherit; font-weight: 500; }
-.deadline-group-row.is-expanded .evidence-line { display: flex; }
 .deadline-group-row.is-linked > td, tr[data-conference-row].is-linked > td { background: var(--linked-bg); }
-@media (max-width: 760px) {
-  .evidence-line { display: flex; }
-}
 
 /* ADR-040: starred series (per browser) and the status guide. */
 svg.lucide { fill: none; }
@@ -286,7 +279,7 @@ svg.lucide { fill: none; }
 .status-guide { margin: 0 0 10px; font-size: .8125rem; }
 .status-guide > summary { width: fit-content; color: var(--accent-dark); font-weight: 600; cursor: pointer; }
 .status-guide dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin: 10px 0 4px; }
-.status-guide dl > div { display: grid; gap: 3px; }
+.status-guide dl > div { display: grid; align-content: start; gap: 3px; }
 .status-guide dt { font-weight: 650; }
 .status-guide dd { margin: 0; color: var(--muted); }
 @media (max-width: 760px) {
@@ -296,15 +289,15 @@ svg.lucide { fill: none; }
 /* ADR-040: conflicting official cutoffs (earliest instant stored). */
 .deadline-clock-wrap { flex: 0 0 auto; white-space: nowrap; }
 .deadline-clock-wrap.is-date { flex: 0 1 auto; min-width: 0; white-space: normal; }
-.cutoff-note-mark { margin-left: 1px; color: var(--warn); font-weight: 700; cursor: help; }
-.cutoff-notes { display: none; margin: 4px 0 2px; color: var(--warn); font-size: .75rem; line-height: 1.35; }
+.cutoff-note-mark { margin-left: 1px; color: var(--text); font-weight: 700; cursor: help; }
+.cutoff-notes { display: none; margin: 4px 0 2px; color: var(--text); font-size: .75rem; line-height: 1.35; }
 .cutoff-notes p { margin: 0; max-width: 62ch; color: inherit; }
 .cutoff-notes p + p { margin-top: 3px; }
 /* Shown when the conference is opened, like About this venue (ADR-060). */
 .deadline-group-row.is-expanded .cutoff-notes { display: block; }
 @media (max-width: 760px) { .mobile-cards-ready tr[data-filter-row][data-mobile-expanded="true"] .cutoff-notes { display: block; } }
 /* Archival option (ADR-047): a tag under the status or dates, one filter row. */
-.archival-tag { display: block; width: fit-content; max-width: 100%; margin-top: 5px; padding: 1px 6px; border: 1px solid var(--accent-border); border-radius: 4px; background: var(--accent-tint); color: var(--accent-dark); font-size: .6875rem; font-weight: 600; line-height: 1.4; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.archival-tag { display: block; width: fit-content; max-width: 100%; margin-top: 5px; padding: 1px 6px; border: 1px solid var(--accent-border); border-radius: 999px; background: var(--accent-tint); color: var(--accent-dark); font-size: .6875rem; font-weight: 600; line-height: 1.4; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .archival-tag-no { border-color: var(--line); background: transparent; color: var(--muted); text-decoration: none; }
 [data-tip] { cursor: default; }
 [data-tip]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -367,13 +360,10 @@ svg.lucide { fill: none; }
   .qb-chips .chip:focus-visible { outline-offset: -4px; }
 }
 
-/* ADR-050: venue facts in an expanded row. The archival track is always shown
-   there; the scope summary is a closed disclosure. Same visibility as the
-   evidence line (expanded rows, or rows with a single milestone). */
-.about-venue { display: none; margin: 6px 0 2px; font-size: .75rem; line-height: 1.45; }
-.deadline-group-row.is-expanded .about-venue { display: block; }
+/* ADR-050: venue facts in an opened row. The archival track is always shown
+   there; the scope summary is a closed disclosure. */
+.about-venue { font-size: .75rem; line-height: 1.45; }
 .about-venue p { margin: 0; }
-.about-archival { color: var(--text); }
 .about-year { color: var(--muted); }
 .about-details { margin-top: 2px; }
 /* Submission rules (ADR-075): one line per rule the call states. */
@@ -422,18 +412,11 @@ svg.lucide { fill: none; }
 /* ADR-057: identity v2. Type roles, one chevron disclosure, status shapes,
    neutral ranks, mono countdowns with urgency, ghost header actions and a
    compact phone header. Colours come only from the tokens in base.css. */
-:root { --clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+:root { --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 .subhead { color: var(--muted); }
 th { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .time-left, time, .rank-pair, .deadline-clock, .rank-link, .filter-count { font-variant-numeric: tabular-nums; }
 .time-left, .deadline-clock, .rank-link, .rank-empty { font-family: var(--font-mono); }
-.time-left { font-size: .875rem; font-weight: 600; color: var(--text); }
-.time-left[data-urgency="soon"] { color: var(--soon); }
-.time-left[data-urgency="final"] { color: var(--final); }
-.time-left[data-urgency="soon"]::before, .time-left[data-urgency="final"]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 6px 1px 0; border-radius: 50%; background: currentColor; vertical-align: middle; }
-.time-left[data-urgency="soon"]::before { width: 11px; height: 11px; border-radius: 0; -webkit-mask: var(--clock) center / contain no-repeat; mask: var(--clock) center / contain no-repeat; }
-.time-estimate { color: var(--faint); }
 td[data-label="Conference"] > a { text-decoration: none; }
 td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-visible { text-decoration: underline; }
 
@@ -441,7 +424,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 /* ADR-073: tags mark exceptions; a confirmed date with no known opening has none. */
 .status-tag { display: inline-block; padding: 1px 7px; border: 1px solid transparent; border-radius: 999px; font-size: .6875rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .status-tag[hidden] { display: none; }
-.status-tag[data-kind="estimated"] { background: var(--warn-bg); color: var(--warn); }
 .status-tag[data-kind="open"] { background: var(--open-bg); color: var(--open); }
 .status-tag[data-kind="scheduled"] { border-color: var(--open); color: var(--open); }
 .status-tag[data-kind="unknown"] { border-color: var(--line-strong); color: var(--closed); }
@@ -449,7 +431,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 /* Ranks: neutral badges; only A* is emphasised. */
 .rank-link, .rank-link-ccf { border: 1px solid var(--line-strong); border-radius: 4px; background: var(--rank-bg); color: var(--rank-fg); font-size: .75rem; font-weight: 600; }
 .rank-link.rank-top { border-color: var(--rank-top-bg); background: var(--rank-top-bg); color: var(--rank-top-fg); }
-.rank-empty { color: var(--faint); }
+.rank-empty { color: var(--faint); justify-self: start; }
 .rate-unknown, .acceptance-cell .rate-unknown { color: var(--faint); }
 
 /* One disclosure idiom: a right-side chevron that turns when open. */
@@ -494,7 +476,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .header-actions { justify-self: stretch; justify-content: flex-start; align-items: center; gap: 4px; }
   .header-actions .calendar-action { margin-left: auto; }
   .qb-chips { -webkit-mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent); }
-  .time-left { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .expand-icon, .filter-disclosure-icon, .status-guide > summary::after, .about-details > summary::after, .topic-family summary::after { transition: none; }
@@ -531,31 +512,14 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .controls .clear-filters { align-self: flex-start; min-height: 32px; }
   .tab-toolbar { flex-wrap: wrap; }
 }
-/* Desktop and tablet tables: 13px mono countdowns keep "~4d 15h" plus its
-   urgency icon inside the Time left column at every width (phones keep 16px). */
-/* ADR-060: larger countdowns on one line: 16px where the Time left column
-   allows it, 14px on small tablets and the narrowest rail layout (was 13px). */
-@media (min-width: 761px) { td[data-label="Time left"] .time-left { font-size: 1rem; letter-spacing: -.02em; } }
-@media (min-width: 800px) { td[data-label="Time left"] .time-left { white-space: nowrap; } }
-@media (min-width: 761px) and (max-width: 1049px), (min-width: 1200px) and (max-width: 1399px) { td[data-label="Time left"] .time-left { font-size: .875rem; } }
 /* Phones: "About this venue" and the archival line show as soon as the card's
    More info is open, as ADR-050 specifies; they no longer also need the inner
    schedule toggle (ADR-059). */
 @media (max-width: 760px) {
-  .mobile-cards-ready tr[data-filter-row][data-mobile-expanded="true"] .about-venue { display: block; }
   /* An opening card grows below its name; without this the browser keeps the
      next card in place instead and pushes the opened one off the screen. */
   .mobile-cards-ready .tab-shell { overflow-anchor: none; }
 }
-
-/* ADR-059: horizon bar under each countdown: the share of a 90-day window
-   still left (longer = more time), coloured by urgency; estimates hatched. */
-.time-left-cell[data-horizon]:not([data-horizon=""])::after { content: ""; display: block; width: 64px; height: 3px; margin-top: 5px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--bar, var(--calm-bar)) calc(var(--horizon, 0) * 100%), var(--track) 0); }
-.time-left-cell:has(.time-left[data-urgency="soon"]) { --bar: var(--soon-bar); }
-.time-left-cell:has(.time-left[data-urgency="final"]) { --bar: var(--final-bar); }
-.time-left-cell[data-horizon]:not([data-horizon=""])[data-horizon-estimated="true"]::after { background: linear-gradient(90deg, transparent calc(var(--horizon, 0) * 100%), var(--track) 0), repeating-linear-gradient(135deg, var(--calm-bar) 0 3px, var(--track) 3px 6px); }
-@media (max-width: 760px) { .time-left-cell[data-horizon]::after { margin-left: auto; } }
 
 /* ADR-059: "/" focuses search; a quiet key hint on pointer devices. */
 .qb-search { position: relative; }
@@ -635,8 +599,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .agenda-view td[data-label="Accept. rate"]::before, .agenda-view td[data-label="Size"]::before, .agenda-view td[data-label="ICORE / CCF"]::before {
     content: attr(data-label) " "; color: var(--muted); font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .agenda-view td[data-label="Time left"] { grid-column: 4; grid-row: 1 / span 2; text-align: right; }
-  .agenda-view td[data-label="Time left"] .time-left { font-size: 1rem; }
-  .agenda-view .time-left-cell[data-horizon]::after { margin-left: auto; }
   .agenda-view .deadline-group-row.is-linked { background: var(--linked-bg); }
   .agenda-view .deadline-group-row.is-linked > td { background: transparent; }
 }
@@ -652,7 +614,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 .rank-link[data-rank="a"] { background: var(--rank-a-bg); color: var(--rank-a-fg); }
 .rank-link[data-rank="b"] { background: var(--rank-b-bg); color: var(--rank-b-fg); }
 .rank-link[data-rank="c"] { background: var(--rank-c-bg); color: var(--rank-c-fg); }
-@media (min-width: 761px) and (max-width: 899px) { td[data-label="Time left"] .time-left { font-size: .8125rem; } }  /* small tablets keep 13px */
 
 /* ADR-061: city index beside the map, grouped by region, busiest first, with
    a filter box. Phones: a collapsed "Show N host cities" list under the map. */
@@ -719,8 +680,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 @media (min-width: 761px) and (max-width: 1099px) {
   #panel-conferences col:nth-child(4) { width: 18% !important; }
   #panel-conferences col:nth-child(5) { width: 11% !important; }
-  :not(.agenda-view) > .table-wrap .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  :not(.agenda-view) > .table-wrap .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
 }
 @media (min-width: 761px) and (max-width: 899px) {
   #panel-conferences col:nth-child(4) { width: 17% !important; }
@@ -801,39 +760,44 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 .row-toggle-cell { display: none; }
 .next-summary { display: grid; gap: 1px; font-size: .8125rem; line-height: 1.35; }
 .next-summary .next-when { color: var(--text); font-weight: 650; }
-.next-summary .next-when .deadline-clock { font-weight: 500; white-space: nowrap; }
-.next-summary .next-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.next-summary .milestone-estimate { color: var(--warn); }
 .next-summary .next-local { color: var(--muted); font-size: .75rem; }
-.row-detail .about-venue, .row-detail .cutoff-notes, .row-detail .deadline-basis { display: block; }
-.row-detail .evidence-line { display: flex; }
+.row-detail :is(.cutoff-notes, .deadline-basis) { display: block; }
 .row-detail .plan-b-line:not([hidden]) { display: block; }
 .row-detail .deadline-milestone { white-space: normal; overflow: visible; }
-.row-detail .about-venue { margin: 0; }
+.row-detail :is(.deadline-milestone, .deadline-local) { text-wrap: pretty; }
 .detail-facts { display: grid; align-content: start; gap: 10px; min-width: 0; font-size: .75rem; }
-.detail-facts .evidence-line { margin-top: 0; }
-.detail-facts .about-venue + .evidence-line { padding-top: 10px; border-top: 1px solid var(--line); }
+.detail-links { padding-top: 10px; border-top: 1px solid var(--line); }
+.to-calendar { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 6px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--raised); color: var(--accent-dark); font-size: .8125rem; font-weight: 600; text-decoration: none; }
+.to-calendar:hover { border-color: var(--accent); background: var(--accent-tint); }
+.to-calendar .lucide { width: 16px; height: 16px; }
 .detail-schedule { min-width: 0; }
 .row-detail .cutoff-notes { margin: 12px 0 0; }
 
-/* Timeline stops: dot (::before) and the segment to the next stop (::after). */
+/* Timeline stops: mark (::before) and the segment to the next stop (::after).
+   ADR-080: a circle is a step of yours, a diamond a decision, a square the
+   meeting; an outline is our estimate; passed steps turn grey. */
 .row-detail .deadline-grid { position: relative; }
-.row-detail .deadline-grid-row { position: relative; overflow: visible; --dot: var(--text); --dot-fill: var(--raised); --seg: var(--muted); }
+.row-detail .deadline-grid-row { position: relative; overflow: visible; --dot: var(--accent); --dot-fill: var(--accent); --seg: var(--muted); }
+.row-detail .deadline-grid-row:is([data-deadline-type*="notification"], [data-deadline-type="conference_start"]) { --dot: var(--text); --dot-fill: var(--text); }
 .row-detail .deadline-grid-row::before { content: ""; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--dot); border-radius: 50%; background: var(--dot-fill); position: relative; z-index: 1; flex: none; }
-.row-detail .deadline-grid-row:has(.milestone-estimate)::before { border-style: dashed; }
+.row-detail .deadline-grid-row[data-deadline-type*="notification"]::before { border-radius: 1.5px; transform: rotate(45deg) scale(.86); }
+.row-detail .deadline-grid-row[data-deadline-type="conference_start"]::before { border-radius: 2px; }
 .row-detail .deadline-grid-row:not(:last-child)::after { content: ""; position: absolute; background: var(--seg); }
 .row-detail .deadline-grid-row.is-past { --dot: var(--line-strong); --dot-fill: var(--line-strong); --seg: var(--line-strong); }
+.row-detail .deadline-grid-row.is-estimate { --dot-fill: var(--surface); }
+.step-gap { display: none; }
 .row-detail .deadline-grid-row.is-past :is(time, .deadline-milestone, .deadline-clock, .deadline-local) { color: var(--muted); font-weight: 500; }
-.row-detail .deadline-grid-row.is-next { --dot: var(--accent); --dot-fill: var(--accent); }
 .row-detail .deadline-grid-row.is-next::before { box-shadow: 0 0 0 4px var(--accent-tint); }
 .row-detail .deadline-grid-row.is-next time { color: var(--accent-dark); }
+.row-detail .deadline-grid-row[data-urgency] { --dot: var(--soon-mark); --dot-fill: var(--soon-mark); }
+.row-detail .deadline-grid-row[data-urgency] time { color: var(--soon); }
 .row-detail .deadline-passed { color: var(--muted); font-size: .6875rem; font-weight: 600; }
 .row-detail .deadline-passed:empty { display: none; }
 
 @media (min-width: 761px) {
   /* The deadlines table becomes one grid per row so the panel can span every
      column; header and rows share the same template. */
-  #panel-deadlines { --dl-cols: 36px minmax(0, 21fr) minmax(0, 11fr) minmax(0, 25fr) minmax(0, 11fr) minmax(0, 11fr) minmax(0, 20fr) minmax(0, 5fr); --dl-gap: 14px; }
+  #panel-deadlines { --dl-cols: 34px minmax(0, 234fr) minmax(max(132px, 6.25rem), 114fr) minmax(0, 250fr) minmax(82px, 84fr) minmax(92px, 92fr) minmax(0, 162fr) minmax(40px, 42fr); --dl-gap: 14px; }
   #panel-deadlines:not(.agenda-view) :is(table, thead, tbody) { display: block; }
   #panel-deadlines:not(.agenda-view) colgroup { display: none; }
   #panel-deadlines:not(.agenda-view) tr { display: grid; grid-template-columns: var(--dl-cols); column-gap: var(--dl-gap); padding-right: 12px; border-bottom: 1px solid var(--line); }
@@ -851,9 +815,15 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .deadline-group-row.is-expanded > .row-detail { display: block; }
   #panel-deadlines:not(.agenda-view) .row-detail { grid-column: 1 / -1; margin-right: -12px; padding: 16px 20px 18px 50px; border-top: 1px dashed var(--line); background: var(--surface); cursor: auto; }
   .row-detail::before { content: none; }
-  .row-detail-inner { display: grid; grid-template-columns: minmax(190px, 28fr) minmax(0, 72fr); grid-template-areas: "facts schedule"; column-gap: 28px; }
-  .detail-facts { grid-area: facts; padding-right: 24px; border-right: 1px solid var(--line); }
-  .detail-schedule { grid-area: schedule; }
+  /* ADR-080: the schedule takes the panel's width; below it the venue, the
+     rules, and the links. The last row takes what a long column needs more. */
+  .row-detail-inner { display: grid; gap: 14px; }
+  .detail-facts { grid-template-columns: minmax(0, 1fr) 176px; grid-template-rows: repeat(7, auto) 1fr; gap: 0 36px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .detail-facts > .about-venue { display: contents; }
+  .detail-facts :is(.submission-facts, .about-archival, .about-details, .paper-rules) { grid-column: 1; margin: 0 0 6px; }
+  .detail-facts > .detail-links { grid-column: 2; grid-row: 1 / -1; padding: 0; border: 0; }
+  .detail-links .evidence-line { display: grid; justify-items: start; gap: 3px; width: auto; margin: 0; clip-path: none; }
+  .detail-links .evidence-line > *::before, .detail-links .evidence-line > * + *::before { content: none; }
 
   /* Hover says "this row opens"; the open block carries an accent edge. */
   .deadline-group-row { cursor: pointer; transition: background-color 120ms ease; }
@@ -879,17 +849,21 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .row-detail .deadline-grid-row > :is(.deadline-basis, .plan-b-line) { order: 5; flex: none; }
   .row-detail .deadline-grid-row > .plan-b-line { margin-top: 2px; }
   .row-detail .deadline-grid-row > .deadline-passed { order: 6; }
-  .row-detail .deadline-grid-row:not(:last-child)::after { left: 6px; right: -6px; top: 29px; height: 2px; }
+  .row-detail .deadline-grid-row:not(:last-child)::after { left: 6px; right: -6px; top: 31px; height: 2px; }
+  .row-detail .step-gap { display: block; position: absolute; z-index: 1; left: calc(50% + 6px); top: 23px; padding: 0 7px; transform: translateX(-50%); background: var(--surface); color: var(--muted); font-size: .6875rem; line-height: 17px; white-space: nowrap; }
   .row-detail .deadline-grid-row.is-past + .deadline-grid-row:not(.is-past)::before { margin-left: 0; }
 }
 
-/* Tablets: the timeline takes the panel's width; the facts sit below it. */
+@media (min-width: 1100px) {
+  .detail-facts:not(.no-rules) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 176px; }
+  .detail-facts .paper-rules { grid-column: 2; grid-row: 1 / -1; }
+  .detail-facts:not(.no-rules) > .detail-links { grid-column: 3; }
+}
+
+/* Tablets: tighter columns. */
 @media (min-width: 761px) and (max-width: 1099px) {
-  .row-detail-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "schedule schedule" "facts facts"; row-gap: 14px; }
-  .detail-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; padding: 12px 0 0; border-right: 0; border-top: 1px solid var(--line); }
-  .detail-facts .about-venue + .evidence-line { padding-top: 0; border-top: 0; }
   #panel-deadlines:not(.agenda-view) .row-detail { padding-left: 24px; }
-  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 19fr) minmax(0, 12fr) minmax(0, 23fr) minmax(0, 11fr) minmax(0, 12fr) minmax(0, 17fr) minmax(0, 6fr); }
+  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 20fr) minmax(6.4rem, 13fr) minmax(0, 27fr) minmax(0, 11fr) minmax(0, 12fr) minmax(0, 17fr); }
   #panel-deadlines .row-toggle-cell { padding-left: 4px; }
   .row-detail .deadline-grid { grid-auto-columns: minmax(140px, 1fr); }
 }
@@ -919,33 +893,29 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .agenda-view tr[data-deadline-group] > td.row-detail { grid-column: 1 / -1; grid-row: 4; margin-top: 10px; padding: 14px 16px; border-radius: 8px; background: var(--surface); }
 }
 
-/* ADR-069: host city and meeting dates under the name on Upcoming Deadlines. */
-.where-when { display: block; margin-top: 2px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.4; }
-/* The narrowest table columns must still fit "Massachusetts,". */
-@media (min-width: 761px) and (max-width: 850px) { .where-when { font-size: .7rem; } }
-/* ADR-073: place and dates share a line; the dot stays with the place. */
-.where::after { content: " \00b7"; }
+/* ADR-069: meeting dates and host city under the name. ADR-080: dates first;
+   the dot stays with them, so a second line starts with the place. */
+.where-when { display: block; margin-top: 1px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.4; text-wrap: pretty; }
 .when { white-space: nowrap; }
+.when::after { content: "\00a0\00b7"; }
 
 /* ADR-070: link to the series page in the Calendar column of Conferences & Map. */
 td[data-label="Calendar"] .series-page-link { display: block; width: fit-content; margin-top: 6px; font-size: .75rem; white-space: nowrap; }
 .past-note { margin: 0 0 12px; color: var(--muted); font-size: .875rem; }
 @media (max-width: 760px) { td[data-label="Calendar"] .series-page-link { grid-column: 2; padding-block: 6px; } }
 /* ADR-072: a published deadline the organizers changed. */
-.moved-note { color: var(--warn); font-size: .75rem; font-weight: 600; }
-[data-moved] { color: var(--warn); }
+.moved-note, [data-moved] { color: var(--muted); }
+.moved-note { font-size: .75rem; font-weight: 600; }
 .calendar-caption a { color: inherit; text-underline-offset: 2px; }
 
 /* ADR-073: compact deadline rows. The answer comes first (name, time left, what
    is due), tags sit beside the date they qualify, and one toolbar line holds
    the tabs, the range, the layout and the count. */
-.next-line { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 7px; }
-.next-line .archival-tag { margin-top: 0; padding: 1px 7px; border-radius: 999px; }
-.next-line .archival-tag[hidden] { display: none; }
+.next-line .archival-tag { margin-top: 0; }
 .agenda-view td[data-label="Next milestone"] > .next-summary, .agenda-view td[data-label="Topics"] > .topic-tags { margin-top: 6px; }
-.next-rest { display: grid; gap: 1px; }
-.next-rest:empty { display: none; }
 .submission-facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .75rem; }
+.detail-facts :is(.submission-facts, .about-archival) { color: var(--text); }
+.detail-facts :is(.submission-facts, .about-archival) b { color: var(--muted); font-weight: 400; }
 .submission-facts[hidden] { display: none; }
 .view-switch { margin: 0; }
 .view-switch[hidden] { display: none; }
@@ -967,11 +937,7 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .view-switch { gap: 2px; font-size: .75rem; }
   .view-switch button { min-height: 26px; padding: 2px 9px; }
   .toolbar-actions { flex-flow: row nowrap; align-items: center; gap: 10px; }
-  /* A closed row shows two topics and "+N"; opening it shows them all. */
-  #panel-deadlines:not(.agenda-view) tr:not(.is-expanded) .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  #panel-deadlines:not(.agenda-view) tr:not(.is-expanded) .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
 }
-@media (min-width: 761px) and (max-width: 899px) { #panel-deadlines .topic-tags .tag { overflow-wrap: anywhere; } }
 /* With starred series the line also holds their controls, so labels shorten. */
 @media (min-width: 1360px) {
   .tab-toolbar:has(.starred-toggle:not([hidden])) { gap: 8px 7px; }
@@ -986,8 +952,7 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 }
 /* The narrowest rail layout: the range buttons drop their visible label. */
 @media (min-width: 1200px) and (max-width: 1359px) {
-  #panel-deadlines { --dl-gap: 10px; }
-  @media (max-width: 1239px) { #panel-deadlines { --dl-gap: 8px; --dl-cols: 32px minmax(0, 20fr) minmax(0, 12fr) minmax(0, 24fr) minmax(0, 12fr) minmax(0, 11fr) minmax(0, 18fr) minmax(0, 6fr); } }
+  #panel-deadlines { --dl-gap: 8px; }
   .tab-toolbar { gap: 8px 10px; }
   .tab-button { padding: 7px 10px; }
   .horizon-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -1016,6 +981,98 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .toolbar-actions { margin-left: auto; gap: 10px; }
 }
 
+/* ADR-080: calmer rows. One idea per column and two lines per row: a number
+   with its unit, the day in words, the short name of the step. Near is large,
+   far is small. The mark before the number is the timeline's: filled for a
+   published date, a ring for our own estimate, amber in the last seven days. */
+.time-left { color: var(--text); font: 600 1.25rem/1.1 var(--font-mono); }
+.time-left b { font-weight: inherit; letter-spacing: -.03em; }
+.time-left small { margin-left: 1px; color: var(--muted); font: 500 .75rem/1 var(--font-ui); }
+.time-left[data-range="mid"] { font-size: 1.0625rem; }
+.time-left[data-range="far"] { font-size: .875rem; }
+.time-left[data-range="far"] b { font-weight: 400; letter-spacing: -.01em; }
+.time-left[data-range="none"] { color: var(--muted); font: 500 .8125rem/1.5 var(--font-ui); }
+.time-left[data-range="none"] b { letter-spacing: 0; }
+.time-left[data-mark="estimate"] b { color: var(--muted); font-weight: 400; }
+.time-left[data-urgency="soon"] { color: var(--soon); }
+/* The last two days are filled, so they do not depend on a third colour. */
+.time-left[data-urgency="final"] { display: inline-block; margin-block: -3px; padding: 3px 7px; border-radius: 6px; background: var(--urgent); color: var(--on-urgent); }
+.time-left:is([data-urgency="soon"], [data-urgency="final"]) small { color: inherit; }
+.time-left[data-mark]::before { content: ""; display: inline-block; box-sizing: border-box; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--accent); vertical-align: calc(.35em - 5px); }
+.time-left[data-mark="estimate"]::before { border: 1.75px solid var(--accent); background: none; }
+.time-left[data-mark="registered"]::before { background: var(--muted); }
+.time-left[data-urgency="soon"]::before { background: var(--soon-mark); }
+.time-left[data-urgency="final"]::before { background: currentColor; }
+.own-clock { display: block; margin-top: 3px; color: var(--muted); font-size: .6875rem; font-weight: 500; line-height: 1.3; }
+.next-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; min-width: 0; }
+.next-line > *, .next-when > * { flex: none; white-space: nowrap; }
+.next-line > :is(.next-when, .next-what) { flex: 0 1 auto; min-width: 0; white-space: normal; }
+.next-when :is(.deadline-clock, .no-hour, .window) { color: var(--muted); font-size: .6875rem; font-weight: 500; }
+.next-when .window { font-size: .75rem; font-weight: 450; }
+.next-when .window::before { content: "\00b7"; margin-right: 4px; }
+.papers-note { padding: 1px 7px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--muted); font-size: .6875rem; font-weight: 600; line-height: 1.45; }
+.fact-size, .agenda-view .fact-topics { display: none; }
+.shapes { display: flex; gap: 9px; align-items: center; min-height: 18px; }
+.shapes i { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.shapes i:nth-child(2) { border-radius: 1.5px; background: var(--text); transform: rotate(45deg) scale(.86); }
+.shapes i:nth-child(3) { border-radius: 2px; background: var(--text); }
+/* The star keeps its place inside the link's padding, so it never stands alone
+   on a second line. */
+#panel-deadlines td[data-label="Conference"] > a { padding-right: 36px; }
+#panel-deadlines .star-toggle { margin-left: -32px; }
+.agenda-view td[data-label="Time left"] { white-space: nowrap; }
+@media (min-width: 761px) {
+  .next-summary .next-local { display: none; }  /* stands under the number instead */
+  #panel-deadlines:not(.agenda-view) tbody tr[data-deadline-group] > td:not(.row-detail) { padding-block: 8px; }
+  #panel-deadlines:not(.agenda-view) .row-toggle-cell.row-toggle-cell { padding-top: 7px; }
+  #panel-deadlines td[data-label="Conference"] > a { padding-right: 30px; }
+  #panel-deadlines td[data-label="Conference"] > .long-name { padding-right: 26px; font-size: .8125rem; letter-spacing: -.02em; }
+  #panel-deadlines .star-toggle { margin: -4px 0 -4px -26px; }
+  #panel-deadlines .star-toggle:focus-visible { outline-offset: -2px; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell { position: relative; padding-left: 20px; }
+  #panel-deadlines:not(.agenda-view) .time-left { white-space: normal; }
+  #panel-deadlines:not(.agenda-view) .time-left small { white-space: nowrap; }
+  /* The same width at every size, so the units stand under each other. */
+  #panel-deadlines:not(.agenda-view) .time-left-cell > .time-left b { display: inline-block; min-width: 2.0625rem; text-align: right; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell > .time-left:is([data-urgency="final"], [data-range="none"]) b { min-width: 0; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell > .time-left[data-mark]::before { position: absolute; left: 1px; top: calc(.55em - 5px); margin: 0; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell > .time-left[data-urgency="final"]::before { background: var(--soon-mark); }
+  /* A row shows two topics, one line each, and "+N"; the opened panel
+     names them all. */
+  #panel-deadlines:not(.agenda-view) .topic-tags { display: flex; flex-wrap: wrap; column-gap: 6px; line-height: 1.5; }
+  #panel-deadlines:not(.agenda-view) .topic-tags .tag { flex: 0 1 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #panel-deadlines:not(.agenda-view) .topic-tags .tag:first-child { flex-basis: 100%; }
+  #panel-deadlines:not(.agenda-view) .topic-tags[data-more] .tag:nth-child(2) { max-width: calc(100% - 6px - .95rem); }
+  #panel-deadlines:not(.agenda-view) .topic-tags .tag::after { content: none; }
+  #panel-deadlines:not(.agenda-view) .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; clip: rect(0 0 0 0); }
+  #panel-deadlines:not(.agenda-view) .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
+}
+/* Small tablets: a smaller number, closer to its mark. */
+@media (min-width: 761px) and (max-width: 899px) {
+  #panel-deadlines { --dl-cols: 30px minmax(0, 20fr) minmax(4.75rem, 13fr) minmax(0, 27fr) minmax(0, 11fr) minmax(0, 12fr) minmax(0, 17fr); }
+  .time-left, .time-left[data-range="mid"] { font-size: 1rem; }
+  .time-left[data-range="far"] { font-size: .8125rem; }
+  .time-left small { font-size: .6875rem; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell { padding-left: 15px; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell > .time-left b { min-width: 1.25rem; }
+  #panel-deadlines:not(.agenda-view) .time-left-cell > .time-left[data-mark]::before { top: 4px; }
+}
+/* With larger letters the two ranks stand one below the other, as on small tablets. */
+@media (min-width: 900px) { #panel-deadlines:not(.agenda-view) .rank-pair { flex-wrap: wrap; gap: 3px 2px; } }
+/* Below 1440px the size moves into the opened row, and the steps get its room. */
+@media (min-width: 761px) and (max-width: 1439px) {
+  #panel-deadlines:not(.agenda-view) tr > :is(th:last-child, td[data-label="Size"]) { display: none; }
+  #panel-deadlines:not(.agenda-view) .fact-size { display: flex; }
+}
+@media (min-width: 1100px) and (max-width: 1439px) {
+  #panel-deadlines { --dl-cols: 34px minmax(0, 236fr) minmax(max(132px, 6.25rem), 120fr) minmax(0, 290fr) minmax(82px, 84fr) minmax(92px, 92fr) minmax(120px, 150fr); }
+}
+@media (max-width: 760px) {
+  .own-clock, .fact-topics { display: none; }  /* phones read them under the official date and below the facts */
+  .time-left { font-size: 1.125rem; }
+}
+/* Wide screens: more room for the table, the same width for the texts. */
+@media (min-width: 1480px) { main { width: min(1560px, calc(100% - 48px)); } }
 /* ADR-074: the starred venues on one timeline, above the deadline list. The
    name column and the tracks line up with the month axis; phones put the name
    over its track. Marks sit on a 20px line, dates below it. */
@@ -1045,9 +1102,13 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 .tl-bar { position: absolute; top: 11px; height: 6px; background: var(--accent-border); }
 .tl-mark { --mark: 12px; position: absolute; top: 14px; box-sizing: border-box; width: var(--mark); height: var(--mark); margin: calc(var(--mark) / -2) 0 0 calc(var(--mark) / -2); border-radius: 50%; background: var(--accent); }
 .tl-mark[data-kind="first"] { --mark: 8px; box-shadow: 0 0 0 1px var(--raised); }
-.tl-mark[data-kind="decision"] { --mark: 14px; border: 3px solid var(--accent); background: var(--raised); }
+/* The same marks as in the rows (ADR-080): a diamond is the decision, a square the
+   meeting, and an outline our estimate. */
+.tl-mark[data-kind="decision"] { --mark: 10px; border-radius: 1.5px; background: var(--text); transform: rotate(45deg); }
 .tl-mark[data-kind="conference"] { --mark: 11px; border-radius: 2px; background: var(--text); }
-.tl-mark[data-estimated] { outline: 1.5px dashed var(--warn); outline-offset: 2px; }
+.tl-mark[data-urgency] { background: var(--soon-mark); }
+.tl-mark[data-estimated] { border: 2px solid var(--accent); background: var(--raised); }
+.tl-mark[data-estimated]:is([data-kind="decision"], [data-kind="conference"]) { border-color: var(--text); }
 /* A comfortable target around each small mark. */
 .tl-row .tl-mark::after { content: ""; position: absolute; inset: -9px; }
 .tl-label { position: absolute; top: 23px; color: var(--muted); font-size: .75rem; line-height: 16px; white-space: nowrap; }
@@ -1084,4 +1145,20 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .filter-details[open] .sheet-foot { gap: 8px; }
   .sheet-clear { padding: 0 2px; }
   .sheet-apply { font-size: .875rem; }
+}
+
+/* ADR-080: the marks say what is published and what is our estimate, so they stay on
+   paper, where browsers leave out backgrounds, and in high contrast, where the system's
+   colours replace the page's. Last in the file: these rules cover every mark above. */
+.time-left[data-urgency="final"], .time-left[data-mark]::before, .row-detail .deadline-grid-row:not(.is-estimate)::before, .row-detail .deadline-grid-row::after, .shapes i, .tl-mark:not([data-estimated]), .tl-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media (forced-colors: active) {
+  .time-left[data-mark]::before { forced-color-adjust: none; border: 1.75px solid CanvasText; background: CanvasText; }
+  .time-left[data-mark="estimate"]::before { background: Canvas; }
+  .time-left[data-urgency="final"] { border: 1px solid CanvasText; }
+  .shapes i:nth-child(n), .row-detail .deadline-grid-row::before { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; box-shadow: none; }
+  .row-detail .deadline-grid-row.is-estimate::before { background: Canvas; }
+  .row-detail .deadline-grid-row.is-next::before { box-shadow: none; }
+  .row-detail .deadline-grid-row:not(:last-child)::after, .tl-bar { forced-color-adjust: none; background: GrayText; }
+  .tl-mark.tl-mark.tl-mark { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; box-shadow: none; }
+  .tl-mark.tl-mark[data-estimated][data-estimated] { background: Canvas; }
 }

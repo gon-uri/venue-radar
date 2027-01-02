@@ -60,6 +60,7 @@ invent dates just to satisfy the required fields or make a row appear upcoming.
 | --- | --- |
 | `type` | Required unique stable type within this edition; its slug forms the event UID. Actionability requires a supported type below. |
 | `label` | Required human-readable track/action, distinguishing abstracts, papers and production steps. |
+| `short_label` | Optional name for the one-line list, at most 34 characters without brackets ("Full paper"). Needed only when the name made from `label` is too long, unclear or drops a limit such as "members only"; `validate.py` says so (ADR-080). Only the list shows it: the feeds and `conferences.json` keep `label`. |
 | `datetime` | Required ISO datetime. Author new cutoffs with an explicit UTC offset; do not rely on the execution machine's zone. |
 | `source_url` | Direct supporting page. Required by validation for confirmed editions; supply it for every new milestone, including estimates. |
 | `confidence` | Optional `confirmed`/`estimated` override; otherwise inherits the edition's confidence. |
@@ -83,7 +84,7 @@ different hours), store the earliest stated instant and explain the conflict in
    differs, including a confirmed call on an otherwise estimated meeting.
 3. Is its cutoff hour known? For a known day without an hour, use
    `time_precision: date` and a documented provisional end-of-day datetime.
-   The site shows `(time est.)`; ICS exports an all-day event (a known hour
+   The list says "no hour given" and counts whole days; ICS exports an all-day event (a known hour
    exports the hour that ends at the cutoff, ADR-076). When that
    datetime is 23:59 AoE and the host city's `tz` (or a real edition
    `timezone`) is known, the countdown and closing use 23:59 in that zone on
@@ -150,8 +151,10 @@ deadline is confirmed and whether the submission site is open.
 | Confirmed future action, opening verified | Green `Open now` | Yes |
 | Confirmed action, explicit future opening | Green `Opens <date>` | Yes |
 | Confirmed action, opening unverified | No tag | Yes |
-| Estimated action or mandatory eligibility | Yellow `Estimated` | Yes |
-| Estimated action, its date passed at most 14 days ago, before the meeting | Yellow `Estimated`; Time left says `any day` (ADR-078) | Yes |
+| Estimated action or mandatory eligibility | No tag; a ring, "Around May 4" and its likely weeks (ADR-080) | Yes |
+| Estimated action less than a week away, or passed at most 14 days ago, before the meeting | No tag; `any day`, and "Expected by Apr 28" once the day has passed (ADR-078) | Yes |
+| Published mandatory step passed, its paper still ahead and at most 31 days after it | `Registered papers only`; counts down to the paper (ADR-080) | Yes, but not counted as open |
+| Main paper tracks closed, another track open | `Main papers closed` beside the open track's step (ADR-080) | Yes |
 | Only expired/blocked supported routes | No tag; Time left says `Closed` | No |
 | No supported submission deadline recorded | Grey `Deadline unannounced`; no submission countdown | No |
 

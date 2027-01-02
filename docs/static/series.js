@@ -137,8 +137,6 @@ const HOUR_MS = 60 * MINUTE_MS;
 const DAY_MS = 24 * HOUR_MS;
 const plural = (count, unit) => `${count} ${unit}${count === 1 ? "" : "s"}`;
 
-// Estimated dates are proxies, so they get one coarse unit instead of a
-// spuriously exact "616d 14h" (ADR-044).
 // Time-range buttons (ADR-051): the allowed "within" values in days, and
 // whether a next-action instant falls inside the chosen window. 0 means Any.
 const WITHIN_DAYS = [30, 90, 180];
@@ -154,11 +152,12 @@ const graceMs = (step) => (step.grace || 0) * DAY_MS;
 function stepIsOver(step, now) {
   return step.time + graceMs(step) <= now;
 }
-// A passed paper estimate ends with its required first step: nobody new can submit it
-// any more. steps: all deadlines of the venue.
+// A passed paper estimate ends with the estimate of its required first step. After a
+// published first step it stays due, for papers registered in time. steps: all
+// deadlines of the venue.
 function isPassed(step, steps, now) {
   return stepIsOver(step, now)
-    || (step.time <= now && steps.some((gate) => gate.gate_for && gate.gate_for === step.type && stepIsOver(gate, now)));
+    || (step.time <= now && steps.some((gate) => gate.estimated && gate.gate_for && gate.gate_for === step.type && stepIsOver(gate, now)));
 }
 
 // When a step is due at the latest as far as we know: the end of those days
@@ -167,32 +166,37 @@ function latestTime(step) {
   return step ? step.time + (step.overdue ? graceMs(step) : 0) : Infinity;
 }
 
+// ---- Time left (ADR-080): whole days until the last week, then days and
+// hours, because only then does an hour matter. An estimate gets one coarse
+// unit, and "any day" once it is less than a week away or has passed.
+const WEEK_DAYS = 7;
 function coarseRemaining(diff) {
-  const days = Math.floor(diff / DAY_MS);
-  if (days < 1) return plural(Math.max(1, Math.round(diff / HOUR_MS)), "hour");
+  const days = Math.max(1, Math.floor(diff / DAY_MS));
   if (days < 14) return plural(days, "day");
   if (days < 56) return plural(Math.round(days / 7), "week");
   if (days < 730) return plural(Math.round(days / 30.44), "month");
   return plural(Math.round(days / 365.25), "year");
 }
 
-// Exact countdowns: "2d 5h", then "5h 20m" on the last day, "43 min" in the
-// last hour. Estimated deadlines use coarseRemaining.
-function formatRemaining(deadline, now, estimated = false) {
-  const diff = Math.max(0, deadline - now);
-  if (estimated) return coarseRemaining(diff);
+// An estimated decision or meeting (step.theirs) has no extra days and counts down (ADR-078).
+const isAnyDay = (step, now) => Boolean(step.estimated) && (step.overdue || (!step.theirs && step.time - now < WEEK_DAYS * DAY_MS));
+
+// [number, unit]: ["9", "days"], ["3", "d 20 h"], ["~4", "months"], ["any", "day"].
+// "~" marks an estimate. Hours count in the last week, if the organizers gave one.
+function countdownParts(step, now) {
+  const diff = Math.max(0, step.time - now);
+  if (isAnyDay(step, now)) return ["any", "day"];
+  if (step.estimated) return `~${coarseRemaining(diff)}`.split(" ");
   const days = Math.floor(diff / DAY_MS);
   const hours = Math.floor((diff % DAY_MS) / HOUR_MS);
   const minutes = Math.floor((diff % HOUR_MS) / MINUTE_MS);
-  if (days > 0) return `${days}d ${hours}h`;
-  if (hours > 0) return `${hours}h ${minutes}m`;
-  return minutes > 0 ? `${minutes} min` : "<1 min";
+  if (days >= WEEK_DAYS || (days > 0 && step.approximate_time)) return plural(days, "day").split(" ");
+  if (step.approximate_time) return [hours > 0 ? `~${hours}` : "<1", "h"];
+  if (days > 0) return [String(days), `d ${hours} h`];
+  if (hours > 0) return [String(hours), `h ${minutes} min`];
+  return [minutes > 0 ? String(minutes) : "<1", "min"];
 }
-
-// The visible countdown; "~" marks an estimate or an unannounced cutoff hour.
-function countdownText(deadline, now, estimated = false, approximateTime = false) {
-  return `${estimated || approximateTime ? "~" : ""}${formatRemaining(deadline, now, estimated)}`;
-}
+const countdownText = (step, now) => countdownParts(step, now).join(" ");
 
 // Presentation-only urgency for the countdown colour (ADR-057): "final" under
 // 48 hours, "soon" under 7 days, otherwise "calm". Estimated deadlines stay calm.
@@ -200,61 +204,124 @@ function urgencyLevel(deadline, now, estimated = false) {
   const diff = deadline - now;
   if (estimated || !Number.isFinite(diff) || diff <= 0) return "calm";
   if (diff < 2 * DAY_MS) return "final";
-  return diff < 7 * DAY_MS ? "soon" : "calm";
-}
-
-// Presentation-only horizon bar (ADR-059): the share of a 90-day window that
-// is still left before the deadline, clamped to 0..1.
-const HORIZON_DAYS = 90;
-function horizonFraction(deadline, now) {
-  const diff = deadline - now;
-  if (!Number.isFinite(diff) || diff <= 0) return 0;
-  return Math.min(1, diff / (HORIZON_DAYS * DAY_MS));
+  return diff < WEEK_DAYS * DAY_MS ? "soon" : "calm";
 }
 
 // Screen-reader text for a countdown, e.g. "4 days 14 hours left" or
 // "about 3 weeks left, estimated".
-function describeRemaining(deadline, now, estimated = false, approximateTime = false) {
-  const diff = Math.max(0, deadline - now);
+function describeRemaining(step, now) {
+  if (isAnyDay(step, now)) return "Any day now, estimated";
+  const diff = Math.max(0, step.time - now);
+  if (step.estimated) return `about ${coarseRemaining(diff)} left, estimated`;
   const days = Math.floor(diff / DAY_MS);
   const hours = Math.floor((diff % DAY_MS) / HOUR_MS);
   const minutes = Math.floor((diff % HOUR_MS) / MINUTE_MS);
-  const amount = estimated ? coarseRemaining(diff)
+  if (step.approximate_time) return `${days > 0 ? plural(days, "day") : hours > 0 ? `about ${plural(hours, "hour")}` : "less than an hour"} left, exact hour unannounced`;
+  const amount = days >= WEEK_DAYS ? plural(days, "day")
     : days > 0 ? `${plural(days, "day")} ${plural(hours, "hour")}`
     : hours > 0 ? `${plural(hours, "hour")} ${plural(minutes, "minute")}`
     : minutes > 0 ? plural(minutes, "minute") : "less than a minute";
-  return `${estimated ? "about " : ""}${amount} left${approximateTime ? ", exact hour unannounced" : ""}${estimated ? ", estimated" : ""}`;
+  return `${amount} left`;
+}
+
+// ---- Dates as a row writes them (ADR-080). A step's day is the one the
+// organizers published, in their own time zone, whatever the reader's clock.
+const dayFormatters = new Map();
+function dayWords(day, now, weekday = false) {
+  const other = new Date(day).getUTCFullYear() !== new Date(now).getFullYear();
+  const key = `${weekday}|${other}`;
+  if (!dayFormatters.has(key)) {
+    dayFormatters.set(key, new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC",
+      ...(weekday && { weekday: "short" }), ...(other && { year: "numeric" }) }));
+  }
+  return dayFormatters.get(key).format(day);
+}
+const officialDay = (step) => Date.parse(`${step.day || new Date(step.time).toISOString().slice(0, 10)}T12:00:00Z`);
+
+// The day a row stands for in the list: the official one, or the last day we
+// expect a step whose estimate has passed.
+const listedDay = (step) => officialDay(step) + (step.overdue ? graceMs(step) : 0);
+
+// "Mon, Jan 4", "Around May 4", "Expected by Apr 28"; the year only when it is not this one.
+function whenText(step, now) {
+  if (step.overdue) return `Expected by ${dayWords(listedDay(step), now)}`;
+  return step.estimated ? `Around ${dayWords(officialDay(step), now)}` : dayWords(officialDay(step), now, true);
+}
+
+// The weeks in which the official date usually falls. Of 81 estimates that
+// became official, 66 fell between 21 days before our date and 14 after it.
+// The window ends on the last day the step counts as open, and starts today at
+// the earliest, on the reader's calendar.
+const WINDOW_BEFORE_DAYS = 21;
+function estimateWindow(step, now) {
+  const today = new Date(now);
+  const noon = officialDay(step);
+  const from = new Date(Math.max(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12), noon - WINDOW_BEFORE_DAYS * DAY_MS));
+  const to = new Date(noon + graceMs(step));
+  const day = (date) => dayWords(date.getTime(), Date.UTC(date.getUTCFullYear(), 6, 1));  // never with a year
+  return `${day(from)} – ${from.getUTCMonth() === to.getUTCMonth() ? to.getUTCDate() : day(to)}`;
 }
 
 const utcFormatter = new Intl.DateTimeFormat("en", {
   month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit",
   hourCycle: "h23", timeZone: "UTC",
 });
-const localFormatter = new Intl.DateTimeFormat(undefined, {
-  weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
-  timeZoneName: "short",
+// The reader's own clock, in English like the page. English names some time
+// zones by region, so both forms are tried: "CET", not "GMT+1".
+const ownFormatter = new Intl.DateTimeFormat("en", {
+  weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
+const ownHourFormatter = new Intl.DateTimeFormat("en", { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const zoneFormatters = ["en-US", "en-GB"].map((tag) => new Intl.DateTimeFormat(tag, { hour: "numeric", timeZoneName: "short" }));
+function ownTime(time) {
+  const names = zoneFormatters.map((format) => format.formatToParts(time).find((part) => part.type === "timeZoneName")?.value || "");
+  return `${ownFormatter.format(time)} ${names.find((name) => !/^GMT[+-]/.test(name)) || names[0]}`.trim();
+}
 
 function describeInstant(time) {
-  return `${utcFormatter.format(time)} UTC (your time: ${localFormatter.format(time)})`;
+  return `${utcFormatter.format(time)} UTC (your time: ${ownTime(time)})`;
 }
 
 // ADR-073: a row's tag names only what differs from "confirmed date, opening
-// not verified". The opened row states both facts for every open route.
-function openingDay(time) {
-  return new Intl.DateTimeFormat("en", { month: "short", day: "numeric" }).format(time);
+// not verified"; "Around" in the date already says that it is our estimate.
+// The opened row states both facts for every open route.
+function openingDay(step, now) {
+  return dayWords(officialDay({ day: step.opens_day, time: Date.parse(step.opens_at) }), now);
 }
-function submissionTag(state) {
-  if (state.kind === "estimated") return "Estimated";
+function submissionTag(state, now) {
   if (state.kind === "open") return "Open now";
-  if (state.kind === "scheduled") return `Opens ${openingDay(Date.parse(state.action.opens_at))}`;
+  if (state.kind === "scheduled") return `Opens ${openingDay(state.action, now)}`;
   return state.kind === "unknown" ? "Deadline unannounced" : "";
 }
-function submissionFacts(state) {
+function submissionFacts(state, now) {
   if (!state.action) return [];
+  if (state.kind === "registered") return [["Deadline", state.action.estimated ? "estimated" : "confirmed"], ["Open to", "papers registered in time"]];
   const site = state.kind === "open" ? "open"
-    : state.kind === "scheduled" ? `opens ${openingDay(Date.parse(state.action.opens_at))}` : "opening not verified";
-  return [["Deadline", state.kind === "estimated" ? "estimated" : "confirmed"], ["Submission site", site]];
+    : state.kind === "scheduled" ? `opens ${openingDay(state.action, now)}` : "opening not verified";
+  return [["Deadline", state.action.estimated ? "estimated" : "confirmed"], ["Submission site", site]];
+}
+
+// Papers that took a required first step in time can still go on after it has
+// closed (ADR-080). A much longer gap means a review in between: that stage is
+// for invited authors, so the venue counts as closed.
+const REGISTERED_GAP_DAYS = 31;
+function registeredRoutes(details, now, types) {
+  return details.filter((paper) => types.has(paper.type) && !paper.gate_for && !stepIsOver(paper, now)).flatMap((paper) => {
+    const gate = details.filter((step) => step.gate_for === paper.type && !step.estimated && step.time <= now)
+      .sort((a, b) => b.time - a.time)[0];
+    const near = gate && Math.floor((paper.time - gate.time) / DAY_MS) <= REGISTERED_GAP_DAYS;
+    return near ? [{ ...paper, overdue: paper.time <= now, gate }] : [];
+  }).sort((a, b) => latestTime(a) - latestTime(b));
+}
+
+// Ranks and acceptance rates describe main papers. When a venue still takes
+// new work but no main papers, this is the step that closed the last of them.
+// "isOver" decides what counts as over: today, or at the decision of a Plan B.
+const RANKED_TYPES = new Set(["full_paper", "regular_paper", "journal_paper"]);
+function mainPapersClosedBy(details, isOver) {
+  const closing = details.filter((item) => RANKED_TYPES.has(item.type) && !item.gate_for).map((paper) => details
+    .filter((step) => (step === paper || step.gate_for === paper.type) && isOver(step)).sort((a, b) => a.time - b.time)[0]);
+  return closing.length && closing.every(Boolean) ? closing.sort((a, b) => b.time - a.time)[0] : null;
 }
 
 function computeSubmissionState(details, conferenceStart, conferenceEnd, confidence, now, types) {
@@ -267,6 +334,7 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     ...(item.opens_at ? [{
       type: `${item.type}_opens`,
       time: Date.parse(item.opens_at),
+      day: item.opens_day,
       estimated: item.estimated,
       approximate_time: item.approximate_time,
     }] : []),
@@ -285,11 +353,11 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     const gates = details.filter((item) => item.gate_for === deadline.type);
     if ([deadline, ...gates].some((step) => stepIsOver(step, now))) return [];
     const step = gates.sort((a, b) => a.time - b.time)[0] || deadline;
-    return [{ ...step, estimated: deadline.estimated || gates.some((gate) => gate.estimated), overdue: step.time <= now }];
+    return [{ ...step, uncertain: [deadline, ...gates].some((item) => item.estimated), overdue: step.time <= now }];
   }).sort((a, b) => latestTime(a) - latestTime(b));  // a passed estimate never hides a track that is due sooner
   const action = opportunities[0];
   if (action) {
-    const { estimated, overdue } = action;
+    const { uncertain: estimated, overdue } = action;
     const opensAt = Date.parse(action.opens_at);
     const scheduled = opensAt > now;
     const open = !scheduled && (opensAt <= now ||
@@ -297,16 +365,25 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
     return {
       kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
       description: overdue ? "Our estimated date has passed, but the organizers had not published one when we last checked."
-        : estimated ? "Submission timing or eligibility is estimated; check the organizer's call."
+        : estimated ? ""  // the row itself says so, and explains it beside the weeks
         : open ? "Opening evidence is recorded for this submission step."
         : scheduled ? `This submission step opens ${describeInstant(opensAt)}; the countdown targets its deadline.`
-        : "A submission deadline is confirmed, but opening information has not been verified.",
+        : "",
       action,
       milestone: action,
     };
   }
   if (submissions.length === 0) {
     return { kind: "unknown", milestone: scheduleMilestone };
+  }
+  const registered = registeredRoutes(details, now, types)[0];
+  if (registered) {
+    return {
+      kind: "registered",
+      description: `The required first step closed on ${dayWords(officialDay(registered.gate), now)}. Only papers registered by then can still be submitted.`,
+      action: registered,
+      milestone: registered,
+    };
   }
   return {
     kind: "closed",
@@ -402,31 +479,35 @@ function spreadLabels(centers, widths, total, gap = 6) {
 document.querySelectorAll(".schedule").forEach((table) => {
   const now = Date.now();
   const open = [];
-  const closed = new Set();  // papers whose required first step is over
+  // Papers whose required first step is over. A published one leaves the paper to those who took
+  // it; our estimate of one closes the venue (ADR-080).
+  const registered = new Set();
+  const closed = new Set();
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
     const { type, gateFor, instant, until } = row.dataset;
     const grace = Number(row.dataset.grace);
     if (stepIsOver({ time: Date.parse(until), grace }, now)) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
-      closed.add(gateFor);
+      ("estimated" in row.dataset ? closed : registered).add(gateFor);
     } else {
-      open.push({ row, type, gateFor, grace, time: Date.parse(instant), overdue: Date.parse(until) <= now });
+      open.push({ row, type, gateFor, grace, time: Date.parse(instant), overdue: Date.parse(until) <= now,
+        estimated: "estimated" in row.dataset, approximate_time: "dayOnly" in row.dataset });
     }
   });
   const featured = table.closest(".is-featured");
   // As in the list: what is due first at the latest, and a paper after its required first step.
-  const next = open.filter((step) => !open.some((gate) => gate.gateFor === step.type) && !(step.overdue && closed.has(step.type)))
+  const next = open.filter((step) => !open.some((gate) => gate.gateFor === step.type) && !closed.has(step.type))
     .sort((a, b) => latestTime(a) - latestTime(b))[0];
   if (!featured || !next) return;
-  const { row, overdue, time } = next;
-  const left = overdue ? "any day now" : time <= now ? "now" : countdownText(time, now, "estimated" in row.dataset, "dayOnly" in row.dataset);
+  const { row } = next;
+  const left = next.time > now || next.overdue ? countdownText({ ...next, theirs: !next.grace }, now) : "now";  // a meeting under way
   row.classList.add("is-next");
   row.querySelector(".state").textContent = "Next";
   const line = featured.querySelector(".next");
   const node = document.createElement("span");
-  node.textContent = left;
-  line.append(`${row.querySelector("th").textContent}: `, node, time <= now ? "" : " left");
+  node.textContent = left === "any day" ? "any day now" : left;
+  line.append(`${row.querySelector("th").textContent}${registered.has(next.type) ? " (registered papers only)" : ""}: `, node, /^(any|now)/.test(left) ? "" : " left");
   line.hidden = false;
 });
 

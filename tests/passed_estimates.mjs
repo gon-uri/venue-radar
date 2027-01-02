@@ -11,16 +11,22 @@ export async function checkPassedEstimates(page, url) {
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto(base);
 
-  // RecSys 2027: abstract estimated for April 14, paper for April 21.
-  await day('2027-04-13');
-  assert.match(await text('[data-time-left]'), /^~\d/);
-  assert.equal(await text('[data-next-when]'), 'April 14, 2027');
+  // RecSys 2027: abstract estimated for April 14, paper for April 21. The row names the
+  // day we expect and the weeks it may fall in: 21 days before to 14 after, never in the
+  // past (ADR-080). In the last week before it, a number of days would say too much.
+  const when = () => row.locator('[data-next-when] > span').allInnerTexts();
+  for (const [date, left, weeks] of [['2027-03-20', '~4 weeks', 'Mar 24 – Apr 28'], ['2027-04-07', '~7 days', 'Apr 7 – 28'], ['2027-04-08', 'any day', 'Apr 8 – 28']]) {
+    await day(date);
+    assert.equal(await text('[data-time-left]'), left, date);
+    assert.deepEqual(await when(), ['Around Apr 14', weeks], date);
+  }
   await day('2027-04-20');
   assert.equal(await text('[data-time-left]'), 'any day');
-  assert.equal(await text('[data-next-when]'), 'Expected by April 28, 2027');
-  assert.equal(await text('[data-submission-status]'), 'Estimated');
+  assert.deepEqual(await when(), ['Expected by Apr 28']);
   assert.equal(await row.locator('[data-time-left-sr]').textContent(), 'Any day now, estimated');
-  assert.match(await row.locator('[data-submission-status]').getAttribute('data-tip'), /^Our estimated date has passed/);
+  await row.locator('[data-next-when] .day').focus();
+  assert.match(await page.locator('#tip-bubble').innerText(), /^Our estimated date has passed/);
+  assert(await row.locator('[data-submission-status]').isHidden(), 'The date says that it is an estimate, so there is no tag');
   // The list stays in the order of the dates it shows.
   const order = () => page.evaluate(() => [...document.querySelectorAll('#deadlines-body > [data-deadline-group]')].filter(item => !item.hidden)
     .map(item => latestTime(stateByRow.get(item).milestone)));
@@ -68,9 +74,13 @@ export async function checkPassedEstimates(page, url) {
   await day('2027-04-20');
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
   const folder = base.endsWith('/') ? base : base.replace(/[^/]*$/, '');
-  const venueLine = async (series, text) => {
+  const venueLine = async (series, text, change = '') => {
     const own = await page.context().browser().newPage();
-    await own.addInitScript((text) => { Date.now = () => Date.parse(`${text}T12:00:00Z`); }, text);
+    await own.addInitScript(([text, change]) => {
+      Date.now = () => Date.parse(`${text}T12:00:00Z`);
+      // Other data for a row, before the page's own script reads it.
+      if (change) new MutationObserver(() => document.querySelectorAll('tr[data-instant]').forEach((0, eval)(change))).observe(document, {childList: true, subtree: true});
+    }, [text, String(change)]);
     await own.goto(new URL(`series/${series}/index.html`, folder).href);
     const line = await own.locator('.is-featured .next').textContent();
     await own.close();
@@ -78,18 +88,27 @@ export async function checkPassedEstimates(page, url) {
   };
   assert.match(await venueLine('recsys', '2027-04-20'), /: any day now$/);
   // As in the list, a passed estimate gives way to a track that is due sooner.
-  assert.match(await venueLine('mtns', '2028-02-10'), /^Extended abstract submission.*: ~4 days left$/);
+  assert.match(await venueLine('mtns', '2028-02-10'), /^Extended abstract submission.*: any day now$/);
   // Once the required first step is over, its paper is no longer expected any day.
   assert.match(await venueLine('recsys', '2027-04-30'), /^Main-track paper notification: .* left$/);
+  // Our estimate of a first step closes the venue, so its page no longer waits for a paper
+  // that is weeks away: here with the abstract two weeks earlier than in the data.
+  assert.match(await venueLine('recsys', '2027-04-16', (row) => {
+    if (row.dataset.type === 'abstract') Object.assign(row.dataset, {instant: '2027-04-01T12:00:00Z', until: '2027-04-01T12:00:00Z'});
+  }), /^Main-track paper notification: .* left$/);
+  // A published one leaves the paper to those who took it (ADR-080).
+  assert.match(await venueLine('ijcai', '2027-01-06'), /^Full paper submission.* \(registered papers only\): .* left$/);
+  // The last day before an estimated date is a day, not zero.
+  assert.match(await venueLine('recsys', '2027-07-09'), /^Main-track paper notification: ~1 day left$/);
   // Only submission steps get extra days: not a decision, and never into the meeting.
   assert.match(await venueLine('icdl', '2027-05-25'), /^Late-breaking result.* left$/, 'Its estimated decision was May 21');
   await day('2027-10-02');
   const late = page.locator('[data-deadline-group][data-edition="discovery-science-2027"]');
-  assert.equal(await late.locator('[data-next-when]').innerText(), 'Expected by October 4, 2027', 'The day before the meeting');
+  assert.equal(await late.locator('[data-next-when]').innerText(), 'Expected by Oct 4', 'The day before the meeting');
   await late.locator('.deadline-toggle').click();
   assert.equal(await late.locator('[data-deadline-type="notification"] [data-deadline-passed]').textContent(), 'Passed');
-  assert.match(await venueLine('aaltd', '2027-08-31'), /^Conference: .* left$/);
-  assert.equal(await venueLine('aaltd', '2027-09-07'), '');
+  assert.equal(await venueLine('aaltd', '2027-09-04'), '', 'The meeting, estimated for September 3, gets no extra days');
+  assert.match(await venueLine('aaltd', '2027-08-31'), /^Conference: .* left$/, 'Only a submission step is due any day, not a meeting (ADR-078)');
   // A venue that closes above the reader does not move the rows in view.
   for (const width of [390, 1440]) {
     await page.setViewportSize({width, height: 844});
@@ -111,5 +130,5 @@ export async function checkPassedEstimates(page, url) {
     assert(Math.abs(await top() - before) <= 1, `${edition} stays in place at ${width}px when ICCP closes`);
   }
   await page.goto(base);
-  console.log('Passed estimates passed: any day for two weeks, list order, schedule, ranges, agenda, starred timeline and venue page.');
+  console.log('Passed estimates passed: likely weeks, any day until two weeks after, list order, schedule, ranges, agenda, starred timeline and venue page.');
 }

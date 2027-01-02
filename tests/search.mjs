@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
 // Regressions for ADR-069: search by word starts, aliases and regions, a
-// suggestion for misspelt names, and the host city and dates in every row.
+// suggestion for misspelt names, and the meeting dates and host city in every row.
 export async function checkSearch(page, url) {
   await page.setViewportSize({width: 1440, height: 900});
   await page.goto(url);
@@ -20,6 +20,9 @@ export async function checkSearch(page, url) {
   assert.deepEqual(await ids('large language models'), await ids('LLM'));
   const europe = await find('Europe');
   assert(europe.length > 20 && europe.some(row => row.where === 'Lisbon, Portugal'), 'Regions of known host cities are searchable');
+  // A row shortens the state (ADR-080); its full name still finds the meeting.
+  const california = await find('California');
+  assert(california.length > 3 && california.every(row => /^[^,]+, CA, USA$/.test(row.where)), JSON.stringify(california));
 
   // A misspelt name: the query is repeated and one button repairs it.
   assert.equal((await find('nuerips')).length, 0);
@@ -30,19 +33,22 @@ export async function checkSearch(page, url) {
   assert(await page.locator('[data-deadline-group][data-edition="neurips-2027"]').isVisible());
   assert(await page.evaluate(() => document.activeElement.id === 'search'));
 
-  // Place and dates sit under the name at every width without overflow.
+  // Dates, then the place, sit under the name at every width without overflow (ADR-080).
   await page.locator('#search').fill('');
+  assert.equal(await page.locator('[data-deadline-group][data-edition="uai-2027"] .where').textContent(), 'No place yet');
   const icml = page.locator('[data-deadline-group][data-edition="icml-2027"] .where-when');
   for (const [width, height] of [[1440, 900], [1200, 900], [900, 900], [768, 1000], [390, 844], [320, 700]]) {
     await page.setViewportSize({width, height});
     assert(await icml.isVisible());
-    assert.match(await icml.innerText(), /Rio de Janeiro, Brazil\s+[A-Z][a-z]{2}\s\d/);
+    assert.match(await icml.innerText(), /^Meeting:\s+Jul\s31–Aug\s6\s+Rio de Janeiro, Brazil$/);
+    // The dot stays with the dates, so a second line starts with the place.
+    assert.equal(await icml.locator('.when').evaluate(when => getComputedStyle(when, '::after').content), '"\u00a0·"');
     assert(await page.$$eval('[data-deadline-group]:not([hidden]) .where-when', items => items.every(item => {
       const cell = item.closest('td').getBoundingClientRect();
       return [...item.querySelectorAll('.where, .when')].every(part => part.getBoundingClientRect().right <= cell.right + 1);
-    })), `Place and dates stay inside their cell at ${width}px`);
+    })), `Dates and place stay inside their cell at ${width}px`);
     assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   }
   await page.setViewportSize({width: 1440, height: 1000});
-  console.log('Search passed: word starts, aliases, regions, suggestion, and host city with dates at six widths.');
+  console.log('Search passed: word starts, aliases, regions, suggestion, shortened states, and dates with host city at six widths.');
 }

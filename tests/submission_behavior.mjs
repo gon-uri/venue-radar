@@ -9,16 +9,16 @@ export async function checkSubmissionBehavior(page) {
   const aamas = page.locator('[data-deadline-group][data-edition="aamas-2027"]');
   const mlsys = page.locator('[data-deadline-group][data-edition="mlsys-2027"]');
   const status = row => row.locator('[data-submission-status]');
+  const note = row => row.locator('[data-papers-note]:visible');  // which papers the step is for (ADR-080)
   const timeLeft = row => row.locator('[data-time-left]');
   const summary = row => row.locator('[data-deadline-row][data-summary]');
   const setClock = async at => page.evaluate(at => {
     Date.now = () => Date.parse(at);
     applyFilters();
   }, at);
-  const checkCountdown = async (row, at) => {
+  const checkCountdown = async (row, at, left) => {
     assert.equal(await summary(row).locator('time').getAttribute('datetime'), at);
-    assert.equal(await timeLeft(row).innerText(), await page.evaluate(at =>
-      countdownText(Date.parse(at), Date.now()), at));
+    assert.equal(await timeLeft(row).innerText(), left);
   };
 
   await setClock('2026-10-07T12:00:00Z');
@@ -29,7 +29,10 @@ export async function checkSubmissionBehavior(page) {
   assert.equal(await facts(aamas), 'Deadline: confirmedSubmission site: opening not verified');
   assert.equal(await summary(aamas).getAttribute('data-deadline-type'), 'late_abstract');
   assert.match(await summary(aamas).innerText(), /Blue Sky Ideas abstract registration/);
-  await checkCountdown(aamas, '2026-11-06T11:59:00Z');
+  await checkCountdown(aamas, '2026-11-06T11:59:00Z', '29 days');
+  assert.deepEqual(await note(aamas).allInnerTexts(), ['Main papers closed']);
+  assert.equal(await note(aamas).getAttribute('data-tip'),
+    'Main papers closed Oct 1. Papers registered in time are due Oct 8. The rank and the acceptance rate describe main papers.');
   await aamas.locator('.deadline-toggle').click();
   assert(await aamas.locator('[data-deadline-type="full_paper"]').isVisible(), 'Closed main-track details must remain available');
   assert.equal(await aamas.locator('[data-deadline-type="abstract"] [data-deadline-passed]').innerText(), 'Passed');
@@ -38,17 +41,20 @@ export async function checkSubmissionBehavior(page) {
   assert.equal(await status(mlsys).getAttribute('data-kind'), 'scheduled');
   assert.match(await status(mlsys).getAttribute('data-tip'), /opens Oct 19, 2026, 20:00 UTC \(your time: /);
   assert.equal(await summary(mlsys).getAttribute('data-deadline-type'), 'full_paper');
-  await checkCountdown(mlsys, '2026-10-30T19:00:00Z');
+  await checkCountdown(mlsys, '2026-10-30T19:00:00Z', '23 days');
   await mlsys.locator('.deadline-toggle').click();
   assert(await mlsys.locator('[data-deadline-type="full_paper_opens"]').isVisible());
   await mlsys.locator('.deadline-toggle').click();
-  assert.match(await status(mlsys).innerText(), /^Opens Oct (19|20)$/);
-  assert.match(await facts(mlsys), /Submission site: opens Oct (19|20)$/);
+  // The organizers' day, whatever the reader's clock (ADR-080).
+  assert.equal(await status(mlsys).innerText(), 'Opens Oct 19');
+  assert.match(await facts(mlsys), /Submission site: opens Oct 19$/);
   assert.equal(await status(mlsys).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--open'));
   const estimated = page.locator('[data-deadline-group][data-edition="uai-2027"]');
   assert.equal(await status(estimated).getAttribute('data-kind'), 'estimated');
-  assert.equal(await status(estimated).innerText(), 'Estimated');
-  assert.equal(await status(estimated).evaluate(label => getComputedStyle(label).color), await tokenColor(page, '--warn'));
+  // ADR-080: no tag, because the date itself says that it is our estimate.
+  assert(await status(estimated).isHidden());
+  assert.match(await estimated.locator('[data-next-when]').innerText(), /^Around Feb 25, 2027\s+Feb 4 – Mar 11$/);
+  assert.equal(await timeLeft(estimated).getAttribute('data-mark'), 'estimate');
   assert.match(await facts(estimated), /^Deadline: estimated/);
   assert.match(await timeLeft(estimated).innerText(), /^~/);
 
@@ -58,16 +64,29 @@ export async function checkSubmissionBehavior(page) {
   assert.equal(await status(mlsys).getAttribute('data-kind'), 'open');
   assert.equal(await status(mlsys).innerText(), 'Open now');
   assert.match(await facts(mlsys), /Submission site: open$/);
-  await checkCountdown(mlsys, '2026-10-30T19:00:00Z');
+  await checkCountdown(mlsys, '2026-10-30T19:00:00Z', '10 days');
 
+  // The Blue Sky abstract has closed. Its registered papers are due a week later, so the
+  // venue stays listed under their date, but it is not counted as open (ADR-080).
   await setClock('2026-11-06T12:00:00Z');
+  assert.equal(await status(aamas).getAttribute('data-kind'), 'registered');
+  assert(await status(aamas).isHidden());
+  assert.equal(await summary(aamas).getAttribute('data-deadline-type'), 'short_paper');
+  await checkCountdown(aamas, '2026-11-13T11:59:00Z', '6 d 23 h');
+  assert.deepEqual(await note(aamas).allInnerTexts(), ['Registered papers only']);
+  assert.equal(await note(aamas).getAttribute('data-tip'),
+    'The required first step closed on Nov 5. Only papers registered by then can still be submitted.');
+  assert.equal(await facts(aamas), 'Deadline: confirmedOpen to: papers registered in time');
+  await showClosed(page, false);
+  assert(await aamas.isVisible());
+  assert.equal(await page.locator('#result-count').textContent(),
+    `${await page.locator('[data-deadline-group]:visible').count() - 1} open, and 1 for registered papers only`);
+  await setClock('2026-11-13T12:00:00Z');
+  assert(!(await aamas.isVisible()), 'The last paper date closes the venue');
+  await showClosed(page, true);
   assert.equal(await status(aamas).getAttribute('data-kind'), 'closed');
   assert.equal(await timeLeft(aamas).innerText(), 'Closed');
-  assert(await status(aamas).isHidden(), 'Time left already says Closed');
-  assert.equal(await summary(aamas).getAttribute('data-deadline-type'), 'short_paper');
-  await showClosed(page, false);
-  assert(!(await aamas.isVisible()), 'A passed abstract gate must close the future paper route');
-  await showClosed(page, true);
+  assert(await status(aamas).isHidden() && await note(aamas).count() === 0, 'Time left already says Closed');
   await setClock('2026-11-07T12:00:00Z');
   for (const id of ['naacl-2027', 'coling-2027']) {
     const row = page.locator(`[data-deadline-group][data-edition="${id}"]`);
@@ -108,9 +127,15 @@ export async function checkSubmissionBehavior(page) {
       ['mandatory abstract', [gate(), paper()], 'opportunity', 'abstract'],
       ['gate opening unknown despite paper opening', [gate(), paper({opens_at: pastOpening})], 'opportunity', 'abstract'],
       ['mandatory gate scheduled', [gate({opens_at: futureOpening}), paper()], 'scheduled', 'abstract'],
-      ['passed mandatory abstract', [gate({time: now - 1}), paper()], 'closed', null],
-      ['exactly expired abstract', [gate({time: now}), paper()], 'closed', null],
+      ['passed mandatory abstract', [gate({time: now - 1}), paper()], 'registered', 'full_paper'],
+      ['exactly expired abstract', [gate({time: now}), paper()], 'registered', 'full_paper'],
+      ['paper 31 days after its abstract', [gate({time: Date.parse('2026-10-01T12:00:00Z')}), paper()], 'registered', 'full_paper'],
+      ['the same with an earlier hour', [gate({time: Date.parse('2026-09-30T13:00:00Z')}), paper()], 'registered', 'full_paper'],
+      ['longer gap, so invited authors only', [gate({time: Date.parse('2026-09-30T12:00:00Z')}), paper()], 'closed', null],
+      ['passed estimate of a mandatory abstract', [gate({time: now - 1, estimated: true}), paper()], 'closed', null],
+      ['the same in its extra days', [gate({time: now - 1, estimated: true, grace: 14}), paper()], 'estimated', 'abstract'],
       ['expired paper', [paper({time: now})], 'closed', null],
+      ['expired paper after its abstract', [gate({time: now - 2}), paper({time: now - 1})], 'closed', null],
       ['independent paper track', [gate({time: now - 1}), paper(), makeDeadline('short_paper', '2026-11-12T12:00:00Z')], 'opportunity', 'short_paper'],
       ['organizer and production milestones first', [makeDeadline('workshop_proposal', '2026-10-08T12:00:00Z'), makeDeadline('camera_ready', '2026-10-09T12:00:00Z'), paper()], 'opportunity', 'full_paper'],
       ['only post-submission activity', [paper({time: now - 1}), makeDeadline('paper_update', '2026-10-09T12:00:00Z'), makeDeadline('camera_ready', '2026-10-10T12:00:00Z')], 'closed', null],
@@ -167,14 +192,28 @@ export async function checkSubmissionBehavior(page) {
       const state = stateByRow.get(row);
       const summary = row.querySelector('[data-deadline-row][data-summary]');  // ADR-068
       const expectedTime = state.kind === 'closed' ? 'Closed' : state.action
-        ? countdownText(state.action.time, Date.now(), state.action.estimated, state.action.approximate_time)
-        : '\u2014';
+        ? countdownText(state.action, Date.now()) : '\u2013';
       return summary?.dataset.deadlineType === state.milestone.type &&
         Date.parse(summary.querySelector('time').dateTime) === state.milestone.time &&
         row.querySelector('[data-time-left]').textContent === expectedTime
         ? [] : [row.dataset.edition];
     }));
   assert.deepEqual(renderErrors, [], 'Every visible edition must match its selected countdown and collapsed action');
+
+  // A row shows one state, the first that applies (ADR-080): registered papers only, any
+  // day, main papers closed, open now or opens on a date. On the first day AAMAS and others
+  // have only an open smaller track left; on the second ICDL has one we expect any day.
+  const crowded = [];
+  for (const at of ['2026-11-01T12:00:00Z', '2027-06-20T12:00:00Z']) {
+    await setClock(at);
+    crowded.push(...await page.locator('[data-deadline-group]').evaluateAll(rows => rows.filter(row => !row.hidden).map(row => [
+      row.dataset.edition,
+      ...(row.querySelector('[data-time-left]').textContent === 'any day' ? ['any day'] : []),
+      ...[...row.querySelectorAll('[data-papers-note], [data-submission-status]')].filter(tag => !tag.hidden).map(tag => tag.textContent),
+    ]).filter(states => states.length > 2).map(states => states.join(' + '))));
+  }
+  assert.deepEqual(crowded, [], 'A row shows one state');
+  await setClock('2026-10-06T12:00:00Z');
   if (opportunitiesOnly) await showClosed(page, false);
   console.log(`Submission behavior passed: AAMAS/MLSys transitions and ${cases.length} route fixtures.`);
 }

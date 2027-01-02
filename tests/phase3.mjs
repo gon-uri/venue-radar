@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {reload} from './ui.mjs';
 
-// Regressions for ADR-059 (identity v2, phase 3): horizon bars, "/" search,
-// theme toggle, rail collapse, phone filter sheet and the Agenda layout.
+// Regressions for ADR-059 (identity v2, phase 3): "/" search, theme toggle, rail
+// collapse, phone filter sheet and the Agenda layout; the mark that replaced its
+// horizon bar (ADR-080).
 export async function checkPhase3(page, url) {
   const base = url.split('#')[0].split('?')[0];
   const freeze = () => page.evaluate(() => { Date.now = () => Date.parse('2026-11-14T12:00:00Z'); applyFilters(); });
@@ -12,15 +13,14 @@ export async function checkPhase3(page, url) {
   await page.goto(base);
   await freeze();
 
-  // Horizon bars: every open row carries a 0..1 share and the bar is drawn.
-  const horizons = await page.locator('[data-deadline-group]:visible .time-left-cell').evaluateAll(cells =>
-    cells.map(cell => [cell.dataset.horizon, getComputedStyle(cell, '::after').content]));
-  assert(horizons.length > 0 && horizons.every(([value, content]) => Number(value) >= 0 && Number(value) <= 1 && content === '""'));
-  // Estimates are hatched, and the hatching still shows the share left (ADR-078).
-  const hatched = await page.locator('[data-deadline-group]:visible .time-left-cell').evaluateAll(cells => cells.map(cell =>
-    [cell.dataset.horizonEstimated === 'true', getComputedStyle(cell, '::after').backgroundImage]));
-  assert(hatched.some(([estimated]) => estimated) && hatched.every(([estimated, image]) => estimated === image.includes('repeating-linear-gradient')));
-  assert(hatched.every(([, image]) => image.startsWith('linear-gradient(90deg')));
+  // Every listed row has one mark: filled for a published date, an outline for our estimate.
+  const marks = await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.map(row => {
+    const mark = getComputedStyle(row.querySelector('[data-time-left]'), '::before');
+    const look = mark.content !== '""' ? 'none' : mark.backgroundColor !== 'rgba(0, 0, 0, 0)' ? 'filled' : mark.borderTopStyle === 'solid' ? 'outline' : 'empty';
+    return [row.dataset.edition, look, stateByRow.get(row).action.estimated ? 'outline' : 'filled'];
+  }));
+  assert.deepEqual(marks.filter(([, look, expected]) => look !== expected), []);
+  assert.deepEqual([...new Set(marks.map(([, look]) => look))].sort(), ['filled', 'outline']);
   // The filter column ends above the foot of the window once the page has scrolled.
   await page.evaluate(() => scrollTo(0, 2000));
   const column = await page.locator('.app-body > .controls').boundingBox();
@@ -97,8 +97,9 @@ export async function checkPhase3(page, url) {
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('sheet-close')), true);
   const box = await sheet.boundingBox();
   assert(box.x <= 0 && box.width >= 389 && box.height >= 843, 'The sheet covers the screen');
-  assert.match(await page.locator('.sheet-apply').innerText(), /^Show \d+ conferences?$/);
   const before = await page.locator('.sheet-apply').innerText();
+  // The button counts the rows it will show, also those for registered papers only (ADR-080).
+  assert.equal(before, `Show ${await page.locator('[data-deadline-group]:not([hidden])').count()} conferences`);
   await page.locator('[data-family-toggle="neuroscience"]').check();
   await page.waitForFunction(text => document.querySelector('.sheet-apply').textContent !== text, before);
   await page.keyboard.press('Escape');
@@ -135,5 +136,5 @@ export async function checkPhase3(page, url) {
   }
   await page.evaluate(() => { try { localStorage.clear(); } catch (error) {} });
   await page.setViewportSize({width: 1440, height: 1000});
-  console.log('Phase 3 passed: horizon bars, "/" search, theme toggle, rail collapse, phone sheet and agenda (1440/390px).');
+  console.log('Phase 3 passed: marks, "/" search, theme toggle, rail collapse, phone sheet and agenda (1440/390px).');
 }

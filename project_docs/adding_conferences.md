@@ -93,12 +93,12 @@ append this example to the catalog.
   submission_type: Full papers with mandatory abstract registration
   deadlines:
   - type: abstract
-    label: Main-track mandatory abstract registration
+    label: Mandatory abstract registration
     datetime: '2026-11-20T23:59:00-12:00'
     source_url: https://example.org/conference/2027/cfp/
     gate_for: full_paper
   - type: full_paper
-    label: Main-track full-paper submission
+    label: Full-paper submission
     datetime: '2026-11-27T23:59:00-12:00'
     source_url: https://example.org/conference/2027/cfp/
   conference_start: '2027-06-14'
@@ -110,7 +110,8 @@ append this example to the catalog.
 
 The mandatory abstract gate closes the route to fresh submissions after
 November 20, even though its paper date is later. No opening is asserted here;
-with a future confirmed gate the row simply shows no status tag.
+with a future confirmed gate the row simply shows no status tag. From November 21
+the venue stays listed for "Registered papers only" until the paper is due.
 An independent talk abstract would omit `gate_for` and describe that route.
 
 The companion family mapping would use the same exact series key:
@@ -119,6 +120,10 @@ The companion family mapping would use the same exact series key:
 Example Conference:
   - ml-ai
 ```
+
+The list shows a short name made from `label`, here "Mandatory abstract" and "Full
+paper". Add `short_label` ("Full paper") when
+`validate.py` asks for it, or when the made name reads badly (ADR-080).
 
 Do not use two `full_paper` entries or invent a custom "paper" type and assume
 it is actionable. Read the [supported types and gates](data_schema.md#supported-new-contribution-types).
@@ -134,7 +139,8 @@ validation/test/build/publication commands. Verify at least:
 - Correct status, countdown and collapsed track/action before/after gates;
   production deadlines must not make a closed conference look open.
 - Submission-only default includes open/scheduled/confirmed opening-unverified
-  and estimated opportunities, but not closed/unannounced ones.
+  and estimated opportunities and venues open to registered papers only, but not
+  closed/unannounced ones.
 - Whole-family and individual-subtopic filters, characteristic scope search,
   rankings/rates, map inclusion/exclusion and mobile card details.
 - Recurrence, archive placement, new feed links and unchanged published UIDs.

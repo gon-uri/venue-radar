@@ -79,13 +79,20 @@ export async function checkStarredTimeline(page, url) {
   await page.waitForSelector('.tl-row');
 
   // A sent paper keeps its line until the decision; estimates carry "~" and a ring.
+  // The marks are those of the rows (ADR-080): a diamond is a decision, an outline our estimate.
+  const shape = mark => mark.evaluate(node => {
+    const style = getComputedStyle(node);
+    return `${parseFloat(style.borderTopWidth) ? 'outlined' : 'filled'} ${style.transform !== 'none' ? 'diamond' : style.borderRadius === '50%' ? 'circle' : 'square'}`;
+  });
   await open(['icassp', 'neurips']);
   const waiting = page.locator('.tl-row').filter({hasText: 'ICASSP 2027'});
   assert.match(await waiting.locator('.visually-hidden').textContent(), /^Submission closed .*\. Decision Jan \d+, 2027/);
   assert.equal(await waiting.locator('.tl-bar').evaluate(bar => bar.style.left), '0px');
   assert.equal(await waiting.locator('.tl-mark[data-kind="submission"]').count(), 0);
+  assert.equal(await shape(waiting.locator('.tl-mark[data-kind="decision"]')), 'filled diamond');
   const estimated = page.locator('.tl-row').filter({hasText: 'NeurIPS'}).locator('.tl-mark[data-kind="submission"]');
   assert.match(await estimated.getAttribute('data-tip'), /\(estimated\)$/);
+  assert.equal(await shape(estimated), 'outlined circle');
   assert.match(await page.locator('.tl-row').filter({hasText: 'NeurIPS'}).locator('.tl-label').first().innerText(), /^~/);
   assert.match(await page.locator('.tl-legend').innerText(), /~ Estimated/);
 

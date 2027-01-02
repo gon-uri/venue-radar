@@ -16,14 +16,8 @@ function timelineNode(tag, className, text) {
   return node;
 }
 
-// The date as the list shows it, in the deadline's own offset.
-function timelineDay(row, item) {
-  const detail = [...row.querySelectorAll("[data-deadline-row]")].find((node) =>
-    node.dataset.deadlineType === item.type && Date.parse(node.querySelector("time").dateTime) === item.time);
-  const [month, day, year] = (detail ? detail.querySelector("time").textContent : decisionFormatter.format(item.time))
-    .replace(",", "").split(" ");
-  return { short: `${month.slice(0, 3)} ${day}`, full: `${month.slice(0, 3)} ${day}, ${year}` };
-}
+const shortDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" });
+const fullDay = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function timelineEntry(row, dates, now) {
   const marks = [
@@ -32,13 +26,14 @@ function timelineEntry(row, dates, now) {
     ["decision", dates.decision, "Decision"],
     ["conference", dates.conference, "Conference starts"],
   ].filter(([, item]) => item).map(([kind, item, name]) => {
-    const day = timelineDay(row, item);
+    const day = officialDay(item);
     const passed = isPassed(item, deadlineData.get(row) || [], now);
     const overdue = !passed && item.time <= now;  // our estimate has passed, not a published date
     const words = passed ? (kind === "submission" ? "Submission closed" : "First required step closed") : name;
-    return { kind, time: item.time, passed, estimated: Boolean(item.estimated),
-      label: overdue ? "any day" : `${item.estimated ? "~" : ""}${day.short}`,
-      text: overdue ? `${words} any day now, estimated for ${day.full}` : `${words} ${day.full}${item.estimated ? " (estimated)" : ""}` };
+    const urgency = ["first", "submission"].includes(kind) && !passed ? urgencyLevel(item.time, now, item.estimated) : "calm";
+    return { kind, time: item.time, passed, estimated: Boolean(item.estimated), urgency,
+      label: overdue ? "any day" : `${item.estimated ? "~" : ""}${shortDay.format(day)}`,
+      text: overdue ? `${words} any day now, estimated for ${fullDay.format(day)}` : `${words} ${fullDay.format(day)}${item.estimated ? " (estimated)" : ""}` };
   });
   return { id: row.dataset.edition, name: row.querySelector('td[data-label="Conference"] a').textContent.trim(), marks,
     sort: (dates.submission || dates.conference).time, undated: !dates.submission };
@@ -92,6 +87,7 @@ function timelineRow(entry, x, ticks) {
     node.dataset.tip = closed ? `${closed.text}. ${mark.text}` : mark.text;
     node.dataset.tipSide = "above";
     if (mark.estimated) node.dataset.estimated = "";
+    if (mark.urgency !== "calm") node.dataset.urgency = mark.urgency;
     node.style.left = `${x(mark.time)}px`;
     track.append(node);
     if (mark.kind !== "first") {
@@ -149,7 +145,7 @@ function drawTimeline({ entries, missing }, start) {
   ticks.forEach((time) => {
     const left = x(time);
     if (left < 40) return;  // room for "Today"
-    const [month, , nextYear] = decisionFormatter.format(time).replace(",", "").split(" ");
+    const [month, , nextYear] = fullDay.format(time).replace(",", "").split(" ");
     const tick = timelineNode("span", "tl-tick");
     tick.style.left = `${left}px`;
     if (left < width - (nextYear === year ? 26 : 54)) {

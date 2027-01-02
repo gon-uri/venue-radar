@@ -22,6 +22,9 @@ export async function checkHorizon(page, url) {
     assert.equal(await button(0).getAttribute('aria-pressed'), 'false');
     await page.waitForFunction((d) => location.search.includes(`within=${d}`), days);
     sizes[days] = await count();
+    // CVPR, due in two days for registered papers only, is listed but not counted as open (ADR-080).
+    const listed = await page.$$eval('[data-deadline-group]:not([hidden])', rows => rows.map(row => row.dataset.edition));
+    assert(listed.includes('cvpr-2027') && listed.length === sizes[days] + 1, `${listed.length} rows, ${sizes[days]} open within ${days} days`);
     // Every visible row's next submission action falls inside the window.
     assert(await page.evaluate(({days, now}) => [...document.querySelectorAll('[data-deadline-group]')]
       .filter(row => !row.hidden).every(row => {

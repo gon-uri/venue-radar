@@ -27,6 +27,8 @@ const planBTypes = new Set(venueConfig.planBTypes || []);
 const decisionTypes = new Set(venueConfig.decisionTypes || []);
 const metadataGroups = ["size", "icore", "ccf", "acceptance", "archival"];
 const eligibleKinds = ["open", "scheduled", "opportunity", "estimated"];
+// Listed, but never counted as open nor offered as a Plan B (ADR-080).
+const listedKinds = [...eligibleKinds, "registered"];
 const deadlineData = new Map(rows.map((row) => [
   row,
   JSON.parse(row.dataset.deadlines || "[]").map((deadline) => ({
@@ -142,23 +144,23 @@ function rowMatchesFilters(row, context = filterContext()) {
 function passesWithin(row, context) {
   if (!context.within || !row.hasAttribute("data-deadline-group")) return true;
   const state = stateByRow.get(row);
-  return eligibleKinds.includes(state?.kind) && withinWindow(latestTime(state.milestone), context.now, context.within);
+  return listedKinds.includes(state?.kind) && withinWindow(latestTime(state.milestone), context.now, context.within);
 }
 
 function passesOpenOnly(row) {
   return !row.hasAttribute("data-deadline-group") || !openOnly
-    || eligibleKinds.includes(stateByRow.get(row)?.kind);
+    || listedKinds.includes(stateByRow.get(row)?.kind);
 }
 
-// Shows the viewer's local time under each confirmed exact cutoff, unless
-// the viewer is already in the deadline's own UTC offset.
+// Shows the viewer's own time under each confirmed exact cutoff, unless the
+// viewer is already in the deadline's own UTC offset.
 function renderLocalTimes() {
   document.querySelectorAll("[data-local-time]").forEach((node) => {
     const row = node.closest("[data-deadline-row]");
     const at = Date.parse(row.querySelector("time").dateTime);
     const clock = row.querySelector(".deadline-clock");
     const sameZone = Number(clock.dataset.offset) === -new Date(at).getTimezoneOffset();
-    node.textContent = sameZone ? "" : `Your time: ${localFormatter.format(at)}`;
+    node.textContent = sameZone ? "" : `Your time: ${ownTime(at)}`;
     node.hidden = sameZone;
   });
 }
@@ -172,25 +174,34 @@ function submissionState(row, now, plan = focus?.kind === "after" ? focus : null
     row.dataset.conferenceEnd, row.dataset.confidence, now, plan ? planBTypes : submissionTypes);
 }
 
-function updateStatus(row, state) {
+function setText(node, text) {
+  if (node.textContent !== text) node.textContent = text;
+}
+
+// A short explanation in the page's own bubble, reachable with the keyboard.
+function setTip(node, text) {
+  if (!text) {
+    delete node.dataset.tip;
+    node.removeAttribute("tabindex");
+  } else if (node.dataset.tip !== text) {
+    node.dataset.tip = text;
+    node.tabIndex = 0;
+  }
+}
+
+function updateStatus(row, state, now) {
   const tag = row.querySelector("[data-submission-status]");
   if (!tag) return;
-  const text = submissionTag(state);
-  if (tag.textContent !== text) tag.textContent = text;
+  const text = submissionTag(state, now);
+  setText(tag, text);
   if (tag.dataset.kind !== state.kind) tag.dataset.kind = state.kind;
   tag.hidden = !text;
+  setTip(tag, text && state.description);
   // The archival tag describes the submission, so a closed row keeps it for the opened facts.
-  const archival = row.querySelector("[data-next-what] + .archival-tag");
+  const archival = row.querySelector(".next-line .archival-tag");
   if (archival) archival.hidden = !state.action;
-  if (text && state.description) {
-    if (tag.dataset.tip !== state.description) tag.dataset.tip = state.description;
-    tag.tabIndex = 0;
-  } else {
-    delete tag.dataset.tip;
-    tag.removeAttribute("tabindex");
-  }
   const facts = row.querySelector("[data-submission-facts]");
-  const items = submissionFacts(state);
+  const items = submissionFacts(state, now);
   const key = items.flat().join("|");
   facts.hidden = !items.length;
   if (facts.dataset.key === key) return;
@@ -214,6 +225,17 @@ function orderTopics(row, context) {
   if (order.some((tag, index) => tag !== box.children[index])) box.replaceChildren(...order.flatMap((tag) => [tag, " "]));
 }
 
+// ADR-080: an opened row keeps its height; the panel names every topic.
+function nameTopics(row) {
+  const line = row.querySelector("[data-topics-fact]");
+  if (line.childElementCount) return;
+  const item = document.createElement("span");
+  const label = document.createElement("b");
+  label.textContent = "Topics:";
+  item.append(label, ` ${[...row.querySelectorAll(".topic-tags .tag")].map((tag) => tag.textContent).join(", ")}`);
+  line.append(item);
+}
+
 // Moves only rows that are out of place, so a focused control is never
 // detached by a re-render (filters, toggles or the minute refresh).
 function placeRows(body, orderedRows) {
@@ -231,66 +253,124 @@ function placeRows(body, orderedRows) {
   }
 }
 
-function shortLabel(detail) {
+function part(className, text, title) {
+  const node = document.createElement("span");
+  node.className = className;
+  node.textContent = text;
+  if (title) node.title = title;
+  return node;
+}
+
+const WINDOW_TIP = "Not confirmed by the organizers yet; usually our estimate from earlier editions. About 8 of 10 official dates fell in such a window. Check the organizers' call.";
+
+// ADR-080: the time left is a number with its unit; the mark before it is
+// filled for a published date and a ring for our own estimate.
+function renderTimeLeft(row, state, now) {
+  const step = state.action;
+  const node = row.querySelector("[data-time-left]");
+  const [amount, unit] = step ? countdownParts(step, now) : [state.kind === "closed" ? "Closed" : "\u2013", ""];
+  const key = `${amount}|${unit}`;
+  if (node.dataset.key !== key) {
+    node.dataset.key = key;
+    const number = document.createElement("b");
+    number.textContent = amount;
+    node.replaceChildren(number);
+    // "22 h 29 min" may break after the hours, where the column is narrow.
+    unit.split(/ (?=\d)/).filter(Boolean).forEach((text, index) => {
+      const small = document.createElement("small");
+      small.textContent = ` ${text}`;
+      node.append(...(index ? [document.createElement("wbr")] : []), small);
+    });
+  }
+  // Near is large, far is small: a big 3 never stands above a big 98.
+  const days = step ? (step.time - now) / DAY_MS : 0;
+  node.dataset.range = !step ? "none" : days < 30 ? "near" : days < 90 ? "mid" : "far";
+  node.dataset.urgency = step ? urgencyLevel(step.time, now, step.estimated) : "calm";
+  if (!step) delete node.dataset.mark;
+  else node.dataset.mark = step.estimated ? "estimate" : state.kind === "registered" ? "registered" : "sure";
+  setText(row.querySelector("[data-time-left-sr]"), step ? describeRemaining(step, now)
+    : state.kind === "closed" ? "Closed to new submissions" : "No submission deadline announced");
+}
+
+// Under the number, the same moment on the reader's own clock, in the last
+// month before a published hour. Phones show it under the official date.
+const OWN_CLOCK_DAYS = 31;
+function renderOwnClock(row, step, detail, now) {
+  const near = step && !step.estimated && !step.approximate_time && step.time - now < OWN_CLOCK_DAYS * DAY_MS;
+  // renderLocalTimes leaves it hidden for readers in the deadline's own time zone.
+  const local = near ? detail.querySelector("[data-local-time]:not([hidden])") : null;
+  const own = row.querySelector("[data-own-clock]");
+  const line = row.querySelector("[data-next-local]");
+  own.hidden = line.hidden = !local;
+  if (!local) return;
+  setText(own, `${ownHourFormatter.format(step.time).replace(" ", "\u00a0")} your\u00a0time`);  // breaks in the middle only
+  setText(line, local.textContent);
+}
+
+// ADR-068, ADR-080: a closed row names one milestone: the official day and
+// hour, or the day we expect and the weeks it may fall in; then the step.
+function renderSummary(row, state, detail, now) {
+  const step = state.milestone;
+  const when = row.querySelector("[data-next-when]");
   const label = detail.querySelector(".deadline-milestone");
-  return label.dataset.short || label.textContent;
+  const clock = detail.querySelector(".deadline-clock")?.textContent || "";
+  const mark = detail.querySelector(".cutoff-note-mark");
+  const moved = detail.querySelector("[data-moved]")?.dataset.moved;
+  const words = whenText(step, now);
+  const weeks = state.action?.estimated && !step.overdue ? estimateWindow(step, now) : "";
+  const unhoured = Boolean(state.action?.approximate_time) && !step.estimated;
+  const key = [step.type, words, weeks, clock, unhoured, moved].join("|");
+  if (when.dataset.key === key) return;
+  when.dataset.key = key;
+  const day = part("day", words);
+  setTip(day, step.overdue ? state.description : "");
+  when.replaceChildren(day);
+  if (weeks) when.append(" ", part("window", weeks, WINDOW_TIP));  // the guide says it too, so no Tab stop per row
+  if (clock) when.append(" ", part("deadline-clock", clock));
+  if (unhoured) when.append(" ", part("no-hour", "no hour given", detail.querySelector("time").title));
+  if (mark) when.append(mark.cloneNode(true));
+  const what = row.querySelector("[data-next-what]");
+  what.textContent = label.dataset.short || label.textContent;
+  what.title = label.dataset.short ? label.textContent : "";
+  const was = row.querySelector("[data-next-moved]");  // ADR-072
+  was.hidden = !moved;
+  if (moved) {
+    was.textContent = `was ${shortDay.format(Date.parse(moved))}`;
+    was.title = detail.querySelector("[data-moved]").textContent;
+  }
 }
 
-const longDay = new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-// ADR-068: a collapsed row or phone card shows one milestone with a short
-// label; the opened timeline keeps the full wording.
-function renderSummary(group, state, summaryDetail) {
-  const date = group.querySelector("[data-next-when]");
-  if (!summaryDetail) return;
-  const shown = summaryDetail.querySelector("time").textContent;
-  const when = state.action?.overdue
-    ? `Expected by ${longDay.format(Date.parse(`${shown} UTC`) + graceMs(state.action))}` : shown;
-  const clock = summaryDetail.querySelector(".deadline-clock")?.textContent || "";
-  const mark = summaryDetail.querySelector(".cutoff-note-mark");
-  // The Estimated tag already says it for the submission step.
-  const estimate = state.kind !== "estimated" && summaryDetail.querySelector(".milestone-estimate") ? "(est.) " : "";
-  const local = summaryDetail.querySelector("[data-local-time]");
-  const yours = local && !local.hidden ? local.textContent : "";
-  const label = shortLabel(summaryDetail);
-  const moved = summaryDetail.querySelector("[data-moved]")?.textContent || "";
-  const key = [when, clock, Boolean(mark), estimate, label, yours, moved].join("|");
-  if (date.dataset.key === key) return;
-  date.dataset.key = key;
-  date.replaceChildren(when);
-  const line = (className, text) => {
-    const node = document.createElement("span");
-    node.className = className;
-    node.textContent = text;
-    return node;
-  };
-  if (clock) date.append(" ", line("deadline-clock", clock));
-  if (mark) date.append(mark.cloneNode(true));
-  group.querySelector("[data-next-what]").textContent = `${estimate}${label}`;
-  const rest = [];
-  if (moved) rest.push(line("moved-note", moved));  // ADR-072
-  if (yours) rest.push(line("next-local", yours));
-  group.querySelector("[data-next-rest]").replaceChildren(...rest);
+// Which papers the step is for, where it is not open to every new one. Ranks
+// and rates are about main papers, so the row says when only other tracks are left.
+function renderPapersNote(row, state, now) {
+  const note = row.querySelector("[data-papers-note]");
+  const registered = state.kind === "registered";
+  setText(note, registered ? "Registered papers only" : "Main papers closed");
+  const plan = focus?.kind === "after" ? focus : null;
+  const details = deadlineData.get(row);
+  const closed = eligibleKinds.includes(state.kind)
+    ? mainPapersClosedBy(details, (step) => stepIsOver(step, now) || Boolean(plan && now < plan.from && step.time <= plan.from)) : null;
+  note.hidden = !registered && (!closed || isAnyDay(state.action, now));
+  // One tag per row: what is left matters more than whether the site is open (the opened row says both).
+  if (!note.hidden) row.querySelector("[data-submission-status]").hidden = true;
+  if (registered) setTip(note, state.description);
+  if (!closed) return;
+  const due = plan ? null : registeredRoutes(details, now, RANKED_TYPES)[0];
+  const ahead = !stepIsOver(closed, now);
+  setTip(note, `Main papers close${ahead ? "" : "d"} ${dayWords(officialDay(closed), now)}${closed.estimated ? " (estimated)" : ""}${ahead ? ", before that decision" : ""}.${
+    due ? ` Papers registered in time are due ${dayWords(officialDay(due), now)}.` : ""} The rank and the acceptance rate describe main papers.`);
 }
 
-// A closed or unannounced edition points to the next tracked edition's call.
+// An edition without an open route points to the next tracked edition's call.
+const callMonth = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
 function renderSuccessor(group, state) {
   const link = group.querySelector("[data-successor-link]");
   if (!link) return;
-  const successorRow = document.getElementById(`deadline-${link.dataset.successor}`);
-  const successor = successorRow && stateByRow.get(successorRow);
-  const show = ["closed", "unknown"].includes(state.kind) && Boolean(successor?.action);
-  link.hidden = !show;
-  if (!show) return;
+  const next = stateByRow.get(document.getElementById(`deadline-${link.dataset.successor}`))?.action;
+  link.hidden = !next || !["closed", "unknown", "registered"].includes(state.kind);
+  if (link.hidden) return;
   link.dataset.baseText = link.dataset.baseText || link.textContent;
-  // Month and year come from the successor's displayed date, which is in
-  // the deadline's own offset ("May 4, 2027" -> "May 2027").
-  const detail = [...successorRow.querySelectorAll("[data-deadline-row]")].find((item) =>
-    item.dataset.deadlineType === successor.action.type &&
-    Date.parse(item.querySelector("time").dateTime) === successor.action.time);
-  const [month, , year] = (detail?.querySelector("time").textContent || "").replace(",", "").split(" ");
-  const when = month && year ? `${month.slice(0, 3)} ${year}` : "";
-  const text = `${link.dataset.baseText}${when ? ` · ${successor.action.estimated ? "~" : ""}${when}` : ""}${successor.action.estimated ? " (est.)" : ""}`;
-  if (link.textContent !== text) link.textContent = text;
+  setText(link, `${link.dataset.baseText} · ${next.estimated ? "around " : ""}${callMonth.format(officialDay(next))}`);
 }
 
 function renderDeadlineGroups(now) {
@@ -305,43 +385,29 @@ function renderDeadlineGroups(now) {
       Date.parse(detail.querySelector("time").dateTime) === state.milestone.time
     ) || details[0];
     const expanded = group.dataset.expanded === "true";
+    const steps = deadlineData.get(group) || [];
     group.hidden = !groupMatches || !state.milestone || state.kind === "past";
     group.classList.toggle("is-expanded", expanded);
-    const timeLeft = group.querySelector("[data-time-left]");
-    const remaining = state.kind === "closed" ? "Closed" : state.action?.overdue ? "any day" : state.action
-      ? countdownText(state.action.time, now, state.action.estimated, state.action.approximate_time)
-      : "\u2014";
-    if (timeLeft.textContent !== remaining) timeLeft.textContent = remaining;
-    const urgency = state.kind === "closed" || !state.action ? "calm"
-      : urgencyLevel(state.action.time, now, state.action.estimated);
-    if (timeLeft.dataset.urgency !== urgency) timeLeft.dataset.urgency = urgency;
-    const horizonCell = timeLeft.parentElement;
-    const horizon = state.kind === "closed" || !state.action ? "" : horizonFraction(state.action.time, now).toFixed(3);
-    if (horizonCell.dataset.horizon !== horizon) {
-      horizonCell.dataset.horizon = horizon;
-      horizonCell.style.setProperty("--horizon", horizon || "0");
-    }
-    const estimatedBar = String(Boolean(state.action?.estimated));
-    if (horizonCell.dataset.horizonEstimated !== estimatedBar) horizonCell.dataset.horizonEstimated = estimatedBar;
-    const spoken = state.kind === "closed" ? "Closed to new submissions" : state.action?.overdue ? "Any day now, estimated" : state.action
-      ? describeRemaining(state.action.time, now, state.action.estimated, state.action.approximate_time)
-      : "No submission deadline announced";
-    const spokenNode = group.querySelector("[data-time-left-sr]");
-    if (spokenNode && spokenNode.textContent !== spoken) spokenNode.textContent = spoken;
-    group.querySelector("[data-time-estimate]").hidden =
-      !(state.action?.approximate_time && !state.action.estimated);
     details.forEach((detail) => {
       const passed = isPassed({ time: Date.parse(detail.querySelector("time").dateTime), grace: Number(detail.dataset.grace),
-        type: detail.dataset.deadlineType }, deadlineData.get(group) || [], now);
+        type: detail.dataset.deadlineType }, steps, now);
       detail.classList.toggle("is-past", passed);
+      // Amber here too: every step of yours due within seven days (ADR-080).
+      const own = passed ? null : steps.find((step) => step.type === detail.dataset.deadlineType && (submissionTypes.has(step.type) || step.gate_for));
+      detail.toggleAttribute("data-urgency", Boolean(own) && urgencyLevel(own.time, now, own.estimated) !== "calm");
       // ADR-068: the timeline marks the milestone the row is counting toward.
       detail.classList.toggle("is-next", detail === summaryDetail && !passed && Boolean(state.milestone));
       detail.toggleAttribute("data-summary", detail === summaryDetail);
       const marker = detail.querySelector("[data-deadline-passed]");
       if (marker.textContent !== (passed ? "Passed" : "")) marker.textContent = passed ? "Passed" : "";
     });
-    renderSummary(group, state, summaryDetail);
-    renderSuccessor(group, state);
+    renderTimeLeft(group, state, now);
+    if (state.milestone) {
+      renderSummary(group, state, summaryDetail, now);
+      renderOwnClock(group, state.action, summaryDetail, now);
+      renderPapersNote(group, state, now);
+      renderSuccessor(group, state);
+    }
     if (!group.hidden) {
       blocks.push({
         sortTime: latestTime(state.milestone),
@@ -445,9 +511,19 @@ function updateResultCount() {
     ? deadlineGroups.filter((row) => stateByRow.get(row)?.milestone).length
     : conferenceRows.length;
   const unchecked = uncheckedArchivalCount(onDeadlines);
-  const text = (onDeadlines && openOnly ? `${visible} open` : `${visible} of ${total}${onDeadlines ? "" : " conferences"}`)
+  // Venues that only take papers registered in time are listed, not open
+  // (ADR-080). The line has no room for a second number, so its tooltip and the
+  // screen-reader text hold it.
+  const registered = onDeadlines && openOnly
+    ? deadlineGroups.filter((row) => !row.hidden && stateByRow.get(row).kind === "registered").length : 0;
+  const text = (onDeadlines && openOnly ? `${visible - registered} open` : `${visible} of ${total}${onDeadlines ? "" : " conferences"}`)
     + (unchecked ? ` · ${unchecked} conference${unchecked === 1 ? "" : "s"} not checked yet ${unchecked === 1 ? "is" : "are"} hidden` : "");
-  if (resultCount.textContent !== text) resultCount.textContent = text;
+  const more = registered ? `, and ${registered} for registered papers only` : "";
+  if (resultCount.textContent !== text + more) {
+    resultCount.replaceChildren(text, ...(more ? [part("visually-hidden", more)] : []));
+    resultCount.title = more ? text + more : "";
+  }
+  resultCount.dataset.listed = visible;  // for the button of the phone filter sheet
   document.querySelector("#map-count").hidden = onDeadlines;
   const hiddenByOpenOnly = onDeadlines && openOnly ? deadlineGroups.filter((row) => {
     const state = stateByRow.get(row);
@@ -464,12 +540,11 @@ function updateResultCount() {
 // Search, whole families and the archival option are visible in the bar (ADR-049).
 function updateFilterCount() {
   let count = filters.filter((input) => input.checked && !["topics", "archival"].includes(input.dataset.filterGroup)).length;
-  document.querySelectorAll("[data-family-toggle]").forEach((parent) => {
-    if (!parent.checked) count += document.querySelectorAll(`[data-topic-family="${parent.dataset.familyToggle}"]:checked`).length;
+  topicFields.forEach(([parent, children]) => {
+    if (!parent.checked) count += children.filter((child) => child.checked).length;
   });
   // "All selected families" only restricts anything once two or more are chosen.
-  const selectedFamilies = [...document.querySelectorAll("[data-family-toggle]")].filter((parent) =>
-    parent.checked || parent.indeterminate).length;
+  const selectedFamilies = topicFields.filter(([parent]) => parent.checked || parent.indeterminate).length;
   if (document.querySelector("#topic-match").value === "all" && selectedFamilies >= 2) count += 1;
   filterCount.hidden = count === 0;
   const text = `${count} active`;
@@ -506,7 +581,7 @@ function applyFilters() {
   rows.forEach((row) => {
     const state = submissionState(row, now);
     stateByRow.set(row, state);
-    updateStatus(row, state);
+    updateStatus(row, state, now);
     if (row.dataset.deadlineGroup) orderTopics(row, context);
     const base = rowMatchesFilters(row, context);
     baseMatchByRow.set(row, base);
@@ -579,6 +654,7 @@ deadlineGroups.forEach((group) => {
       "aria-label",
       `${!expanded ? "Hide" : "Show"} schedule and sources for ${group.querySelector("a").textContent.trim()}`,
     );
+    if (!expanded) nameTopics(group);
     renderDeadlineGroups(Date.now());
     if (!expanded) revealNextStop(group);
   });
@@ -646,7 +722,6 @@ document.querySelectorAll("[data-successor-link]").forEach((link) => {
 const focusBanner = document.querySelector("#focus-banner");
 const shareStarred = document.querySelector("#share-starred");
 const seriesNames = new Map([...document.querySelectorAll("[data-star]")].map((b) => [b.dataset.star, b.dataset.starName]));
-const decisionFormatter = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 let focus = null;
 
 function shortlistFocus(slugs) {
@@ -688,7 +763,7 @@ function renderFocus() {
     text.textContent = `Shared shortlist: ${names.length} series (${names.join(", ")}).`;
     star.hidden = [...focus.series].every((slug) => starred.has(slug));
   } else {
-    const when = timelineDay(deadlineRowByEdition.get(focus.edition), focus.decision).full;
+    const when = fullDay.format(officialDay(focus.decision));
     text.textContent = `Plan B for ${focus.title}: venues in the same field still taking papers at least a day after its decision on ${when}${focus.decision.estimated ? " (estimated)" : ""}. Each row shows the first step still open then.`;
     star.hidden = true;
   }
@@ -854,7 +929,7 @@ function followHash() {
     starredOnly.checked = false;
     focus = null;
     setWithin(0);
-    if (onDeadlines && !eligibleKinds.includes(submissionState(target, Date.now()).kind)) openOnly = false;
+    if (onDeadlines && !listedKinds.includes(submissionState(target, Date.now()).kind)) openOnly = false;
     renderStars();
     applyFilters();
   }
@@ -1009,6 +1084,7 @@ followHash();
 function refreshInPlace() {
   const seen = rows.map((row) => [row, row.getBoundingClientRect()])
     .filter(([, box]) => box.height && box.top >= 0 && box.top < innerHeight);
+  if (focus?.kind === "after") focus = planBFocus(focus.edition);  // venues join and leave a Plan B as time passes
   applyFilters();
   const moves = seen.filter(([row]) => row.offsetParent)
     .map(([row, box]) => row.getBoundingClientRect().top - box.top).sort((a, b) => a - b);

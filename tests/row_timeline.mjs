@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 
-// Regressions for ADR-068: rows open from anywhere into a full-width panel
-// (venue facts beside a horizontal schedule timeline; vertical on phones).
+// Regressions for ADR-068 and ADR-080: rows open from anywhere into a full-width
+// panel (a horizontal schedule above the venue facts; vertical on phones).
 export async function checkRowTimeline(page, url) {
   const base = url.split('#')[0].split('?')[0];
   const row = id => page.locator(`#deadlines-body [data-deadline-group][data-edition="${id}"]`);
@@ -19,11 +19,12 @@ export async function checkRowTimeline(page, url) {
   assert(chevron.x + chevron.width <= name.x, 'The chevron sits before the conference name');
   assert.equal(await page.locator('#panel-deadlines th.toggle-col').textContent(), 'Details');
 
-  // The collapsed milestone cell shows one milestone with a short label.
+  // The collapsed milestone cell shows one milestone with a short label; its tooltip has the full one.
   const summary = ncm.locator('.next-summary');
-  assert.match(await summary.innerText(), /December 3, 2026/);
-  assert.match(await summary.innerText(), /Individual oral abstracts/);
+  assert.equal(await summary.locator('[data-next-when]').innerText(), 'Thu, Dec 3 23:59 UTC-8');
+  assert.equal(await summary.locator('[data-next-what]').innerText(), 'Individual oral abstracts');
   assert(!(await summary.innerText()).includes('members only'), 'Long qualifiers wait for the opened schedule');
+  assert.match(await summary.locator('[data-next-what]').getAttribute('title'), /^Individual oral abstracts \(NCM members only;/);
   assert(!(await ncm.locator('.row-detail').isVisible()));
   assert.equal(await ncm.evaluate(tr => getComputedStyle(tr).cursor), 'pointer');
 
@@ -35,13 +36,14 @@ export async function checkRowTimeline(page, url) {
   assert.equal(await ncm.getAttribute('data-expanded'), 'true');
   assert.equal(await ncm.locator('.deadline-toggle').getAttribute('aria-expanded'), 'true');
 
-  // The panel spans the row: facts on the left, the timeline beside them.
+  // The panel spans the row: the timeline across its full width, the facts below (ADR-080).
   const panel = await ncm.locator('.row-detail').boundingBox();
   const rowBox = await ncm.boundingBox();
   assert(Math.abs(panel.width - rowBox.width) < 2, 'The panel spans every column');
   const facts = await ncm.locator('.detail-facts').boundingBox();
   const schedule = await ncm.locator('.detail-schedule').boundingBox();
-  assert(facts.x + facts.width <= schedule.x && Math.abs(facts.y - schedule.y) < 4, 'Facts sit left of the timeline');
+  assert(schedule.y + schedule.height <= facts.y, 'The facts sit below the timeline');
+  assert(schedule.width > panel.width * .9 && Math.abs(schedule.width - facts.width) < 2, 'Both use the full width');
   const stops = ncm.locator('.row-detail [data-deadline-row]');
   assert.equal(await stops.count(), 4);
   const dots = await stops.evaluateAll(items => items.map(item => {
@@ -53,6 +55,17 @@ export async function checkRowTimeline(page, url) {
   assert(dots.every((dot, index) => index === 0 || dot.x > dots[index - 1].x), 'Stops run left to right');
   assert.equal(await ncm.locator('.row-detail .is-next').count(), 1);
   assert.equal(await ncm.locator('.row-detail .is-next').getAttribute('data-deadline-type'), await ncm.locator('[data-summary]').getAttribute('data-deadline-type'));
+  // ADR-080: a circle is a step of the author, a diamond a decision, a square the
+  // meeting. Filled is published, an outline is our estimate.
+  const shapes = item => item.locator('.row-detail [data-deadline-row]').evaluateAll(stops => stops.map(stop => {
+    const mark = getComputedStyle(stop, '::before');
+    const shape = mark.transform !== 'none' ? 'diamond' : mark.borderRadius === '50%' ? 'circle' : 'square';
+    return `${mark.backgroundColor === mark.borderTopColor ? 'filled' : 'outlined'} ${shape}`;
+  }));
+  assert.deepEqual(await shapes(ncm), ['filled circle', 'filled diamond', 'filled circle', 'filled square']);
+  await row('neurips-2027').locator('.deadline-toggle').click();
+  assert.deepEqual(await shapes(row('neurips-2027')), ['outlined circle', 'outlined circle', 'outlined diamond', 'outlined square']);
+  await row('neurips-2027').locator('.deadline-toggle').click();
   // Passed stops are grey; the next stop carries the accent.
   await page.evaluate(() => { Date.now = () => Date.parse('2026-12-10T12:00:00Z'); applyFilters(); });
   const past = ncm.locator('.row-detail .is-past').first();
@@ -100,5 +113,5 @@ export async function checkRowTimeline(page, url) {
   assert(!(await ncm.locator('.next-summary').isVisible()), 'An open card shows the step in its schedule only');
   assert(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)));
   await page.setViewportSize({width: 1440, height: 1000});
-  console.log('Row timeline passed: leading chevron, short summary, whole-row click, full-width panel, horizontal and phone timelines, keyboard.');
+  console.log('Row timeline passed: leading chevron, short summary, whole-row click, full-width panel, marks, horizontal and phone timelines, keyboard.');
 }

@@ -5,6 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -13,7 +14,8 @@ from datetime import date
 from catalog_metadata import CONFERENCE_FAMILIES_PATH, FAMILIES_PATH, load_mapping
 from build_ics import (FEED_SIZE_LIMIT, SITE_URL, _escape_text, _topic_groups, build_calendars, edition_last_day,
                        feed_reference_date, is_past_edition, series_groups, series_slug)
-from build_site import _clock_label, _deadline_grid_rows, _milestone_label, _milestones, _previous_dates, _successors
+from build_site import (_clock_label, _deadline_facts, _deadline_grid_rows, _milestone_label, _milestones, _next_summary,
+                        _previous_dates, _ranking_cell, _step_gap, _successors)
 from validate import SUBMISSION_TYPES, load_conferences, stable_slug
 
 
@@ -80,6 +82,70 @@ class ClockDisplayTests(unittest.TestCase):
         self.assertEqual(successors["neurips-2026"]["id"], "neurips-2027")
         self.assertEqual(successors["lod-2026"]["id"], "ais-2027")
         self.assertEqual(successors["ts4h-2025"]["id"], "sd4h-2026", "SD4H continues TS4H (owner decision)")
+
+
+class CalmerRowTests(unittest.TestCase):
+    """ADR-080: what a row says, the time between two steps, and the facts the scripts read."""
+
+    def edition(self, deadline: dict, **extra) -> dict:
+        paper = {"type": "full_paper", "label": "Full paper submission deadline (extended)", "datetime": "2027-01-04T23:59:00-12:00"}
+        return {"id": "demo-2027", "confidence": "confirmed", "location": "Kyoto, Japan", "timezone": "Asia/Tokyo",
+                "conference_start": "2027-08-17", "conference_end": "2027-08-22", "deadlines": [{**paper, **deadline}], **extra}
+
+    def test_a_row_names_the_official_day_or_our_estimate(self) -> None:
+        def summary(deadline: dict, tags: str = "", today: date = date(2027, 1, 2)) -> str:
+            with patch("build_site.feed_reference_date", return_value=today):
+                return _next_summary(_milestones(self.edition(deadline)), tags)
+
+        # The organizers' own day, which is already January 5 in UTC.
+        self.assertIn('data-next-when><span class="day">Mon, Jan 4</span> <span class="deadline-clock">23:59 AoE</span></strong>', summary({}))
+        self.assertIn('<span class="day">Mon, Jan 4, 2027</span>', summary({}, today=date(2026, 12, 30)))
+        self.assertIn('data-next-when><span class="day">Mon, Jan 4</span></strong>', summary({"time_precision": "date"}))
+        guess = summary({"confidence": "estimated", "datetime": "2027-05-04T23:59:00-12:00"})
+        self.assertIn('data-next-when><span class="day">Around May 4</span></strong>', guess)
+        self.assertNotIn("est.", guess)
+        # The short name, then the note of the script (hidden until it applies), then the tags.
+        note = '<span class="papers-note" data-papers-note hidden>Main papers closed</span>'
+        self.assertIn(f'data-next-what>Full paper</span>{note}<i>tag</i></div>', summary({}, "<i>tag</i>"))
+        self.assertIn(f'data-next-what>Paper, direct submission</span>{note}', summary({"short_label": "Paper, direct submission"}))
+
+    def test_the_time_between_two_steps(self) -> None:
+        def gap(last: str, *guesses: str) -> str:
+            return _step_gap(*({"datetime": f"{day}T23:59:00-12:00", "estimated": day in guesses} for day in ("2027-01-14", last)))
+
+        for last, text in (("2027-01-14", ""), ("2027-01-15", "1 day"), ("2027-01-22", "8 days"), ("2027-03-14", "59 days"),
+                           ("2027-03-15", "2 months"), ("2027-04-23", "3 months")):
+            self.assertEqual(gap(last), text, last)
+        # Next to our own estimate the number is only about right.
+        for last, text in (("2027-01-27", "~13 days"), ("2027-01-28", "~2 weeks"), ("2027-03-14", "~8 weeks"), ("2027-04-23", "~3 months")):
+            self.assertEqual(gap(last, last), text, last)
+            self.assertEqual(gap(last, "2027-01-14"), text, last)
+        # It stands on the line to the next step, so the last step has none.
+        start = {"type": "conference_start", "label": "Conference starts", "datetime": "2027-01-22T00:00:00Z", "estimated": True}
+        rows = _deadline_grid_rows([{"type": "full_paper", "label": "Paper", "datetime": "2027-01-14T23:59:00-12:00", "estimated": False}, start])
+        self.assertEqual(re.findall(r'<span class="step-gap" aria-hidden="true">([^<]*)</span></div>', rows), ["~8 days"])
+        self.assertEqual(re.findall(r'class="(deadline-grid-row[^"]*)"', rows), ["deadline-grid-row", "deadline-grid-row is-estimate"])
+
+    def test_the_scripts_read_the_instant_and_the_official_day(self) -> None:
+        def facts(deadline: dict, **extra) -> dict:
+            conference = self.edition(deadline, **extra)
+            return _deadline_facts(conference, conference["deadlines"][0])
+
+        paper = {"type": "full_paper", "at": "2027-01-05T11:59:00Z", "day": "2027-01-04"}
+        self.assertEqual(facts({}), paper, "only what is set travels to the page")
+        self.assertEqual(facts({"time_precision": "date"}), {**paper, "at": "2027-01-04T14:59:00Z", "approximate_time": True})
+        self.assertEqual(facts({"type": "abstract", "gate_for": "full_paper"}), {**paper, "type": "abstract", "gate_for": "full_paper"})
+        # An opening has its own official day too.
+        self.assertEqual(facts({"opens_at": "2026-12-01T00:00:00+09:00", "open_observed_on": date(2026, 12, 2)}),
+                         {**paper, "opens_at": "2026-11-30T15:00:00Z", "opens_day": "2026-12-01", "open_observed_on": "2026-12-02"})
+        # Extra days of an estimate (ADR-078): two weeks, but never into the meeting.
+        self.assertEqual(facts({"confidence": "estimated"}), {**paper, "estimated": True, "grace": 14})
+        self.assertEqual(facts({"confidence": "estimated"}, conference_start="2027-01-10"), {**paper, "estimated": True, "grace": 5})
+
+    def test_a_venue_without_any_rank_shows_one_dash(self) -> None:
+        cell = _ranking_cell({"series": "Demo"}, {}, {}, "https://ccf.example/")
+        self.assertEqual(re.sub(r"<[^>]+>", "", cell), "&ndash;Unranked")
+        self.assertIn('aria-hidden="true">&ndash;', cell)
 
 
 class ProvenanceTests(unittest.TestCase):

@@ -24,6 +24,7 @@ import {checkSearch} from './search.mjs';
 import {checkMapLoading} from './map_loading.mjs';
 import {checkMovedEditions} from './moved_editions.mjs';
 import {checkStarredTimeline} from './starred_timeline.mjs';
+import {checkMarksEverywhere, checkOneState, checkOpenedRow, checkPaperNotes, checkPhoneRows, checkRowDates, checkRowFit, checkRowLines} from './calmer_rows.mjs';
 import {clearFilters, onlyOpen, openMap, showClosed, tokenColor} from './ui.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
@@ -90,6 +91,7 @@ try {
     lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue),
     lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline, checkPassedEstimates),
     lane(checkMapLoading, checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
+    lane(checkRowDates, checkMarksEverywhere, checkPaperNotes, checkOpenedRow, checkPhoneRows, checkRowFit, checkRowLines, checkOneState),
   ]);
   lanes.catch(() => {});  // reported by the await below
   const output = process.env.SCREENSHOT_DIR;
@@ -105,14 +107,17 @@ try {
   assert.equal(await page.locator('h1').evaluate(title => getComputedStyle(title).fontWeight), '600');
   assert.equal(await page.locator('h1').evaluate(title => getComputedStyle(title).fontSynthesis), 'none');
   assert(await page.locator('body, td').evaluateAll(elements => elements.every(element => getComputedStyle(element).fontFamily.startsWith('Inter'))));
-  assert(await page.locator('.time-left').evaluateAll(cells => cells.length > 0 && cells.every(cell => getComputedStyle(cell).fontFamily.startsWith('"Geist Mono"'))));
+  // The number keeps the countdown font (ADR-057); its unit and the word "Closed" are interface text.
+  assert(await page.locator('.time-left b, .time-left small').evaluateAll(parts => parts.some(part => part.textContent === 'Closed') && parts.every(part =>
+    getComputedStyle(part).fontFamily.startsWith(part.matches('small') || /^(Closed|\u2013)$/.test(part.textContent) ? 'Inter' : '"Geist Mono"'))));
   assert.equal(await page.title(), 'Venue Radar: ML, AI & Neuroscience Conference Deadlines');
   assert.equal(await page.locator('#tab-conferences').innerText(), 'Conferences & Map');
   assert.equal(await page.locator('.subhead').innerText(), 'Find where to submit next: conference deadlines for machine learning and AI, neuroscience, healthcare, complex systems, and control.');
+  // In the deadline list only a name over 24 characters is smaller, to stay on one line (LONG_NAME in build_site.py).
   assert(await page.locator('td[data-label="Conference"] > a').evaluateAll(names =>
     names.length > 0 && names.every(name =>
       getComputedStyle(name).fontWeight === '600' &&
-      getComputedStyle(name).fontSize === getComputedStyle(name.parentElement).fontSize
+      getComputedStyle(name).fontSize === (name.closest('#panel-deadlines') && name.textContent.length > 24 ? '13px' : getComputedStyle(name.parentElement).fontSize)
     )), 'Conference names in both tables must be semibold at their existing size');
   for (const width of widths) {
     await page.setViewportSize({width, height: width > 760 ? 1000 : 844});
@@ -127,9 +132,11 @@ try {
   }
   await checkMobileCards(page, url, output);
   assert(await onlyOpen(page), 'Submission options must be selected on first load');
-  assert.equal(await page.locator('[data-deadline-group]:visible').count(), 173);  // +44 related venues and ASLI (2026-10-31); +ECC/CVPR/ICASSP 2028 (2026-11-18)
-  assert(await page.locator('[data-deadline-group]:visible').evaluateAll(rows =>
-    rows.every(row => ['open', 'scheduled', 'opportunity', 'estimated'].includes(stateByRow.get(row).kind))));
+  // ADR-080: AISTATS is listed too, for papers registered in time; it is not counted as open.
+  assert.equal(await page.locator('#result-count').textContent(), '173 open, and 1 for registered papers only');  // +44 related venues and ASLI (2026-10-31); +ECC/CVPR/ICASSP 2028 (2026-11-18)
+  assert.equal(await page.locator('[data-deadline-group]:visible').count(), 174);
+  assert.deepEqual(await page.locator('[data-deadline-group]:visible').evaluateAll(rows =>
+    rows.filter(row => !['open', 'scheduled', 'opportunity', 'estimated'].includes(stateByRow.get(row).kind)).map(row => [row.dataset.edition, stateByRow.get(row).kind])), [['aistats-2027', 'registered']]);
   const repository = 'https://github.com/gon-uri/venue-radar';
   const shareLink = page.getByRole('link', {name: 'Share on X', exact: true});
   const shareUrl = new URL(await shareLink.getAttribute('href'));
@@ -268,59 +275,64 @@ try {
   assert(await page.locator('#search').evaluate(input => document.activeElement === input), 'Clear filters returns focus to the always-visible search');
   await showClosed(page, true);
   await filterSummary.click();
+  // ADR-080: an official day without an hour says so beside the day, and only its days are counted.
   const sysid = page.locator('[data-deadline-group][data-edition="ifac-sysid-2027"]');
-  const timeEstimate = sysid.locator('[data-label="Time left"] [data-time-estimate]');
-  assert(await timeEstimate.isVisible());
-  assert.equal(await timeEstimate.innerText(), '(time est.)');
-  assert(!(await sysid.locator('[data-label="Next milestone"]').innerText()).includes('(time est.)'));
+  const noHour = sysid.locator('[data-next-when] .no-hour');
+  assert(await noHour.isVisible());
+  assert.equal(await sysid.locator('[data-next-when]').innerText(), 'Sun, Oct 11 no hour given');
+  assert.match(await noHour.getAttribute('title'), /exact hour\/timezone unannounced/);
   assert.match(await sysid.locator('[data-deadline-row][data-summary] time').getAttribute('title'), /exact hour\/timezone unannounced/);
+  assert.equal(await sysid.locator('[data-time-left]').innerText(), '5 days');
+  assert(await sysid.locator('[data-own-clock]').isHidden(), 'No hour, so none on the clock of the reader');
   await sysid.locator('.deadline-toggle').click();
-  assert(!(await sysid.locator('[data-label="Next milestone"]').innerText()).includes('(time est.)'));
-  assert(await timeEstimate.isVisible());
+  assert(await noHour.isVisible());
   await sysid.locator('.deadline-toggle').click();
-  assert(!(await page.locator('[data-deadline-group][data-edition="aistats-2027"] [data-time-estimate]').isVisible()));
-  assert(!(await page.locator('[data-deadline-group][data-edition="uai-2027"] [data-time-estimate]').isVisible()));
-  assert((await page.locator('[data-deadline-group][data-edition="uai-2027"] [data-label="Next milestone"]').innerText()).includes('Estimated'));
+  const when = id => page.locator(`[data-deadline-group][data-edition="${id}"] [data-next-when]`).innerText();
+  assert.equal(await when('aistats-2027'), 'Tue, Oct 6 23:59 AoE');
+  assert.match(await when('uai-2027'), /^Around Feb 25, 2027\s+Feb 4 – Mar 11$/);
   await page.evaluate(() => {
     Date.now = () => Date.parse('2027-06-01T12:00:00Z');
     applyFilters();
   });
-  assert(!(await timeEstimate.isVisible()));
+  assert.equal(await when('ifac-sysid-2027'), 'Wed, Jul 7');
   assert((await sysid.locator('[data-label="Next milestone"]').innerText()).includes('Conference starts'));
   await page.evaluate(() => {
     Date.now = () => Date.parse('2026-10-06T12:00:00Z');
     applyFilters();
   });
-  assert(await timeEstimate.isVisible());
+  assert(await noHour.isVisible());
   const toggle = page.locator('[data-deadline-group]:visible .deadline-toggle').first();
   await toggle.click();
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   await toggle.click();
   await filterSummary.click();
   await showClosed(page, false);
+  // A listed row may be for registered papers only (ADR-080), so the state is checked too.
   for (const [date, id, expected] of [
-    ['2026-10-07', 'www-2027', true],
-    ['2026-10-13', 'naacl-2027', true],  // Independent industry routes do not use ARR.
-    ['2026-10-13', 'coling-2027', true],
-    ['2026-11-14', 'naacl-2027', false],
+    ['2026-10-07', 'www-2027', 'open'],
+    ['2026-10-13', 'naacl-2027', 'opportunity'],  // Independent industry routes do not use ARR.
+    ['2026-10-13', 'coling-2027', 'opportunity'],
+    ['2026-11-14', 'naacl-2027', 'closed'],
     // Industry track moved from Nov 30 to Dec 7 AoE (deadline watch 2026-11-30).
-    ['2026-12-07', 'coling-2027', true],
-    ['2026-12-08', 'coling-2027', false],
-    ['2026-10-20', 'ecir-2027', true],
-    ['2026-11-03', 'ecir-2027', false],
-    ['2026-12-05', 'rss-2027', false],
+    ['2026-12-07', 'coling-2027', 'opportunity'],
+    ['2026-12-08', 'coling-2027', 'closed'],
+    ['2026-10-20', 'ecir-2027', 'opportunity'],
+    ['2026-11-03', 'ecir-2027', 'closed'],
+    ['2026-12-05', 'rss-2027', 'closed'],  // Its second stage, 133 days later, is for invited authors.
   ]) {
     await page.evaluate(date => {
       Date.now = () => Date.parse(`${date}T12:00:00Z`);
       applyFilters();
     }, date);
-    assert.equal(await page.locator(`[data-deadline-group][data-edition="${id}"]`).isVisible(), expected, `${id} eligibility on ${date}`);
+    const row = page.locator(`[data-deadline-group][data-edition="${id}"]`);
+    assert.equal(await row.evaluate(row => stateByRow.get(row).kind), expected, `${id} eligibility on ${date}`);
+    assert.equal(await row.isVisible(), expected !== 'closed', `${id} on ${date}`);
   }
   await page.evaluate(() => {
     Date.now = () => Date.parse('2026-10-06T12:00:00Z');
     applyFilters();
   });
-  const opportunities = await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.map(r => r.dataset.edition));
+  const opportunities = await page.locator('[data-deadline-group]:visible').evaluateAll(rows => rows.filter(r => stateByRow.get(r).kind !== 'registered').map(r => r.dataset.edition));
   assert(!opportunities.includes('acc-2027'));
   assert(opportunities.includes('ieee-cdc-2027'));
   assert(opportunities.includes('netsci-2027'));
@@ -330,16 +342,24 @@ try {
   assert(opportunities.includes('mlsys-2027'));
   for (const id of ['corl-2026', 'log-2026', 'satml-2027', 'wacv-2027', 'bmvc-2026', '3dv-2027', 'acm-mm-2026']) assert(!opportunities.includes(id));
   for (const id of ['eurogp-2027', 'kr-2027', 'icaps-2027', 'cvpr-2027', 'eccv-2028', 'euvip-2027', 'fg-2027', 'iccv-2027', 'icmr-2027', 'ijcb-2027', 'acm-mm-2027']) assert(opportunities.includes(id));
+  // ADR-080: the note beside the step says which papers it is still for; none means all.
+  const papersNote = id => page.locator(`[data-deadline-group][data-edition="${id}"] [data-papers-note]:visible`).allInnerTexts();
   await page.evaluate(() => {
     Date.now = () => Date.parse('2026-07-01T12:00:00Z');
     applyFilters();
   });
   assert(await page.locator('[data-deadline-group][data-edition="wacv-2027"]').isVisible(), 'WACV round 2 survives the closed first round');
+  assert.deepEqual(await papersNote('wacv-2027'), []);
   await page.evaluate(() => {
     Date.now = () => Date.parse('2026-08-23T12:00:00Z');
     applyFilters();
   });
-  assert(!(await page.locator('[data-deadline-group][data-edition="wacv-2027"]').isVisible()), 'WACV round 2 enrollment gates its later paper cutoff');
+  assert.deepEqual(await papersNote('wacv-2027'), ['Registered papers only'], 'WACV round 2 enrollment gates its later paper cutoff');
+  await page.evaluate(() => {
+    Date.now = () => Date.parse('2026-08-29T12:00:00Z');
+    applyFilters();
+  });
+  assert(!(await page.locator('[data-deadline-group][data-edition="wacv-2027"]').isVisible()), 'WACV closes with its last paper cutoff');
   await page.evaluate(() => {
     Date.now = () => Date.parse('2026-10-20T12:00:00Z');
     applyFilters();
@@ -350,12 +370,12 @@ try {
     Date.now = () => Date.parse('2026-11-06T12:00:00Z');
     applyFilters();
   });
-  assert(!(await page.locator('[data-deadline-group][data-edition="aamas-2027"]').isVisible()), 'Expired Blue Sky registration closes its paper route');
+  assert.deepEqual(await papersNote('aamas-2027'), ['Registered papers only'], 'Expired Blue Sky registration closes its paper route to new papers');
   await page.evaluate(() => {
     Date.now = () => Date.parse('2027-02-10T12:00:00Z');
     applyFilters();
   });
-  assert(await page.locator('[data-deadline-group][data-edition="interspeech-2027"]').isVisible(), 'Show & Tell remains after main papers close');
+  assert.deepEqual(await papersNote('interspeech-2027'), ['Main papers closed'], 'Show & Tell remains after main papers close');
   await page.evaluate(() => {
     Date.now = () => Date.parse('2027-03-11T12:00:00Z');
     applyFilters();
@@ -571,14 +591,14 @@ try {
         text.left >= cell.left && text.right <= cell.right &&
         text.top >= cell.top && text.bottom <= cell.bottom);
     })), `Deadline table names must fit their cells at ${width}px`);
-    assert(await timeEstimate.isVisible());
-    assert(await timeEstimate.evaluate(note => {
+    assert(await noHour.isVisible());
+    assert(await noHour.evaluate(note => {
       const range = document.createRange();
       range.selectNodeContents(note);
       const text = range.getBoundingClientRect();
       const cell = note.closest('td').getBoundingClientRect();
       return text.left >= cell.left && text.right <= cell.right;
-    }), `Time estimate must fit its cell at ${width}px`);
+    }), `"no hour given" must fit its cell at ${width}px`);
     if (width > 760) {
       // The chevron column's heading is for screen readers only (ADR-068).
       assert(await page.locator('th:visible:not(.toggle-col)').evaluateAll(headings => headings.every(heading => {
@@ -597,7 +617,7 @@ try {
           await page.locator(`[data-deadline-group][data-edition="${id}"]`).screenshot({path: path.join(output, `submission-${id}.png`)});
         }
       }
-      if (width === 1440 || width === 320) await sysid.screenshot({path: path.join(output, `time-estimate-${width}.png`)});
+      if (width === 1440 || width === 320) await sysid.screenshot({path: path.join(output, `no-hour-${width}.png`)});
       await page.evaluate(() => scrollTo(0, 0));
       await page.screenshot({path: path.join(output, `deadlines-${width}.png`)});
     }

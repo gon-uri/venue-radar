@@ -16,10 +16,10 @@ export async function checkMoreFeatures(page, url) {
   await page.evaluate(() => followHash());
   assert(await row('neurips-2027').isVisible(), '#neurips opens the next NeurIPS edition');
   assert(await row('neurips-2027').locator('td a').first().evaluate(link => document.activeElement === link));
-  await page.goto(`${base}#aistats-2027`);
+  await page.goto(`${base}#iclr-2027`);
   await freeze();
   await page.evaluate(() => followHash());
-  assert(await row('aistats-2027').isVisible(), 'A linked closed edition is shown');
+  assert(await row('iclr-2027').isVisible(), 'A linked closed edition is shown');
   assert(!(await onlyOpen(page)));
   // The latest edition of a series with nothing upcoming stays in the archive.
   await page.goto(`${base}#nodycon-2026`);
@@ -140,10 +140,22 @@ export async function checkMoreFeatures(page, url) {
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
 
   // Status guide and spoken countdowns.
-  assert.equal(await page.locator('.status-guide > summary').innerText(), 'What do the tags mean?');
+  const guide = page.locator('.status-guide');
+  assert.equal(await guide.locator('summary').innerText(), 'What do the marks and tags mean?');
+  // It explains every tag and note in the rows, and none that ADR-080 retired.
+  const entry = text => text.trim().replace(/[A-Z][a-z]{2} \d+(, \d{4})?$/, 'day').replace('Non-archival (est.)', 'Non-archival');
+  const terms = (await guide.locator('dt').allTextContents()).map(entry);
+  await showClosed(page, true);
+  const used = await page.locator('#deadlines-body :is(.status-tag, .papers-note, .archival-tag, .moved-note, .no-hour):visible').allInnerTexts();
+  await showClosed(page, false);
+  assert(new Set(used).size >= 6);
+  assert.deepEqual([...new Set(used.map(entry))].filter(tag => !terms.includes(tag)), [], 'The guide explains every tag');
+  assert.doesNotMatch(await guide.textContent(), /Estimated|\((time )?est\.\)/);
   assert.equal(await row('mlsys-2027').locator('[data-time-left]').getAttribute('aria-hidden'), 'true');
-  assert.match(await row('mlsys-2027').locator('[data-time-left-sr]').textContent(), /^\d+ days? \d+ hours? left$/);
-  assert.match(await row('bci-winter-2027').locator('[data-time-left-sr]').textContent(), /left, exact hour unannounced$/);
+  for (const [id, spoken] of [['mlsys-2027', '24 days left'], ['alt-2027', '6 days 23 hours left'],
+    ['uai-2027', 'about 5 months left, estimated'], ['bci-winter-2027', '50 days left, exact hour unannounced']]) {
+    assert.equal(await row(id).locator('[data-time-left-sr]').textContent(), spoken, id);
+  }
 
   // A published day without an hour ends at 23:59 in the host city (Jeongseon).
   const bciTime = row('bci-winter-2027').locator('[data-deadline-row][data-deadline-type="full_paper"] time');

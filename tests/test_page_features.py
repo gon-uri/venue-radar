@@ -69,6 +69,17 @@ class PageFeatureTests(unittest.TestCase):
         # Only the one-off header and map icons keep inline notices; rows use the sprite.
         self.assertLessEqual(self.html.count("@license lucide-static"), 4)
 
+    def test_rows_give_the_day_in_words_and_no_estimate_tag(self) -> None:
+        # ADR-080: "Around" says that a date is our estimate, and an estimate never has an hour.
+        rows = re.findall(r"<strong [^>]*data-next-when>(.*?)</strong>.*?data-next-what>([^<]*)<", self.html)
+        self.assertEqual(len(rows), self.html.count('data-deadline-group="'))
+        day = r"[A-Z][a-z]{2} \d+(?:, \d{4})?</span>"
+        published = rf'<span class="day">(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun), {day}(?: <span class="deadline-clock">\d\d:\d\d [^<]+</span>)?'
+        for when, name in rows:
+            self.assertRegex(when, rf'^(?:{published}|<span class="day">Around {day})$')
+            self.assertNotRegex(name, r"est\.|[Ee]stimated|[()]")
+        self.assertNotIn("time est.", self.html)
+
     def test_head_has_search_and_preview_metadata(self) -> None:
         self.assertIn(f"<title>{PAGE_TITLE.replace('&', '&amp;')}</title>", self.html)
         self.assertIn(f'<meta property="og:image" content="{SOCIAL_CARD_URL}">', self.html)

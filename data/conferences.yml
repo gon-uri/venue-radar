@@ -276,7 +276,7 @@
       datetime: "2027-05-06T23:59:00-12:00"
       source_url: "https://learningtheory.org/colt2026/workshops.html"
       confidence: "estimated"
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: "confirmed"
   notes: "Official COLT 2027 pages (checked 2026-11-14) confirm Tokyo, Jun 28-Jul 2, 2027, a Jan 29, 2027 AoE submission deadline (no abstract registration step), rebuttal Mar 29-Apr 2 and notification by May 3. Submission instructions are still marked coming soon. The proposal deadline is a proxy from COLT 2026's May 7 AoE call; colt2027/workshops.html returns 404, so no 2027 call is published yet."
 
@@ -3568,7 +3568,7 @@
     time_precision: date
     source_url: https://www.cnsorg.org/cns-2027-dates
     confidence: estimated
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: OCNS confirms CNS*2027 in Gran Canaria, Jul 10-14 (no venue or city named). The 2027 abstract
     page (read 2026-12-22) gives Mar 11, 2027, 11 PM Pacific; the 2027 dates page calls all dates tentative
@@ -4207,6 +4207,7 @@
   source_urls:
   - https://cognitivesciencesociety.org/cogsci-2027/
   - https://cognitivesciencesociety.org/submissions/
+  - https://web.archive.org/web/20250125185155/https://cognitivesciencesociety.org/submissions/
   location: Bilbao, Spain
   mode: in-person
   conference_start: '2027-07-28'
@@ -4232,17 +4233,19 @@
     label: Decision notifications (early April; day not published)
     datetime: '2027-04-03T23:59:00-11:00'
     time_precision: date
-    source_url: https://web.archive.org/web/20250125185155/https://cognitivesciencesociety.org/submissions/
+    source_url: https://cognitivesciencesociety.org/submissions/
     confidence: estimated
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: Society confirms Bilbao, Euskalduna Convention Centre, Jul 28-31. The 2027
     call (read 2026-11-14) opens Nov 20, 2026 (day only) and closes Feb 1, 2027, at
     midnight UTC-11, yet still accepts submissions while it is Feb 1 anywhere. Categories
     are 6-page research papers (talks/posters), contributed symposia, and pre-conference
     workshop/tutorial proposals. The Member Abstract type is discontinued in 2027.
-    Decisions in early April; camera-ready May 7. Online proceedings (CC-BY) are published
-    by the Society, with an abstract-only option; the call says the volume 'is not
+    The call gives decisions only as early April, without a day; Apr 3 is an estimated
+    proxy, not a published date, applying the 2025 call's 61-day gap (papers Feb 3,
+    decisions Apr 5, 2025) to the Feb 1 deadline. Camera-ready May 7. Online proceedings
+    (CC-BY) are published by the Society, with an abstract-only option; the call says the volume 'is not
     considered archival' for later journal submission. Size L is an editorial estimate.
 
 - id: icip-2027
@@ -4636,10 +4639,11 @@
     time_precision: date
     source_url: https://2026.acmmm.org/site/important-dates.html
     confidence: estimated
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: 35th edition. As of 2026-11-14 2027.acmmm.org confirms 8-12 November 2027
-    at AsiaWorld-Expo, Hong Kong (the steering site still says dates TBA). No call
+    at AsiaWorld-Expo, Hong Kong (the steering site acmmm.org shows
+    the same dates as of 2027-01-02). No call
     or deadlines are published yet (Calls & Dates pending), so the main-paper registration/submission
     days remain estimated one-year proxies from 2026's day-only important-dates page.
     XL is an editorial size estimate.
@@ -5926,7 +5930,7 @@
     time_precision: date
     source_url: https://colm.cc/Conferences/2026/CallForPapers
     confidence: estimated
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: estimated
   notes: As of 2026-10-28 colm.cc announces no 2027 dates, host or call (no 2027 pages). Annual
     2024-2026 history supports a provisional row; meeting dates and the paper cutoff (23:59 AoE
@@ -6474,7 +6478,7 @@
     label: Camera-ready research paper deadline
     datetime: '2027-03-09T23:59:00-12:00'
     source_url: https://easychair.org/cfp/nice2027
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: 'Reviewed 2026-12-06: the organizer homepage extends papers from Nov 11 to Dec 1 and marks them closed; the older EasyChair CFP still lists Nov 11. The CFP supplies the AoE policy, Feb 1 late-breaking deadline and Mar 9 camera-ready date. The homepage replaces the old Dec 20 decision with early January, without a day; Jan 9 is an estimated proxy shifting the original paper/decision pair by the 20-day extension, not a published date. Main conference Apr 6-8; tutorials Apr 9. Accepted research papers may enter IEEE proceedings (authors may opt out); late-breaking abstracts are non-archival. The Oct 30 open observation applies only to regular papers, not late-breaking abstracts. Size is an editorial estimate.'
 - id: sab-2026
@@ -10133,7 +10137,7 @@
     time_precision: date
     source_url: https://www.icwsm.org/2027/submit/
     confidence: confirmed
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: estimated
   notes: 21st ICWSM (AAAI). On 2026-10-31 the official site and AAAI page confirm Edinburgh but give no dates or
     format; May 26-29, 2027 and in-person are one-year proxies from ICWSM 2026. On 2026-12-22
@@ -10497,15 +10501,16 @@
     time_precision: date
     source_url: https://2026.ieee-iros.org/contribute/call-for-papers/
     confidence: estimated
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: 'The official 2027 site and IEEE RAS venues page confirm Fortezza da Basso,
     Florence, Sep 27-Oct 1, 2027 (annual since 1988). As of 2026-11-14 no 2027 call
     is published on 2027.ieee-iros.org (PaperPlaza: ''Submission links will be available
     soon''). The IEEE RAS events calendar lists the IROS 2027 paper submission deadline
     as Mar 1, 2027 (no stated cutoff hour; kept estimated until the conference call
-    confirms it). PaperPlaza''s listing gives Sep 25-30, 2027, which conflicts with
-    the official site and RAS event page (Sep 27-Oct 1); the official dates are kept.
+    confirms it). PaperPlaza''s listing gives Sep 26-Oct 1, 2027 (read 2027-01-02;
+    Sep 25-30 until at least 2026-12-20), whose start day conflicts with the official
+    site and RAS event page (Sep 27-Oct 1); the official dates are kept.
     IROS 2026 was Mar 2 (no hour; papers could be edited but not started until Mar
     5); IROS 2023 was Mar 1, extended to Mar 2. 2026 papers were up to 8 pages, double-anonymous,
     in IEEE Xplore, with no RA-L+IROS option. Non-archival late-breaking posters (2-page
@@ -10785,7 +10790,7 @@
     datetime: '2027-06-22T23:59:59-12:00'
     source_url: https://iva.acm.org/2026/call-for-poster/
     confidence: estimated
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: The IVA 2027 site (read 2026-12-31, still 'Coming Soon') confirms Reykjavik, Iceland, Sep 12-15, 2027. No
     call or deadlines are published. Deadlines are proxies from the first-announced IVA 2026 dates (abstract Mar 28, paper Apr 4, later
@@ -11291,7 +11296,7 @@
     datetime: '2027-05-01T23:59:00-12:00'
     source_url: https://rl-conference.cc/2027/index.html
     time_precision: date
-  last_checked: '2026-12-31'
+  last_checked: '2027-01-02'
   confidence: confirmed
   notes: 'The official RLC 2027 page (fourth RLC) confirms two sites: Brown University,
     Providence, RI, Aug 9-13 (Aug 2-6 until the page changed, seen 2026-12-22), and Nyborg,

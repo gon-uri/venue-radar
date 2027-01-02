@@ -2280,7 +2280,7 @@ explicit refinements take precedence. Current rules live in
      ahead, and the paper itself is due on that day or later, at most 31 days after
      that step (`REGISTERED_GAP_DAYS`, ADR-080). An abstract is usually registered
      while the paper is being written. The row names the paper's day beside the step
-     ("Paper Jan 22"). The prototype dropped these venues: on 178 of the next 362
+     ("Paper Jan 22"). The prototype dropped these venues: on 171 of the next 362
      days at least one would be missing, up to five at a time (Jan 22, 2027: ICML,
      SIGIR, GECCO, KDD and ACM SIGGRAPH). All 42 such gaps ahead are 31 days or shorter.
   5. Plan B is this question with the day after the decision (organizers' calendar)
@@ -2304,7 +2304,9 @@ explicit refinements take precedence. Current rules live in
   8. The address holds the question: `ready=2027-03-15`, `kind=full`, and for a Plan B
      `after=` as before plus `field=any`. A kind is written only when it is not the
      default (any; full for a Plan B). A day that has come means now and leaves the
-     address. Old addresses keep working. A day is one step for Back, however it is typed.
+     address. Old addresses keep working; one saved with both `all=1` and `after=` now
+     shows the venues that do not fit as well. A day is one step for Back, however it is
+     typed.
   9. The page head is one line from 761 px: the name, "Find where to submit next" with
      the list of fields below it (as much of both as fits beside the name, the rest for
      screen readers only; with very large letters the line breaks), the two tabs, theme, share, repository, and Subscribe to

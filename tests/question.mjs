@@ -85,7 +85,7 @@ export async function checkQuestion(page, url) {
   await own.evaluate(() => { window.testClock = ''; openOnly = true; });
   await own.locator('#clear-filters').click();
   assert.deepEqual(await listed(), everything, 'Clear filters clears the question');
-  assert.equal(await own.evaluate(() => hiddenWords(['other'])[0]), 'Show 1 other');
+  assert.deepEqual(await own.evaluate(() => hiddenWords(['other'])), ['Show 1 other', 'Show it: 1 takes no submissions']);
   assert.equal(await sentence(), 'I have a submission ready now');
 
   // ---- A kind, then a day, from the menus; each is one step for the Back button.

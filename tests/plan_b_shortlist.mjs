@@ -148,7 +148,14 @@ export async function checkPlanBAndShortlist(page, url) {
   await follow('kdd-2027');
   assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on May 16, 2027 \(estimated\)\./);
   assert.equal(await page.locator('#ask-day').evaluate(menu => menu.selectedOptions[0].textContent), 'after KDD decides, ~May 16, 2027');
-  assert(await page.$$eval('[data-deadline-group]:not([hidden]) [data-spare]', items => items.length > 3 && items.every(item => /^(~\d+ days? after it|may close first|until )/.test(item.textContent))), 'Days counted from an estimate are estimates');
+  // Days counted from a decision that is our estimate are estimates, also to a published deadline.
+  const counted = await page.evaluate(() => [...document.querySelectorAll('[data-plan-b]')].map(button => planBFocus(button.dataset.planB))
+    .filter(plan => plan?.decision.estimated && plan.decision.time > Date.now()).flatMap(plan => {
+      focus = {...plan, families: null};
+      applyFilters();
+      return deadlineGroups.filter(row => !row.hidden && !stateByRow.get(row).action.estimated).map(row => row.querySelector('[data-spare]').textContent);
+    }));
+  assert(counted.length > 3 && counted.every(text => /^(~\d+ days? after it|until )/.test(text)), `${counted}`);
   // FORC decides twice: after the first answer the link moves to the second.
   await follow('forc-2027');
   const forc = page.locator('[data-deadline-group][data-edition="forc-2027"]');

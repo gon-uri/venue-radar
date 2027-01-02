@@ -290,7 +290,7 @@ Listed for the owner in the pull request:
   around Mar 10" instead of "is" or "is due".
 - Count: "76 open then"; "32 close before", "Show 72 others", "Show 1 other" or "Show 42
   closed"; tip "Show them: 32 close before that day, 12 take no full papers, 29 are closed
-  already" (in a Plan B "close before then").
+  already" (in a Plan B "close before then"; for one venue "Show it: ...").
 - Empty list: "None of the 3 matching conferences takes full papers that are ready on
   Mar 15." or "The one matching conference takes no full papers now."
 - Plan B banner: "Plan B for ICML 2027: 18 venues in the same field take full papers

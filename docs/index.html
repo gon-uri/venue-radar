@@ -4742,7 +4742,7 @@ function hiddenWords(kinds) {
   if (!early && !other) return [`Show ${closed} closed`, tip];
   const reasons = [early && `${early} close${early === 1 ? "s" : ""} before ${planB() ? "then" : "that day"}`,
     other && `${other} take${other === 1 ? "s" : ""} no ${KINDS[question.kind].many}`, closed && `${closed} ${closed === 1 ? "is" : "are"} closed already`].filter(Boolean);
-  return [early ? `${early} close${early === 1 ? "s" : ""} before` : `Show ${kinds.length} other${kinds.length === 1 ? "" : "s"}`, `Show them: ${reasons.join(", ")}`];
+  return [early ? `${early} close${early === 1 ? "s" : ""} before` : `Show ${kinds.length} other${kinds.length === 1 ? "" : "s"}`, `Show ${kinds.length === 1 ? "it" : "them"}: ${reasons.join(", ")}`];
 }
 function noAnswerText(count, now) {
   const { many } = KINDS[question.kind];

@@ -96,7 +96,7 @@ function searchTextOf(row) {
   return twin ? twin.dataset.search.slice(0, Number(twin.dataset.searchBase)) : "";
 }
 const rowCache = new Map(rows.map((row) => [row, {
-  haystack: ` ${normalizeSearch(searchTextOf(row))} `,
+  haystack: searchable(searchTextOf(row)),
   topics: splitSet(row.dataset.topics),
   families: splitSet(row.dataset.families),
   groups: Object.fromEntries(metadataGroups.map((group) => [group, splitSet(row.dataset[group])])),
@@ -215,24 +215,17 @@ function updateStatus(row, state, now) {
   }));
 }
 
-// A chosen topic is always one of the two shown on a closed row (ADR-073).
-function orderTopics(row, context) {
-  const box = row.querySelector(".topic-tags[data-more]");
-  if (!box) return;
-  const chosen = new Set(context.topics.entries.flatMap((entry) => entry.leaves));
-  if (!row.topicTags) row.topicTags = [...box.children];
-  const order = [...row.topicTags].sort((a, b) => chosen.has(b.dataset.topic) - chosen.has(a.dataset.topic));
-  if (order.some((tag, index) => tag !== box.children[index])) box.replaceChildren(...order.flatMap((tag) => [tag, " "]));
-}
-
-// ADR-080: an opened row keeps its height; the panel names every topic.
+// ADR-080: an opened row keeps its height; the panel names every topic, also those that
+// only the filters and the search know (ADR-081).
 function nameTopics(row) {
   const line = row.querySelector("[data-topics-fact]");
   if (line.childElementCount) return;
   const item = document.createElement("span");
   const label = document.createElement("b");
   label.textContent = "Topics:";
-  item.append(label, ` ${[...row.querySelectorAll(".topic-tags .tag")].map((tag) => tag.textContent).join(", ")}`);
+  const own = ownTopics(row);
+  const further = [...rowCache.get(row).topics].filter((topic) => !own.some((tag) => tag.dataset.topic === topic)).map((topic) => topicNames.get(topic));
+  item.append(label, ` ${own.map((tag) => topicNames.get(tag.dataset.topic)).join(", ")}${further.length ? `; also ${further.join(", ")}` : ""}`);
   line.append(item);
 }
 
@@ -423,6 +416,7 @@ function renderDeadlineGroups(now) {
       return timeSort || left.id.localeCompare(right.id);
     })
     .map((block) => block.row));
+  deadlinesBody.dataset.live = "";
   window.renderAgenda?.(now);  // ADR-059: agenda headings follow the sorted rows
 }
 
@@ -457,7 +451,10 @@ function renderEmptyState(container, show, hiddenCount) {
     return;
   }
   const query = search.value.trim();
-  const key = `${hiddenCount}|${query}`;
+  const near = container === deadlinesEmpty ? nearestMatch() : null;
+  const further = furtherVenues();
+  const its = fieldInputs.filter((input) => input.checked).length > 1 ? "their" : "its";
+  const key = `${hiddenCount}|${query}|${further}|${its}|${near?.text}`;
   if (container.dataset.key === key) return;
   container.dataset.key = key;
   const message = document.createElement("p");
@@ -479,6 +476,15 @@ function renderEmptyState(container, show, hiddenCount) {
       search.focus();
     }));
   }
+  if (near) {
+    message.append(` ${near.text}`);
+    actions.append(actionButton(`Show ${near.name}`, () => {
+      setWithin(0);
+      applyFilters();
+      near.row.querySelector("td a").focus();
+    }));
+  }
+  if (further) actions.append(actionButton(`Show ${further} with one of ${its} topics`, () => setWideField(true)));
   if (hiddenCount) actions.append(actionButton(hiddenCount === 1 ? "Show it" : "Show them", () => setOpenOnly(false)));
   actions.append(actionButton("Clear filters", clearAndSearch));
   const request = document.createElement("a");
@@ -576,13 +582,13 @@ archivalChip.addEventListener("click", () => pressChip(archivalInput));
 
 function applyFilters() {
   syncTopicParents();
+  keepWideField();
   const now = Date.now();
   const context = filterContext();
   rows.forEach((row) => {
     const state = submissionState(row, now);
     stateByRow.set(row, state);
     updateStatus(row, state, now);
-    if (row.dataset.deadlineGroup) orderTopics(row, context);
     const base = rowMatchesFilters(row, context);
     baseMatchByRow.set(row, base);
     row.dataset.filterMatch = String(base && passesOpenOnly(row));
@@ -597,7 +603,9 @@ function applyFilters() {
   placeRows(pastConferenceBody, [...pastConferenceBody.children]
     .sort((a, b) => b.dataset.conferenceStart.localeCompare(a.dataset.conferenceStart)));
   pastSection.hidden = ![...pastConferenceBody.children].some((row) => !row.hidden);
+  explainRows(context);
   updateResultCount();
+  renderAnswers(context);
   updateFilterCount();
   updateClearButtons();
   syncChips();
@@ -618,6 +626,9 @@ function activateTab(tabId) {
     panel.hidden = panel.dataset.tabPanel !== tabId;
   });
   updateResultCount();
+  const context = filterContext();
+  explainRows(context);
+  renderAnswers(context);
   document.querySelector(".view-switch").hidden = tabId !== "deadlines";
   document.querySelector(".horizon").hidden = tabId !== "deadlines";
   updateConferenceMap();
@@ -656,7 +667,10 @@ deadlineGroups.forEach((group) => {
     );
     if (!expanded) nameTopics(group);
     renderDeadlineGroups(Date.now());
-    if (!expanded) revealNextStop(group);
+    if (!expanded) {
+      revealNextStop(group);
+      markOpened(group);
+    }
   });
 });
 
@@ -784,7 +798,7 @@ function shortlistUrl() {
 
 // ---- Shareable state (ADR-040): filters in the query string, rows in the hash.
 const urlGroups = { size: "size", icore: "icore", ccf: "ccf", acc: "acceptance", archival: "archival" };
-const ownedParams = new Set(["q", "families", "topics", ...Object.keys(urlGroups), "match", "all", "starred", "tab", "within", "list", "after"]);
+const ownedParams = new Set(["q", "families", "topics", "wide", ...Object.keys(urlGroups), "match", "all", "starred", "tab", "within", "list", "after"]);
 const siteUrl = document.querySelector("#calendar-menu")?.dataset.siteUrl || location.href.split(/[?#]/)[0];
 
 function readUrlState(force = false) {
@@ -804,6 +818,7 @@ function readUrlState(force = false) {
     input.checked = families.has(input.dataset.topicFamily) || topics.has(input.value);
   });
   document.querySelector("#topic-match").value = params.get("match") === "all" ? "all" : "any";
+  wideField = params.get("wide") === "1";
   openOnly = params.get("all") !== "1";
   // Stars live in this browser; a shared ?starred=1 would otherwise show nothing.
   starredOnly.checked = params.get("starred") === "1" && starred.size > 0;
@@ -815,8 +830,9 @@ function readUrlState(force = false) {
     : null;
   if (params.get("tab") === "conferences") activateTab("conferences");
   else if (force) activateTab("deadlines");
-  // A shared link that uses a filter hidden in More filters opens the panel.
-  if (["size", "icore", "ccf", "acc", "topics", "match"].some((key) => params.has(key))) {
+  // A shared link that uses a filter hidden in More filters opens the panel; going back
+  // leaves it as it is.
+  if (!force && ["size", "icore", "ccf", "acc", "topics", "match"].some((key) => params.has(key))) {
     document.querySelector("#filter-details").open = true;
   }
 }
@@ -829,6 +845,7 @@ function writeUrlState() {
   const families = [...document.querySelectorAll("[data-family-toggle]")].filter((input) => input.checked)
     .map((input) => input.dataset.familyToggle);
   if (families.length) params.set("families", families.join(","));
+  if (wideField) params.set("wide", "1");
   const topics = [...document.querySelectorAll("[data-topic-family]:checked")]
     .filter((input) => !families.includes(input.dataset.topicFamily)).map((input) => input.value);
   if (topics.length) params.set("topics", topics.join(","));
@@ -849,10 +866,23 @@ function writeUrlState() {
   // Keep a deep link only until the visitor changes the view; otherwise a
   // reload would follow it again and reset the newer filters.
   const hash = keepHash || nextSearch === location.search ? location.hash : "";
-  const next = `${location.pathname}${nextSearch}${hash}`;
-  if (next !== `${location.pathname}${location.search}${location.hash}`) {
-    try { history.replaceState(history.state, "", next); } catch (error) { /* file:// or sandboxed */ }
-  }
+  setAddress(`${location.pathname}${nextSearch}${hash}`);
+}
+
+// What the reader chooses gets its own entry, so Back returns to the view before it
+// (ADR-081). A search is one entry however long it is typed, and what the page
+// changes by itself (loading, going back, the minute refresh) adds none.
+let deed = "";
+let typedEntry = false;
+["keydown", "input", "change", "click"].forEach((type) => addEventListener(type, (event) => {
+  deed = type === "input" && event.target === search ? "typing" : "choice";
+  setTimeout(() => { deed = ""; });
+}, true));
+function setAddress(next) {
+  if (next === `${location.pathname}${location.search}${location.hash}`) return;
+  const own = deed === "choice" || (deed === "typing" && !typedEntry);
+  if (deed) typedEntry = deed === "typing";
+  try { history[own ? "pushState" : "replaceState"](history.state, "", next); } catch (error) { /* file:// or sandboxed */ }
 }
 
 // True while the page itself is loading or following a deep link.
@@ -908,6 +938,8 @@ function movedEditionUrl(hash) {
 }
 
 function followHash() {
+  deed = "";  // the browser has made the entry of this link
+  typedEntry = false;
   const moved = movedEditionUrl(location.hash);
   if (moved) {
     location.replace(moved);
@@ -975,10 +1007,12 @@ document.querySelectorAll("[data-copy-link]").forEach((button) => {
   button.addEventListener("click", () => copyText(button, `${siteUrl}#${button.dataset.copyLink}`));
 });
 window.addEventListener("hashchange", followHash);
-// Back/Forward between rewritten entries: restore the controls from the URL.
+// Back and Forward go from choice to choice: restore the controls from the address.
 window.addEventListener("popstate", () => {
   keepHash = true;
+  typedEntry = false;
   readUrlState(true);
+  window.restoreView?.();
   renderStars();
   applyFilters();
   followHash();
@@ -1056,6 +1090,7 @@ function resetFilters() {
   openOnly = true;
   starredOnly.checked = false;
   focus = null;
+  wideField = false;
   document.querySelector("#topic-match").value = "any";
   if (location.hash) {
     try { history.replaceState(history.state, "", location.pathname + location.search); } catch (error) { /* ignore */ }
@@ -1072,6 +1107,7 @@ initializeMobileCards();
 initializeCalendarMenu();
 initializeTips();
 initializeMapLoading();
+initializeFacets();
 renderLocalTimes();
 readUrlState();
 renderStars();

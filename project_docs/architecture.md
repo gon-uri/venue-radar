@@ -74,6 +74,7 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 | `assets/logic.js` | Pure client logic: search matching, aliases and suggestions (ADR-069), countdown text (whole days, hours in the last week, coarse units for estimates; ADR-044/080), the weeks an estimate may fall in, UTC/local clocks and submission-route state. Unit-tested in `tests/js/`. |
 | `assets/core.js` | Page wiring: filters, URL state and deep links, starring, row ordering, next-step/successor lines, the collapsed milestone summary, opening rows (whole-row click, timeline marks and scrolling; ADR-068), empty states and the minute refresh. Conferences-tab rows take their search text from the deadline row's `data-search-base` prefix (ADR-048). |
 | `assets/timeline.js` | The timeline of starred venues above the list (ADR-074). Its date rules, month marks and label placing are in `logic.js`. |
+| `assets/matches.js` | What the filters find (ADR-081): a number beside every option, the wider field, the reason a row is listed, marked words and the nearest venue after an empty range. Which words and topics count is in `logic.js` (`findTerm`, `matchReasons`). |
 | `assets/map.js` | The offline map with its city index (token colours). Built with Leaflet and the land shapes into `docs/static/map.js`, which the page loads when the map is first opened (ADR-079). |
 | `assets/site.js` | Mobile cards, family/leaf matching, calendar menu, instant `data-tip` tooltips, loading the map code, optional Giscus loading, opening More filters for the 1200 px rail (ADR-058), and the phase 3 aids: theme toggle, "/" search, rail collapse, phone filter sheet and the Agenda layout (ADR-059); the Giscus theme follows the page theme (ADR-066). |
 | `data/deadline_changes.yml`, `scripts/deadline_changes.py`, `scripts/record_changes.py`, `scripts/build_changes.py` | The deadline-change log, its checks, and its page and feed (ADR-072). |
@@ -98,9 +99,9 @@ and [adding conferences](adding_conferences.md) for all companion updates.
 
 Client code lives in `assets/` (ADR-040). Pure functions that need no page go
 in `logic.js` with a unit test; code that reads or changes the page goes in
-`core.js`, `timeline.js` or `site.js`. The generator emits markup, the `#venue-config` JSON and
-the asset contents in this order: map events and site.js, config, logic.js,
-timeline.js and core.js. `map.js` is the only page script outside the page.
+`core.js`, `timeline.js`, `matches.js` or `site.js`. The generator emits markup, the
+`#venue-config` JSON and the asset contents in this order: map events and site.js,
+config, logic.js, timeline.js, matches.js and core.js. `map.js` is the only page script outside the page.
 Prefer these boundaries; a documentation cleanup is not a reason to move
 behavior.
 
@@ -160,6 +161,9 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
 - Whole-family selection matches curated central identities; partial leaf
   selection matches the primary/additional union with OR within a family and
   ANY/ALL across selected families. Selecting every child equals the parent.
+  "Show them too" widens whole fields to venues with one of their topics
+  (`wide=1`). Every option shows how many venues it lists together with the other
+  filters, and a listed row shows why it is there (ADR-081).
   Tables show at most four main topics; scope prose is searchable.
 - Status, countdown and collapsed milestone share the same next required author
   action. Mandatory gates precede paper deadlines and can close that route.
@@ -172,6 +176,11 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
 - Upcoming Deadlines lists open, scheduled, confirmed opening-unverified and
   estimated routes, and venues open to registered papers only; "Show N closed" adds the rest and "Hide closed" removes
   them (`openOnly` in `core.js`). Clear filters returns to that default list.
+  `build_site.py` writes the rows in the page's order on the review date
+  (`in_list_order`), so nothing moves when the script starts; only a venue for
+  registered papers joins the list then.
+- Each filter choice is one step in the browser's history (`setAddress` in
+  `core.js`); `window.restoreView` in `site.js` reads the address again on Back.
 - Deadline columns: Conference, Time left, Next milestone, ICORE / CCF,
   Accept. rate, Topics, and Size from 1440px (below it in the opened row). A row
   has two lines, its marks say published or estimated, and it shows one state,

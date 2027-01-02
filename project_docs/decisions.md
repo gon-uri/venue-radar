@@ -34,6 +34,7 @@ explicit refinements take precedence. Current rules live in
 | Deadline-change log, page and feed | ADR-072 |
 | What counts as still open: search descriptions, Plan B rows, passed estimates, estimated events | ADR-078 (refines ADR-032/059/064/070/076) |
 | Deadline rows: two lines, marks, whole days, windows for estimates, registered papers, short step names; the opened row | ADR-080 (refines ADR-032/044/059/068/069/073) |
+| Numbers beside the filters, the wider field, why a row is listed, Back button, list order in the file | ADR-081 (refines ADR-028/030/040/058/073) |
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073, rows since ADR-080 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
@@ -2188,6 +2189,63 @@ explicit refinements take precedence. Current rules live in
   estimate as a bare month (hides that it may be next week); keeping the date to the
   hour all year (precise, but nobody plans May by the hour); deriving all short names
   by rule (59 of them lost a limit or read badly).
+
+## ADR-081: Filters That Say What They Find
+
+- Status: Accepted direction; step 4 of the build order the owner approved on
+  2027-01-02, after seeing it in the January review's prototype. The exact
+  wording is listed in the pull request.
+- Date: 2027-01-02
+- Context: A reader had to press a filter to learn what it gives, and some gave
+  nothing. Choosing a whole field listed the venues centred on it and hid those
+  that only take papers in one of its topics (Responsible AI: 7 of 70), without a
+  word. In 42% of the rows under a chosen topic nothing in sight explained why they
+  were there. The Back button left the page instead of undoing the last choice, and
+  the list moved when its script started, because the file held it by meeting date.
+- Decision:
+  1. A number beside every option says how many venues the open list holds with
+     this option and all other filters, so it is never a fixed total. Options of one
+     group add up, so a group leaves its own choices out of its numbers. An option
+     that finds nothing is muted but stays usable. Chips in the bar show the same.
+     Venues for registered papers only are listed, not counted (ADR-080).
+  2. A whole field still means the venues centred on it (ADR-028). One line above the
+     list offers the rest: "7 venues centred on Responsible & Trustworthy AI. 63 more
+     take papers in one of its topics. Show them too". The wider set is `wide=1` in
+     the address and ends with the field. With a topic of another field chosen as
+     well, the line still speaks of the whole field alone.
+  3. A listed row shows why it is there: each choice of topics and each searched word
+     has something in sight. The venue's own topics that answer stand first, in bold
+     when they were chosen. What they leave open is added, at most two tags, each in
+     the place of a topic: a further topic, the world region of the place ("in
+     Europe"), the venue's field, or the word as the venue writes it ("mentions
+     “robotics”" for robots). A topic shows its long name when only that holds the
+     word ("Computer Vision & Pattern Recognition"), and a name that would be cut
+     before the word takes both lines. The words are marked wherever they show, also
+     in the opened row, which names all topics (CSS highlights, which change no
+     markup; older browsers show no mark). A closed phone card shows these reasons
+     alone, above its ranks.
+  4. An empty time range names the first venue after it, with a button to it.
+  5. Back and Forward step through the choices: one entry for each choice, one for a
+     search however long it is typed, none for the refresh each minute. Opening a row
+     is not a choice, a link to a venue is one also when it clears a filter, and
+     going back leaves the filter panel as it is. Addresses are the same as before.
+  6. The file lists the venues in the page's own order on the review date, with the
+     step that is next then, and hides the closed ones until the script runs. The time
+     left appears with the script, which alone knows the time, and so does a venue for
+     registered papers only: the file cannot say that it takes no new ones. What else
+     the script adds has its room from the start.
+- Changes to earlier decisions: ADR-030 (a whole field may be widened), ADR-040
+  (addresses were replaced, never added to the history), ADR-058 (it rejected
+  counts beside the filters because fixed ones mislead; these follow the list).
+- Consequences: Each filter pass counts 72 options: 1 to 4 ms more on a laptop, 5 ms
+  more per key while typing a search. `assets/matches.js` is a new page script;
+  `matchReasons` in `logic.js` decides what a row must add. Tests:
+  `tests/filters_answer.mjs` (every number against its list, every reason against the
+  venue), `tests/js/matches.test.mjs`, `tests/test_list_order.py`.
+- Alternatives considered: fixed totals (misleading, ADR-058); widening every field
+  by default (the centred venues would drown); hiding options that find nothing (the
+  list of filters would jump); a history entry for every key (Back would spell the
+  search backwards).
 
 ## ADR-076: Events End At The Deadline, And Small Finishes
 

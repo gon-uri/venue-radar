@@ -219,7 +219,7 @@ export async function checkOpenedRow(page, url) {
       const topics = row.querySelector('[data-topics-fact]').innerText;
       row.querySelector('.deadline-toggle').click();
       return Math.abs(after[0] - before[0]) > 1 || after[1] !== before[1]
-        || topics !== `Topics: ${[...row.querySelectorAll('.tag')].map(tag => tag.textContent).join(', ')}`;
+        || topics.split('; also ')[0] !== `Topics: ${[...row.querySelectorAll('.tag')].map(tag => tag.textContent).join(', ')}`;
     }).map(row => row.dataset.edition)), [], 'The row keeps its height, and the panel names every topic');
 
     const icml = row(page, 'icml-2027');

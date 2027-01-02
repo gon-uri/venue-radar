@@ -6,6 +6,8 @@ function normalizeSearch(value) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9]+/g, " ").trim();
 }
+// With a space at both ends, so a word can be told from the middle of another.
+const searchable = (value) => ` ${normalizeSearch(value)} `;
 
 // Search (ADR-069). Terms people use for the same thing; any of them finds
 // rows that mention another. Normalized text; country codes match whole words.
@@ -32,18 +34,61 @@ function searchStem(word) {
   return word.length >= 6 && /[^siu]s$/.test(word) ? word.slice(0, -1) : word;
 }
 
+// A term of several words may lose the ending of its last word only.
+function termStem(term) {
+  const words = term.split(" ");
+  return [...words.slice(0, -1), searchStem(words[words.length - 1])].join(" ");
+}
+const matchesInside = (stem) => !stem.includes(" ") && stem.length >= 5;
+
 // Words match from their start, so "usa" does not find "causal". Longer words
 // also match inside a word: "imaging" finds "neuroimaging".
 function matchesTerm(haystack, term) {
   if (WHOLE_WORDS.has(term)) return haystack.includes(` ${term} `);
-  const words = term.split(" ");
-  const stemmed = [...words.slice(0, -1), searchStem(words[words.length - 1])].join(" ");
-  return haystack.includes(` ${stemmed}`) || (words.length === 1 && stemmed.length >= 5 && haystack.includes(stemmed));
+  const stem = termStem(term);
+  return haystack.includes(` ${stem}`) || (matchesInside(stem) && haystack.includes(stem));
+}
+
+// Where a term stands in a searchable text, by the same rules: [start, end], or null.
+function termPlace(text, term) {
+  const whole = WHOLE_WORDS.has(term);
+  const stem = whole ? term : termStem(term);
+  let at = text.indexOf(whole ? ` ${stem} ` : ` ${stem}`) + 1;
+  if (!at && !whole && matchesInside(stem)) at = text.indexOf(stem);
+  if (at < 1) return null;
+  let end = at + stem.length;
+  // Matched by its stem, the whole word counts: "explainable" finds "Explainability".
+  while (stem !== term && end < text.length && text[end] !== " ") end += 1;
+  return [at, end];
+}
+
+// The same in a text as the page shows it. Every letter keeps its place, so "montreal"
+// finds "Montréal" (ADR-081).
+function findTerm(text, term) {
+  // The usual case: plain letters and one word.
+  if (!term.includes(" ") && /^[ -~]*$/.test(text)) {
+    const place = termPlace(` ${text.toLowerCase().replace(/[^a-z0-9]/g, " ")} `, term);
+    return place && [place[0] - 1, place[1] - 1];
+  }
+  let folded = " ";
+  const places = [0];
+  for (let index = 0; index < text.length; index += 1) {
+    const letters = text.charCodeAt(index) < 128 ? text[index].toLowerCase()
+      : text[index].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (!letters) continue;  // an accent stored on its own
+    for (const letter of /^[a-z0-9]+$/.test(letters) ? letters : " ") {
+      if (letter === " " && folded.endsWith(" ")) continue;
+      folded += letter;
+      places.push(index);
+    }
+  }
+  const place = termPlace(`${folded} `, term);
+  return place && [places[place[0]], places[place[1] - 1] + 1];
 }
 
 // A query as groups of alternatives: every group must match, by any of its terms.
 function parseSearch(value) {
-  let rest = ` ${normalizeSearch(value)} `;
+  let rest = searchable(value);
   const groups = [];
   SEARCH_ALIASES.forEach((terms) => {
     const found = terms.filter((term) => rest.includes(` ${term} `) || rest.includes(` ${term}s `));
@@ -56,6 +101,48 @@ function parseSearch(value) {
 
 function matchesSearch(haystack, groups) {
   return groups.every((terms) => terms.some((term) => matchesTerm(haystack, term)));
+}
+
+// ADR-081: why a row is listed. Every choice of topics and every searched word needs
+// something in sight. The venue's own topics that answer most stand first. What they
+// leave open is answered by at most two added tags, each in the place of one of them: a
+// further topic of the venue, its world region, its field, or the venue's own words.
+//   chosen: sets of topics, each of which the row must show one of
+//   own, places: the venue's own topics, and how many of them are in sight
+//   names, fields, region: searchable texts of all topics, of the venue's fields, of its region
+//   seen, haystack: what else is in sight, and all the search looks at
+function matchReasons({ chosen = [], terms = [], own, places = Infinity, topics, names, fields = [], region = "", seen, haystack }) {
+  const says = (text, group) => group.some((term) => matchesTerm(text, term));
+  const nameOf = (topic) => names.get(topic) || ` ${topic} `;
+  const answers = new Map([...new Set([...own, ...topics])].map((topic) =>
+    [topic, chosen.filter((choice) => choice.has(topic)).length + terms.filter((group) => says(nameOf(topic), group)).length]));
+  const byAnswers = (list) => [...list].sort((a, b) => answers.get(b) - answers.get(a));
+  const order = byAnswers(own);
+  const reasons = [];
+  const next = () => {
+    const shown = [...order.slice(0, places - reasons.length), ...reasons.map((reason) => reason.topic).filter(Boolean)];
+    const choice = chosen.find((one) => !shown.some((topic) => one.has(topic)) && topics.some((topic) => one.has(topic)));
+    if (choice) return { topic: byAnswers(topics.filter((topic) => choice.has(topic)))[0] };
+    const inSight = [seen, ...shown.map(nameOf), ...reasons.map((reason) => reason.text || "")].join("");
+    const open = terms.filter((group) => !says(inSight, group));
+    if (!open.length) return null;
+    // One tag for all the words if there is one, else the one that answers most of them.
+    const options = [...topics.map((topic) => [{ topic }, nameOf(topic)]), [{ region: true, text: region }, region], ...fields.map((text, field) => [{ field, text }, text])]
+      .map(([reason, text]) => [reason, open.filter((group) => says(text, group)).length]).sort(([, a], [, b]) => b - a);
+    const [best, answered] = options[0];
+    const words = open.map((group) => wholeWords(haystack, group.find((term) => matchesTerm(haystack, term)))).filter(Boolean);
+    const phrase = words.join(" ");
+    if (answered === open.length || (answered && !reasons.length && !haystack.includes(` ${phrase} `))) return best;
+    return words.length ? { words: haystack.includes(` ${phrase} `) ? [phrase] : words, text: ` ${phrase} ` } : null;
+  };
+  for (let reason = next(); reason; reason = reasons.length < 2 && next()) reasons.push(reason);
+  return { order, reasons };
+}
+
+// The whole words of a searchable text in which a term stands: "robots" finds "robotics".
+function wholeWords(text, term) {
+  const place = term && termPlace(text, term);
+  return place && text.slice(text.lastIndexOf(" ", place[0]) + 1, text.indexOf(" ", place[1]));
 }
 
 // Typing slips between two words; swapped neighbours count once. Stops at max.

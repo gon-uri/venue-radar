@@ -4,7 +4,7 @@ import json
 import base64
 import hashlib
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 from html import escape
 from pathlib import Path
@@ -633,7 +633,8 @@ def _filter_attributes(
         f'data-filter-row data-edition="{_attr(conference["id"])}" '
         f'data-series-slug="{_attr(series_slug(conference["series"]))}" '
         + (f'data-search="{_attr(search_text)}" ' if search_text is not None else "")
-        + f'data-topics="{_attr(_topic_slugs(all_topics(conference)))}" '
+        + f'data-region="{_attr(_region(conference))}" '
+        f'data-topics="{_attr(_topic_slugs(all_topics(conference)))}" '
         f'data-families="{_attr(" ".join(CONFERENCE_FAMILIES.get(conference["series"], [])))}" '
         f'data-size="{_attr(_value_slug(conference.get("size", "")))}" '
         f'data-icore="{_attr(icore.get(conference["series"], {}).get("rank", "Unranked"))}" '
@@ -862,11 +863,12 @@ def _day_text(milestone: dict[str, Any], year: int) -> str:
     return f"Around {text}" if milestone["estimated"] else f"{WEEKDAYS[day.weekday()]}, {text}"
 
 
-def _next_summary(milestones: list[dict[str, Any]], tags: str = "") -> str:
+def _next_summary(milestones: list[dict[str, Any]], tags: str = "", step: dict[str, Any] | None = None) -> str:
     """The milestone cell of a closed row (ADR-080): the official day and hour,
     or our estimate, then the step's short name with the tags that qualify it.
-    The first milestone is the static fallback; core.js shows the current one."""
-    first = milestones[0]
+    `step` is the one that was next on the review date, else the first milestone;
+    core.js shows the current one."""
+    first = next((item for item in milestones if step and (item["type"], item["datetime"]) == (step["type"], step["datetime"])), milestones[0])
     clock = f' <span class="deadline-clock">{escape(_clock_label(first["datetime"]))}</span>' if _shows_clock(first) else ""
     return ('<div class="next-summary"><div class="next-line"><strong class="next-when" data-next-when>'
             f'<span class="day">{escape(_day_text(first, feed_reference_date().year))}</span>{clock}</strong>'
@@ -904,6 +906,41 @@ def glance(known: bool) -> str:
 
 
 LONG_NAME = 24  # characters; longer names are set slightly smaller, to stay on one line
+
+
+def next_open_step(conference: dict[str, Any], reference: date) -> tuple[datetime, dict[str, Any]] | None:
+    """The next step a newcomer can take on the review date, with the time it is listed
+    at, or None. The rules of `computeSubmissionState` in logic.js: a required first
+    step leads its paper and closes it, and a passed estimate counts by its last day."""
+    if parse_date(conference["conference_start"]) <= reference:
+        return None
+    deadlines = conference.get("deadlines", [])
+    closes = lambda item: datetime.fromisoformat(_effective_cutoff(conference, item)[0].replace("Z", "+00:00"))
+    until = lambda item: closes(item) + timedelta(days=grace_days(conference, item))
+    start = datetime(reference.year, reference.month, reference.day, tzinfo=timezone.utc)
+    steps = []
+    for route in deadlines:
+        if route["type"] not in SUBMISSION_TYPES or route.get("gate_for"):
+            continue
+        gates = sorted((item for item in deadlines if item.get("gate_for") == route["type"]), key=closes)
+        if all(until(item) > start for item in (route, *gates)):
+            step = gates[0] if gates else route
+            steps.append((closes(step) if closes(step) > start else until(step), step))
+    return min(steps, key=lambda step: step[0], default=None)
+
+
+def in_list_order(conferences: list[dict[str, Any]], reference: date) -> list[dict[str, Any]]:
+    """The rows as the page lists them, so nothing moves when its script starts
+    (ADR-081): open venues by their next step, then the others by their meeting."""
+    steps = {item["id"]: next_open_step(item, reference) for item in conferences}
+
+    def place(item: dict[str, Any]) -> tuple[bool, datetime, str]:
+        step = steps[item["id"]]
+        meeting = datetime.combine(parse_date(item["conference_start"]), time.min, timezone.utc)
+        return not step, step[0] if step else meeting, stable_slug(item["id"])
+
+    return [{**item, "_step": step[1]} if (step := steps[item["id"]]) else {**item, "_closed": True}
+            for item in sorted(conferences, key=place)]
 
 
 def _deadline_group_rows(
@@ -955,7 +992,7 @@ def _deadline_group_rows(
                 f'Next: {escape(following["short_title"])}</a>'
             )
         rows.append(
-            f'<tr class="deadline-group-row" id="deadline-{_attr(group_id)}" '
+            f'<tr class="deadline-group-row{" starts-closed" if conference.get("_closed") else ""}" id="deadline-{_attr(group_id)}" '
             f'{_filter_attributes(conference, search_text, icore, ccf, rates)} '
             f'data-search-base="{_utf16_length(base_text)}" '
             f'data-deadline-group="{_attr(group_id)}" data-expanded="false">'
@@ -966,7 +1003,7 @@ def _deadline_group_rows(
             '<span class="visually-hidden" data-time-left-sr></span>'
             '<span class="own-clock" data-own-clock hidden></span>'
             '</div></td>'
-            f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones, archival)}{successor_html}</td>'
+            f'<td class="deadline-combined-cell" data-label="Next milestone">{_next_summary(milestones, archival, conference.get("_step"))}{successor_html}</td>'
             f'<td class="mobile-detail{glance(ranked)}" data-label="ICORE / CCF">{_ranking_cell(conference, icore, ccf, ccf_page)}</td>'
             f'<td class="mobile-detail{glance(conference["series"] in rates)}" data-label="Accept. rate">{_acceptance_cell(conference, rates)}</td>'
             f"<td class=\"mobile-detail\" data-label=\"Topics\">{_topic_labels(conference.get('topics', []))}</td>"
@@ -1183,7 +1220,7 @@ def _topic_filter() -> str:
     for family in TOPIC_CATALOG["families"]:
         children = ''.join(
             f'<label class="check-option"><input type="checkbox" data-filter-group="topics" '
-            f'data-topic-family="{_attr(family["id"])}" value="{_attr(stable_slug(topic))}">'
+            f'data-topic-family="{_attr(family["id"])}" value="{_attr(stable_slug(topic))}" data-name="{_attr(topic)}">'
             f'<span>{escape(TOPIC_CATALOG["labels"][topic])}</span></label>'
             for topic in family["topics"]
         )
@@ -1276,6 +1313,7 @@ def build_site(
     # Core client logic lives in assets/ (pure helpers first) instead of this template.
     logic_js = (ASSETS_DIR / 'logic.js').read_text(encoding='utf-8')
     timeline_js = (ASSETS_DIR / 'timeline.js').read_text(encoding='utf-8')
+    matches_js = (ASSETS_DIR / 'matches.js').read_text(encoding='utf-8')
     core_js = (ASSETS_DIR / 'core.js').read_text(encoding='utf-8')
     visits_js = (ASSETS_DIR / 'visits.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
@@ -1444,6 +1482,7 @@ def build_site(
         <p data-focus-text></p>
         <div class="focus-actions"><button class="link-button" type="button" data-focus-star hidden>Star these series</button><button class="link-button" type="button" data-focus-clear>Show all venues</button></div>
       </div>
+      <p class="field-note" id="field-note" role="status" hidden></p>
 
       <div class="tab-panel" id="panel-deadlines" role="tabpanel" aria-labelledby="tab-deadlines" data-tab-panel="deadlines">
         <details class="starred-timeline" id="starred-timeline" open hidden>
@@ -1468,7 +1507,7 @@ def build_site(
               </tr>
             </thead>
             <tbody id="deadlines-body">
-              {_deadline_group_rows(listed, icore, ccf, ccf_page, rates, successors, _previous_dates(conferences))}
+              {_deadline_group_rows(in_list_order(listed, reference or feed_reference_date()), icore, ccf, ccf_page, rates, successors, _previous_dates(conferences))}
             </tbody>
           </table>
         </div>
@@ -1574,6 +1613,7 @@ def build_site(
   <script>{visits_js}</script>
   <script>{logic_js}
 {timeline_js}
+{matches_js}
 {core_js}</script>
 </body>
 </html>

@@ -331,7 +331,8 @@ function renderDeadlineGroups(now) {
     group.querySelector("[data-time-estimate]").hidden =
       !(state.action?.approximate_time && !state.action.estimated);
     details.forEach((detail) => {
-      const passed = stepIsOver({ time: Date.parse(detail.querySelector("time").dateTime), grace: Number(detail.dataset.grace) }, now);
+      const passed = isPassed({ time: Date.parse(detail.querySelector("time").dateTime), grace: Number(detail.dataset.grace),
+        type: detail.dataset.deadlineType }, deadlineData.get(group) || [], now);
       detail.classList.toggle("is-past", passed);
       // ADR-068: the timeline marks the milestone the row is counting toward.
       detail.classList.toggle("is-next", detail === summaryDetail && !passed && Boolean(state.milestone));

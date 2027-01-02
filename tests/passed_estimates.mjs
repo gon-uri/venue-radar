@@ -62,6 +62,8 @@ export async function checkPassedEstimates(page, url) {
   await day('2027-04-30');
   assert.match(await line.locator('.visually-hidden').textContent(), /Submission closed Apr 21, 2027 \(estimated\)/);
   assert(!(await line.locator('.tl-label').allTextContents()).includes('any day'));
+  assert.deepEqual(await page.locator('[data-deadline-group][data-edition="recsys-2027"] [data-deadline-type="full_paper"] [data-deadline-passed]').allTextContents(), ['Passed'],
+    'The opened schedule agrees with the closed row');
   await day('2027-04-20');
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
   const folder = base.endsWith('/') ? base : base.replace(/[^/]*$/, '');

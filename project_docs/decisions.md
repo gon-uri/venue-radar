@@ -35,6 +35,7 @@ explicit refinements take precedence. Current rules live in
 | What counts as still open: search descriptions, Plan B rows, passed estimates, estimated events | ADR-078 (refines ADR-032/059/064/070/076) |
 | Deadline rows: two lines, marks, whole days, windows for estimates, registered papers, short step names; the opened row | ADR-080 (refines ADR-032/044/059/068/069/073) |
 | Numbers beside the filters, the wider field, why a row is listed, Back button, list order in the file | ADR-081 (refines ADR-028/030/040/058/073) |
+| "I have a … ready …", what a row answers, Plan B as the same question, the page head on one line | ADR-082 (refines ADR-034/041/051/059/064/073/078) |
 | Deadline list layout, status tags, one toolbar line, phone card content | ADR-073, rows since ADR-080 (refines ADR-032/033 labels and default, ADR-035/039/049 cards, ADR-040 guide, ADR-047 tag place, ADR-068/069 rows) |
 | Starred venues on one timeline | ADR-074 (adds to ADR-040's starring and ADR-065's shortlist) |
 | Submission rules in opened rows and series pages | ADR-075 (adds to ADR-050's venue facts) |
@@ -45,7 +46,7 @@ explicit refinements take precedence. Current rules live in
 | Search matching, place and dates in deadline rows, one release command | ADR-069 (refines ADR-040's search and ADR-068's collapsed row) |
 | Colour theme: light by default, light/dark toggle | ADR-067 (replaces ADR-057's system-following dark mode and ADR-059's three-way toggle) |
 | Opening a deadline row (whole-row click, leading chevron, schedule timeline) | ADR-068 (refines ADR-040's expanded row, ADR-050's venue facts and ADR-066's phone schedule) |
-| Focus views: Plan B after a rejection, shared shortlist link | ADR-064, ADR-065 (refine ADR-040's shareable state) |
+| Focus views: Plan B after a rejection, shared shortlist link | ADR-064 (its rules since ADR-082), ADR-065 (refine ADR-040's shareable state) |
 | Decision dates and next-edition announcements | ADR-054 (refines ADR-039's rollover and ADR-048's queue) |
 | Past editions leave the combined feeds | ADR-053 (refines ADR-044/045's feed-size levers; identity check reads per-edition feeds) |
 
@@ -2246,6 +2247,89 @@ explicit refinements take precedence. Current rules live in
   by default (the centred venues would drown); hiding options that find nothing (the
   list of filters would jump); a history entry for every key (Back would spell the
   search backwards).
+
+## ADR-082: One Question Above The List
+
+- Status: Accepted direction; step 5 of the build order the owner approved on
+  2027-01-02, after seeing it in the January review's prototype. The exact
+  wording, and one rule that differs from the prototype (point 4), are listed in
+  the pull request.
+- Date: 2027-01-02
+- Context: The list answered "what closes next?". A reader whose paper needs two
+  more months, or who waits for a decision, compared dates by eye. Plan B (ADR-064)
+  answered one case of that question, with its own rules (a margin of 24 hours,
+  seven paper types) and a banner nobody meets before opening a row. The name, the
+  introduction, the tabs and the toolbar took 234 px before the first row.
+- Decision:
+  1. One sentence above the list: "I have a [full paper] ready [on Mar 15]". Both
+     parts are menus: "submission" (any step that enables a new contribution),
+     "full paper" (`full_paper`, `regular_paper`, `journal_paper`) or "abstract or
+     poster" (`abstract`, `late_abstract`, `extended_abstract`, `poster`,
+     `discussion_paper`); and "now", the first day of the next four months, or any
+     day within five years. "a submission ready now" is the list as it was.
+  2. A step counts when it is still open as that day begins on the reader's
+     calendar. Without a published hour, and for our estimates, the official day
+     decides: it is that day or later.
+  3. Each listed row answers in one place, under its time left: "10 days to spare",
+     "due that day", "until 12:59 that day", "~25 days to spare", "may close first"
+     (the likely weeks of an estimate begin before the day) or "register first". The
+     answer takes the place of the reader's own clock, so the row keeps two lines.
+     Where the printed day and the reader's clock disagree about the day itself, the
+     answer is the reader's hour ("until Tue 12:59").
+  4. "register first": the required first step closes before the day, but is still
+     ahead, and the paper itself is due on that day or later, at most 31 days after
+     that step (`REGISTERED_GAP_DAYS`, ADR-080). An abstract is usually registered
+     while the paper is being written. The row names the paper's day beside the step
+     ("Paper Jan 22"). The prototype dropped these venues: on 171 of the next 362
+     days at least one would be missing, up to five at a time (Jan 22, 2027: ICML,
+     SIGIR, GECCO, KDD and ACM SIGGRAPH). All 42 such gaps ahead are 31 days or shorter.
+  5. Plan B is this question with the day after the decision (organizers' calendar)
+     and "full paper" filled in, for the venue's own fields. Its rows count from the
+     decision ("12 days after it"; with "~" when the decision is our estimate, as in the
+     sentence: "after AIES decides, ~Jul 15"). "Every field" widens it, a field the reader
+     chooses replaces the default, and the other kinds stay available. Point 4 does
+     not apply: a paper under review may not be registered elsewhere. After the
+     decision the same view says what is open now, without registered-papers-only
+     venues.
+  6. Venues that do not answer join the closed ones behind the link beside the
+     count, which names the main reason: "76 open then", "32 close before"; its tip
+     lists all reasons. When shown, their rows say "closes before" or "no full
+     paper" in grey, and neither they nor their opened schedules stand in amber. A
+     question starts without them: venues that a link had shown although they have
+     closed, and the venue whose Plan B is asked for, step back again.
+  7. "Due within" counts from the chosen day; "Open now" and the time left always
+     mean now. The Conferences & Map tab lists venues, not dates: only a Plan B
+     narrows it. A link to a venue is judged as of today and ends the question if the
+     venue would be hidden.
+  8. The address holds the question: `ready=2027-03-15`, `kind=full`, and for a Plan B
+     `after=` as before plus `field=any`. A kind is written only when it is not the
+     default (any; full for a Plan B). A day that has come means now and leaves the
+     address. Old addresses keep working; one saved with both `all=1` and `after=` now
+     shows the venues that do not fit as well. A day is one step for Back, however it is
+     typed.
+  9. The page head is one line from 761 px: the name, "Find where to submit next" with
+     the list of fields below it (as much of both as fits beside the name, the rest for
+     screen readers only; with very large letters the line breaks), the two tabs, theme, share, repository, and Subscribe to
+     calendar. "Recent deadline changes" stands in the Subscribe panel and in the
+     footer. The repository link shows GitHub's mark, so a star only means "save this
+     venue"; "Starred" above the list is a switch like the ranges.
+- Changes to earlier decisions: ADR-064 (rules and banner words; the link, `after=`
+  and the focus stay), ADR-078 (`routesAfter` became `routesFor`), ADR-041 (the
+  introduction is split in two lines; same content), ADR-034 and ADR-073 (tabs in the
+  head, no caption under the button), ADR-051 (the range follows the day), ADR-059
+  (icon of the repository link).
+- Consequences: The first row starts at 172 px instead of 234 on a 1440 px screen, one
+  more venue is in sight, and 41 px lower on phones, whose layout is a later step.
+  In 136 possible Plan Bs a default of full papers leaves out 0.5 venues of 11 on
+  average, which only take short, workshop or resource papers. `assets/question.js` is
+  a new page script; the rules are in `logic.js` (`readyOn`, `routesFor`,
+  `answerState`, `spareText`). Without JavaScript the sentence is not shown. Tests:
+  `tests/js/question.test.mjs`, `tests/question.mjs`, `tests/plan_b_shortlist.mjs`.
+- Alternatives considered: the strict rule of the prototype (point 4); a column for the
+  answer (an empty column without a question); a page limit or page count in the
+  question (51 editions state one, the rest would look unsuitable); a slider only
+  (no keyboard or phone way to an exact day; the radar's handle will set the same
+  value); keeping Plan B's 24-hour margin (two rules for one question).
 
 ## ADR-076: Events End At The Deadline, And Small Finishes
 

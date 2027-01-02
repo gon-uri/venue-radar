@@ -9,7 +9,9 @@ neuroscience, healthcare, complex systems, and control.
 
 Selected by the owner on 2026-10-29 (ADR-041). It names the task and what the
 site lists, keeping machine learning and AI first. This is the website
-subtitle. README repeats it under its heading;
+subtitle, since ADR-082 in two parts beside the name: "Find where to submit next"
+and "Conference deadlines for machine learning and AI, ...". README repeats it
+under its heading;
 [the Share on X draft](sharing.md) remains independent. These describe the
 project's focus rather than exhaustive coverage; the eight families retain
 the detailed topic structure.
@@ -59,8 +61,9 @@ nontechnical; maintainers get one link to the documentation index.
 
 Approved with ADR-039 (implementation proposal; adjust wording here first):
 
-- Button: Subscribe to calendar. Caption: Auto-updating .ics feeds.
-- Intro: Subscribed feeds update automatically when Venue Radar changes.
+- Button: Subscribe to calendar ("Subscribe" on small tablets).
+- Intro: Subscribed feeds update automatically when Venue Radar changes. Link:
+  Recent deadline changes.
 - Rows: Submission deadlines (New-paper and abstract deadlines, including
   required registration steps); All events (Meeting dates and milestones of
   current and upcoming editions; reworded 2026-11-17 for ADR-053); Conference dates (Meeting dates only); One topic (All events for
@@ -184,9 +187,7 @@ Approved by the owner on 2026-11-25.
   "Venue Radar: <family label> Submission Deadlines".
 - Plan B link (expanded rows, under a future decision): "If rejected: fitting
   venues still open after this decision".
-- Plan B banner: "Plan B for <edition>: venues in the same field still taking
-  papers at least a day after its decision on <Mon D, YYYY>[ (estimated)]. Each
-  row shows the first step still open then." (second sentence: ADR-078)
+- Plan B banner: see [One Question](#one-question-above-the-list-adr-082-2027-01-02).
 - Shortlist button: "Share starred" (tooltip "Copy a link that shows your
   starred series to anyone"; "Copied" for 2 seconds).
 - Shortlist banner: "Shared shortlist: N series (<names>)."
@@ -265,6 +266,44 @@ Approved by the owner on 2026-11-25.
   due> any day now, estimated for <Mon D, YYYY>".
 - Estimated calendar events: "Estimated day only. Check the organizer's call for
   the real date and time." (was "Estimated day only; no cutoff hour stored. ...").
+
+## One Question Above The List (ADR-082, 2027-01-02)
+
+Listed for the owner in the pull request:
+
+- Sentence: "I have a [submission | full paper | abstract or poster] ready [now | on
+  Mar 1 | on another day…]", "I have an abstract or poster ...", and for a Plan B
+  "ready after ICML decides, May 3" ("~Jul 15" when the decision is our estimate). The ranges go on with "due within". Screen
+  readers: group "What you want to submit, and when it is ready", menus "Kind of work"
+  and "Ready when", field "Day it is ready".
+- Under the time left: "10 days to spare", "~25 days to spare", "due that day", "until
+  12:59 that day", "may close first", "register first"; for a Plan B "12 days after it"
+  and "~25 days after it"; "until Tue 12:59" where a step closes on the reader's clock a
+  day after it is printed. Tip of "register first": "The required first step is due Jan
+  14, before your paper is ready. Take it in time: the paper itself is due Jan 22."
+  Beside the step: "Paper Jan 22".
+- Venues that do not answer, once shown: "closes before" (tip "The last deadline for
+  full papers is Jan 22, before Mar 15." or "The required first step for full papers
+  is ...") and "no full paper" (tip "This venue still takes other submissions, but no
+  full papers."); likewise "no submission", "no abstract or poster".
+  During the two weeks an estimate stays open after its day, the tips say "was expected
+  around Mar 10" instead of "is" or "is due".
+- Count: "76 open then"; "32 close before", "Show 72 others", "Show 1 other" or "Show 42
+  closed"; tip "Show them: 32 close before that day, 12 take no full papers, 29 are closed
+  already" (in a Plan B "close before then"; for one venue "Show it: ...").
+- Empty list: "None of the 3 matching conferences takes full papers that are ready on
+  Mar 15." or "The one matching conference takes no full papers now."
+- Plan B banner: "Plan B for ICML 2027: 18 venues in the same field take full papers
+  the day after its decision on May 3. Each row shows the step that is open then.";
+  "in any field", "that match your filters", "(estimated)"; after the decision "...
+  take full papers now. Its decision was due on May 3." On
+  Conferences & Map, and when no venue fits, the sentence about rows is left out.
+  Buttons: "Every field" / "Same field only", "Clear Plan B". A shared shortlist keeps
+  "Show all venues".
+- Guide: "register first" "You chose the day your paper is ready. A required first step
+  is due before that day, the paper itself after it."; "may close first" "You chose the
+  day your paper is ready. The weeks we expect for this deadline begin before it."
+- Starred switch: "Starred 3". Repository link: GitHub's mark, same hidden label.
 
 ## Filters That Answer (ADR-081, 2027-01-02)
 
@@ -364,8 +403,7 @@ Approved by the owner on 2026-12-24:
   announced yet".
 - Unknown acceptance rate: "–" (read as "Unknown" by screen readers). Phone
   cards shorten the label to "Accept.".
-- Header: "Auto-updating .ics feeds · Recent deadline changes". Phones hide this
-  line and the introduction.
+- Phones hide the introduction.
 - Guide below the table: see [Calmer Rows](#calmer-rows-adr-080-2027-01-02).
 
 ## Timeline Of Starred Venues (ADR-074)

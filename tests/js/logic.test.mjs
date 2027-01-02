@@ -10,10 +10,10 @@ const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), '
 // A function, because the formatters keep the time zone in which they were made.
 const load = () => {
   const context = vm.createContext({Intl, Date});
-  vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, ownTime, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
+  vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, ownTime, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
   return context.api;
 };
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels} = load();
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, countdownParts, countdownText, describeRemaining, dayWords, officialDay, listedDay, whenText, estimateWindow, describeInstant, submissionTag, submissionFacts, computeSubmissionState, registeredRoutes, mainPapersClosedBy, stepIsOver, isPassed, latestTime, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, timelineDates, timelineEditions, monthTicks, spreadLabels} = load();
 const MIN = 60e3;
 const HOUR = 60 * MIN;
 const DAY = 24 * HOUR;
@@ -339,26 +339,6 @@ test('main papers closed: only other tracks still take new work (ADR-080)', () =
   assert.equal(after('2026-10-25T12:00:00Z', gate(), paper(), workshop), 'abstract');
   assert.equal(after('2026-10-25T12:00:00Z', paper(), workshop), null);
   assert.equal(after('2026-11-03T12:00:00Z', paper({estimated: true, grace: 14}), workshop), 'full_paper');
-});
-
-test('Plan B keeps what a paper can still go to after the decision (ADR-064, ADR-078)', () => {
-  const papers = new Set(['full_paper', 'short_paper', 'workshop_paper']);
-  const decision = Date.parse('2026-10-25T12:00:00Z');
-  const kept = (...details) => [...routesAfter(details, decision, papers)].map((item) => item.type).join();
-  const workshop = makeDeadline('workshop_paper', '2026-12-01T12:00:00Z');
-  const camera = makeDeadline('camera_ready', '2026-10-09T12:00:00Z');
-  assert.equal(kept(paper(), workshop), 'full_paper,workshop_paper');
-  assert.equal(kept(gate(), paper(), workshop, camera), 'workshop_paper,camera_ready', 'a first step that closes before it takes its paper along');
-  assert.equal(kept(paper({time: decision}), workshop), 'workshop_paper');
-  assert.equal(kept(makeDeadline('poster', '2026-10-20T12:00:00Z')), 'poster', 'only paper routes are judged');
-  // The row then shows the step that is left, still counted from today.
-  const open = makeDeadline('workshop_paper', '2026-12-01T12:00:00Z', {open_observed_on: '2026-10-05'});
-  const state = computeSubmissionState(routesAfter([gate(), paper(), open], decision, papers), '2027-06-01', '2027-06-03', 'confirmed', now, papers);
-  assert.deepEqual([state.kind, state.action.type], ['open', 'workshop_paper']);
-  // A rejected paper was never registered, so a first step that has closed ends the route (ADR-080).
-  const registered = [gate({time: now - DAY}), paper({time: now + 20 * DAY})];
-  assert.equal(computeSubmissionState(registered, '2027-06-01', '2027-06-03', 'confirmed', now, papers).kind, 'registered');
-  assert.equal(kept(...registered), '');
 });
 
 test('the decision to wait for is the next one ahead', () => {

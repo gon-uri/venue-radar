@@ -26,6 +26,7 @@ import {checkMovedEditions} from './moved_editions.mjs';
 import {checkStarredTimeline} from './starred_timeline.mjs';
 import {checkMarksEverywhere, checkOneState, checkOpenedRow, checkPaperNotes, checkPhoneRows, checkRowDates, checkRowFit, checkRowLines} from './calmer_rows.mjs';
 import {checkFiltersAnswer} from './filters_answer.mjs';
+import {checkQuestion} from './question.mjs';
 import {clearFilters, onlyOpen, openMap, showClosed, tokenColor} from './ui.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
@@ -91,7 +92,7 @@ try {
   const lanes = Promise.all([
     lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue, checkFiltersAnswer),
     lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline, checkPassedEstimates),
-    lane(checkMapLoading, checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
+    lane(checkMapLoading, checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch, checkQuestion),
     lane(checkRowDates, checkMarksEverywhere, checkPaperNotes, checkOpenedRow, checkPhoneRows, checkRowFit, checkRowLines, checkOneState),
   ]);
   lanes.catch(() => {});  // reported by the await below
@@ -113,7 +114,7 @@ try {
     getComputedStyle(part).fontFamily.startsWith(part.matches('small') || /^(Closed|\u2013)$/.test(part.textContent) ? 'Inter' : '"Geist Mono"'))));
   assert.equal(await page.title(), 'Venue Radar: ML, AI & Neuroscience Conference Deadlines');
   assert.equal(await page.locator('#tab-conferences').innerText(), 'Conferences & Map');
-  assert.equal(await page.locator('.subhead').innerText(), 'Find where to submit next: conference deadlines for machine learning and AI, neuroscience, healthcare, complex systems, and control.');
+  assert.equal(await page.locator('.subhead').textContent(), 'Find where to submit next Conference deadlines for machine learning and AI, neuroscience, healthcare, complex systems, and control.');
   // In the deadline list only a name over 24 characters is smaller, to stay on one line (LONG_NAME in build_site.py).
   assert(await page.locator('td[data-label="Conference"] > a').evaluateAll(names =>
     names.length > 0 && names.every(name =>
@@ -206,7 +207,7 @@ try {
   assert.equal(await filterSummary.locator('span:nth-child(2)').innerText(), 'More filters');
   assert(await filterSummary.locator('#filter-count').isHidden(), 'No active-filter badge by default');
   assert.equal(await page.locator('.filter-disclosure-icon').getAttribute('aria-hidden'), 'true');
-  assert.equal(await page.locator('input:not(#starred-only):not(#search):not(#city-filter), select').evaluateAll(controls => controls.filter(control => !control.closest('#filter-details') && !control.closest('#calendar-menu')).length), 0);
+  assert.equal(await page.locator('input:not(#starred-only):not(#search):not(#city-filter), select').evaluateAll(controls => controls.filter(control => !control.closest('#filter-details, #calendar-menu, #question')).length), 0);
   assert(await page.locator('#clear-filters').evaluate(button => !button.closest('#filter-details') && !!button.closest('.filter-section')));
   // ADR-073: one toolbar line; one control lists or hides closed editions.
   assert.equal(await page.locator('.tab-toolbar > :visible').evaluateAll(items => new Set(items.map(item => {
@@ -217,9 +218,12 @@ try {
   await page.locator('#show-hidden').click();
   assert.equal(await page.locator('#show-hidden').innerText(), 'Hide closed');
   await page.locator('#show-hidden').click();
-  const tabsBox = await page.locator('.table-tabs').boundingBox();
-  const opportunitiesBox = await page.locator('#show-hidden').boundingBox();
-  assert(opportunitiesBox.x > tabsBox.x + tabsBox.width && Math.abs(opportunitiesBox.y + opportunitiesBox.height / 2 - tabsBox.y - tabsBox.height / 2) < 1);
+  // ADR-082: the question comes first above the list, the counter last; the two pages are in the head.
+  const middle = async locator => { const box = await locator.boundingBox(); return [box.x, box.x + box.width, box.y + box.height / 2]; };
+  const [[, askRight, askY], [counterLeft, , counterY]] = [await middle(page.locator('#question')), await middle(page.locator('#show-hidden'))];
+  assert(counterLeft > askRight && Math.abs(counterY - askY) < 2);
+  const [[, brandRight, brandY], [tabsLeft, tabsRight, tabsY], [actionsLeft, , actionsY]] = [await middle(page.locator('.brand-line')), await middle(page.locator('.table-tabs')), await middle(page.locator('.header-actions'))];
+  assert(brandRight < tabsLeft && tabsRight < actionsLeft && Math.abs(brandY - tabsY) < 2 && Math.abs(actionsY - tabsY) < 2, 'The head is one line');
   await filterSummary.click();
   assert.notEqual(await page.locator('.filter-disclosure-icon').evaluate(icon => getComputedStyle(icon).transform), 'none');
   await filterSummary.focus();
@@ -231,8 +235,7 @@ try {
   const ccfPage = 'https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml';
   assert.equal(await page.getByRole('link', {name: 'CCF Rank', exact: true}).getAttribute('href'), ccfPage);
   assert(await page.locator('.rank-link-ccf').evaluateAll(links => links.every(link => link.href === 'https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml')));
-  assert.equal(await page.locator('.calendar-caption').innerText(), 'Auto-updating .ics feeds · Recent deadline changes');
-  assert.equal(await page.locator('.calendar-caption a').getAttribute('href'), 'changes/');
+  assert.equal(await page.locator('#calendar-menu a', {hasText: 'Recent deadline changes'}).getAttribute('href'), 'changes/');
   assert(await page.locator('header').evaluate(header => header.querySelector('.calendar-action').getBoundingClientRect().right > header.querySelector('.brand-line').getBoundingClientRect().right));
   assert.equal(await page.locator('.brand-mark').evaluate(mark => Math.round(mark.getBoundingClientRect().width)), 40);
   assert.equal(await page.locator('h1').evaluate(title => getComputedStyle(title).fontSize), '28px');
@@ -532,8 +535,8 @@ try {
   for (const width of widths) {
     await page.setViewportSize({width, height: width > 760 ? 1000 : 844});
     await page.evaluate(() => scrollTo(0, 0));
-    assert.equal(await page.locator('.brand-mark').evaluate(mark => Math.round(mark.getBoundingClientRect().width)), width > 760 ? 40 : 32);
-    assert.equal(await page.locator('h1').evaluate(title => getComputedStyle(title).fontSize), width > 760 ? '28px' : '22px');
+    assert.equal(await page.locator('.brand-mark').evaluate(mark => Math.round(mark.getBoundingClientRect().width)), width > 979 ? 40 : width > 760 ? 34 : 32);  // ADR-082: tablets keep one line
+    assert.equal(await page.locator('h1').evaluate(title => getComputedStyle(title).fontSize), width > 979 ? '28px' : width > 760 && width < 800 ? '20px' : '22px');
     assert(await page.locator('.brand-line').evaluate(brand => {
       const title = brand.querySelector('h1');
       const range = document.createRange();
@@ -551,11 +554,11 @@ try {
       range.selectNodeContents(subtitle);
       const box = subtitle.getBoundingClientRect();
       const brand = document.querySelector('.brand-line').getBoundingClientRect();
-      if (innerWidth <= 760) return box.width <= 1;  // ADR-073: phones keep it for screen readers only
-      return box.top >= brand.bottom && [...range.getClientRects()].every(text =>
+      if (innerWidth < 1200) return box.width <= 1;  // narrow heads keep it for screen readers only (ADR-073, ADR-082)
+      return box.left >= brand.right && [...range.getClientRects()].filter(text => text.width > 1).every(text =>
         text.left >= box.left && text.right <= box.right &&
         text.top >= box.top && text.bottom <= box.bottom);
-    }), `Selected introduction must fit below the brand at ${width}px`);
+    }), `The introduction must fit beside the name at ${width}px`);
     if (output && (width === 1440 || width === 320)) {
       await page.locator('.brand-line').screenshot({path: path.join(output, `brand-${width}.png`)});
     }
@@ -657,12 +660,6 @@ try {
         const box = link.getBoundingClientRect();
         return box.left >= 0 && box.right <= innerWidth;
       })), `Header actions must fit at ${width}px`);
-      assert(await page.locator('.calendar-action').evaluate(action => {
-        const button = action.querySelector('summary').getBoundingClientRect();
-        const caption = action.querySelector('.calendar-caption').getBoundingClientRect();
-        if (innerWidth <= 760) return !caption.width;  // ADR-073: phones leave the caption out
-        return caption.top >= button.bottom && caption.left >= 0 && Math.abs(caption.right - button.right) < 2;
-      }), `Calendar caption sits below its button, right-aligned, at ${width}px`);
       assert(await page.locator('.header-actions').evaluate(actions => {
         const links = [...actions.querySelectorAll(':scope > a, .calendar-menu > summary')].map(link => link.getBoundingClientRect());
         return links.at(-1).right >= Math.max(...links.map(link => link.right)) - 1 &&

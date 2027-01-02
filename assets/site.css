@@ -8,7 +8,6 @@ h1 { font-family: var(--font-brand); font-size: 1.75rem; font-weight: 600; font-
 .subhead { font-size: 1rem; margin-top: 7px; }
 .header-actions { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; justify-self: end; gap: 8px; max-width: 100%; margin-top: 12px; }
 .calendar-action { flex-direction: column; align-items: flex-end; gap: 6px; margin-top: 0; }
-.calendar-caption { font-size: .75rem; color: var(--muted); }
 .calendar-button { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; box-sizing: border-box; }
 .header-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 6px 10px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--raised); color: var(--text); font-size: .8125rem; font-weight: 650; line-height: 1.2; text-decoration: none; white-space: nowrap; }
 .header-button:hover { color: var(--accent-dark); background: var(--surface); border-color: var(--accent); }
@@ -29,8 +28,6 @@ h1 { font-family: var(--font-brand); font-size: 1.75rem; font-weight: 600; font-
 .filter-group legend a { text-underline-offset: 3px; }
 .filter-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 7px; }
 .tab-toolbar { align-items: center; justify-content: flex-start; gap: 18px; }
-.tab-toolbar .starred-toggle { font-size: 1rem; gap: 9px; padding: 0; line-height: 1.4; }
-.tab-toolbar .starred-toggle input { width: 19px; height: 19px; flex: 0 0 19px; }
 .toolbar-actions { margin-left: auto; }
 .clear-filters { grid-area: 1 / 1; align-self: start; justify-self: end; min-height: 44px; font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; }
 .check-list { border: 0; padding: 0; max-height: none; gap: 7px; }
@@ -108,10 +105,7 @@ footer { font-size: .75rem; line-height: 1.65; padding-top: 18px; }
   th { white-space: normal; }
   th:nth-last-child(-n+2) { padding-left: 3px; padding-right: 3px; }
 }
-@media (max-width: 1000px) {
-  header { grid-template-columns: 1fr; gap: 12px; }
-  .header-actions { margin-top: 0; }
-}
+@media (max-width: 1000px) { .header-actions { margin-top: 0; } }
 @media (max-width: 760px) {
   main { width: calc(100% - 24px); padding-top: 18px; }
   header { grid-template-columns: 1fr; gap: 12px; }
@@ -388,7 +382,7 @@ svg.lucide { fill: none; }
 /* ADR-051: time-range buttons beside "Show submission options only". */
 .horizon { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: .8125rem; }
 .horizon[hidden] { display: none; }
-.horizon-label { margin-right: 2px; color: var(--muted); }
+.horizon-label { margin-right: 2px; }
 .horizon button { min-height: 30px; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--raised); color: var(--text); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .horizon button:hover { border-color: var(--accent); }
 .horizon button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -533,7 +527,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 .theme-button .theme-icon { display: none; }
 .theme-button[data-theme-choice="light"] .theme-icon-light,
 .theme-button[data-theme-choice="dark"] .theme-icon-dark { display: block; }
-.header-actions .theme-button .header-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 760px) { .header-actions .theme-button { min-width: 44px; min-height: 44px; padding: 0 10px; } }
 
 /* ADR-059: rail collapse button (1200px+ only) and the collapsed strip. */
@@ -543,6 +536,9 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
     border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font: inherit; font-size: .75rem; font-weight: 600; cursor: pointer; }
   .rail-toggle:hover { border-color: var(--line-strong); background: var(--surface); color: var(--text); }
   .rail-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  /* With large letters the title and the button do not fit beside each other: the icon stays. */
+  .controls { container-type: inline-size; }
+  @container (width < 15rem) { .rail-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
   .rail-count { min-width: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--accent-dark); color: var(--on-accent); font-size: .6875rem; line-height: 18px; text-align: center; }
   body.rail-collapsed .app-body { grid-template-columns: 52px minmax(0, 1fr); }
   body.rail-collapsed .app-body > .controls { padding: 8px 6px; align-items: center; overflow: visible; }
@@ -862,7 +858,7 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
 /* Tablets: tighter columns. */
 @media (min-width: 761px) and (max-width: 1099px) {
   #panel-deadlines:not(.agenda-view) .row-detail { padding-left: 24px; }
-  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 20fr) minmax(6.4rem, 13fr) minmax(0, 27fr) minmax(0, 11fr) minmax(0, 12fr) minmax(0, 17fr); }
+  #panel-deadlines { --dl-gap: 8px; --dl-cols: 30px minmax(0, 20fr) minmax(max(132px, 6.4rem), 13fr) minmax(0, 27fr) minmax(0, 11fr) minmax(0, 12fr) minmax(0, 17fr); }
   #panel-deadlines .row-toggle-cell { padding-left: 4px; }
   .row-detail .deadline-grid { grid-auto-columns: minmax(140px, 1fr); }
 }
@@ -905,11 +901,10 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 /* ADR-072: a published deadline the organizers changed. */
 .moved-note, [data-moved] { color: var(--muted); }
 .moved-note { font-size: .75rem; font-weight: 600; }
-.calendar-caption a { color: inherit; text-underline-offset: 2px; }
 
 /* ADR-073: compact deadline rows. The answer comes first (name, time left, what
    is due), tags sit beside the date they qualify, and one toolbar line holds
-   the tabs, the range, the layout and the count. */
+   the question, the range, the layout and the count. */
 .next-line .archival-tag { margin-top: 0; }
 .agenda-view td[data-label="Next milestone"] > .next-summary, .agenda-view td[data-label="Topics"] > .topic-tags { margin-top: 6px; }
 .submission-facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .75rem; }
@@ -923,38 +918,15 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 .tab-toolbar { margin-bottom: 12px; }
 #result-count, .toolbar-actions .link-button { font-size: .8125rem; }
 @media (min-width: 761px) {
-  header { align-items: center; margin-bottom: 14px; padding-bottom: 14px; }
-  .header-actions { margin-top: 0; }
-  .subhead { margin-top: 4px; }
-  .table-tabs { flex-wrap: nowrap; border-bottom: 1px solid var(--line); border-radius: 8px; }
   .tab-toolbar { gap: 8px 14px; }
-  .tab-button { padding: 7px 12px; font-size: .875rem; white-space: nowrap; }
-  .tab-toolbar .starred-toggle { font-size: .8125rem; gap: 6px; white-space: nowrap; }
-  .tab-toolbar .starred-toggle input { width: 16px; height: 16px; flex-basis: 16px; }
   .horizon { flex-wrap: nowrap; font-size: .75rem; }
   .horizon button { min-height: 28px; padding: 2px 9px; }
   .view-switch { gap: 2px; font-size: .75rem; }
   .view-switch button { min-height: 26px; padding: 2px 9px; }
   .toolbar-actions { flex-flow: row nowrap; align-items: center; gap: 10px; }
 }
-/* With starred series the line also holds their controls, so labels shorten. */
-@media (min-width: 1360px) {
-  .tab-toolbar:has(.starred-toggle:not([hidden])) { gap: 8px 7px; }
-  .tab-toolbar:has(.starred-toggle:not([hidden])) .tab-button { padding: 7px 8px; }
-  .tab-toolbar:has(.starred-toggle:not([hidden])) .horizon button { padding: 2px 7px; }
-  .tab-toolbar:has(.starred-toggle:not([hidden])) :is(.horizon-label, .starred-word) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-}
-@media (min-width: 1200px) and (max-width: 1279px) {
-  .tab-toolbar.tab-toolbar { gap: 8px 7px; }
-  .tab-toolbar .tab-button { padding: 7px 8px; }
-  .tab-toolbar .horizon button { padding: 2px 8px; }
-}
-/* The narrowest rail layout: the range buttons drop their visible label. */
 @media (min-width: 1200px) and (max-width: 1359px) {
   #panel-deadlines { --dl-gap: 8px; }
-  .tab-toolbar { gap: 8px 10px; }
-  .tab-button { padding: 7px 10px; }
-  .horizon-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 @media (max-width: 760px) {
   /* The card shows the milestone, then known ranks and rates, without opening. */
@@ -972,7 +944,6 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="true"] .next-summary { display: none; }
   .mobile-cards-ready tr.deadline-group-row[data-mobile-expanded="true"] > td[data-label="Next milestone"] { min-height: 0; }
   .subhead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .calendar-caption { display: none; }
   .tab-shell { margin-top: 12px; }
   .tab-toolbar { gap: 8px; margin-bottom: 10px; }
   .horizon { flex-wrap: nowrap; gap: 5px; }
@@ -1220,6 +1191,85 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .sheet-apply { font-size: .875rem; }
 }
 
+/* ADR-082: the head is one line: the name, what it is for, the two pages, three
+   icons and the calendar. How much of the second part shows depends on the room left
+   beside the name, in the reader's letters; with very large ones the line breaks. */
+.table-tabs { align-self: center; }
+@media (max-width: 760px) { .table-tabs { grid-template-columns: repeat(2, auto); } }
+@media (min-width: 761px) {
+  main { padding-top: 14px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; padding-bottom: 12px; }
+  .brand-copy { container-type: inline-size; display: flex; flex: 1 0 14.25rem; align-items: center; gap: 18px; }
+  .brand-line { flex: none; }
+  .subhead { max-width: 52ch; margin: 0; padding-left: 18px; border-left: 1px solid var(--line); font-size: .75rem; line-height: 1.45; }
+  .subhead b { display: block; color: var(--text); font-size: .875rem; font-weight: 650; }
+  .table-tabs { flex: none; flex-wrap: nowrap; border: 1px solid var(--line-strong); border-radius: 8px; }
+  .tab-button { padding: 7px 12px; font-size: .875rem; white-space: nowrap; }
+  .header-actions { flex: none; flex-wrap: nowrap; align-items: center; gap: 2px; margin: 0 0 0 auto; }
+  .header-actions .header-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .header-button { min-width: 36px; padding: 6px; }
+  .calendar-action { margin-left: 6px; }
+}
+@container (width < 39.5rem) { .subhead span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@container (width < 29.5rem) { .subhead { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (min-width: 761px) and (max-width: 979px) {
+  header { gap: 8px; }
+  .brand-copy { flex-basis: 11.25rem; }
+  .brand-line { gap: 9px; }
+  .brand-mark { width: 34px; height: 34px; }
+  h1 { font-size: 1.375rem; }
+  .tab-button { padding: 7px 8px; font-size: .8125rem; }
+  .header-button { min-width: 32px; }
+  .calendar-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (min-width: 761px) and (max-width: 799px) {  /* one line beside a scrollbar, too */
+  header { gap: 8px 4px; }
+  .brand-copy { flex-basis: 10.5rem; }
+  .brand-line { gap: 7px; }
+  h1 { font-size: 1.25rem; }
+  .tab-button { padding: 7px; }
+}
+
+/* The question stands first above the list and reads as a sentence. Each menu lies over
+   its own words, so the sentence is as wide as what it says. */
+.ask { position: relative; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; font-size: .875rem; line-height: 1.4; }
+.ask > * { white-space: nowrap; }
+.ask > .ask-menu { white-space: normal; }  /* only a name longer than the line breaks */
+.ask-menu { position: relative; display: inline-flex; align-items: center; gap: 3px; padding: 2px 1px 1px 2px; border-bottom: 1.5px solid var(--accent-border); color: var(--accent-dark); font-weight: 650; }
+.ask-menu::after { content: ""; flex: none; width: 12px; height: 12px; background: currentColor; -webkit-mask: var(--chevron) center / contain no-repeat; mask: var(--chevron) center / contain no-repeat; }
+.ask-menu:hover, .ask.is-set .ask-menu { border-bottom-color: var(--accent-dark); }
+.ask-menu:has(select:focus-visible) { border-radius: 3px; outline: 2px solid var(--accent); outline-offset: 2px; }
+.ask-menu select { position: absolute; inset: -5px 0; width: 100%; height: calc(100% + 10px); min-height: 0; margin: 0; padding: 0; font-size: 1rem; opacity: 0; cursor: pointer; }
+#ask-date { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; box-sizing: border-box; width: auto; min-height: 36px; padding: 5px 9px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--raised); color: var(--text); box-shadow: 0 6px 18px var(--shadow); font: 500 1rem/1.3 var(--font-ui); }
+.horizon-label { font-size: .8125rem; }
+/* Beside the rail, and with the two controls for starred series, the line needs its room. */
+@media (min-width: 1200px) and (max-width: 1359px) {
+  .tab-toolbar { gap: 8px 10px; }
+  .horizon-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (min-width: 1360px) and (max-width: 1559px) {
+  .tab-toolbar:has(.starred-toggle:not([hidden])) { gap: 8px 9px; }
+  .tab-toolbar:has(.starred-toggle:not([hidden])) .horizon-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+/* Starred is a switch of the list like the ranges, so it looks like them. */
+.tab-toolbar .starred-toggle { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 28px; box-sizing: border-box; padding: 2px 10px 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--raised); color: var(--text); font-size: .75rem; font-weight: 600; line-height: 1.4; white-space: nowrap; cursor: pointer; }
+.tab-toolbar .starred-toggle:hover { border-color: var(--accent); }
+.tab-toolbar .starred-toggle svg { width: 14px; height: 14px; fill: var(--star, currentColor); }
+.tab-toolbar .starred-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tab-toolbar .starred-toggle:has(:checked) { border-color: var(--accent-dark); background: var(--accent-dark); color: var(--on-accent); }
+.tab-toolbar .starred-toggle:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The answer of a row, under the time left. */
+.spare { display: block; margin-top: 3px; color: var(--accent-dark); font-size: .6875rem; font-weight: 600; line-height: 1.3; }
+.spare.is-close { color: var(--muted); }
+.is-away .time-left { color: var(--muted); }
+.is-away .time-left[data-mark]::before { background: var(--line-strong); }
+.is-away .time-left[data-mark="estimate"]::before { border-color: var(--line-strong); background: none; }
+@media (max-width: 760px) {
+  .ask { flex: 1 1 100%; gap: 4px 6px; font-size: 1rem; }
+  .ask-menu { padding-block: 6px 4px; }
+  .tab-toolbar .starred-toggle { min-height: 36px; font-size: .8125rem; }
+}
+
 /* ADR-080: the marks say what is published and what is our estimate, so they stay on
    paper, where browsers leave out backgrounds, and in high contrast, where the system's
    colours replace the page's. Last in the file: these rules cover every mark above. */
@@ -1228,6 +1278,8 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .time-left[data-mark]::before { forced-color-adjust: none; border: 1.75px solid CanvasText; background: CanvasText; }
   .time-left[data-mark="estimate"]::before { background: Canvas; }
   .time-left[data-urgency="final"] { border: 1px solid CanvasText; }
+  .ask-menu::after { forced-color-adjust: none; background: CanvasText; }
+  .tab-toolbar .starred-toggle:has(:checked) { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
   .shapes i:nth-child(n), .row-detail .deadline-grid-row::before { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; box-shadow: none; }
   .row-detail .deadline-grid-row.is-estimate::before { background: Canvas; }
   .row-detail .deadline-grid-row.is-next::before { box-shadow: none; }

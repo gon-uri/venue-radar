@@ -103,9 +103,14 @@ additions, not from an older session entry or a filtered website screenshot.
   phones too; an empty time range names the next venue; Back undoes one choice at a
   time. The list stands in its final order in the file, so it no longer moves while
   the page loads, except that a venue for registered papers only joins it then.
+- One question above the list (ADR-082, 2027-01-02): "I have a [full paper] ready [on
+  Mar 15]" lists the venues where that works, and each row says how well: days to
+  spare, due that day, register first, may close first. Plan B is the same question
+  for the day after a decision, in the venue's own field or in every field. The page
+  head is one line from 761px. Phones keep their head until the phone step.
 - Header actions are Share on X, Star the repo and a Subscribe to calendar menu
   (Google/Apple/copy-link/download for submissions, all events, conference
-  dates, any topic or series), with its caption below. Neither social action
+  dates, any topic or series). Neither social action
   posts/stars automatically. Per-edition downloads and a Series feed link stay
   in Conferences & Map, not deadline rows.
 - Confirmed exact cutoffs show their clock ("23:59 AoE") and the viewer's local
@@ -132,7 +137,7 @@ additions, not from an older session entry or a filtered website screenshot.
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
 - Only steps still open (ADR-078, 2027-01-02): search descriptions name a
   required abstract first, skip closed tracks and turn to the next edition when
-  a call has closed; a Plan B row shows the first step after the decision; an
+  a call has closed; an
   estimate that passes reads "any day" for 14 days before the venue counts as
   closed; estimated calendar events last a whole day.
 - Small finishes (ADR-076, 2026-12-31): timed calendar events end at the

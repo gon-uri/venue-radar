@@ -327,6 +327,7 @@ const ownFormatter = new Intl.DateTimeFormat("en", {
   weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
 const ownHourFormatter = new Intl.DateTimeFormat("en", { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const hourFormatter = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const zoneFormatters = ["en-US", "en-GB"].map((tag) => new Intl.DateTimeFormat(tag, { hour: "numeric", timeZoneName: "short" }));
 function ownTime(time) {
   const names = zoneFormatters.map((format) => format.formatToParts(time).find((part) => part.type === "timeZoneName")?.value || "");
@@ -350,9 +351,10 @@ function submissionTag(state, now) {
 }
 function submissionFacts(state, now) {
   if (!state.action) return [];
-  if (state.kind === "registered") return [["Deadline", state.action.estimated ? "estimated" : "confirmed"], ["Open to", "papers registered in time"]];
-  const site = state.kind === "open" ? "open"
-    : state.kind === "scheduled" ? `opens ${openingDay(state.action, now)}` : "opening not verified";
+  const kind = state.site || state.kind;  // a venue that does not answer the question keeps its own facts
+  if (kind === "registered") return [["Deadline", state.action.estimated ? "estimated" : "confirmed"], ["Open to", "papers registered in time"]];
+  const site = kind === "open" ? "open"
+    : kind === "scheduled" ? `opens ${openingDay(state.action, now)}` : "opening not verified";
   return [["Deadline", state.action.estimated ? "estimated" : "confirmed"], ["Submission site", site]];
 }
 
@@ -360,23 +362,51 @@ function submissionFacts(state, now) {
 // closed (ADR-080). A much longer gap means a review in between: that stage is
 // for invited authors, so the venue counts as closed.
 const REGISTERED_GAP_DAYS = 31;
+const closeTogether = (gate, paper) => Math.floor((paper.time - gate.time) / DAY_MS) <= REGISTERED_GAP_DAYS;
 function registeredRoutes(details, now, types) {
   return details.filter((paper) => types.has(paper.type) && !paper.gate_for && !stepIsOver(paper, now)).flatMap((paper) => {
     const gate = details.filter((step) => step.gate_for === paper.type && !step.estimated && step.time <= now)
       .sort((a, b) => b.time - a.time)[0];
-    const near = gate && Math.floor((paper.time - gate.time) / DAY_MS) <= REGISTERED_GAP_DAYS;
-    return near ? [{ ...paper, overdue: paper.time <= now, gate }] : [];
+    return gate && closeTogether(gate, paper) ? [{ ...paper, overdue: paper.time <= now, gate }] : [];
   }).sort((a, b) => latestTime(a) - latestTime(b));
 }
 
 // Ranks and acceptance rates describe main papers. When a venue still takes
 // new work but no main papers, this is the step that closed the last of them.
-// "isOver" decides what counts as over: today, or at the decision of a Plan B.
+// "isOver(step, paper)" decides what counts as over: today, or on the day of the question.
 const RANKED_TYPES = new Set(["full_paper", "regular_paper", "journal_paper"]);
 function mainPapersClosedBy(details, isOver) {
   const closing = details.filter((item) => RANKED_TYPES.has(item.type) && !item.gate_for).map((paper) => details
-    .filter((step) => (step === paper || step.gate_for === paper.type) && isOver(step)).sort((a, b) => a.time - b.time)[0]);
+    .filter((step) => (step === paper || step.gate_for === paper.type) && isOver(step, paper)).sort((a, b) => a.time - b.time)[0]);
   return closing.length && closing.every(Boolean) ? closing.sort((a, b) => b.time - a.time)[0] : null;
+}
+
+// The next step of every route that still takes new work, the one due first in front.
+function openSteps(details, now, types) {
+  return details.filter((deadline) => types.has(deadline.type) && !deadline.gate_for).flatMap((deadline) => {
+    const gates = details.filter((item) => item.gate_for === deadline.type);
+    if ([deadline, ...gates].some((step) => stepIsOver(step, now))) return [];
+    const step = gates.sort((a, b) => a.time - b.time)[0] || deadline;
+    return [{ ...step, uncertain: [deadline, ...gates].some((item) => item.estimated), overdue: step.time <= now }];
+  }).sort((a, b) => latestTime(a) - latestTime(b));  // a passed estimate never hides a track that is due sooner
+}
+
+function stepState(action, now) {
+  const { uncertain: estimated, overdue } = action;
+  const opensAt = Date.parse(action.opens_at);
+  const scheduled = opensAt > now;
+  const open = !scheduled && (opensAt <= now ||
+    (action.open_observed_on && Date.parse(`${action.open_observed_on}T00:00:00Z`) <= now));
+  return {
+    kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
+    description: overdue ? "Our estimated date has passed, but the organizers had not published one when we last checked."
+      : estimated ? ""  // the row itself says so, and explains it beside the weeks
+      : open ? "Opening evidence is recorded for this submission step."
+      : scheduled ? `This submission step opens ${describeInstant(opensAt)}; the countdown targets its deadline.`
+      : "",
+    action,
+    milestone: action,
+  };
 }
 
 function computeSubmissionState(details, conferenceStart, conferenceEnd, confidence, now, types) {
@@ -401,34 +431,9 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
   // Closed and unannounced routes retain a chronological schedule fallback.
   const scheduleMilestone = milestones.filter((item) => item.time > now)
     .sort((a, b) => a.time - b.time)[0] || null;
-  const submissions = details.filter((deadline) =>
-    types.has(deadline.type) && !deadline.gate_for
-  );
-  const opportunities = submissions.flatMap((deadline) => {
-    const gates = details.filter((item) => item.gate_for === deadline.type);
-    if ([deadline, ...gates].some((step) => stepIsOver(step, now))) return [];
-    const step = gates.sort((a, b) => a.time - b.time)[0] || deadline;
-    return [{ ...step, uncertain: [deadline, ...gates].some((item) => item.estimated), overdue: step.time <= now }];
-  }).sort((a, b) => latestTime(a) - latestTime(b));  // a passed estimate never hides a track that is due sooner
-  const action = opportunities[0];
-  if (action) {
-    const { uncertain: estimated, overdue } = action;
-    const opensAt = Date.parse(action.opens_at);
-    const scheduled = opensAt > now;
-    const open = !scheduled && (opensAt <= now ||
-      (action.open_observed_on && Date.parse(`${action.open_observed_on}T00:00:00Z`) <= now));
-    return {
-      kind: estimated ? "estimated" : open ? "open" : scheduled ? "scheduled" : "opportunity",
-      description: overdue ? "Our estimated date has passed, but the organizers had not published one when we last checked."
-        : estimated ? ""  // the row itself says so, and explains it beside the weeks
-        : open ? "Opening evidence is recorded for this submission step."
-        : scheduled ? `This submission step opens ${describeInstant(opensAt)}; the countdown targets its deadline.`
-        : "",
-      action,
-      milestone: action,
-    };
-  }
-  if (submissions.length === 0) {
+  const action = openSteps(details, now, types)[0];
+  if (action) return stepState(action, now);
+  if (!details.some((deadline) => types.has(deadline.type) && !deadline.gate_for)) {
     return { kind: "unknown", milestone: scheduleMilestone };
   }
   const registered = registeredRoutes(details, now, types)[0];
@@ -446,13 +451,77 @@ function computeSubmissionState(details, conferenceStart, conferenceEnd, confide
   };
 }
 
-// What is left of a schedule for a paper that is free from a given time on: a
-// route goes with its required first step, whichever closes first (ADR-064).
-function routesAfter(details, time, types) {
-  const gone = new Set(details.filter((route) => types.has(route.type) && !route.gate_for
-    && details.some((step) => (step === route || step.gate_for === route.type) && step.time <= time))
-    .map((route) => route.type));
+// ---- "I have a full paper ready on March 15" (ADR-082). An ask holds the types that
+// kind of submission goes to and, unless it is ready now, the day on the reader's
+// calendar: "day" is noon UTC of it, like officialDay, and "from" the moment it begins.
+function readyOn(iso, now) {
+  const [, year, month, date] = /^(\d{4})-(\d\d)-(\d\d)$/.exec(iso || "")?.map(Number) || [];
+  if (!year) return null;
+  const from = new Date(year, month - 1, date);
+  if (from.getMonth() !== month - 1 || from.getDate() !== date || from <= now) return null;
+  if (from - now > 5 * 366 * DAY_MS) return null;  // a slip of the keyboard, such as 3027
+  return { day: Date.UTC(year, month - 1, date, 12), from: from.getTime() };
+}
+
+// A step counts while it is still open as that day begins. Without a published hour
+// the organizers' own day decides.
+const reaches = (step, ask) => (step.estimated || step.approximate_time ? officialDay(step) >= ask.day : step.time > ask.from);
+
+// A paper needs its own step on that day or later. A required first step may close
+// before: an abstract is registered while the paper is being written. It may not in a
+// Plan B (ask.strict), since the paper is under review elsewhere until the decision,
+// nor when a review lies between the two steps.
+function missesDay(step, paper, ask) {
+  return !reaches(step, ask) && (step === paper || Boolean(ask.strict) || !closeTogether(step, paper));
+}
+function routesFor(details, ask, types) {
+  const gone = new Set(details.filter((paper) => types.has(paper.type) && !paper.gate_for
+    && details.some((step) => (step === paper || step.gate_for === paper.type) && missesDay(step, paper, ask)))
+    .map((paper) => paper.type));
   return details.filter((step) => !gone.has(step.type) && !gone.has(step.gate_for));
+}
+
+// The state of a venue for an ask. state.paper is set when its required first step
+// closes before the day. A venue that drops out says why: "early" when its last route
+// closes before the day (state.last is that deadline, or the first step that closes too
+// soon), "other" when it only takes other kinds of submission.
+function answerState(details, { start, end, confidence }, now, ask, allTypes) {
+  const state = (list, types) => computeSubmissionState(list, start, end, confidence, now, types);
+  // Papers registered in time are no answer after a rejection: the rejected one was not among them.
+  const taken = (found) => (found.kind === "registered" && ask.strict ? { kind: "closed", milestone: found.milestone } : found);
+  const answer = taken(state(ask.day ? routesFor(details, ask, ask.types) : details, ask.types));
+  if (answer.action) {
+    const first = ask.day && !reaches(answer.action, ask);
+    return first ? { ...answer, paper: details.find((item) => item.type === answer.action.gate_for) } : answer;
+  }
+  if (!["closed", "unknown"].includes(answer.kind)) return answer;
+  const sooner = ask.day ? openSteps(details, now, ask.types).pop() : null;
+  const away = (found, kind) => ({ ...found, kind, site: found.kind });
+  if (sooner) {
+    const paper = details.find((item) => item.type === sooner.gate_for);
+    return { ...away(stepState(sooner, now), "early"), last: paper && !reaches(paper, ask) ? paper : sooner };
+  }
+  const today = state(details, allTypes);
+  if (today.kind === "registered") return { kind: "closed", milestone: today.milestone };
+  return today.action ? away(today, "other") : today;
+}
+
+// The line under the time left: the days between the chosen day, or the decision of a
+// Plan B, and the step, counted on the calendar as both are printed; "~" where one of
+// them is our estimate. A step that closes on the reader's own clock a day later than it
+// is printed, or earlier, says when: an AoE deadline ends at noon of the next day in Europe.
+function spareText(state, ask) {
+  const step = state.action;
+  if (state.paper) return "register first";
+  if (step.estimated && officialDay(step) - WINDOW_BEFORE_DAYS * DAY_MS < ask.day) return "may close first";
+  const days = Math.round((officialDay(step) - (ask.decided || ask.day)) / DAY_MS);
+  const span = `${step.estimated || ask.around ? "~" : ""}${plural(days, "day")}`;
+  if (ask.decided && days > 0) return `${span} after it`;
+  const own = new Date(step.time);
+  const thatDay = !step.estimated && !step.approximate_time && Date.UTC(own.getFullYear(), own.getMonth(), own.getDate(), 12) === ask.day;
+  if (thatDay && !ask.decided) return `until ${hourFormatter.format(own)} that day`;
+  if (ask.decided || days < 0) return `until ${ownHourFormatter.format(own)}`;
+  return days ? `${span} to spare` : "due that day";
 }
 
 // The decision a reader is waiting for: the next one ahead, since some venues

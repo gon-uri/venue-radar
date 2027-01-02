@@ -15,6 +15,9 @@
 - Lucide static 0.468.0 download, globe and calendar-plus icons: ISC license, including the MIT-licensed
   Feather-derived material identified in `assets/vendor/Lucide-LICENSE`.
   [Source](https://github.com/lucide-icons/lucide/tree/0.468.0).
+- Octicons `mark-github` icon: Copyright GitHub Inc., MIT, license in
+  `assets/vendor/Octicons-LICENSE`. [Source](https://github.com/primer/octicons).
+  It marks the link to the repository; GitHub's name and logo remain its trademarks.
 - Natural Earth 1:110m land geography: public domain.
   [Terms](https://www.naturalearthdata.com/about/terms-of-use/),
   [source dataset](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson).

@@ -24,10 +24,10 @@ Browser/Python checks verify copy and new-tab protections without posting.
 The Star the repo link opens gon-uri/venue-radar on GitHub; the visitor decides
 whether to star it. Existing footer follow/star links remain available.
 
-Header actions are ordered Share on X, Star the repo, then Subscribe to calendar
-(ADR-039). "Auto-updating .ics feeds" appears below the last button. Buttons
-align along the top on desktop; mobile wraps them while keeping the calendar
-menu last/rightmost. Its menu wording is recorded in [site copy](site_copy.md).
+Header actions are ordered theme, Share on X, Star the repo (GitHub's mark, ADR-082),
+then Subscribe to calendar (ADR-039). They share one line with the name and the two
+tabs from 761px; mobile wraps them while keeping the calendar menu last/rightmost.
+Its menu wording is recorded in [site copy](site_copy.md).
 
 The favicon is maintained separately in `assets/favicon.svg`: radar arcs,
 sweep and location dot on opaque white. It is embedded in generated HTML and

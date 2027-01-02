@@ -3,19 +3,21 @@
 document.querySelectorAll(".schedule").forEach((table) => {
   const now = Date.now();
   const open = [];
+  const closed = new Set();  // papers whose required first step is over
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
     const { type, gateFor, instant, until } = row.dataset;
     const grace = Number(row.dataset.grace);
     if (stepIsOver({ time: Date.parse(until), grace }, now)) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
+      closed.add(gateFor);
     } else {
       open.push({ row, type, gateFor, grace, time: Date.parse(instant), overdue: Date.parse(until) <= now });
     }
   });
   const featured = table.closest(".is-featured");
   // As in the list: what is due first at the latest, and a paper after its required first step.
-  const next = open.filter((step) => !open.some((gate) => gate.gateFor === step.type))
+  const next = open.filter((step) => !open.some((gate) => gate.gateFor === step.type) && !(step.overdue && closed.has(step.type)))
     .sort((a, b) => latestTime(a) - latestTime(b))[0];
   if (!featured || !next) return;
   const { row, overdue, time } = next;

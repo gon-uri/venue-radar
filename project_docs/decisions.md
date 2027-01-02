@@ -2057,10 +2057,10 @@ explicit refinements take precedence. Current rules live in
      after the decision (`routesAfter` in `logic.js`). Countdown and "Open now"
      still count from today. The set of venues is unchanged while the decision is
      ahead; once it has passed, only venues with a paper step open today are
-     listed. A link to one edition ends the Plan B and counts from today. The
-     decision day is the organizers' own day, and the decision is the next one
-     ahead: a second cycle or a final round counts (`DECISION_TYPES`; FORC,
-     IPCAI).
+     listed. A link to a venue the Plan B hides ends it, and links count from
+     today. The decision day is the organizers' own day, and the decision is the
+     next one ahead: a second cycle or a final round counts (`DECISION_TYPES`;
+     FORC, IPCAI).
   3. An estimated submission step stays open for 14 days after its date, but
      not into the meeting, nor past the published paper date behind a required
      first step. The generator sets the number of days (`_grace_days` in

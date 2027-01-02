@@ -69,6 +69,8 @@ export async function checkPassedEstimates(page, url) {
   assert.match(await venueLine('recsys', '2027-04-20'), /: any day now$/);
   // As in the list, a passed estimate gives way to a track that is due sooner.
   assert.match(await venueLine('mtns', '2028-02-10'), /^Extended abstract submission.*: ~4 days left$/);
+  // Once the required first step is over, its paper is no longer expected any day.
+  assert.match(await venueLine('recsys', '2027-04-30'), /^Main-track paper notification: .* left$/);
   // Only submission steps get extra days: not a decision, and never into the meeting.
   assert.match(await venueLine('icdl', '2027-05-25'), /^Late-breaking result.* left$/, 'Its estimated decision was May 21');
   await day('2027-10-02');

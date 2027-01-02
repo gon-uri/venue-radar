@@ -570,18 +570,19 @@ END:VEVENT
 BEGIN:VEVENT
 UID:snl-2027-deadline-symposium-proposal@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270321T105900Z
-DTEND:20270321T115900Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
 SUMMARY:SNL 2027 (est.) · Symposium proposals (organizer-led\; organizer m
  ust be an SNL member)
 DESCRIPTION:Annual Meeting of the Society for the Neurobiology of Language\
  nMeeting: 2027-09-24 to 2027-09-27\, Hong Kong\, China\nStatus: estimated
  \, checked 2026-10-31. Check the organizer's call before relying on it.\n
- Deadline: March 20\, 2027 23:59 AoE\, when this event ends\nFormat: Abstr
- act-based (peer-reviewed 500-word slide/poster abstracts printed in the m
- eeting program\; no paper proceedings)\; Archival option: No (est.)\nPrev
- ious edition's page: https://2026.neurolang.org/symposium-submissions/\nV
- enue Radar: https://gon-uri.github.io/venue-radar/#snl-2027
+ Estimated day only. Check the organizer's call for the real date and time
+ .\nFormat: Abstract-based (peer-reviewed 500-word slide/poster abstracts 
+ printed in the meeting program\; no paper proceedings)\; Archival option:
+  No (est.)\nPrevious edition's page: https://2026.neurolang.org/symposium
+ -submissions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#snl-20
+ 27
 CATEGORIES:Neuroimaging & Brain Mapping,EEG/MEG & Neural Signals,Cognitive 
  Science & Computational Cognition,Systems & Experimental Neuroscience
 URL:https://2026.neurolang.org/symposium-submissions/
@@ -589,18 +590,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iva-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270329T105900Z
-DTEND:20270329T115900Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
 SUMMARY:IVA 2027 (est.) · Full-paper abstract submission (required first s
  tep)
 DESCRIPTION:ACM International Conference on Intelligent Virtual Agents\nMee
  ting: 2027-09-12 to 2027-09-15\, Reykjavik\, Iceland\nStatus: estimated\,
-  checked 2027-01-02. Check the organizer's call before relying on it.\nDe
- adline: March 28\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-b
- ased / ACM Digital Library proceedings (2026 format)\; poster extended ab
- stracts\; Archival option: Yes (est.)\nPrevious edition's page: https://w
- eb.archive.org/web/20260203041035/https://iva.acm.org/2026/\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#iva-2027
+  checked 2027-01-02. Check the organizer's call before relying on it.\nEs
+ timated day only. Check the organizer's call for the real date and time.\
+ nFormat: Paper-based / ACM Digital Library proceedings (2026 format)\; po
+ ster extended abstracts\; Archival option: Yes (est.)\nPrevious edition's
+  page: https://web.archive.org/web/20260203041035/https://iva.acm.org/202
+ 6/\nVenue Radar: https://gon-uri.github.io/venue-radar/#iva-2027
 CATEGORIES:Autonomous Agents & Multiagent Systems,Human-AI Interaction & De
  ployment,Natural Language Processing & LLMs
 URL:https://web.archive.org/web/20260203041035/https://iva.acm.org/2026/
@@ -631,10 +632,10 @@ SUMMARY:CogSci 2027 (est.) · Decision notifications (early April\; day not
 DESCRIPTION:Annual Meeting of the Cognitive Science Society\nMeeting: 2027-
  07-28 to 2027-07-31\, Bilbao\, Spain\nStatus: estimated\, checked 2027-01
  -02. Check the organizer's call before relying on it.\nEstimated day only
- \; no cutoff hour stored. Check the organizer's call for the real date an
- d time.\nFormat: Paper-based / abstract presentations\; Archival option: 
- No\nOfficial source: https://cognitivesciencesociety.org/submissions/\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#cogsci-2027
+ . Check the organizer's call for the real date and time.\nFormat: Paper-b
+ ased / abstract presentations\; Archival option: No\nOfficial source: htt
+ ps://cognitivesciencesociety.org/submissions/\nVenue Radar: https://gon-u
+ ri.github.io/venue-radar/#cogsci-2027
 CATEGORIES:Cognitive Science & Computational Cognition,Computational Neuros
  cience,Machine Learning,Natural Language Processing & LLMs
 URL:https://cognitivesciencesociety.org/submissions/
@@ -642,20 +643,54 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iva-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270405T105900Z
-DTEND:20270405T115900Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
 SUMMARY:IVA 2027 (est.) · Full paper submission
 DESCRIPTION:ACM International Conference on Intelligent Virtual Agents\nMee
  ting: 2027-09-12 to 2027-09-15\, Reykjavik\, Iceland\nStatus: estimated\,
-  checked 2027-01-02. Check the organizer's call before relying on it.\nDe
- adline: April 4\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-ba
- sed / ACM Digital Library proceedings (2026 format)\; poster extended abs
- tracts\; Archival option: Yes (est.)\nPrevious edition's page: https://we
- b.archive.org/web/20260203041035/https://iva.acm.org/2026/\nVenue Radar: 
- https://gon-uri.github.io/venue-radar/#iva-2027
+  checked 2027-01-02. Check the organizer's call before relying on it.\nEs
+ timated day only. Check the organizer's call for the real date and time.\
+ nFormat: Paper-based / ACM Digital Library proceedings (2026 format)\; po
+ ster extended abstracts\; Archival option: Yes (est.)\nPrevious edition's
+  page: https://web.archive.org/web/20260203041035/https://iva.acm.org/202
+ 6/\nVenue Radar: https://gon-uri.github.io/venue-radar/#iva-2027
 CATEGORIES:Autonomous Agents & Multiagent Systems,Human-AI Interaction & De
  ployment,Natural Language Processing & LLMs
 URL:https://web.archive.org/web/20260203041035/https://iva.acm.org/2026/
+END:VEVENT
+BEGIN:VEVENT
+UID:smc-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270409T105900Z
+DTEND:20270409T115900Z
+SUMMARY:SMC 2027 · Regular\, special-session and workshop papers
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nDeadline: April 8\, 2027 23:59 AoE\, wh
+ en this event ends\nFormat: Paper-based\; Archival option: Yes (est.)\nOf
+ ficial source: https://ieee-smc2027.org/submissions\nVenue Radar: https:/
+ /gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/submissions
+END:VEVENT
+BEGIN:VEVENT
+UID:smc-2027-deadline-short-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline (not in the 2027
+  call so far)
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : estimated\, checked 2027-01-02. Check the organizer's call before relyi
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious
+  edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenue Radar
+ : https://gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://www.ieeesmc2026.org/Important-Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:ccn-2027-deadline-notification@scientific-conference-calendar
@@ -673,24 +708,6 @@ DESCRIPTION:Conference on Cognitive Computational Neuroscience\nMeeting: 20
 CATEGORIES:Computational Neuroscience,Deep Representation Learning,Neuroima
  ging & Brain Mapping,Machine Learning
 URL:https://www.ccneuro.org/dates-and-deadlines/
-END:VEVENT
-BEGIN:VEVENT
-UID:smc-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:SMC 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only\; no cutoff hour stored. Check the o
- rganizer's call for the real date and time.\nFormat: Paper-based\; Archiv
- al option: Yes (est.)\nPrevious edition's page: https://www.ieeesmc2026.o
- rg/Important-Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#s
- mc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
 END:VEVENT
 BEGIN:VEVENT
 UID:acl-2027-deadline-notification@scientific-conference-calendar
@@ -749,38 +766,21 @@ CATEGORIES:Artificial Life & Adaptive Systems,Complex Systems & Network Sci
 URL:https://alife.vscht.cz/call-papers
 END:VEVENT
 BEGIN:VEVENT
-UID:smc-2027-deadline-short-paper@scientific-conference-calendar
+UID:snl-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
-SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only\; no cutoff hour stored. Check the o
- rganizer's call for the real date and time.\nFormat: Paper-based\; Archiv
- al option: Yes (est.)\nPrevious edition's page: https://www.ieeesmc2026.o
- rg/Important-Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#s
- mc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:snl-2027-deadline-abstract@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART:20270518T105900Z
-DTEND:20270518T115900Z
 SUMMARY:SNL 2027 (est.) · Slide/poster abstract submission (first author m
  ust be an SNL member)
 DESCRIPTION:Annual Meeting of the Society for the Neurobiology of Language\
  nMeeting: 2027-09-24 to 2027-09-27\, Hong Kong\, China\nStatus: estimated
  \, checked 2026-10-31. Check the organizer's call before relying on it.\n
- Deadline: May 17\, 2027 23:59 AoE\, when this event ends\nFormat: Abstrac
- t-based (peer-reviewed 500-word slide/poster abstracts printed in the mee
- ting program\; no paper proceedings)\; Archival option: No (est.)\nPrevio
- us edition's page: https://2026.neurolang.org/abstract-submissions/\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#snl-2027
+ Estimated day only. Check the organizer's call for the real date and time
+ .\nFormat: Abstract-based (peer-reviewed 500-word slide/poster abstracts 
+ printed in the meeting program\; no paper proceedings)\; Archival option:
+  No (est.)\nPrevious edition's page: https://2026.neurolang.org/abstract-
+ submissions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#snl-202
+ 7
 CATEGORIES:Neuroimaging & Brain Mapping,EEG/MEG & Neural Signals,Cognitive 
  Science & Computational Cognition,Systems & Experimental Neuroscience
 URL:https://2026.neurolang.org/abstract-submissions/
@@ -857,6 +857,22 @@ URL:https://www.sfn.org/meetings/neuroscience-2027/general-information/date
  s-and-deadlines
 END:VEVENT
 BEGIN:VEVENT
+UID:smc-2027-deadline-notification@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:SMC 2027 · Paper acceptance notification
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nCutoff time unannounced: official deadl
+ ine day only. Verify the organizer's submission portal.\nFormat: Paper-ba
+ sed\; Archival option: Yes (est.)\nOfficial source: https://ieee-smc2027.
+ org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:naacl-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270601
@@ -922,11 +938,11 @@ SUMMARY:IVA 2027 (est.) · Final full-paper acceptance notification
 DESCRIPTION:ACM International Conference on Intelligent Virtual Agents\nMee
  ting: 2027-09-12 to 2027-09-15\, Reykjavik\, Iceland\nStatus: estimated\,
   checked 2027-01-02. Check the organizer's call before relying on it.\nEs
- timated day only\; no cutoff hour stored. Check the organizer's call for 
- the real date and time.\nFormat: Paper-based / ACM Digital Library procee
- dings (2026 format)\; poster extended abstracts\; Archival option: Yes (e
- st.)\nPrevious edition's page: https://iva.acm.org/2026/\nVenue Radar: ht
- tps://gon-uri.github.io/venue-radar/#iva-2027
+ timated day only. Check the organizer's call for the real date and time.\
+ nFormat: Paper-based / ACM Digital Library proceedings (2026 format)\; po
+ ster extended abstracts\; Archival option: Yes (est.)\nPrevious edition's
+  page: https://iva.acm.org/2026/\nVenue Radar: https://gon-uri.github.io/
+ venue-radar/#iva-2027
 CATEGORIES:Autonomous Agents & Multiagent Systems,Human-AI Interaction & De
  ployment,Natural Language Processing & LLMs
 URL:https://iva.acm.org/2026/
@@ -934,18 +950,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iva-2027-deadline-poster@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270623T105959Z
-DTEND:20270623T115959Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
 SUMMARY:IVA 2027 (est.) · Poster track extended abstract (independent of t
  he paper track)
 DESCRIPTION:ACM International Conference on Intelligent Virtual Agents\nMee
  ting: 2027-09-12 to 2027-09-15\, Reykjavik\, Iceland\nStatus: estimated\,
-  checked 2027-01-02. Check the organizer's call before relying on it.\nDe
- adline: June 22\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-ba
- sed / ACM Digital Library proceedings (2026 format)\; poster extended abs
- tracts\; Archival option: Yes (est.)\nPrevious edition's page: https://iv
- a.acm.org/2026/call-for-poster/\nVenue Radar: https://gon-uri.github.io/v
- enue-radar/#iva-2027
+  checked 2027-01-02. Check the organizer's call before relying on it.\nEs
+ timated day only. Check the organizer's call for the real date and time.\
+ nFormat: Paper-based / ACM Digital Library proceedings (2026 format)\; po
+ ster extended abstracts\; Archival option: Yes (est.)\nPrevious edition's
+  page: https://iva.acm.org/2026/call-for-poster/\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#iva-2027
 CATEGORIES:Autonomous Agents & Multiagent Systems,Human-AI Interaction & De
  ployment,Natural Language Processing & LLMs
 URL:https://iva.acm.org/2026/call-for-poster/
@@ -970,37 +986,20 @@ URL:https://humanbrainmapping.org/ohbm-2027/
 LOCATION:Toronto\, Canada
 END:VEVENT
 BEGIN:VEVENT
-UID:smc-2027-deadline-notification@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270628
-DTEND;VALUE=DATE:20270629
-SUMMARY:SMC 2027 (est.) · Regular paper acceptance notification
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only\; no cutoff hour stored. Check the o
- rganizer's call for the real date and time.\nFormat: Paper-based\; Archiv
- al option: Yes (est.)\nPrevious edition's page: https://www.ieeesmc2026.o
- rg/Important-Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#s
- mc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:bernstein-conference-2027-deadline-abstract@scientific-conference-calen
  dar
 DTSTAMP:19700101T000000Z
-DTSTART:20270701T120000Z
-DTEND:20270701T130000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
 SUMMARY:Bernstein Conference 2027 (est.) · Abstract submission deadline
 DESCRIPTION:Bernstein Conference\nMeeting: 2027-09-15 to 2027-09-18\, Lausa
  nne\, Switzerland\nStatus: estimated\, checked 2026-11-14. Check the orga
- nizer's call before relying on it.\nDeadline: July 1\, 2027 15:00 UTC+2\,
-  when this event ends\nFormat: Abstract-based / talks selective\; Archiva
- l option: No (est.)\nOfficial source: https://bernstein-network.de/en/ber
- nstein-conference/general-information/important-dates-faq/\nVenue Radar: 
- https://gon-uri.github.io/venue-radar/#bernstein-conference-2027
+ nizer's call before relying on it.\nEstimated day only. Check the organiz
+ er's call for the real date and time.\nFormat: Abstract-based / talks sel
+ ective\; Archival option: No (est.)\nOfficial source: https://bernstein-n
+ etwork.de/en/bernstein-conference/general-information/important-dates-faq
+ /\nVenue Radar: https://gon-uri.github.io/venue-radar/#bernstein-conferen
+ ce-2027
 CATEGORIES:Computational Neuroscience,EEG/MEG & Neural Signals,Machine Lear
  ning,Time Series & Sequential Data
 URL:https://bernstein-network.de/en/bernstein-conference/general-informatio
@@ -1053,18 +1052,34 @@ CATEGORIES:Neuromorphic & Brain-inspired Computing,Computational Neuroscien
 URL:https://meetings.cshl.edu/meetings.aspx?meet=NAISYS&year=27
 END:VEVENT
 BEGIN:VEVENT
+UID:smc-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270716T105900Z
+DTEND:20270716T115900Z
+SUMMARY:SMC 2027 · Camera-ready deadline
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nDeadline: July 15\, 2027 23:59 AoE\, wh
+ en this event ends\nFormat: Paper-based\; Archival option: Yes (est.)\nOf
+ ficial source: https://ieee-smc2027.org/\nVenue Radar: https://gon-uri.gi
+ thub.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/
+END:VEVENT
+BEGIN:VEVENT
 UID:inlg-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270716T105959Z
-DTEND:20270716T115959Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
 SUMMARY:INLG 2027 (est.) · Long and short paper direct submission
 DESCRIPTION:International Natural Language Generation Conference\nMeeting: 
  2027-10-17 to 2027-10-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nDeadl
- ine: July 15\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-based
-  / ACL Anthology proceedings\; Archival option: Yes (est.)\nPrevious edit
- ion's page: https://2026.inlgmeeting.org/calls.html\nVenue Radar: https:/
- /gon-uri.github.io/venue-radar/#inlg-2027
+ ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / ACL Anthology proceedings\; Archival option: Yes (est
+ .)\nPrevious edition's page: https://2026.inlgmeeting.org/calls.html\nVen
+ ue Radar: https://gon-uri.github.io/venue-radar/#inlg-2027
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://2026.inlgmeeting.org/calls.html
 END:VEVENT
@@ -1139,16 +1154,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:inlg-2027-deadline-commitment@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270806T105959Z
-DTEND:20270806T115959Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
 SUMMARY:INLG 2027 (est.) · Commitment of ARR-reviewed papers
 DESCRIPTION:International Natural Language Generation Conference\nMeeting: 
  2027-10-17 to 2027-10-21 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nDeadl
- ine: August 5\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-base
- d / ACL Anthology proceedings\; Archival option: Yes (est.)\nPrevious edi
- tion's page: https://2026.inlgmeeting.org/calls.html\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#inlg-2027
+ ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / ACL Anthology proceedings\; Archival option: Yes (est
+ .)\nPrevious edition's page: https://2026.inlgmeeting.org/calls.html\nVen
+ ue Radar: https://gon-uri.github.io/venue-radar/#inlg-2027
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://2026.inlgmeeting.org/calls.html
 END:VEVENT
@@ -1181,11 +1196,10 @@ SUMMARY:INLG 2027 (est.) · Paper acceptance notification
 DESCRIPTION:International Natural Language Generation Conference\nMeeting: 
  2027-10-17 to 2027-10-21 (est.)\, To be announced\nStatus: estimated\, ch
  ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Paper-based / ACL Anthology proceedings\; A
- rchival option: Yes (est.)\nPrevious edition's page: https://2026.inlgmee
- ting.org/calls.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#
- inlg-2027
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / ACL Anthology proceedings\; Archival option: Yes (est
+ .)\nPrevious edition's page: https://2026.inlgmeeting.org/calls.html\nVen
+ ue Radar: https://gon-uri.github.io/venue-radar/#inlg-2027
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://2026.inlgmeeting.org/calls.html
 END:VEVENT
@@ -1347,21 +1361,25 @@ END:VEVENT
 BEGIN:VEVENT
 UID:smc-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20271007
+DTSTART;VALUE=DATE:20271006
 DTEND;VALUE=DATE:20271011
-SUMMARY:SMC 2027 (est.) · Conference
+SUMMARY:SMC 2027 · Conference
 DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nStatus: estimated\, checked 2026-11-14. Check the organizer's call bef
- ore relying on it.\nOfficial source: https://www.ieeesmc.org/conferences/
- calendar/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-2027\n
- Notes: As of 2026-10-28 the society calendar lists SMC 2027 in Ho Chi Min
- h City without dates or a website\; October 7-10 appears only in the host
- ing proposal\, so remains provisional. ieeesmc2027.org is a parked domain
-  for sale\, not an official site. Deadlines are one-year proxies from 202
- 6 with unannounced cutoff hours. Size is an editorial estimate.
+ s\nStatus: confirmed\, checked 2027-01-02\nOfficial source: https://ieee-
+ smc2027.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-202
+ 7\nNotes: The SMC 2027 site (ieee-smc2027.org\, linked from PaperCept\; r
+ ead 2027-01-02) gives Oct 6-10\, 2027 in Ho Chi Minh City (workshops and 
+ tutorials on Oct 6)\, papers Apr 8 and camera-ready Jul 15\, both 23:59 A
+ oE\, and notification May 30\; its call (PDF) has the same dates. Proposa
+ ls for special sessions\, workshops and tutorials are due Feb 15. Neither
+  names a work-in-progress track: that row is a one-year proxy from 2026's
+  first date (Apr 12) and may have to go. The registration dates on the si
+ te contradict each other and are not stored. The 2026 paper deadline move
+ d twice (Mar 22 to Apr 19 to May 3)\, so check again around Apr 8. ieeesm
+ c2027.org is a parked domain for sale. Size is an editorial estimate.
 CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
  rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc.org/conferences/calendar/
+URL:https://ieee-smc2027.org/
 LOCATION:Ho Chi Minh City\, Vietnam
 END:VEVENT
 BEGIN:VEVENT
@@ -1418,10 +1436,10 @@ SUMMARY:AREADNE 2028 (est.) · Contributed abstract submission deadline
 DESCRIPTION:AREADNE: Research in Encoding and Decoding of Neural Ensembles\
  nMeeting: 2028-06-27 to 2028-07-01\, Milos\, Greece\nStatus: estimated\, 
  checked 2026-11-14. Check the organizer's call before relying on it.\nEst
- imated day only\; no cutoff hour stored. Check the organizer's call for t
- he real date and time.\nFormat: Abstract-based\; Archival option: No (est
- .)\nOfficial source: https://areadne.org/2028/important-dates.html\nVenue
-  Radar: https://gon-uri.github.io/venue-radar/#areadne-2028
+ imated day only. Check the organizer's call for the real date and time.\n
+ Format: Abstract-based\; Archival option: No (est.)\nOfficial source: htt
+ ps://areadne.org/2028/important-dates.html\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#areadne-2028
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,B
  CI & Neurotechnology
 URL:https://areadne.org/2028/important-dates.html
@@ -1429,17 +1447,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:fens-forum-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280205T215900Z
-DTEND:20280205T225900Z
+DTSTART;VALUE=DATE:20280205
+DTEND;VALUE=DATE:20280206
 SUMMARY:FENS Forum 2028 (est.) · Regular poster-abstract submission deadli
  ne (paid Forum registration required)
 DESCRIPTION:FENS Forum of Neuroscience\nMeeting: 2028-07-08 to 2028-07-12\,
   Glasgow\, United Kingdom\nStatus: estimated\, checked 2026-11-14. Check 
- the organizer's call before relying on it.\nDeadline: February 5\, 2028 2
- 3:59 UTC+1\, when this event ends\nFormat: Abstract-based / poster abstra
- cts\, no paper proceedings\; Archival option: No (est.)\nOfficial source:
-  https://fensforum.org/abstract-submission/\nVenue Radar: https://gon-uri
- .github.io/venue-radar/#fens-forum-2028
+ the organizer's call before relying on it.\nEstimated day only. Check the
+  organizer's call for the real date and time.\nFormat: Abstract-based / p
+ oster abstracts\, no paper proceedings\; Archival option: No (est.)\nOffi
+ cial source: https://fensforum.org/abstract-submission/\nVenue Radar: htt
+ ps://gon-uri.github.io/venue-radar/#fens-forum-2028
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,C
  ognitive Science & Computational Cognition
 URL:https://fensforum.org/abstract-submission/
@@ -1453,10 +1471,10 @@ SUMMARY:AREADNE 2028 (est.) · Abstract acceptance notification
 DESCRIPTION:AREADNE: Research in Encoding and Decoding of Neural Ensembles\
  nMeeting: 2028-06-27 to 2028-07-01\, Milos\, Greece\nStatus: estimated\, 
  checked 2026-11-14. Check the organizer's call before relying on it.\nEst
- imated day only\; no cutoff hour stored. Check the organizer's call for t
- he real date and time.\nFormat: Abstract-based\; Archival option: No (est
- .)\nOfficial source: https://areadne.org/2028/important-dates.html\nVenue
-  Radar: https://gon-uri.github.io/venue-radar/#areadne-2028
+ imated day only. Check the organizer's call for the real date and time.\n
+ Format: Abstract-based\; Archival option: No (est.)\nOfficial source: htt
+ ps://areadne.org/2028/important-dates.html\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#areadne-2028
 CATEGORIES:Systems & Experimental Neuroscience,Computational Neuroscience,B
  CI & Neurotechnology
 URL:https://areadne.org/2028/important-dates.html
@@ -1464,16 +1482,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sab-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280516T055900Z
-DTEND:20280516T065900Z
+DTSTART;VALUE=DATE:20280515
+DTEND;VALUE=DATE:20280516
 SUMMARY:SAB 2028 (est.) · Poster abstract submission deadline
 DESCRIPTION:International Conference on Simulation of Adaptive Behavior\nMe
  eting: 2028-10-19 to 2028-10-22 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: May 15\, 2028 23:59 UTC-7\, when this event ends\nFormat: Rev
- iewed papers + non-archival contributions\; Archival option: Yes (est.)\n
- Official source: https://sab-conference.org/call-for-contributions/\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#sab-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Reviewed papers + non-archival contributions\; Archival opti
+ on: Yes (est.)\nOfficial source: https://sab-conference.org/call-for-cont
+ ributions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sab-2028
 CATEGORIES:Artificial Life & Adaptive Systems,Computational Neuroscience,Co
  gnitive Science & Computational Cognition,Control & Robotics
 URL:https://sab-conference.org/call-for-contributions/
@@ -1481,16 +1499,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sab-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280516T055900Z
-DTEND:20280516T065900Z
+DTSTART;VALUE=DATE:20280515
+DTEND;VALUE=DATE:20280516
 SUMMARY:SAB 2028 (est.) · Proceedings paper submission deadline
 DESCRIPTION:International Conference on Simulation of Adaptive Behavior\nMe
  eting: 2028-10-19 to 2028-10-22 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: May 15\, 2028 23:59 UTC-7\, when this event ends\nFormat: Rev
- iewed papers + non-archival contributions\; Archival option: Yes (est.)\n
- Official source: https://sab-conference.org/call-for-contributions/\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#sab-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Reviewed papers + non-archival contributions\; Archival opti
+ on: Yes (est.)\nOfficial source: https://sab-conference.org/call-for-cont
+ ributions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sab-2028
 CATEGORIES:Artificial Life & Adaptive Systems,Computational Neuroscience,Co
  gnitive Science & Computational Cognition,Control & Robotics
 URL:https://sab-conference.org/call-for-contributions/
@@ -1504,11 +1522,10 @@ SUMMARY:SAB 2028 (est.) · Notification of acceptance
 DESCRIPTION:International Conference on Simulation of Adaptive Behavior\nMe
  eting: 2028-10-19 to 2028-10-22 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nEstimated day only\; no cutoff hour stored. Check the organizer's call 
- for the real date and time.\nFormat: Reviewed papers + non-archival contr
- ibutions\; Archival option: Yes (est.)\nOfficial source: https://sab-conf
- erence.org/call-for-contributions/\nVenue Radar: https://gon-uri.github.i
- o/venue-radar/#sab-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Reviewed papers + non-archival contributions\; Archival opti
+ on: Yes (est.)\nOfficial source: https://sab-conference.org/call-for-cont
+ ributions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sab-2028
 CATEGORIES:Artificial Life & Adaptive Systems,Computational Neuroscience,Co
  gnitive Science & Computational Cognition,Control & Robotics
 URL:https://sab-conference.org/call-for-contributions/

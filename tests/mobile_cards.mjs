@@ -116,6 +116,41 @@ export async function checkMobileCards(page, url, output) {
     assert.equal(await first.locator('.mobile-detail:visible').count(), 5);
     await toggle.click();
 
+    // ADR-078: a card keeps its place while it opens, even with its top edge
+    // just above the screen, where browsers would hold on to the next card.
+    const fifth = page.locator('[data-deadline-group]:visible').nth(5);
+    await fifth.evaluate(row => scrollBy({top: row.getBoundingClientRect().top + 20, behavior: 'instant'}));
+    await fifth.locator('.mobile-info-toggle').click();
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    assert(Math.abs((await fifth.boundingBox()).y + 20) <= 1, `The opened card stays put at ${width}px`);
+    // Closed from its foot it folds up under the thumb; closed from its head, the head stays.
+    const less = fifth.locator('.mobile-info-toggle');
+    await less.evaluate(button => scrollBy({top: button.getBoundingClientRect().top - innerHeight * .7, behavior: 'instant'}));
+    const foot = (await less.boundingBox()).y;
+    await less.click();
+    assert.equal(await fifth.getAttribute('data-mobile-expanded'), 'false');
+    assert(Math.abs((await less.boundingBox()).y - foot) <= 1, `The card closed from its foot stays under the thumb at ${width}px`);
+    await less.click();
+    await fifth.evaluate(row => scrollBy({top: row.getBoundingClientRect().top - 40, behavior: 'instant'}));
+    const head = (await fifth.boundingBox()).y;
+    await fifth.locator('td[data-label="Conference"]').click({position: {x: 4, y: 4}});
+    assert.equal(await fifth.getAttribute('data-mobile-expanded'), 'false');
+    assert(Math.abs((await fifth.boundingBox()).y - head) <= 1, `The card closed from its head stays put at ${width}px`);
+    // A linked edition opens its card and shows its name (calendar events and venue pages use these links).
+    // From a blank page: reloading in mid-scroll lets the browser restore the old place instead.
+    // Without the smooth scroll the place is final at once; in passing, any place looks right.
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await page.goto('about:blank');
+    await page.goto(`${url.split('#')[0]}#icml-2027`);
+    const linked = page.locator('#deadline-icml-2027');
+    assert.equal(await linked.getAttribute('data-mobile-expanded'), 'true', `The linked card is open at ${width}px`);
+    assert(await linked.locator('.row-detail').isVisible());
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const name = (await linked.locator('td a').first().boundingBox()).y;
+    assert(name >= 0 && name < 422, `The linked card shows its name at ${width}px (${Math.round(name)}px)`);
+    await page.emulateMedia({reducedMotion: null});
+    await page.goto(url);
+
     await page.locator('#tab-conferences').click();
     const conferences = page.locator('#upcoming-conferences-body [data-conference-row]:visible');
     const conference = conferences.first();

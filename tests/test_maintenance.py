@@ -143,6 +143,24 @@ class TriageTests(unittest.TestCase):
         self.assertTrue(action.route_estimated)
         self.assertEqual(action.confidence, "estimated")
 
+    def test_a_passed_estimate_stays_the_next_action_for_its_extra_days(self) -> None:
+        # The site says "any day" meanwhile (ADR-078), so the review has to look for the official date.
+        item = edition(last_checked="2026-10-01", deadlines=[
+            deadline("abstract", "2026-10-20", gate_for="full_paper", confidence="estimated"),
+            deadline("full_paper", "2026-10-27", confidence="estimated"),
+        ])
+        action = next_route_action(item, AS_OF)
+        assert action is not None
+        self.assertEqual((action.type, action.days), ("abstract", -9))
+        row = next(row for row in triage([item], AS_OF, 14) if row.id == "sample-2027")
+        self.assertEqual(row.tier, "act-now")
+        report = Report(AS_OF, 14, 1, [row], [], [], [], [])
+        self.assertIn("due 2026-10-20, 9 days ago (estimated)", render_text(report, 5))
+        self.assertIsNotNone(next_route_action(item, date(2026, 11, 3)))
+        self.assertIsNone(next_route_action(item, date(2026, 11, 4)), "two weeks after the estimated first step")
+        item["deadlines"][0]["confidence"] = "confirmed"
+        self.assertIsNone(next_route_action(item, AS_OF), "a published first step closes at once")
+
     def test_earliest_independent_route_wins_and_inherits_edition_confidence(self) -> None:
         item = edition(confidence="estimated", deadlines=[
             deadline("short_paper", "2026-12-01"), deadline("full_paper", "2026-11-20"),

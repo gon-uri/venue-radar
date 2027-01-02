@@ -2,26 +2,32 @@
 // its countdown. The page is complete without this. Loaded after logic.js.
 document.querySelectorAll(".schedule").forEach((table) => {
   const now = Date.now();
-  const featured = table.closest(".is-featured");
-  let next = null;
+  const open = [];
+  const closed = new Set();  // papers whose required first step is over
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
-    if (Date.parse(row.dataset.until) < now) {
+    const { type, gateFor, instant, until } = row.dataset;
+    const grace = Number(row.dataset.grace);
+    if (stepIsOver({ time: Date.parse(until), grace }, now)) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
-    } else if (!next) {
-      next = row;
+      closed.add(gateFor);
+    } else {
+      open.push({ row, type, gateFor, grace, time: Date.parse(instant), overdue: Date.parse(until) <= now });
     }
   });
+  const featured = table.closest(".is-featured");
+  // As in the list: what is due first at the latest, and a paper after its required first step.
+  const next = open.filter((step) => !open.some((gate) => gate.gateFor === step.type) && !(step.overdue && closed.has(step.type)))
+    .sort((a, b) => latestTime(a) - latestTime(b))[0];
   if (!featured || !next) return;
-  const start = Date.parse(next.dataset.instant);
-  const estimated = "estimated" in next.dataset;
-  const left = start <= now ? "now" : countdownText(start, now, estimated, "dayOnly" in next.dataset);
-  next.classList.add("is-next");
-  next.querySelector(".state").textContent = "Next";
+  const { row, overdue, time } = next;
+  const left = overdue ? "any day now" : time <= now ? "now" : countdownText(time, now, "estimated" in row.dataset, "dayOnly" in row.dataset);
+  row.classList.add("is-next");
+  row.querySelector(".state").textContent = "Next";
   const line = featured.querySelector(".next");
-  const time = document.createElement("span");
-  time.textContent = left;
-  line.append(`${next.querySelector("th").textContent}: `, time, start <= now ? "" : " left");
+  const node = document.createElement("span");
+  node.textContent = left;
+  line.append(`${row.querySelector("th").textContent}: `, node, time <= now ? "" : " left");
   line.hidden = false;
 });
 

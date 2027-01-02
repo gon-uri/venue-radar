@@ -26,6 +26,7 @@ from validate import (
     ICORE_PATH,
     SUBMISSION_TYPES,
     acceptance_band,
+    grace_days,
     load_acceptance_rates,
     load_ccf_rankings,
     load_conferences,
@@ -571,6 +572,7 @@ def _filter_attributes(
             "open_observed_on": str(deadline["open_observed_on"]) if deadline.get("open_observed_on") else None,
             "estimated": deadline.get("confidence", conference["confidence"]) != "confirmed",
             "approximate_time": deadline.get("time_precision") == "date",
+            **({"grace": grace} if (grace := grace_days(conference, deadline)) else {}),
         }
         for deadline in conference.get("deadlines", [])
     ]
@@ -648,6 +650,8 @@ def _milestones(conference: dict[str, Any],
         estimated = deadline.get("confidence", conference["confidence"]) != "confirmed"
         milestones.append({
             "previous": previous.get((conference.get("id"), deadline["type"])),
+            "grace": grace_days(conference, deadline),
+            "gate_for": deadline.get("gate_for"),
             "moved_from": None if estimated else MOVED.get((conference.get("id"), deadline["type"], str(deadline["datetime"])[:10])),
             "type": deadline["type"],
             "label": _milestone_label(deadline["label"], estimated),
@@ -695,6 +699,9 @@ PLAN_B_BUTTON = "If rejected: fitting venues still open after this decision"
 # poster, extended-abstract and non-archival discussion routes do not count.
 PLAN_B_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "workshop_paper",
                           "special_session_paper", "journal_paper", "resource_paper"})
+# Decisions on papers. Some venues decide twice: a second cycle (FORC) or a
+# final round after revisions (IPCAI). Plan B follows the next one ahead.
+DECISION_TYPES = frozenset({"notification", "second_cycle_notification", "final_notification"})
 
 
 def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edition: str = "") -> str:
@@ -735,14 +742,14 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
         if milestone.get("moved_from"):
             # The organizers changed this date (ADR-072); the collapsed row repeats it.
             basis += f'<span class="deadline-basis" data-moved>{_moved_text(milestone["moved_from"])}</span>'
-        if milestone["type"] == "notification" and edition:
+        if milestone["type"] in DECISION_TYPES and edition:
             # Plan B (ADR-064): venues in the same field still open after this
-            # decision. Script-only, so it starts hidden; site.js reveals it.
+            # decision. Script-only, so it starts hidden; core.js reveals it.
             basis += (f'<span class="plan-b-line" hidden><button class="link-button" type="button" '
                       f'data-plan-b="{_attr(edition)}">{escape(PLAN_B_BUTTON)}</button></span>')
         rows.append(
             f'<div class="deadline-grid-row" data-deadline-row data-entry-index="{index}" '
-            f'data-deadline-type="{_attr(milestone["type"])}"{row_hidden}>'
+            f'data-deadline-type="{_attr(milestone["type"])}"{_grace_attr(milestone)}{row_hidden}>'
             f"{when}{clock}{estimate}"
             f'<span class="deadline-milestone" data-short="{_attr(_short_label(milestone["label"]))}">'
             f"{escape(milestone['label'])}</span>{basis}{local}"
@@ -751,6 +758,10 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
         )
     grid_attr = f' id="{_attr(grid_id)}"' if grid_id else ""
     return f'<div class="deadline-grid" data-deadline-grid{grid_attr}>{"".join(rows)}</div>'
+
+
+def _grace_attr(milestone: dict[str, Any]) -> str:
+    return f' data-grace="{milestone["grace"]}"' if milestone.get("grace") else ""
 
 
 def _moved_text(day: str) -> str:
@@ -1160,6 +1171,7 @@ def build_site(
     visits_js = (ASSETS_DIR / 'visits.js').read_text(encoding='utf-8')
     venue_config = json.dumps({'submissionTypes': sorted(SUBMISSION_TYPES),
                                'planBTypes': sorted(PLAN_B_TYPES),
+                               'decisionTypes': sorted(DECISION_TYPES),
                                'movedEditions': moved}, separators=(',', ':')).replace('</', '<\\/')
     map_data = json.dumps({
         'events': map_events(listed, cities),

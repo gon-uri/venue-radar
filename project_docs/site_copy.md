@@ -86,10 +86,10 @@ Approved with ADR-040:
   complex systems and control, with live countdowns, rankings, acceptance rates
   and auto-updating calendars." The same text feeds the Open Graph and X tags.
 - Status guide (now "What do the tags mean?", below the table; ADR-073). It
-  defines each tag, "~3 weeks · (est.)" ("Estimated countdown
-  or date."; estimates use one coarse unit since ADR-044), "(time est.)" ("Official
-  day; the cutoff hour is not announced.") and "*" ("Official sources disagree
-  on the cutoff; the earliest stated time is shown, with the note below it.").
+  defines each tag, "~3 weeks" ("Estimated countdown."; estimates use one coarse
+  unit since ADR-044), "(time est.)" ("Official day; the cutoff hour is not
+  announced.") and "*" ("Official sources disagree on the cutoff; the earliest
+  stated time is shown, with the note in the opened row.").
 - Evidence line: "Call for papers" or "Previous call", "Dates source" or
   "Previous dates" (a link to an older year's page says Previous), "Checked
   <Mon D, YYYY>", Hybrid/Online, "Dates estimated", "Copy link", "Report
@@ -188,7 +188,8 @@ Approved by the owner on 2026-11-25.
 - Plan B link (expanded rows, under a future decision): "If rejected: fitting
   venues still open after this decision".
 - Plan B banner: "Plan B for <edition>: venues in the same field still taking
-  papers at least a day after its decision on <Mon D, YYYY>[ (estimated)]."
+  papers at least a day after its decision on <Mon D, YYYY>[ (estimated)]. Each
+  row shows the first step still open then." (second sentence: ADR-078)
 - Shortlist button: "Share starred" (tooltip "Copy a link that shows your
   starred series to anyone"; "Copied" for 2 seconds).
 - Shortlist banner: "Shared shortlist: N series (<names>)."
@@ -226,7 +227,24 @@ Approved by the owner on 2026-11-25.
   "<ASRU> dates and past editions | Venue Radar" with nothing upcoming.
 - Description: "<ICML 2027> takes place in <place>, <dates>. Submission
   deadline: <date>. All <ICML> dates, past editions, ranks and calendar feed."
-  Estimated editions say "is expected around <dates> (estimated)".
+  Estimated editions say "is expected around <dates> in <place> (estimated)";
+  past ones "took place in <place>, <dates>" or "was expected around ...".
+  Since ADR-078 (2027-01-02):
+  - With a required first step: "Abstract deadline: <date>. Full paper: <date>."
+    ("Paper registration deadline", "Submission form deadline" or "Extended
+    abstract deadline" where that is what authors send). Once that step has
+    passed it reads "Abstract deadline: <date> (closed)."
+  - Where the abstract is the submission: "Abstract deadline: <date>.",
+    "Extended abstract deadline: <date>." or "Paper or abstract deadline: <date>."
+  - When only another track is left: "Poster deadline: <date>.", "Late-breaking
+    abstract deadline", "Workshop paper deadline", "Industry track paper
+    deadline" and so on.
+  - "(estimated)" follows each estimated date; for two weeks after it has passed
+    the text is "Submission deadline: expected by <our date plus two weeks>.",
+    or at the latest the day before the meeting.
+  - When this edition's call has closed: "<AAAI 2028> abstract deadline: <date>
+    (estimated). Full paper: <date> (estimated)." Nothing left: no deadline
+    sentence.
 - Estimate note: "Dates marked (est.) are based on earlier editions. The
   organizers have not published them yet."
 - Nothing upcoming: "No upcoming <ASRU> edition is listed. It continues as
@@ -239,6 +257,18 @@ Approved by the owner on 2026-11-25.
 - Also: "Older editions are on each conference's own page."
   (above the past conferences table) and the footer link "Download the data
   (JSON)".
+
+## Passed Estimates (ADR-078, 2027-01-02)
+
+- Time left: "any day"; screen readers: "Any day now, estimated".
+- Next deadline: "Expected by <Month D, YYYY>" (our estimate plus two weeks, at
+  the latest the day before the meeting) with the tag "Estimated". Its tip: "Our
+  estimated date has passed, but the organizers had not published one when we
+  last checked."
+- Venue page: "<Step>: any day now". Starred timeline: "any day" and "<Submission
+  due> any day now, estimated for <Mon D, YYYY>".
+- Estimated calendar events: "Estimated day only. Check the organizer's call for
+  the real date and time." (was "Estimated day only; no cutoff hour stored. ...").
 
 ## Deadline Changes (ADR-072)
 

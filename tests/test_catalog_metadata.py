@@ -141,6 +141,20 @@ class CatalogMetadataTests(unittest.TestCase):
         self.assertTrue(milestone['approximate_time'])
         self.assertFalse(milestone['estimated'])
 
+    def test_estimated_step_is_all_day_even_when_the_record_keeps_an_hour(self):
+        """ADR-078: an hour carried over from the last edition is not a fact."""
+        item = deepcopy(next(item for item in self.conferences if item['id'] == 'l4dc-2027'))
+        step = {'type': 'full_paper', 'label': 'Paper submission', 'datetime': '2027-01-14T23:59:00-12:00'}
+        confirmed = _deadline_event(item, dict(step, confidence='confirmed'))
+        estimated = _deadline_event(item, dict(step, confidence='estimated'))
+        self.assertIn('DTSTART;VALUE=DATE:20270114', estimated, 'the day as the organizers would write it')
+        self.assertIn('DTEND;VALUE=DATE:20270115', estimated)
+        uid = [[line for line in event if line.startswith('UID:')] for event in (confirmed, estimated)]
+        self.assertEqual(*uid)
+        text = '\r\n'.join(estimated).replace('\r\n ', '')
+        self.assertIn("Estimated day only. Check the organizer's call", text)
+        self.assertNotIn('23:59', text)
+
     def test_repository_rename_preserves_published_uid_namespace(self):
         item = next(item for item in self.conferences if item['id'] == 'l4dc-2027')
         self.assertIn('UID:l4dc-2027-conference@scientific-conference-calendar',

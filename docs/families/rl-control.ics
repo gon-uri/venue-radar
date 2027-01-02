@@ -292,12 +292,11 @@ SUMMARY:IROS 2027 (est.) · Paper submission deadline (IEEE RAS calendar\;
 DESCRIPTION:IEEE/RSJ International Conference on Intelligent Robots and Sys
  tems\nMeeting: 2027-09-27 to 2027-10-01\, Florence\, Italy\nStatus: estim
  ated\, checked 2027-01-02. Check the organizer's call before relying on i
- t.\nEstimated day only\; no cutoff hour stored. Check the organizer's cal
- l for the real date and time.\nFormat: Paper-based / IEEE Xplore proceedi
- ngs\; Archival option: Yes (est.)\nOfficial source: https://www.ieee-ras.
- org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-an
- d-systems-iros-70525/\nVenue Radar: https://gon-uri.github.io/venue-radar
- /#iros-2027
+ t.\nEstimated day only. Check the organizer's call for the real date and 
+ time.\nFormat: Paper-based / IEEE Xplore proceedings\; Archival option: Y
+ es (est.)\nOfficial source: https://www.ieee-ras.org/event/2027-ieee-rsj-
+ international-conference-on-intelligent-robots-and-systems-iros-70525/\nV
+ enue Radar: https://gon-uri.github.io/venue-radar/#iros-2027
 CATEGORIES:Control & Robotics,Reinforcement Learning,Computer Vision & Patt
  ern Recognition,Planning & Search
 URL:https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-o
@@ -306,18 +305,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:rlc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270306T105900Z
-DTEND:20270306T115900Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
 SUMMARY:RLC 2027 (est.) · RLJ submission cutoff for RLC 2027 (rolling subm
  issions\; must be accepted by May 1)
 DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-09 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
   estimated\, checked 2027-01-02. Check the organizer's call before relyin
- g on it.\nDeadline: March 5\, 2027 23:59 AoE\, when this event ends\nForm
- at: Paper-based / rolling RLJ submissions\; papers accepted by RLJ by May
-  1 are presented at RLC 2027\; Archival option: Yes\nOfficial source: htt
- ps://rl-conference.cc/2027/index.html\nVenue Radar: https://gon-uri.githu
- b.io/venue-radar/#rlc-2027
+ g on it.\nEstimated day only. Check the organizer's call for the real dat
+ e and time.\nFormat: Paper-based / rolling RLJ submissions\; papers accep
+ ted by RLJ by May 1 are presented at RLC 2027\; Archival option: Yes\nOff
+ icial source: https://rl-conference.cc/2027/index.html\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#rlc-2027
 CATEGORIES:Reinforcement Learning,Machine Learning
 URL:https://rl-conference.cc/2027/index.html
 END:VEVENT
@@ -354,6 +353,40 @@ CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
 URL:https://cdc2027.ieeecss.org/authors/call-for-papers
 END:VEVENT
 BEGIN:VEVENT
+UID:smc-2027-deadline-full-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270409T105900Z
+DTEND:20270409T115900Z
+SUMMARY:SMC 2027 · Regular\, special-session and workshop papers
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : confirmed\, checked 2027-01-02\nDeadline: April 8\, 2027 23:59 AoE\, wh
+ en this event ends\nFormat: Paper-based\; Archival option: Yes (est.)\nOf
+ ficial source: https://ieee-smc2027.org/submissions\nVenue Radar: https:/
+ /gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://ieee-smc2027.org/submissions
+END:VEVENT
+BEGIN:VEVENT
+UID:smc-2027-deadline-short-paper@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline (not in the 2027
+  call so far)
+DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
+ s\nMeeting: 2027-10-06 to 2027-10-10\, Ho Chi Minh City\, Vietnam\nStatus
+ : estimated\, checked 2027-01-02. Check the organizer's call before relyi
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious
+  edition's page: https://www.ieeesmc2026.org/Important-Dates\nVenue Radar
+ : https://gon-uri.github.io/venue-radar/#smc-2027
+CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
+ rning,Human-AI Interaction & Deployment
+URL:https://www.ieeesmc2026.org/Important-Dates
+END:VEVENT
+BEGIN:VEVENT
 UID:rss-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART:20270417T105900Z
@@ -369,54 +402,18 @@ CATEGORIES:Control & Robotics,Reinforcement Learning,System Identification
 URL:https://roboticsconference.org/information/cfp/
 END:VEVENT
 BEGIN:VEVENT
-UID:smc-2027-deadline-full-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270503
-DTEND;VALUE=DATE:20270504
-SUMMARY:SMC 2027 (est.) · Regular paper submission deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only\; no cutoff hour stored. Check the o
- rganizer's call for the real date and time.\nFormat: Paper-based\; Archiv
- al option: Yes (est.)\nPrevious edition's page: https://www.ieeesmc2026.o
- rg/Important-Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#s
- mc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
-UID:smc-2027-deadline-short-paper@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270517
-DTEND;VALUE=DATE:20270518
-SUMMARY:SMC 2027 (est.) · Work-in-progress paper deadline
-DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nMeeting: 2027-10-07 to 2027-10-10 (est.)\, Ho Chi Minh City\, Vietnam\
- nStatus: estimated\, checked 2026-11-14. Check the organizer's call befor
- e relying on it.\nEstimated day only\; no cutoff hour stored. Check the o
- rganizer's call for the real date and time.\nFormat: Paper-based\; Archiv
- al option: Yes (est.)\nPrevious edition's page: https://www.ieeesmc2026.o
- rg/Important-Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#s
- mc-2027
-CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
- rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc2026.org/Important-Dates
-END:VEVENT
-BEGIN:VEVENT
 UID:corl-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270526T105900Z
-DTEND:20270526T115900Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
 SUMMARY:CoRL 2027 (est.) · Mandatory abstract registration deadline
 DESCRIPTION:Conference on Robot Learning\nMeeting: 2027-11-09 to 2027-11-12
   (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check 
- the organizer's call before relying on it.\nDeadline: May 25\, 2027 23:59
-  AoE\, when this event ends\nFormat: Paper-based\; Archival option: Yes (
- est.)\nPrevious edition's page: https://openreview.net/group?id=robot-lea
- rning.org/CoRL/2026/Conference\nVenue Radar: https://gon-uri.github.io/ve
- nue-radar/#corl-2027
+ the organizer's call before relying on it.\nEstimated day only. Check the
+  organizer's call for the real date and time.\nFormat: Paper-based\; Arch
+ ival option: Yes (est.)\nPrevious edition's page: https://openreview.net/
+ group?id=robot-learning.org/CoRL/2026/Conference\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#corl-2027
 CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep 
  Representation Learning
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
@@ -424,16 +421,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:corl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270529T105900Z
-DTEND:20270529T115900Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
 SUMMARY:CoRL 2027 (est.) · Main conference paper submission deadline
 DESCRIPTION:Conference on Robot Learning\nMeeting: 2027-11-09 to 2027-11-12
   (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check 
- the organizer's call before relying on it.\nDeadline: May 28\, 2027 23:59
-  AoE\, when this event ends\nFormat: Paper-based\; Archival option: Yes (
- est.)\nPrevious edition's page: https://openreview.net/group?id=robot-lea
- rning.org/CoRL/2026/Conference\nVenue Radar: https://gon-uri.github.io/ve
- nue-radar/#corl-2027
+ the organizer's call before relying on it.\nEstimated day only. Check the
+  organizer's call for the real date and time.\nFormat: Paper-based\; Arch
+ ival option: Yes (est.)\nPrevious edition's page: https://openreview.net/
+ group?id=robot-learning.org/CoRL/2026/Conference\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#corl-2027
 CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep 
  Representation Learning
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
@@ -478,16 +475,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:icra-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270916T055900Z
-DTEND:20270916T065900Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
 SUMMARY:ICRA 2028 (est.) · Paper submission deadline
 DESCRIPTION:IEEE International Conference on Robotics and Automation\nMeeti
  ng: 2028-05-24 to 2028-05-28 (est.)\, Guadalajara\, Mexico\nStatus: estim
  ated\, checked 2026-11-14. Check the organizer's call before relying on i
- t.\nDeadline: September 15\, 2027 23:59 UTC-7\, when this event ends\nFor
- mat: Paper-based\; Archival option: Yes (est.)\nOfficial source: https://
- www.ieee-ras.org/conferences-workshops/fully-sponsored/icra\nVenue Radar:
-  https://gon-uri.github.io/venue-radar/#icra-2028
+ t.\nEstimated day only. Check the organizer's call for the real date and 
+ time.\nFormat: Paper-based\; Archival option: Yes (est.)\nOfficial source
+ : https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra\nVe
+ nue Radar: https://gon-uri.github.io/venue-radar/#icra-2028
 CATEGORIES:Control & Robotics,Reinforcement Learning,Computer Vision & Patt
  ern Recognition,System Identification & Data-driven Dynamics
 URL:https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra
@@ -513,16 +510,15 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ecc-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20271109
-DTEND;VALUE=DATE:20271110
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
 SUMMARY:ECC 2028 (est.) · Contributed paper submission deadline
 DESCRIPTION:European Control Conference\nMeeting: 2028-06-20 to 2028-06-23\
- , Rimini\, Italy\nStatus: estimated\, checked 2026-10-30. Check the organ
- izer's call before relying on it.\nEstimated day only\; no cutoff hour st
- ored. Check the organizer's call for the real date and time.\nFormat: Pap
- er-based\; Archival option: Yes (est.)\nOfficial source: https://ecc27.eu
- ca-ecc.org/call-for-papers/\nVenue Radar: https://gon-uri.github.io/venue
- -radar/#ecc-2028
+ , Rimini\, Italy\nStatus: estimated\, checked 2027-01-02. Check the organ
+ izer's call before relying on it.\nEstimated day only. Check the organize
+ r's call for the real date and time.\nFormat: Paper-based\; Archival opti
+ on: Yes (est.)\nOfficial source: https://ecc27.euca-ecc.org/call-for-pape
+ rs/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ecc-2028
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Nonlinear Dynamics & Chaos
 URL:https://ecc27.euca-ecc.org/call-for-papers/
@@ -536,12 +532,12 @@ SUMMARY:MTNS 2028 (est.) · Full paper submission (IFAC-PapersOnLine)
 DESCRIPTION:International Symposium on Mathematical Theory of Networks and 
  Systems\nMeeting: 2028-08-14 to 2028-08-18 (est.)\, To be announced\nStat
  us: estimated\, checked 2026-11-14. Check the organizer's call before rel
- ying on it.\nEstimated day only\; no cutoff hour stored. Check the organi
- zer's call for the real date and time.\nFormat: Paper-based / IFAC-Papers
- OnLine full papers\; non-archival extended abstracts\; Archival option: Y
- es (est.)\nOfficial source: https://uwaterloo.ca/international-symposium-
- mathematical-theory-networks-systems/key-dates\nVenue Radar: https://gon-
- uri.github.io/venue-radar/#mtns-2028
+ ying on it.\nEstimated day only. Check the organizer's call for the real 
+ date and time.\nFormat: Paper-based / IFAC-PapersOnLine full papers\; non
+ -archival extended abstracts\; Archival option: Yes (est.)\nOfficial sour
+ ce: https://uwaterloo.ca/international-symposium-mathematical-theory-netw
+ orks-systems/key-dates\nVenue Radar: https://gon-uri.github.io/venue-rada
+ r/#mtns-2028
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Complex Systems & Network Science
 URL:https://uwaterloo.ca/international-symposium-mathematical-theory-networ
@@ -556,12 +552,12 @@ SUMMARY:MTNS 2028 (est.) · Extended abstract submission (not published)
 DESCRIPTION:International Symposium on Mathematical Theory of Networks and 
  Systems\nMeeting: 2028-08-14 to 2028-08-18 (est.)\, To be announced\nStat
  us: estimated\, checked 2026-11-14. Check the organizer's call before rel
- ying on it.\nEstimated day only\; no cutoff hour stored. Check the organi
- zer's call for the real date and time.\nFormat: Paper-based / IFAC-Papers
- OnLine full papers\; non-archival extended abstracts\; Archival option: Y
- es (est.)\nOfficial source: https://uwaterloo.ca/international-symposium-
- mathematical-theory-networks-systems/key-dates\nVenue Radar: https://gon-
- uri.github.io/venue-radar/#mtns-2028
+ ying on it.\nEstimated day only. Check the organizer's call for the real 
+ date and time.\nFormat: Paper-based / IFAC-PapersOnLine full papers\; non
+ -archival extended abstracts\; Archival option: Yes (est.)\nOfficial sour
+ ce: https://uwaterloo.ca/international-symposium-mathematical-theory-netw
+ orks-systems/key-dates\nVenue Radar: https://gon-uri.github.io/venue-rada
+ r/#mtns-2028
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Complex Systems & Network Science
 URL:https://uwaterloo.ca/international-symposium-mathematical-theory-networ
@@ -576,11 +572,10 @@ SUMMARY:ACC 2028 (est.) · Late-breaking news poster submission (poster-onl
  y session)
 DESCRIPTION:American Control Conference\nMeeting: 2028-05-31 to 2028-06-02\
  , San Francisco\, California\, USA\nStatus: estimated\, checked 2026-11-1
- 4. Check the organizer's call before relying on it.\nEstimated day only\;
-  no cutoff hour stored. Check the organizer's call for the real date and 
- time.\nFormat: Paper-based\; Archival option: Yes\nOfficial source: https
- ://acc2028.a2c2.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #acc-2028
+ 4. Check the organizer's call before relying on it.\nEstimated day only. 
+ Check the organizer's call for the real date and time.\nFormat: Paper-bas
+ ed\; Archival option: Yes\nOfficial source: https://acc2028.a2c2.org/\nVe
+ nue Radar: https://gon-uri.github.io/venue-radar/#acc-2028
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Reinforcement Learning
 URL:https://acc2028.a2c2.org/
@@ -588,16 +583,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sab-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280516T055900Z
-DTEND:20280516T065900Z
+DTSTART;VALUE=DATE:20280515
+DTEND;VALUE=DATE:20280516
 SUMMARY:SAB 2028 (est.) · Poster abstract submission deadline
 DESCRIPTION:International Conference on Simulation of Adaptive Behavior\nMe
  eting: 2028-10-19 to 2028-10-22 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: May 15\, 2028 23:59 UTC-7\, when this event ends\nFormat: Rev
- iewed papers + non-archival contributions\; Archival option: Yes (est.)\n
- Official source: https://sab-conference.org/call-for-contributions/\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#sab-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Reviewed papers + non-archival contributions\; Archival opti
+ on: Yes (est.)\nOfficial source: https://sab-conference.org/call-for-cont
+ ributions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sab-2028
 CATEGORIES:Artificial Life & Adaptive Systems,Computational Neuroscience,Co
  gnitive Science & Computational Cognition,Control & Robotics
 URL:https://sab-conference.org/call-for-contributions/
@@ -605,16 +600,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:sab-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280516T055900Z
-DTEND:20280516T065900Z
+DTSTART;VALUE=DATE:20280515
+DTEND;VALUE=DATE:20280516
 SUMMARY:SAB 2028 (est.) · Proceedings paper submission deadline
 DESCRIPTION:International Conference on Simulation of Adaptive Behavior\nMe
  eting: 2028-10-19 to 2028-10-22 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: May 15\, 2028 23:59 UTC-7\, when this event ends\nFormat: Rev
- iewed papers + non-archival contributions\; Archival option: Yes (est.)\n
- Official source: https://sab-conference.org/call-for-contributions/\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#sab-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Reviewed papers + non-archival contributions\; Archival opti
+ on: Yes (est.)\nOfficial source: https://sab-conference.org/call-for-cont
+ ributions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#sab-2028
 CATEGORIES:Artificial Life & Adaptive Systems,Computational Neuroscience,Co
  gnitive Science & Computational Cognition,Control & Robotics
 URL:https://sab-conference.org/call-for-contributions/
@@ -629,12 +624,12 @@ SUMMARY:IFAC WC 2029 (est.) · Regular/survey paper deadline (also invited-
 DESCRIPTION:World Congress of the International Federation of Automatic Con
  trol\nMeeting: 2029-07-08 to 2029-07-13\, Amsterdam\, Netherlands\nStatus
  : estimated\, checked 2026-11-14. Check the organizer's call before relyi
- ng on it.\nEstimated day only\; no cutoff hour stored. Check the organize
- r's call for the real date and time.\nFormat: Paper-based / IFAC-PapersOn
- Line open-access proceedings\; late-breaking/discussion papers non-archiv
- al (preprints only)\; Archival option: Yes (est.)\nPrevious edition's pag
- e: https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#ifac-wc-2029
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based / IFAC-PapersOnLine open-access proceed
+ ings\; late-breaking/discussion papers non-archival (preprints only)\; Ar
+ chival option: Yes (est.)\nPrevious edition's page: https://www.ifac2026.
+ org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG\nVenue Radar: https://gon-u
+ ri.github.io/venue-radar/#ifac-wc-2029
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Nonlinear Dynamics & Chaos
 URL:https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG
@@ -649,12 +644,12 @@ SUMMARY:IFAC WC 2029 (est.) · Late-breaking/discussion paper deadline (1-4
 DESCRIPTION:World Congress of the International Federation of Automatic Con
  trol\nMeeting: 2029-07-08 to 2029-07-13\, Amsterdam\, Netherlands\nStatus
  : estimated\, checked 2026-11-14. Check the organizer's call before relyi
- ng on it.\nEstimated day only\; no cutoff hour stored. Check the organize
- r's call for the real date and time.\nFormat: Paper-based / IFAC-PapersOn
- Line open-access proceedings\; late-breaking/discussion papers non-archiv
- al (preprints only)\; Archival option: Yes (est.)\nPrevious edition's pag
- e: https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#ifac-wc-2029
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based / IFAC-PapersOnLine open-access proceed
+ ings\; late-breaking/discussion papers non-archival (preprints only)\; Ar
+ chival option: Yes (est.)\nPrevious edition's page: https://www.ifac2026.
+ org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG\nVenue Radar: https://gon-u
+ ri.github.io/venue-radar/#ifac-wc-2029
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Nonlinear Dynamics & Chaos
 URL:https://www.ifac2026.org/fairContents.do?FAIRMENU_IDX=21837&hl=ENG

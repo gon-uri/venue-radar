@@ -93,7 +93,8 @@ different hours), store the earliest stated instant and explain the conflict in
    If only an opening day is published, retain it in notes until its precise
    time or actual opening can be verified; do not fabricate midnight.
 
-Estimated dates stay estimated even with exact-looking timestamps. Do not
+Estimated dates stay estimated even with exact-looking timestamps, and calendars
+show them as a whole day (ADR-078). Do not
 mark a known deadline day estimated just because its hour is unknown.
 
 ### Supported New-Contribution Types
@@ -127,7 +128,8 @@ do not silently use an unsupported custom type or redefine a published type.
 An abstract required before a paper needs `gate_for: full_paper` (or its exact
 supported target type). Its date must precede the target. The gate is not a
 separate terminal opportunity: once it expires, fresh submissions to that
-route close even if the paper deadline remains ahead.
+route close even if the paper deadline remains ahead. An estimated gate expires
+after its extra days (ADR-078).
 
 An independent presentation abstract or alternate paper track has no
 `gate_for` unless it genuinely gates another contribution. Do not link an
@@ -149,6 +151,7 @@ deadline is confirmed and whether the submission site is open.
 | Confirmed action, explicit future opening | Green `Opens <date>` | Yes |
 | Confirmed action, opening unverified | No tag | Yes |
 | Estimated action or mandatory eligibility | Yellow `Estimated` | Yes |
+| Estimated action, its date passed at most 14 days ago, before the meeting | Yellow `Estimated`; Time left says `any day` (ADR-078) | Yes |
 | Only expired/blocked supported routes | No tag; Time left says `Closed` | No |
 | No supported submission deadline recorded | Grey `Deadline unannounced`; no submission countdown | No |
 

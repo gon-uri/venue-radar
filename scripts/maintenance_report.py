@@ -17,7 +17,7 @@ from catalog_metadata import CITIES_PATH, load_mapping, successor_map
 from conference_scopes import load_scopes, scope_review_queue
 from archival_options import load_archival_options
 from rollover_editions import rollover_candidates
-from validate import SUBMISSION_TYPES, call_is_out, load_acceptance_rates, load_conferences, parse_date, parse_datetime
+from validate import SUBMISSION_TYPES, call_is_out, grace_days, load_acceptance_rates, load_conferences, parse_date, parse_datetime
 
 # Joint editions do not need a same-name successor.
 JOINT_SERIES = frozenset({"IJCAI-ECAI"})
@@ -177,14 +177,17 @@ def _confidence(edition: dict, deadline: dict) -> str:
 
 
 def next_route_action(edition: dict, as_of: date) -> Milestone | None:
-    """Earliest remaining action on a supported route, mirroring the site's gate rules."""
+    """Earliest remaining action on a supported route, mirroring the site's gate rules.
+
+    An estimate of ours stays open for its extra days (ADR-078), so its ``days`` can be negative."""
     deadlines = [item for item in edition.get("deadlines") or [] if _due_date(item)]
+    is_over = lambda item: _due_date(item) + timedelta(days=grace_days(edition, item)) < as_of
     best: Milestone | None = None
     for route in deadlines:
-        if route.get("type") not in SUBMISSION_TYPES or route.get("gate_for") or _due_date(route) < as_of:
+        if route.get("type") not in SUBMISSION_TYPES or route.get("gate_for") or is_over(route):
             continue
         gates = [item for item in deadlines if item.get("gate_for") == route["type"]]
-        if any(_due_date(gate) < as_of for gate in gates):
+        if any(is_over(gate) for gate in gates):
             continue
         action = min(gates, key=_due_date, default=route)
         due = _due_date(action)
@@ -455,7 +458,8 @@ def _due_text(milestone: Milestone, code: Callable[[str], str] = str) -> str:
     confidence = milestone.confidence.replace("_", " ")
     if milestone.route_estimated and milestone.confidence == "confirmed":
         confidence += "; route estimated"
-    days = "today" if milestone.days == 0 else f"in {milestone.days} day{'s' * (milestone.days != 1)}"
+    span = f"{abs(milestone.days)} day{'s' * (abs(milestone.days) != 1)}"
+    days = "today" if not milestone.days else f"in {span}" if milestone.days > 0 else f"{span} ago"
     return f"{code(milestone.type)}{gate} due {milestone.due}, {days} ({confidence})"
 
 

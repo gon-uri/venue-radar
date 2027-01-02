@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {reload} from './ui.mjs';
 
 // Regressions for ADR-074: the starred venues on one timeline above the list.
 export async function checkStarredTimeline(page, url) {
@@ -10,7 +11,7 @@ export async function checkStarredTimeline(page, url) {
     await page.setViewportSize({width, height});
     await page.goto(base);
     await page.evaluate(list => { localStorage.removeItem('venue-radar:timeline'); localStorage.setItem('venue-radar:starred', JSON.stringify(list)); }, stars);
-    await page.reload();
+    await reload(page);
     await freeze();
   };
   const star = slug => page.locator(`[data-deadline-group]:not([hidden]) [data-star="${slug}"]`).first();
@@ -71,7 +72,7 @@ export async function checkStarredTimeline(page, url) {
 
   // Folding is remembered.
   await box.locator('summary').click();
-  await page.reload();
+  await reload(page);
   await freeze();
   assert(await box.isVisible() && !(await box.evaluate(node => node.open)), 'A folded timeline stays folded');
   await box.locator('summary').click();

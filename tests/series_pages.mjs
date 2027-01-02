@@ -28,15 +28,17 @@ async function worker() {
     }
     const state = await page.evaluate(() => {
       const featured = document.querySelector('.is-featured');
+      // An estimated submission step counts as passed up to two weeks after its date (ADR-078).
+      const until = row => Date.parse(row.dataset.until) + Number(row.dataset.grace || 0) * 864e5;
       const passed = [...document.querySelectorAll('.schedule tr[data-until]')]
-        .filter(row => Date.parse(row.dataset.until) < Date.now() - 60000);
+        .filter(row => until(row) < Date.now() - 60000);
       return {next: document.querySelectorAll('.is-next').length,
-        expected: featured && [...featured.querySelectorAll('tr[data-until]')].some(row => Date.parse(row.dataset.until) > Date.now() + 60000) ? 1 : 0,
+        expected: featured && [...featured.querySelectorAll('tr[data-until]')].some(row => until(row) > Date.now() + 60000) ? 1 : 0,
         line: featured?.querySelector('.next')?.textContent || '',
         unmarked: passed.filter(row => row.querySelector('.state').textContent !== 'Passed').length};
     });
     if (state.next !== state.expected) problems.push(`${current}: ${state.next} next steps, expected ${state.expected}`);
-    if (state.expected && !/: (now|~?[<\d].* left)$/.test(state.line)) problems.push(`${current}: next line reads "${state.line}"`);
+    if (state.expected && !/: (now|any day now|~?[<\d].* left)$/.test(state.line)) problems.push(`${current}: next line reads "${state.line}"`);
     if (state.unmarked) problems.push(`${current}: ${state.unmarked} passed steps not marked`);
   }
   await page.close();

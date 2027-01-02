@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from build_ics import feed_reference_date
-from build_site import PLAN_B_BUTTON, PLAN_B_TYPES, listed_editions
+from build_site import DECISION_TYPES, PLAN_B_BUTTON, PLAN_B_TYPES, listed_editions
 from validate import SUBMISSION_TYPES, load_conferences
 
 
@@ -22,7 +22,7 @@ class FocusViewMarkupTests(unittest.TestCase):
     def test_every_decision_date_offers_a_script_only_plan_b(self):
         listed = listed_editions(load_conferences(), feed_reference_date())
         with_decision = {c['id'] for c in listed
-                         if any(d['type'] == 'notification' for d in c['deadlines'])}
+                         if any(d['type'] in DECISION_TYPES for d in c['deadlines'])}
         buttons = re.findall(r'<span class="plan-b-line" hidden><button class="link-button" type="button" '
                              r'data-plan-b="([a-z0-9-]+)">([^<]+)</button></span>', self.html)
         self.assertEqual({edition for edition, _ in buttons}, with_decision)
@@ -34,6 +34,9 @@ class FocusViewMarkupTests(unittest.TestCase):
         config = json.loads(re.search(r'<script type="application/json" id="venue-config">(.*?)</script>',
                                       self.html).group(1))
         self.assertEqual(set(config['planBTypes']), set(PLAN_B_TYPES))
+        # A second cycle or a final round is a decision on papers too (ADR-078).
+        self.assertEqual(set(config['decisionTypes']), set(DECISION_TYPES))
+        self.assertTrue({'notification', 'second_cycle_notification', 'final_notification'} <= DECISION_TYPES)
         self.assertTrue(PLAN_B_TYPES < SUBMISSION_TYPES)
         self.assertFalse({'abstract', 'poster', 'extended_abstract', 'discussion_paper'} & PLAN_B_TYPES)
 

@@ -64,56 +64,73 @@ END:VEVENT
 BEGIN:VEVENT
 UID:euvip-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270616T105900Z
-DTEND:20270616T115900Z
-SUMMARY:EUVIP 2027 (est.) · Regular paper submission deadline
+DTSTART:20270506T105900Z
+DTEND:20270506T115900Z
+SUMMARY:EUVIP 2027 · Regular paper submission deadline
 DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nDeadl
- ine: June 15\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-based
-  / visual information processing\; Archival option: Yes (est.)\nPrevious 
- edition's page: https://euvip2026.github.io/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#euvip-2027
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: May 5\, 2027 23:59 AoE\, when this event ends\nFormat
+ : Paper-based / visual information processing\; Archival option: Yes (est
+ .)\nOfficial source: https://euvip.org/2027/information/important-dates/\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
 CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
  Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:euvip-2027-deadline-notification@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270718
-DTEND;VALUE=DATE:20270719
-SUMMARY:EUVIP 2027 (est.) · Regular paper notification
+DTSTART;VALUE=DATE:20270610
+DTEND;VALUE=DATE:20270611
+SUMMARY:EUVIP 2027 · Regular paper notification
 DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
- 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-10-07. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Paper-based / visual information processing
- \; Archival option: Yes (est.)\nPrevious edition's page: https://euvip202
- 6.github.io/C4P.pdf\nVenue Radar: https://gon-uri.github.io/venue-radar/#
- euvip-2027
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nCutoff time unannounced: official deadline day only. Verify the
+  organizer's submission portal.\nFormat: Paper-based / visual information
+  processing\; Archival option: Yes (est.)\nOfficial source: https://euvip
+ .org/2027/information/important-dates/\nVenue Radar: https://gon-uri.gith
+ ub.io/venue-radar/#euvip-2027
 CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
  Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/C4P.pdf
+URL:https://euvip.org/2027/information/important-dates/
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-deadline-camera-ready@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART:20270706T105900Z
+DTEND:20270706T115900Z
+SUMMARY:EUVIP 2027 · Camera-ready deadline
+DESCRIPTION:European Conference on Visual Information Processing\nMeeting: 
+ 2027-10-18 to 2027-10-21\, Paris\, France\nStatus: confirmed\, checked 20
+ 27-01-02\nDeadline: July 5\, 2027 23:59 AoE\, when this event ends\nForma
+ t: Paper-based / visual information processing\; Archival option: Yes (es
+ t.)\nOfficial source: https://euvip.org/2027/information/important-dates/
+ \nVenue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/information/important-dates/
 END:VEVENT
 BEGIN:VEVENT
 UID:euvip-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270928
-DTEND;VALUE=DATE:20271002
-SUMMARY:EUVIP 2027 (est.) · Conference
-DESCRIPTION:European Conference on Visual Information Processing\nStatus: e
- stimated\, checked 2026-10-07. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: No organizer
- -confirmed 2027 edition\; 2026-10-28 review found no successor on the EUV
- IP 2026 site or programme. Meeting and paper timing are annual proxies fr
- om 2026's final extended deadline\; the first 2027 deadline may be earlie
- r. Website and timezone belong to the 2026 edition\; location is unannoun
- ced.
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271022
+SUMMARY:EUVIP 2027 · Conference
+DESCRIPTION:European Conference on Visual Information Processing\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://euvip.org/2027/\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: Th
+ e EUVIP 2027 site (euvip.org\, online since late December 2026\; read 202
+ 7-01-02) gives Oct 18-21\, 2027 in Paris\, papers May 5\, notification Ju
+ n 10 and camera-ready Jul 5\, all 23:59 AoE\; its call (PDF) has the same
+  dates. Its chair founded the series and the host is Université Sorbonne
+  Paris Nord\; the 2026 site does not link to it yet. Not stated: venue\, 
+ format (in-person is assumed)\, special-session paper date\, submission l
+ ink. Organizers' routes: tutorial proposals Mar 1\, special-session propo
+ sals Apr 1. The 2025 and 2026 paper deadlines both moved to Jun 15 (2026 
+ from May 21)\, so check again in late April.
 CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
  Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
-LOCATION:To be announced
+URL:https://euvip.org/2027/
+LOCATION:Paris\, France
 END:VEVENT
 END:VCALENDAR

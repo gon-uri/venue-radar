@@ -4888,7 +4888,7 @@
   source_urls:
     - https://euvip2026.github.io/
     - https://euvip2026.github.io/calls/
-    - https://www.euvip2025.org/
+    - https://web.archive.org/web/20250907045908/https://www.euvip2025.org/
   location: Luxembourg, Luxembourg
   mode: in-person
   conference_start: '2026-09-28'
@@ -4920,16 +4920,17 @@
   year: 2027
   title: European Conference on Visual Information Processing
   short_title: EUVIP 2027
-  website: https://euvip2026.github.io/
-  cfp_url: https://euvip2026.github.io/C4P.pdf
+  website: https://euvip.org/2027/
+  cfp_url: https://euvip.org/2027/media/docs/EUVIP2027-CfP.pdf
   source_urls:
-    - https://euvip2026.github.io/
-    - https://www.euvip2025.org/
-  location: To be announced
+    - https://euvip.org/2027/
+    - https://euvip.org/2027/information/important-dates/
+    - https://euvip.org/2027/media/docs/EUVIP2027-CfP.pdf
+  location: Paris, France
   mode: in-person
-  conference_start: '2027-09-28'
-  conference_end: '2027-10-01'
-  timezone: Europe/Luxembourg
+  conference_start: '2027-10-18'
+  conference_end: '2027-10-21'
+  timezone: Europe/Paris
   topics: [Signal Processing, Computer Vision & Pattern Recognition, Machine Learning, Deep Representation Learning]
   size: S
   submission_type: Paper-based / visual information processing
@@ -4937,22 +4938,20 @@
   deadlines:
     - type: full_paper
       label: Regular paper submission deadline
-      datetime: '2027-06-15T23:59:00-12:00'
-      confidence: estimated
-      source_url: https://euvip2026.github.io/
+      datetime: '2027-05-05T23:59:00-12:00'
+      source_url: https://euvip.org/2027/information/important-dates/
     - type: notification
       label: Regular paper notification
-      datetime: '2027-07-18T23:59:00-12:00'
+      datetime: '2027-06-10T23:59:00-12:00'
       time_precision: date
-      source_url: https://euvip2026.github.io/C4P.pdf
-      confidence: estimated
-  last_checked: '2026-10-07'
-  confidence: estimated
-  notes: No organizer-confirmed 2027 edition; 2026-10-28 review found no
-    successor on the EUVIP 2026 site or programme. Meeting and paper timing
-    are annual proxies from 2026's final extended deadline; the first 2027
-    deadline may be earlier. Website and timezone belong to the 2026 edition;
-    location is unannounced.
+      source_url: https://euvip.org/2027/information/important-dates/
+    - type: camera_ready
+      label: Camera-ready deadline
+      datetime: '2027-07-05T23:59:00-12:00'
+      source_url: https://euvip.org/2027/information/important-dates/
+  last_checked: '2027-01-02'
+  confidence: confirmed
+  notes: 'The EUVIP 2027 site (euvip.org, online since late December 2026; read 2027-01-02) gives Oct 18-21, 2027 in Paris, papers May 5, notification Jun 10 and camera-ready Jul 5, all 23:59 AoE; its call (PDF) has the same dates. Its chair founded the series and the host is Université Sorbonne Paris Nord; the 2026 site does not link to it yet. Not stated: venue, format (in-person is assumed), special-session paper date, submission link. Organizers'' routes: tutorial proposals Mar 1, special-session proposals Apr 1. The 2025 and 2026 paper deadlines both moved to Jun 15 (2026 from May 21), so check again in late April.'
 
 - id: fg-2027
   series: FG
@@ -4967,6 +4966,7 @@
     - https://ieee-biometrics.org/conferences/flagship/fg/
     - https://fg2027.ieee-biometrics.org/news/
     - https://fg2027.ieee-biometrics.org/call-for-workshop-tutorial-proposals/
+    - https://life-fg.github.io/call-for-papers.html
   location: Marrakesh, Morocco
   mode: in-person
   conference_start: '2027-04-26'
@@ -4998,14 +4998,14 @@
     - type: workshop_paper
       label: Workshop paper submission deadline
       datetime: '2027-01-11T23:59:00-12:00'
-      source_url: https://fg2027.ieee-biometrics.org/dates/
+      source_url: https://life-fg.github.io/call-for-papers.html
     - type: camera_ready
       label: Main conference camera-ready deadline
       datetime: '2027-01-26T23:59:00-12:00'
       source_url: https://fg2027.ieee-biometrics.org/dates/
   last_checked: '2026-12-31'
   confidence: confirmed
-  notes: 'Official CFP and dates pages, rechecked 2026-10-30, keep the abstract and paper deadlines extended to October 23 and 30 (from October 9 and 16); cutoffs are AoE. Workshop and tutorial proposals were extended from October 20 to November 14, with notification moved to November 18. The full event includes April 26/30 workshops; main sessions are April 27-29. Demo (January 4), Doctoral Consortium (February 15) and competition steps are not tracked. CMT opening was announced for September 25 without an exact hour; no portal-open observation is fabricated. M is an editorial estimate.'
+  notes: 'Official CFP and dates pages, rechecked 2026-10-30, keep the abstract and paper deadlines extended to October 23 and 30 (from October 9 and 16); cutoffs are AoE. Workshop and tutorial proposals were extended from October 20 to November 14, with notification moved to November 18. The full event includes April 26/30 workshops; main sessions are April 27-29. Each workshop sets its own paper deadline: LIFE-FG, BELL, CD-MARTA, SD-FGA and LFA all give January 11, 2027 on their own pages (read 2027-01-02, when the FG site itself could not be read); LIFE-FG states 23:59 AoE. Demo (January 4), Doctoral Consortium (February 15) and competition steps are not tracked. CMT opening was announced for September 25 without an exact hour; no portal-open observation is fabricated. M is an editorial estimate.'
 
 - id: iccv-2027
   series: ICCV
@@ -6159,16 +6159,16 @@
   year: 2027
   title: IEEE International Conference on Systems, Man, and Cybernetics
   short_title: SMC 2027
-  website: https://www.ieeesmc.org/conferences/calendar/
-  cfp_url: https://www.ieeesmc2026.org/Important-Dates
+  website: https://ieee-smc2027.org/
+  cfp_url: https://ieee-smc2027.org/submissions
   source_urls:
-  - https://www.ieeesmc.org/conferences/calendar/
-  - https://www.ieeesmc.org/conferences/calendar/smc-society-conferences/
+  - https://ieee-smc2027.org/
+  - https://ieee-smc2027.org/submissions
+  - https://ieee-smc2027.org/cfp-ieee-smc-2027.pdf
   - https://www.ieeesmc2026.org/Important-Dates
-  - https://www.ieeesmc.org/wp-content/uploads/2022/10/3.SMC2027-sample.pdf
   location: Ho Chi Minh City, Vietnam
   mode: in-person
-  conference_start: '2027-10-07'
+  conference_start: '2027-10-06'
   conference_end: '2027-10-10'
   timezone: Asia/Ho_Chi_Minh
   topics:
@@ -6181,29 +6181,27 @@
   relevance: high
   deadlines:
   - type: full_paper
-    label: Estimated regular paper submission deadline
-    datetime: '2027-05-03T23:59:00-12:00'
-    source_url: https://www.ieeesmc2026.org/Important-Dates
-    confidence: estimated
-    time_precision: date
+    label: Regular, special-session and workshop papers
+    datetime: '2027-04-08T23:59:00-12:00'
+    source_url: https://ieee-smc2027.org/submissions
   - type: short_paper
-    label: Estimated work-in-progress paper deadline
-    datetime: '2027-05-17T23:59:00-12:00'
+    label: Estimated work-in-progress paper deadline (not in the 2027 call so far)
+    datetime: '2027-04-12T23:59:00-12:00'
     source_url: https://www.ieeesmc2026.org/Important-Dates
     confidence: estimated
     time_precision: date
   - type: notification
-    label: Estimated regular paper acceptance notification
-    datetime: '2027-06-28T23:59:00-12:00'
+    label: Paper acceptance notification
+    datetime: '2027-05-30T23:59:00-12:00'
     time_precision: date
-    source_url: https://www.ieeesmc2026.org/Important-Dates
-    confidence: estimated
-  last_checked: '2026-11-14'
-  confidence: estimated
-  notes: As of 2026-10-28 the society calendar lists SMC 2027 in Ho Chi Minh City without dates or a
-    website; October 7-10 appears only in the hosting proposal, so remains provisional. ieeesmc2027.org
-    is a parked domain for sale, not an official site. Deadlines are one-year proxies from 2026 with
-    unannounced cutoff hours. Size is an editorial estimate.
+    source_url: https://ieee-smc2027.org/
+  - type: camera_ready
+    label: Camera-ready deadline
+    datetime: '2027-07-15T23:59:00-12:00'
+    source_url: https://ieee-smc2027.org/
+  last_checked: '2027-01-02'
+  confidence: confirmed
+  notes: 'The SMC 2027 site (ieee-smc2027.org, linked from PaperCept; read 2027-01-02) gives Oct 6-10, 2027 in Ho Chi Minh City (workshops and tutorials on Oct 6), papers Apr 8 and camera-ready Jul 15, both 23:59 AoE, and notification May 30; its call (PDF) has the same dates. Proposals for special sessions, workshops and tutorials are due Feb 15. Neither names a work-in-progress track: that row is a one-year proxy from 2026''s first date (Apr 12) and may have to go. The registration dates on the site contradict each other and are not stored. The 2026 paper deadline moved twice (Mar 22 to Apr 19 to May 3), so check again around Apr 8. ieeesmc2027.org is a parked domain for sale. Size is an editorial estimate.'
 
 # Complex systems and neuroscience additions reviewed 2026-10-08.
 - id: complex-networks-2026
@@ -7199,15 +7197,17 @@
   year: 2027
   title: International Symposium on Nonlinear Theory and Its Applications
   short_title: NOLTA 2027
-  website: https://www.ieice.org/nolta/conferences/symposium/
-  cfp_url: https://nolta2026.org/
+  website: https://nolta2027.org/
+  cfp_url: https://nolta2027.org/call4papers/nolta27cfp.pdf
   source_urls:
-  - https://nolta2026.org/
-  location: To be announced
+  - https://nolta2027.org/
+  - https://nolta2027.org/important-dates.html
+  - https://nolta2027.org/call4papers/nolta27cfp.pdf
+  location: Perth, Australia
   mode: in-person
-  conference_start: '2027-11-16'
-  conference_end: '2027-11-19'
-  timezone: Etc/GMT+12
+  conference_start: '2027-11-30'
+  conference_end: '2027-12-04'
+  timezone: Australia/Perth
   topics:
   - Nonlinear Dynamics & Chaos
   - Complex Systems & Network Science
@@ -7219,21 +7219,25 @@
   deadlines:
   - type: full_paper
     label: Regular and special-session papers
-    datetime: '2027-04-29T23:59:00-12:00'
+    datetime: '2027-06-01T23:59:00-12:00'
     time_precision: date
-    source_url: https://nolta2026.org/
-    confidence: estimated
+    source_url: https://nolta2027.org/important-dates.html
+    confidence: confirmed
   - type: notification
-    label: Estimated notification of paper acceptance
-    datetime: '2027-06-29T23:59:00-12:00'
+    label: Notification of paper acceptance
+    datetime: '2027-08-01T23:59:00-12:00'
     time_precision: date
-    source_url: https://nolta2026.org/
-    confidence: estimated
-  last_checked: '2026-10-29'
+    source_url: https://nolta2027.org/important-dates.html
+    confidence: confirmed
+  - type: camera_ready
+    label: Camera-ready deadline
+    datetime: '2027-08-28T23:59:00-12:00'
+    time_precision: date
+    source_url: https://nolta2027.org/important-dates.html
+    confidence: confirmed
+  last_checked: '2027-01-02'
   confidence: estimated
-  notes: As of 2026-10-29 the official NOLTA 2026 site (Grenoble, Nov 17-20, 2026) announces no 2027 host
-    or dates. Meeting dates and the paper deadline are same-weekday one-year proxies from NOLTA 2026; the
-    deadline follows its original Apr 30 date, not the May 20 final extension.
+  notes: 'The official NOLTA 2027 site (read 2027-01-02) publishes papers by Jun 1, notification Aug 1 and camera-ready Aug 28, 2027, the same in its call (PDF), without an hour or zone. It calls the meeting, Nov 30 to Dec 4, 2027 in Perth, Australia, "planned", so the meeting stays estimated; the venue and the submission instructions are to be announced. Special session proposals are due Apr 15 (notification May 1). In-person mode is carried over from 2026. NOLTA 2026 moved its paper date from Apr 30 to May 20, so look again in late May.'
 
 - id: log-2027
   series: LoG
@@ -9942,18 +9946,21 @@
   year: 2027
   title: ACM International Conference on Neuromorphic Systems
   short_title: ICONS 2027
-  website: https://iconsneuromorphic.cc/
-  cfp_url: https://iconsneuromorphic.cc/calls-2026/
+  website: https://iconsneuromorphic.cc/2027/
+  cfp_url: https://iconsneuromorphic.cc/2027/
   source_urls:
-  - https://iconsneuromorphic.cc/
-  - https://iconsneuromorphic.cc/calls-2026/
-  - https://iconsneuromorphic.cc/Students-2026/
+  - https://iconsneuromorphic.cc/2027/
+  - https://iconsneuromorphic.cc/2027/call-for-special-sessions/
+  - https://iconsneuromorphic.cc/2027/call-for-tutorials/
+  - https://iconsneuromorphic.cc/2026/call-for-papers/
+  - https://iconsneuromorphic.cc/2026/students/
   - https://iconsneuromorphic.cc/icons2025-2/
   - https://iconsneuromorphic.cc/icons-2024/
-  location: To be announced
+  location: Knoxville, Tennessee, USA
   mode: hybrid
-  conference_start: '2027-08-04'
-  conference_end: '2027-08-06'
+  conference_start: '2027-07-26'
+  conference_end: '2027-07-29'
+  timezone: America/New_York
   topics:
   - Neuromorphic & Brain-inspired Computing
   - ML Systems & Infrastructure
@@ -9962,41 +9969,33 @@
   submission_type: Paper-based / ACM Digital Library proceedings (full and short papers); students-only poster competition
   deadlines:
   - type: full_paper
-    label: Full paper submission (up to 8 pages)
-    datetime: '2027-04-08T23:59:00-12:00'
-    confidence: estimated
-    source_url: https://iconsneuromorphic.cc/calls-2026/
+    label: Full paper submission
+    datetime: '2027-04-01T23:59:00-12:00'
+    source_url: https://iconsneuromorphic.cc/2027/
   - type: short_paper
     label: Short paper submission (up to 4 pages)
-    datetime: '2027-04-08T23:59:00-12:00'
+    datetime: '2027-04-01T23:59:00-12:00'
     confidence: estimated
-    source_url: https://iconsneuromorphic.cc/calls-2026/
+    source_url: https://iconsneuromorphic.cc/2027/
   - type: notification
     label: Final notification of acceptance
     datetime: '2027-06-05T23:59:00-12:00'
     confidence: estimated
     time_precision: date
-    source_url: https://iconsneuromorphic.cc/calls-2026/
+    source_url: https://iconsneuromorphic.cc/2026/call-for-papers/
   - type: camera_ready
     label: Camera-ready papers due
-    datetime: '2027-06-24T23:59:00-12:00'
-    confidence: estimated
-    time_precision: date
-    source_url: https://iconsneuromorphic.cc/calls-2026/
+    datetime: '2027-06-11T23:59:00-12:00'
+    source_url: https://iconsneuromorphic.cc/2027/
   - type: student_poster_competition
     label: Student poster competition submission (students only)
     datetime: '2027-07-03T23:59:00-12:00'
     confidence: estimated
     time_precision: date
-    source_url: https://iconsneuromorphic.cc/Students-2026/
-  last_checked: '2026-11-14'
-  confidence: estimated
-  notes: On 2026-10-31 iconsneuromorphic.cc still presents ICONS 2026; no 2027 dates, host, call or EasyChair page
-    were found. ICONS has met annually since 2018 in late July or early August. Meeting dates, the Apr 8 AoE full/short
-    paper deadline, the Jul 3 student poster deadline, notification and camera-ready are one-year proxies from ICONS
-    2026. Recent paper cutoffs moved (final May 3 in 2024, May 4 in 2025, Apr 8 in 2026), so check early. Hybrid
-    mode (2022-2026) and ACM proceedings (2026; 2024 was IEEE/ACM) are assumed to continue. The students-only poster
-    competition is schedule-only, like other student-only routes. Size is an editorial estimate.
+    source_url: https://iconsneuromorphic.cc/2026/students/
+  last_checked: '2027-01-02'
+  confidence: confirmed
+  notes: 'The ICONS 2027 site (read 2027-01-02) gives Jul 26-29, 2027 in Knoxville, Tennessee (building to be announced), papers Apr 1 and camera-ready Jun 11, all AoE; notification is still "TBD". It names no separate short-paper date, so Apr 1 is assumed for it from 2026, when both shared one deadline. Notification (Jun 5) and the students-only poster competition (Jul 3) are one-year proxies from 2026. Organizers'' routes: special-session proposals Jan 15 and tutorial proposals Apr 1; an accepted special session may ask for papers by Apr 1. The paper deadline moved in each of the last three years (Apr 30 to May 3 in 2024, Apr 15 to May 4 in 2025, Apr 1 to Apr 8 in 2026), so check again in late March. Hybrid mode (2022-2026) and ACM proceedings (2026) are assumed to continue. The students-only poster competition is schedule-only, like other student-only routes. Size is an editorial estimate.'
 - id: icwsm-2026
   series: ICWSM
   year: 2026
@@ -11768,31 +11767,27 @@
     label: Abstract submission, required before the paper
     datetime: '2027-04-14T23:59:00-12:00'
     source_url: https://waspaa.com/
-    time_precision: date
     gate_for: full_paper
   - type: full_paper
     label: Final 4+1-page paper submission
     datetime: '2027-04-21T23:59:00-12:00'
     source_url: https://waspaa.com/
-    time_precision: date
   - type: notification
     label: Acceptance notification
-    datetime: '2027-07-02T23:59:00-12:00'
+    datetime: '2027-06-30T23:59:00-12:00'
     source_url: https://waspaa.com/
     time_precision: date
   - type: camera_ready
     label: Camera-ready deadline
-    datetime: '2027-07-16T23:59:00-12:00'
+    datetime: '2027-07-14T23:59:00-12:00'
     source_url: https://waspaa.com/
-    time_precision: date
-  last_checked: '2026-11-14'
-  confidence: estimated
-  notes: 'waspaa.com gives Levi, Finland (first WASPAA in Europe), Sep 19-22, 2027, in a tentative schedule subject
-    to small changes: abstract Apr 14, final paper Apr 21, notification Jul 2, camera-ready Jul 16. The IEEE SPS
-    listing gives the same place and dates, paper deadline TBD. All stay estimated until the call is posted (waspaa.com/call-for-papers/
-    returned 404 on 2026-10-31). No hour or zone is posted; 23:59 AoE follows 2025. The abstract is treated as a
-    mandatory gate, as the 2025 initial CMT entry was. Held every odd year since 1995. Size is an editorial estimate
-    (169 attendees, 95 papers in 2025).'
+  - type: registration
+    label: Author registration deadline
+    datetime: '2027-07-26T23:59:00-12:00'
+    source_url: https://waspaa.com/
+  last_checked: '2027-01-02'
+  confidence: confirmed
+  notes: 'waspaa.com (read 2027-01-02) gives Levi, Finland (first WASPAA in Europe), Sep 19-22, 2027; abstract Apr 14, final paper Apr 21, camera-ready Jul 14 and author registration Jul 26, all 23:59 AoE, and notification Jun 30. Until mid-December 2026 the page called its schedule tentative, with notification Jul 2 and camera-ready Jul 16; that wording is gone. The IEEE SPS listing gives the same place, meeting dates and paper deadline. No 2027 page says that the abstract is required; it is treated as a mandatory gate because the 2025 dates page asked authors to create the CMT entry by the first deadline. There is no call-for-papers page yet, and more details are promised for the beginning of 2027. Held every odd year since 1995. Size is an editorial estimate (169 attendees, 95 papers in 2025).'
 - id: eaamo-2026
   series: EAAMO
   year: 2026
@@ -12200,13 +12195,13 @@
   deadlines:
   - type: full_paper
     label: Contributed paper submission deadline
-    datetime: '2027-11-09T23:59:00-12:00'
+    datetime: '2027-10-31T23:59:00-12:00'
     time_precision: date
     source_url: https://ecc27.euca-ecc.org/call-for-papers/
     confidence: estimated
   - type: special_session_proposal
     label: Invited session proposal deadline
-    datetime: '2027-11-09T23:59:00-12:00'
+    datetime: '2027-10-31T23:59:00-12:00'
     time_precision: date
     source_url: https://ecc27.euca-ecc.org/call-for-papers/
     confidence: estimated
@@ -12240,9 +12235,9 @@
     time_precision: date
     source_url: https://ecc27.euca-ecc.org/call-for-papers/
     confidence: estimated
-  last_checked: '2026-10-30'
+  last_checked: '2027-01-02'
   confidence: confirmed
-  notes: Meeting dates and host city confirmed by the EUCA ECC page (Rimini, Italy, 20-23 June 2028). No ECC 2028 edition website or call yet; cfp_url and all deadlines are estimated 1-year projections from the ECC 2027 call, whose paper deadline was extended from October 31 to November 9, 2026 (the projection uses the extended date). ECC 2028 meets about three weeks earlier in the year than ECC 2027 (13-16 July), so the real deadlines may fall earlier. ECC is the annual flagship of the European Control Association, technically co-sponsored by IFAC and IEEE CSS, with papers in IEEE Xplore (as for ECC 2027). Not listed in ICORE2026 or CCF. Size L is an editorial category.
+  notes: Meeting dates and host city confirmed by the EUCA ECC page (Rimini, Italy, 20-23 June 2028). No ECC 2028 edition website or call yet; cfp_url and all deadlines are estimated 1-year projections from the ECC 2027 call, whose paper and invited-session deadline was first October 31, 2026 and later extended to November 9 (the projection uses the first date). ECC 2028 meets about three weeks earlier in the year than ECC 2027 (13-16 July); the June editions of 2023 and 2025 also took papers from October 31, but asked for workshops and tutorials earlier in January. ECC is the annual flagship of the European Control Association, technically co-sponsored by IFAC and IEEE CSS, with papers in IEEE Xplore (as for ECC 2027). Not listed in ICORE2026 or CCF. Size L is an editorial category.
 
 - id: cvpr-2028
   series: CVPR
@@ -12301,6 +12296,7 @@
   - https://2027.ieeeicassp.org/call-for-papers/
   - https://2027.ieeeicassp.org/important-dates/
   - https://cmsworkshops.com/ICASSP2027/papers.php
+  - https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php
   - https://2027.ieeeicassp.org/call-for-satellite-workshops/
   location: Tokyo, Japan
   mode: in-person
@@ -12318,8 +12314,8 @@
   deadlines:
   - type: full_paper
     label: Paper submission deadline
-    datetime: '2027-09-23T23:59:00-12:00'
-    source_url: https://cmsworkshops.com/ICASSP2027/papers.php
+    datetime: '2027-09-16T23:59:00-12:00'
+    source_url: https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php
     confidence: estimated
   - type: workshop_paper
     label: Satellite workshop paper submission deadline
@@ -12339,6 +12335,6 @@
     time_precision: date
     source_url: https://2027.ieeeicassp.org/important-dates/
     confidence: estimated
-  last_checked: '2026-11-18'
+  last_checked: '2027-01-02'
   confidence: confirmed
-  notes: ICASSP 2028 dates (28 May - 2 June 2028) and city (Tokyo, Japan) are published on the official 2028.ieeeicassp.org site; no venue, call for papers or important dates were posted as of 2026-11-18. All deadlines are 1-year cadence projections from ICASSP 2027 and the cfp_url and deadline sources still refer to the 2027 edition. Mode assumed in-person as in prior editions.
+  notes: ICASSP 2028 dates (28 May - 2 June 2028) and city (Tokyo, Japan) are published on the official 2028.ieeeicassp.org site; no venue, call for papers or important dates were posted as of 2026-11-18. The IEEE SPS listing ends the meeting on June 3 instead. All deadlines are 1-year cadence projections from ICASSP 2027 and the cfp_url and deadline sources still refer to the 2027 edition; the paper date follows the first deadline of September 16, 2026, not its extension to September 23. Mode assumed in-person as in prior editions.

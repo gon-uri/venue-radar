@@ -450,10 +450,13 @@ DESCRIPTION:IEEE International Conference on Automatic Face and Gesture Rec
   and 30 (from October 9 and 16)\; cutoffs are AoE. Workshop and tutorial 
  proposals were extended from October 20 to November 14\, with notificatio
  n moved to November 18. The full event includes April 26/30 workshops\; m
- ain sessions are April 27-29. Demo (January 4)\, Doctoral Consortium (Feb
- ruary 15) and competition steps are not tracked. CMT opening was announce
- d for September 25 without an exact hour\; no portal-open observation is 
- fabricated. M is an editorial estimate.
+ ain sessions are April 27-29. Each workshop sets its own paper deadline: 
+ LIFE-FG\, BELL\, CD-MARTA\, SD-FGA and LFA all give January 11\, 2027 on 
+ their own pages (read 2027-01-02\, when the FG site itself could not be r
+ ead)\; LIFE-FG states 23:59 AoE. Demo (January 4)\, Doctoral Consortium (
+ February 15) and competition steps are not tracked. CMT opening was annou
+ nced for September 25 without an exact hour\; no portal-open observation 
+ is fabricated. M is an editorial estimate.
 CATEGORIES:Biometrics & Human Sensing,Computer Vision & Pattern Recognition
  ,Deep Representation Learning,Machine Learning
 URL:https://fg2027.ieee-biometrics.org/dates/
@@ -1673,6 +1676,33 @@ URL:https://2027.ccneuro.org/
 LOCATION:Edinburgh\, United Kingdom
 END:VEVENT
 BEGIN:VEVENT
+UID:icons-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270730
+SUMMARY:ICONS 2027 · Conference
+DESCRIPTION:ACM International Conference on Neuromorphic Systems\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://iconsneuromorphic
+ .cc/2027/\nVenue Radar: https://gon-uri.github.io/venue-radar/#icons-2027
+ \nNotes: The ICONS 2027 site (read 2027-01-02) gives Jul 26-29\, 2027 in 
+ Knoxville\, Tennessee (building to be announced)\, papers Apr 1 and camer
+ a-ready Jun 11\, all AoE\; notification is still "TBD". It names no separ
+ ate short-paper date\, so Apr 1 is assumed for it from 2026\, when both s
+ hared one deadline. Notification (Jun 5) and the students-only poster com
+ petition (Jul 3) are one-year proxies from 2026. Organizers' routes: spec
+ ial-session proposals Jan 15 and tutorial proposals Apr 1\; an accepted s
+ pecial session may ask for papers by Apr 1. The paper deadline moved in e
+ ach of the last three years (Apr 30 to May 3 in 2024\, Apr 15 to May 4 in
+  2025\, Apr 1 to Apr 8 in 2026)\, so check again in late March. Hybrid mo
+ de (2022-2026) and ACM proceedings (2026) are assumed to continue. The st
+ udents-only poster competition is schedule-only\, like other student-only
+  routes. Size is an editorial estimate.
+CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
+ ure,Machine Learning
+URL:https://iconsneuromorphic.cc/2027/
+LOCATION:Knoxville\, Tennessee\, USA
+END:VEVENT
+BEGIN:VEVENT
 UID:cogsci-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270728
@@ -1769,30 +1799,6 @@ CATEGORIES:Computer Vision & Pattern Recognition,Computer Graphics & Visual
  ization,Signal Processing
 URL:https://iccp2027.iccp-conference.org/
 LOCATION:College Park\, Maryland\, USA
-END:VEVENT
-BEGIN:VEVENT
-UID:icons-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270804
-DTEND;VALUE=DATE:20270807
-SUMMARY:ICONS 2027 (est.) · Conference
-DESCRIPTION:ACM International Conference on Neuromorphic Systems\nStatus: e
- stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nOfficial source: https://iconsneuromorphic.cc/\nVenue Radar: http
- s://gon-uri.github.io/venue-radar/#icons-2027\nNotes: On 2026-10-31 icons
- neuromorphic.cc still presents ICONS 2026\; no 2027 dates\, host\, call o
- r EasyChair page were found. ICONS has met annually since 2018 in late Ju
- ly or early August. Meeting dates\, the Apr 8 AoE full/short paper deadli
- ne\, the Jul 3 student poster deadline\, notification and camera-ready ar
- e one-year proxies from ICONS 2026. Recent paper cutoffs moved (final May
-  3 in 2024\, May 4 in 2025\, Apr 8 in 2026)\, so check early. Hybrid mode
-  (2022-2026) and ACM proceedings (2026\; 2024 was IEEE/ACM) are assumed t
- o continue. The students-only poster competition is schedule-only\, like 
- other student-only routes. Size is an editorial estimate.
-CATEGORIES:Neuromorphic & Brain-inspired Computing,ML Systems & Infrastruct
- ure,Machine Learning
-URL:https://iconsneuromorphic.cc/
-LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
 UID:ijcai-2027-conference@scientific-conference-calendar
@@ -2305,20 +2311,22 @@ UID:waspaa-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270923
-SUMMARY:WASPAA 2027 (est.) · Conference
+SUMMARY:WASPAA 2027 · Conference
 DESCRIPTION:IEEE Workshop on Applications of Signal Processing to Audio and
-  Acoustics\nStatus: estimated\, checked 2026-11-14. Check the organizer's
-  call before relying on it.\nOfficial source: https://waspaa.com/\nVenue 
- Radar: https://gon-uri.github.io/venue-radar/#waspaa-2027\nNotes: waspaa.
- com gives Levi\, Finland (first WASPAA in Europe)\, Sep 19-22\, 2027\, in
-  a tentative schedule subject to small changes: abstract Apr 14\, final p
- aper Apr 21\, notification Jul 2\, camera-ready Jul 16. The IEEE SPS list
- ing gives the same place and dates\, paper deadline TBD. All stay estimat
- ed until the call is posted (waspaa.com/call-for-papers/ returned 404 on 
- 2026-10-31). No hour or zone is posted\; 23:59 AoE follows 2025. The abst
- ract is treated as a mandatory gate\, as the 2025 initial CMT entry was. 
- Held every odd year since 1995. Size is an editorial estimate (169 attend
- ees\, 95 papers in 2025).
+  Acoustics\nStatus: confirmed\, checked 2027-01-02\nOfficial source: http
+ s://waspaa.com/\nVenue Radar: https://gon-uri.github.io/venue-radar/#wasp
+ aa-2027\nNotes: waspaa.com (read 2027-01-02) gives Levi\, Finland (first 
+ WASPAA in Europe)\, Sep 19-22\, 2027\; abstract Apr 14\, final paper Apr 
+ 21\, camera-ready Jul 14 and author registration Jul 26\, all 23:59 AoE\,
+  and notification Jun 30. Until mid-December 2026 the page called its sch
+ edule tentative\, with notification Jul 2 and camera-ready Jul 16\; that 
+ wording is gone. The IEEE SPS listing gives the same place\, meeting date
+ s and paper deadline. No 2027 page says that the abstract is required\; i
+ t is treated as a mandatory gate because the 2025 dates page asked author
+ s to create the CMT entry by the first deadline. There is no call-for-pap
+ ers page yet\, and more details are promised for the beginning of 2027. H
+ eld every odd year since 1995. Size is an editorial estimate (169 attende
+ es\, 95 papers in 2025).
 CATEGORIES:Signal Processing,Machine Learning,Multimedia Learning & Retriev
  al
 URL:https://waspaa.com/
@@ -2489,26 +2497,6 @@ URL:https://2026.automl.cc/
 LOCATION:To be announced
 END:VEVENT
 BEGIN:VEVENT
-UID:euvip-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20270928
-DTEND;VALUE=DATE:20271002
-SUMMARY:EUVIP 2027 (est.) · Conference
-DESCRIPTION:European Conference on Visual Information Processing\nStatus: e
- stimated\, checked 2026-10-07. Check the organizer's call before relying 
- on it.\nPrevious edition's page: https://euvip2026.github.io/\nVenue Rada
- r: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: No organizer
- -confirmed 2027 edition\; 2026-10-28 review found no successor on the EUV
- IP 2026 site or programme. Meeting and paper timing are annual proxies fr
- om 2026's final extended deadline\; the first 2027 deadline may be earlie
- r. Website and timezone belong to the 2026 edition\; location is unannoun
- ced.
-CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
- Learning,Deep Representation Learning
-URL:https://euvip2026.github.io/
-LOCATION:To be announced
-END:VEVENT
-BEGIN:VEVENT
 UID:ecai-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20271002
@@ -2622,21 +2610,25 @@ END:VEVENT
 BEGIN:VEVENT
 UID:smc-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20271007
+DTSTART;VALUE=DATE:20271006
 DTEND;VALUE=DATE:20271011
-SUMMARY:SMC 2027 (est.) · Conference
+SUMMARY:SMC 2027 · Conference
 DESCRIPTION:IEEE International Conference on Systems\, Man\, and Cybernetic
- s\nStatus: estimated\, checked 2026-11-14. Check the organizer's call bef
- ore relying on it.\nOfficial source: https://www.ieeesmc.org/conferences/
- calendar/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-2027\n
- Notes: As of 2026-10-28 the society calendar lists SMC 2027 in Ho Chi Min
- h City without dates or a website\; October 7-10 appears only in the host
- ing proposal\, so remains provisional. ieeesmc2027.org is a parked domain
-  for sale\, not an official site. Deadlines are one-year proxies from 202
- 6 with unannounced cutoff hours. Size is an editorial estimate.
+ s\nStatus: confirmed\, checked 2027-01-02\nOfficial source: https://ieee-
+ smc2027.org/\nVenue Radar: https://gon-uri.github.io/venue-radar/#smc-202
+ 7\nNotes: The SMC 2027 site (ieee-smc2027.org\, linked from PaperCept\; r
+ ead 2027-01-02) gives Oct 6-10\, 2027 in Ho Chi Minh City (workshops and 
+ tutorials on Oct 6)\, papers Apr 8 and camera-ready Jul 15\, both 23:59 A
+ oE\, and notification May 30\; its call (PDF) has the same dates. Proposa
+ ls for special sessions\, workshops and tutorials are due Feb 15. Neither
+  names a work-in-progress track: that row is a one-year proxy from 2026's
+  first date (Apr 12) and may have to go. The registration dates on the si
+ te contradict each other and are not stored. The 2026 paper deadline move
+ d twice (Mar 22 to Apr 19 to May 3)\, so check again around Apr 8. ieeesm
+ c2027.org is a parked domain for sale. Size is an editorial estimate.
 CATEGORIES:Control & Robotics,Complex Systems & Network Science,Machine Lea
  rning,Human-AI Interaction & Deployment
-URL:https://www.ieeesmc.org/conferences/calendar/
+URL:https://ieee-smc2027.org/
 LOCATION:Ho Chi Minh City\, Vietnam
 END:VEVENT
 BEGIN:VEVENT
@@ -2701,6 +2693,29 @@ DESCRIPTION:International Natural Language Generation Conference\nStatus: e
 CATEGORIES:Natural Language Processing & LLMs
 URL:https://inlgmeeting.org/
 LOCATION:To be announced
+END:VEVENT
+BEGIN:VEVENT
+UID:euvip-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271022
+SUMMARY:EUVIP 2027 · Conference
+DESCRIPTION:European Conference on Visual Information Processing\nStatus: c
+ onfirmed\, checked 2027-01-02\nOfficial source: https://euvip.org/2027/\n
+ Venue Radar: https://gon-uri.github.io/venue-radar/#euvip-2027\nNotes: Th
+ e EUVIP 2027 site (euvip.org\, online since late December 2026\; read 202
+ 7-01-02) gives Oct 18-21\, 2027 in Paris\, papers May 5\, notification Ju
+ n 10 and camera-ready Jul 5\, all 23:59 AoE\; its call (PDF) has the same
+  dates. Its chair founded the series and the host is Université Sorbonne
+  Paris Nord\; the 2026 site does not link to it yet. Not stated: venue\, 
+ format (in-person is assumed)\, special-session paper date\, submission l
+ ink. Organizers' routes: tutorial proposals Mar 1\, special-session propo
+ sals Apr 1. The 2025 and 2026 paper deadlines both moved to Jun 15 (2026 
+ from May 21)\, so check again in late April.
+CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine 
+ Learning,Deep Representation Learning
+URL:https://euvip.org/2027/
+LOCATION:Paris\, France
 END:VEVENT
 BEGIN:VEVENT
 UID:sfn-neuroscience-2027-conference@scientific-conference-calendar
@@ -2943,25 +2958,6 @@ URL:https://icdm.zhonghuapu.com/main.shtml
 LOCATION:Brisbane\, Australia
 END:VEVENT
 BEGIN:VEVENT
-UID:nolta-2027-conference@scientific-conference-calendar
-DTSTAMP:19700101T000000Z
-DTSTART;VALUE=DATE:20271116
-DTEND;VALUE=DATE:20271120
-SUMMARY:NOLTA 2027 (est.) · Conference
-DESCRIPTION:International Symposium on Nonlinear Theory and Its Application
- s\nStatus: estimated\, checked 2026-10-29. Check the organizer's call bef
- ore relying on it.\nPrevious edition's page: https://nolta2026.org/\nVenu
- e Radar: https://gon-uri.github.io/venue-radar/#nolta-2027\nNotes: As of 
- 2026-10-29 the official NOLTA 2026 site (Grenoble\, Nov 17-20\, 2026) ann
- ounces no 2027 host or dates. Meeting dates and the paper deadline are sa
- me-weekday one-year proxies from NOLTA 2026\; the deadline follows its or
- iginal Apr 30 date\, not the May 20 final extension.
-CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Dee
- p Representation Learning,Control & Robotics
-URL:https://nolta2026.org/
-LOCATION:To be announced
-END:VEVENT
-BEGIN:VEVENT
 UID:ideal-2027-conference@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20271119
@@ -3109,6 +3105,29 @@ CATEGORIES:Signal Processing,Computer Vision & Pattern Recognition,Machine
  Learning,Deep Representation Learning
 URL:https://2027.ieeeicip.org/
 LOCATION:Singapore
+END:VEVENT
+BEGIN:VEVENT
+UID:nolta-2027-conference@scientific-conference-calendar
+DTSTAMP:19700101T000000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271205
+SUMMARY:NOLTA 2027 (est.) · Conference
+DESCRIPTION:International Symposium on Nonlinear Theory and Its Application
+ s\nStatus: estimated\, checked 2027-01-02. Check the organizer's call bef
+ ore relying on it.\nOfficial source: https://nolta2027.org/\nVenue Radar:
+  https://gon-uri.github.io/venue-radar/#nolta-2027\nNotes: The official N
+ OLTA 2027 site (read 2027-01-02) publishes papers by Jun 1\, notification
+  Aug 1 and camera-ready Aug 28\, 2027\, the same in its call (PDF)\, with
+ out an hour or zone. It calls the meeting\, Nov 30 to Dec 4\, 2027 in Per
+ th\, Australia\, "planned"\, so the meeting stays estimated\; the venue a
+ nd the submission instructions are to be announced. Special session propo
+ sals are due Apr 15 (notification May 1). In-person mode is carried over 
+ from 2026. NOLTA 2026 moved its paper date from Apr 30 to May 20\, so loo
+ k again in late May.
+CATEGORIES:Nonlinear Dynamics & Chaos,Complex Systems & Network Science,Dee
+ p Representation Learning,Control & Robotics
+URL:https://nolta2027.org/
+LOCATION:Perth\, Australia
 END:VEVENT
 BEGIN:VEVENT
 UID:acml-2027-conference@scientific-conference-calendar
@@ -3483,14 +3502,16 @@ DTSTART;VALUE=DATE:20280528
 DTEND;VALUE=DATE:20280603
 SUMMARY:ICASSP 2028 · Conference
 DESCRIPTION:IEEE International Conference on Acoustics\, Speech\, and Signa
- l Processing\nStatus: confirmed\, checked 2026-11-18\nOfficial source: ht
+ l Processing\nStatus: confirmed\, checked 2027-01-02\nOfficial source: ht
  tps://2028.ieeeicassp.org/\nVenue Radar: https://gon-uri.github.io/venue-
  radar/#icassp-2028\nNotes: ICASSP 2028 dates (28 May - 2 June 2028) and c
  ity (Tokyo\, Japan) are published on the official 2028.ieeeicassp.org sit
  e\; no venue\, call for papers or important dates were posted as of 2026-
- 11-18. All deadlines are 1-year cadence projections from ICASSP 2027 and 
- the cfp_url and deadline sources still refer to the 2027 edition. Mode as
- sumed in-person as in prior editions.
+ 11-18. The IEEE SPS listing ends the meeting on June 3 instead. All deadl
+ ines are 1-year cadence projections from ICASSP 2027 and the cfp_url and 
+ deadline sources still refer to the 2027 edition\; the paper date follows
+  the first deadline of September 16\, 2026\, not its extension to Septemb
+ er 23. Mode assumed in-person as in prior editions.
 CATEGORIES:Signal Processing,Machine Learning,Time Series & Sequential Data
  ,Computer Vision & Pattern Recognition
 URL:https://2028.ieeeicassp.org/
@@ -3546,18 +3567,20 @@ DTSTAMP:19700101T000000Z
 DTSTART;VALUE=DATE:20280620
 DTEND;VALUE=DATE:20280624
 SUMMARY:ECC 2028 · Conference
-DESCRIPTION:European Control Conference\nStatus: confirmed\, checked 2026-1
- 0-30\nOfficial source: https://euca-ecc.org/ecc/\nVenue Radar: https://go
+DESCRIPTION:European Control Conference\nStatus: confirmed\, checked 2027-0
+ 1-02\nOfficial source: https://euca-ecc.org/ecc/\nVenue Radar: https://go
  n-uri.github.io/venue-radar/#ecc-2028\nNotes: Meeting dates and host city
   confirmed by the EUCA ECC page (Rimini\, Italy\, 20-23 June 2028). No EC
  C 2028 edition website or call yet\; cfp_url and all deadlines are estima
- ted 1-year projections from the ECC 2027 call\, whose paper deadline was 
- extended from October 31 to November 9\, 2026 (the projection uses the ex
- tended date). ECC 2028 meets about three weeks earlier in the year than E
- CC 2027 (13-16 July)\, so the real deadlines may fall earlier. ECC is the
-  annual flagship of the European Control Association\, technically co-spo
- nsored by IFAC and IEEE CSS\, with papers in IEEE Xplore (as for ECC 2027
- ). Not listed in ICORE2026 or CCF. Size L is an editorial category.
+ ted 1-year projections from the ECC 2027 call\, whose paper and invited-s
+ ession deadline was first October 31\, 2026 and later extended to Novembe
+ r 9 (the projection uses the first date). ECC 2028 meets about three week
+ s earlier in the year than ECC 2027 (13-16 July)\; the June editions of 2
+ 023 and 2025 also took papers from October 31\, but asked for workshops a
+ nd tutorials earlier in January. ECC is the annual flagship of the Europe
+ an Control Association\, technically co-sponsored by IFAC and IEEE CSS\, 
+ with papers in IEEE Xplore (as for ECC 2027). Not listed in ICORE2026 or 
+ CCF. Size L is an editorial category.
 CATEGORIES:Control & Robotics,System Identification & Data-driven Dynamics,
  Nonlinear Dynamics & Chaos
 URL:https://euca-ecc.org/ecc/

@@ -16,6 +16,7 @@ import {checkProvenance} from './provenance.mjs';
 import {checkFilterRail} from './filter_rail.mjs';
 import {checkPhase3} from './phase3.mjs';
 import {checkCityIndex} from './city_index.mjs';
+import {checkPassedEstimates} from './passed_estimates.mjs';
 import {checkPlanBAndShortlist} from './plan_b_shortlist.mjs';
 import {checkReviewFixes} from './review_fixes.mjs';
 import {checkRowTimeline} from './row_timeline.mjs';
@@ -86,7 +87,7 @@ async function lane(...checks) {
 try {
   const lanes = Promise.all([
     lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue),
-    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline),
+    lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline, checkPassedEstimates),
     lane(checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
   ]);
   lanes.catch(() => {});  // reported by the await below

@@ -42,15 +42,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:colt-2027-deadline-workshop@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270507T105900Z
-DTEND:20270507T115900Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
 SUMMARY:COLT 2027 (est.) · Workshop/tutorial/community proposal deadline
 DESCRIPTION:Conference on Learning Theory\nMeeting: 2027-06-28 to 2027-07-0
  2\, Tokyo\, Japan\nStatus: estimated\, checked 2027-01-02. Check the orga
- nizer's call before relying on it.\nDeadline: May 6\, 2027 23:59 AoE\, wh
- en this event ends\nFormat: Paper-based / theory-focused\; Archival optio
- n: Yes\nPrevious edition's page: https://learningtheory.org/colt2026/work
- shops.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#colt-2027
+ nizer's call before relying on it.\nEstimated day only. Check the organiz
+ er's call for the real date and time.\nFormat: Paper-based / theory-focus
+ ed\; Archival option: Yes\nPrevious edition's page: https://learningtheor
+ y.org/colt2026/workshops.html\nVenue Radar: https://gon-uri.github.io/ven
+ ue-radar/#colt-2027
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://learningtheory.org/colt2026/workshops.html
 END:VEVENT

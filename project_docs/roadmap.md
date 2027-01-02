@@ -41,8 +41,16 @@ below are history, not instructions to reimplement old designs.
 - Completed identity v2, phase 3 (ADR-059, 2026-11-21): horizon bars, "/"
   search, theme toggle, rail collapse, phone filter sheet, Agenda layout, and
   "About this venue" visible under a phone card's More info.
-- Next, phase 4 (needs approval): a quiet 90-day runway strip above the
-  deadlines, modelled on the Almanac year strip in the design books.
+- Replaced: phase 4's 90-day runway strip. The radar below does its job.
+- Next (owner approved the direction on 2027-01-02, January review), in small
+  releases that each stand alone: 1. texts and display errors (ADR-078);
+  2. room in the page (map code loaded when the map opens, faster style rules);
+  3. calmer rows, estimates shown with their likely weeks, "Registered papers
+  only"; 4. filters with live numbers, the matched topic first, a working Back
+  button; 5. "I have a <paper> ready on <day>", with Plan B on the same rule;
+  6. a still radar that takes over the starred timeline; 7. motion, only within
+  4 ms per frame of today's page; 8. the phone layout as one package; 9. venue
+  pages that open with the answer, then one page per field.
 - Completed filter/sharing polish: always-visible Clear filters aligned with
   the disclosure heading, an eight-family topic viewport, removal of the
   duplicate Time series shortcut, default-selected Show submission options only,
@@ -157,8 +165,9 @@ below are history, not instructions to reimplement old designs.
   and URL state, evidence lines with a correction form, starred series, a
   status guide, link previews, host-zone day-only cutoffs, conflicting-cutoff
   notes and the client-code split.
-- Later ideas, not approved: dark mode, an extensions field, CITATION.cff and
-  month dividers in long tables. (Deadline-window filters shipped as ADR-051.)
+- Later ideas, not approved: an extensions field, CITATION.cff and month
+  dividers in long tables. (Deadline-window filters shipped as ADR-051, dark
+  mode as ADR-057 and ADR-067, changed dates as ADR-072.)
 
 ### Conference Ranking Column
 
@@ -309,8 +318,7 @@ Owner approved items 1-4 on 2026-11-18.
    milestones.
 4. (Done) Scope profiles for all 176 series.
 5. (Done, ADR-063) Browser smoke suite in CI, as an advisory job.
-6. One release command matching CI (node tests, inline-script and identity
-   checks inside `release_check.py`). Not started.
+6. (Done, ADR-069) One release command matching CI: `release_check.py`.
 7. Deterministic `SEQUENCE`/`LAST-MODIFIED` in ICS events so re-imported
    corrections replace stale dates (unverified in real clients). Not started.
 8. Judges split: a shareable shortlist link (done, ADR-065), or a faster

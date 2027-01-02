@@ -739,18 +739,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:rlc-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270306T105900Z
-DTEND:20270306T115900Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
 SUMMARY:RLC 2027 (est.) · RLJ submission cutoff for RLC 2027 (rolling subm
  issions\; must be accepted by May 1)
 DESCRIPTION:Reinforcement Learning Conference\nMeeting: 2027-08-09 to 2027-
  08-25\, Providence\, USA (Brown University) and Nyborg\, Denmark\nStatus:
   estimated\, checked 2027-01-02. Check the organizer's call before relyin
- g on it.\nDeadline: March 5\, 2027 23:59 AoE\, when this event ends\nForm
- at: Paper-based / rolling RLJ submissions\; papers accepted by RLJ by May
-  1 are presented at RLC 2027\; Archival option: Yes\nOfficial source: htt
- ps://rl-conference.cc/2027/index.html\nVenue Radar: https://gon-uri.githu
- b.io/venue-radar/#rlc-2027
+ g on it.\nEstimated day only. Check the organizer's call for the real dat
+ e and time.\nFormat: Paper-based / rolling RLJ submissions\; papers accep
+ ted by RLJ by May 1 are presented at RLC 2027\; Archival option: Yes\nOff
+ icial source: https://rl-conference.cc/2027/index.html\nVenue Radar: http
+ s://gon-uri.github.io/venue-radar/#rlc-2027
 CATEGORIES:Reinforcement Learning,Machine Learning
 URL:https://rl-conference.cc/2027/index.html
 END:VEVENT
@@ -779,15 +779,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:colm-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270311T105900Z
-DTEND:20270311T115900Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
 SUMMARY:COLM 2027 (est.) · Mandatory abstract deadline
 DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
  -09 (est.)\, To be announced\nStatus: estimated\, checked 2027-01-02. Che
- ck the organizer's call before relying on it.\nDeadline: March 10\, 2027 
- 23:59 AoE\, when this event ends\nFormat: Paper-based\; Archival option: 
- Yes (est.)\nPrevious edition's page: https://colm.cc/Conferences/2026/Cal
- lForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/#colm-2027
+ ck the organizer's call before relying on it.\nEstimated day only. Check 
+ the organizer's call for the real date and time.\nFormat: Paper-based\; A
+ rchival option: Yes (est.)\nPrevious edition's page: https://colm.cc/Conf
+ erences/2026/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-
+ radar/#colm-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://colm.cc/Conferences/2026/CallForPapers
@@ -843,16 +844,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:probml-2027-deadline-extended-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270321T105900Z
-DTEND:20270321T115900Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
 SUMMARY:ProbML 2027 (est.) · Non-archival workshop submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-12-31. Check the organizer's call before relying on it.\nDeadline: Marc
- h 20\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-based / non-a
- rchival extended abstracts\; Archival option: Yes (est.)\nOfficial source
- : https://probml.cc/call/\nVenue Radar: https://gon-uri.github.io/venue-r
- adar/#probml-2027
+ 6-12-31. Check the organizer's call before relying on it.\nEstimated day 
+ only. Check the organizer's call for the real date and time.\nFormat: Pap
+ er-based / non-archival extended abstracts\; Archival option: Yes (est.)\
+ nOfficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.g
+ ithub.io/venue-radar/#probml-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Learning Theory & Statis
  tical Foundations,Machine Learning,Healthcare & Clinical AI
 URL:https://probml.cc/call/
@@ -860,16 +861,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:probml-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270321T105900Z
-DTEND:20270321T115900Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
 SUMMARY:ProbML 2027 (est.) · Proceedings paper submission deadline
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
- 6-12-31. Check the organizer's call before relying on it.\nDeadline: Marc
- h 20\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-based / non-a
- rchival extended abstracts\; Archival option: Yes (est.)\nOfficial source
- : https://probml.cc/call/\nVenue Radar: https://gon-uri.github.io/venue-r
- adar/#probml-2027
+ 6-12-31. Check the organizer's call before relying on it.\nEstimated day 
+ only. Check the organizer's call for the real date and time.\nFormat: Pap
+ er-based / non-archival extended abstracts\; Archival option: Yes (est.)\
+ nOfficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.g
+ ithub.io/venue-radar/#probml-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Learning Theory & Statis
  tical Foundations,Machine Learning,Healthcare & Clinical AI
 URL:https://probml.cc/call/
@@ -900,15 +901,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:colm-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270401T105900Z
-DTEND:20270401T115900Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
 SUMMARY:COLM 2027 (est.) · Paper submission deadline
 DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
  -09 (est.)\, To be announced\nStatus: estimated\, checked 2027-01-02. Che
- ck the organizer's call before relying on it.\nDeadline: March 31\, 2027 
- 23:59 AoE\, when this event ends\nFormat: Paper-based\; Archival option: 
- Yes (est.)\nPrevious edition's page: https://colm.cc/Conferences/2026/Cal
- lForPapers\nVenue Radar: https://gon-uri.github.io/venue-radar/#colm-2027
+ ck the organizer's call before relying on it.\nEstimated day only. Check 
+ the organizer's call for the real date and time.\nFormat: Paper-based\; A
+ rchival option: Yes (est.)\nPrevious edition's page: https://colm.cc/Conf
+ erences/2026/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-
+ radar/#colm-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://colm.cc/Conferences/2026/CallForPapers
@@ -1189,16 +1191,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:dsaa-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270502T105900Z
-DTEND:20270502T115900Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
 SUMMARY:DSAA 2027 (est.) · Paper submission deadline
 DESCRIPTION:IEEE International Conference on Data Science and Advanced Anal
  ytics\nMeeting: 2027-10-06 to 2027-10-09 (est.)\, To be announced\nStatus
  : estimated\, checked 2026-11-14. Check the organizer's call before relyi
- ng on it.\nDeadline: May 1\, 2027 23:59 AoE\, when this event ends\nForma
- t: Paper-based / applied tracks\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://dsaa-2026.vercel.app/key-dates\nVenue Radar: https
- ://gon-uri.github.io/venue-radar/#dsaa-2027
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based / applied tracks\; Archival option: Yes
+  (est.)\nPrevious edition's page: https://dsaa-2026.vercel.app/key-dates\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#dsaa-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Human-AI Interaction & Deployment
 URL:https://dsaa-2026.vercel.app/key-dates
@@ -1206,16 +1208,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:dsaa-2027-deadline-special-session-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270502T105900Z
-DTEND:20270502T115900Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
 SUMMARY:DSAA 2027 (est.) · Special session paper submission
 DESCRIPTION:IEEE International Conference on Data Science and Advanced Anal
  ytics\nMeeting: 2027-10-06 to 2027-10-09 (est.)\, To be announced\nStatus
  : estimated\, checked 2026-11-14. Check the organizer's call before relyi
- ng on it.\nDeadline: May 1\, 2027 23:59 AoE\, when this event ends\nForma
- t: Paper-based / applied tracks\; Archival option: Yes (est.)\nPrevious e
- dition's page: https://dsaa-2026.vercel.app/key-dates\nVenue Radar: https
- ://gon-uri.github.io/venue-radar/#dsaa-2027
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based / applied tracks\; Archival option: Yes
+  (est.)\nPrevious edition's page: https://dsaa-2026.vercel.app/key-dates\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#dsaa-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Human-AI Interaction & Deployment
 URL:https://dsaa-2026.vercel.app/key-dates
@@ -1315,16 +1317,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270505T105900Z
-DTEND:20270505T115900Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
 SUMMARY:NeurIPS 2027 (est.) · Abstract submission deadline
 DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
  027-12-06 to 2027-12-12 (est.)\, Europe (city to be announced)\nStatus: e
  stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nDeadline: May 4\, 2027 23:59 AoE\, when this event ends\nFormat: 
- Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: https
- ://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.github
- .io/venue-radar/#neurips-2027
+ on it.\nEstimated day only. Check the organizer's call for the real date 
+ and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious ed
+ ition's page: https://neurips.cc/Conferences/2026/Dates\nVenue Radar: htt
+ ps://gon-uri.github.io/venue-radar/#neurips-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
  ential Data,Explainability & Interpretability
 URL:https://neurips.cc/Conferences/2026/Dates
@@ -1332,31 +1334,32 @@ END:VEVENT
 BEGIN:VEVENT
 UID:colt-2027-deadline-workshop@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270507T105900Z
-DTEND:20270507T115900Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
 SUMMARY:COLT 2027 (est.) · Workshop/tutorial/community proposal deadline
 DESCRIPTION:Conference on Learning Theory\nMeeting: 2027-06-28 to 2027-07-0
  2\, Tokyo\, Japan\nStatus: estimated\, checked 2027-01-02. Check the orga
- nizer's call before relying on it.\nDeadline: May 6\, 2027 23:59 AoE\, wh
- en this event ends\nFormat: Paper-based / theory-focused\; Archival optio
- n: Yes\nPrevious edition's page: https://learningtheory.org/colt2026/work
- shops.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#colt-2027
+ nizer's call before relying on it.\nEstimated day only. Check the organiz
+ er's call for the real date and time.\nFormat: Paper-based / theory-focus
+ ed\; Archival option: Yes\nPrevious edition's page: https://learningtheor
+ y.org/colt2026/workshops.html\nVenue Radar: https://gon-uri.github.io/ven
+ ue-radar/#colt-2027
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://learningtheory.org/colt2026/workshops.html
 END:VEVENT
 BEGIN:VEVENT
 UID:neurips-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270507T105900Z
-DTEND:20270507T115900Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
 SUMMARY:NeurIPS 2027 (est.) · Full paper submission deadline
 DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
  027-12-06 to 2027-12-12 (est.)\, Europe (city to be announced)\nStatus: e
  stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nDeadline: May 6\, 2027 23:59 AoE\, when this event ends\nFormat: 
- Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: https
- ://neurips.cc/Conferences/2026/Dates\nVenue Radar: https://gon-uri.github
- .io/venue-radar/#neurips-2027
+ on it.\nEstimated day only. Check the organizer's call for the real date 
+ and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious ed
+ ition's page: https://neurips.cc/Conferences/2026/Dates\nVenue Radar: htt
+ ps://gon-uri.github.io/venue-radar/#neurips-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
  ential Data,Explainability & Interpretability
 URL:https://neurips.cc/Conferences/2026/Dates
@@ -1370,10 +1373,10 @@ SUMMARY:ProbML 2027 (est.) · Proceedings acceptance notification
 DESCRIPTION:Symposium on Probabilistic Machine Learning\nMeeting: 2027-07-0
  5 to 2027-07-05 (est.)\, To be announced\nStatus: estimated\, checked 202
  6-12-31. Check the organizer's call before relying on it.\nEstimated day 
- only\; no cutoff hour stored. Check the organizer's call for the real dat
- e and time.\nFormat: Paper-based / non-archival extended abstracts\; Arch
- ival option: Yes (est.)\nOfficial source: https://probml.cc/call/\nVenue 
- Radar: https://gon-uri.github.io/venue-radar/#probml-2027
+ only. Check the organizer's call for the real date and time.\nFormat: Pap
+ er-based / non-archival extended abstracts\; Archival option: Yes (est.)\
+ nOfficial source: https://probml.cc/call/\nVenue Radar: https://gon-uri.g
+ ithub.io/venue-radar/#probml-2027
 CATEGORIES:Probabilistic\, Causal & Uncertainty ML,Learning Theory & Statis
  tical Foundations,Machine Learning,Healthcare & Clinical AI
 URL:https://probml.cc/call/
@@ -1381,16 +1384,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:automl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270515T105900Z
-DTEND:20270515T115900Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
 SUMMARY:AutoML 2027 (est.) · Methods and ABCD paper submission deadline
 DESCRIPTION:International Conference on Automated Machine Learning\nMeeting
  : 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, 
- checked 2026-10-28. Check the organizer's call before relying on it.\nDea
- dline: May 14\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-base
- d\; Archival option: Yes (est.)\nPrevious edition's page: https://2026.au
- toml.cc/dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#autom
- l-2027
+ checked 2026-10-28. Check the organizer's call before relying on it.\nEst
+ imated day only. Check the organizer's call for the real date and time.\n
+ Format: Paper-based\; Archival option: Yes (est.)\nPrevious edition's pag
+ e: https://2026.automl.cc/dates/\nVenue Radar: https://gon-uri.github.io/
+ venue-radar/#automl-2027
 CATEGORIES:Machine Learning,Evolutionary Computation & Optimization,Deep Re
  presentation Learning,Learning Theory & Statistical Foundations
 URL:https://2026.automl.cc/dates/
@@ -1398,16 +1401,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:corl-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270526T105900Z
-DTEND:20270526T115900Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
 SUMMARY:CoRL 2027 (est.) · Mandatory abstract registration deadline
 DESCRIPTION:Conference on Robot Learning\nMeeting: 2027-11-09 to 2027-11-12
   (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check 
- the organizer's call before relying on it.\nDeadline: May 25\, 2027 23:59
-  AoE\, when this event ends\nFormat: Paper-based\; Archival option: Yes (
- est.)\nPrevious edition's page: https://openreview.net/group?id=robot-lea
- rning.org/CoRL/2026/Conference\nVenue Radar: https://gon-uri.github.io/ve
- nue-radar/#corl-2027
+ the organizer's call before relying on it.\nEstimated day only. Check the
+  organizer's call for the real date and time.\nFormat: Paper-based\; Arch
+ ival option: Yes (est.)\nPrevious edition's page: https://openreview.net/
+ group?id=robot-learning.org/CoRL/2026/Conference\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#corl-2027
 CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep 
  Representation Learning
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
@@ -1415,16 +1418,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:corl-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270529T105900Z
-DTEND:20270529T115900Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
 SUMMARY:CoRL 2027 (est.) · Main conference paper submission deadline
 DESCRIPTION:Conference on Robot Learning\nMeeting: 2027-11-09 to 2027-11-12
   (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check 
- the organizer's call before relying on it.\nDeadline: May 28\, 2027 23:59
-  AoE\, when this event ends\nFormat: Paper-based\; Archival option: Yes (
- est.)\nPrevious edition's page: https://openreview.net/group?id=robot-lea
- rning.org/CoRL/2026/Conference\nVenue Radar: https://gon-uri.github.io/ve
- nue-radar/#corl-2027
+ the organizer's call before relying on it.\nEstimated day only. Check the
+  organizer's call for the real date and time.\nFormat: Paper-based\; Arch
+ ival option: Yes (est.)\nPrevious edition's page: https://openreview.net/
+ group?id=robot-learning.org/CoRL/2026/Conference\nVenue Radar: https://go
+ n-uri.github.io/venue-radar/#corl-2027
 CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep 
  Representation Learning
 URL:https://openreview.net/group?id=robot-learning.org/CoRL/2026/Conference
@@ -1480,11 +1483,11 @@ SUMMARY:Discovery Science 2027 (est.) · Main track abstract submission
 DESCRIPTION:International Conference on Discovery Science\nMeeting: 2027-10
  -05 to 2027-10-09 (est.)\, To be announced\nStatus: estimated\, checked 2
  026-11-14. Check the organizer's call before relying on it.\nEstimated da
- y only\; no cutoff hour stored. Check the organizer's call for the real d
- ate and time.\nFormat: Paper-based / research forum\; Archival option: Ye
- s (est.)\nOfficial source: https://web.archive.org/web/20260413203246/htt
- ps://discovery-science.org/important-dates/\nVenue Radar: https://gon-uri
- .github.io/venue-radar/#discovery-science-2027
+ y only. Check the organizer's call for the real date and time.\nFormat: P
+ aper-based / research forum\; Archival option: Yes (est.)\nOfficial sourc
+ e: https://web.archive.org/web/20260413203246/https://discovery-science.o
+ rg/important-dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#
+ discovery-science-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Learning Theory & St
  atistical Foundations,Time Series & Sequential Data
 URL:https://web.archive.org/web/20260413203246/https://discovery-science.or
@@ -1516,11 +1519,11 @@ SUMMARY:Discovery Science 2027 (est.) · Main track full paper submission
 DESCRIPTION:International Conference on Discovery Science\nMeeting: 2027-10
  -05 to 2027-10-09 (est.)\, To be announced\nStatus: estimated\, checked 2
  026-11-14. Check the organizer's call before relying on it.\nEstimated da
- y only\; no cutoff hour stored. Check the organizer's call for the real d
- ate and time.\nFormat: Paper-based / research forum\; Archival option: Ye
- s (est.)\nOfficial source: https://web.archive.org/web/20260413203246/htt
- ps://discovery-science.org/important-dates/\nVenue Radar: https://gon-uri
- .github.io/venue-radar/#discovery-science-2027
+ y only. Check the organizer's call for the real date and time.\nFormat: P
+ aper-based / research forum\; Archival option: Yes (est.)\nOfficial sourc
+ e: https://web.archive.org/web/20260413203246/https://discovery-science.o
+ rg/important-dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#
+ discovery-science-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Learning Theory & St
  atistical Foundations,Time Series & Sequential Data
 URL:https://web.archive.org/web/20260413203246/https://discovery-science.or
@@ -1587,16 +1590,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acml-2027-deadline-journal-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270621T105900Z
-DTEND:20270621T115900Z
+DTSTART;VALUE=DATE:20270620
+DTEND;VALUE=DATE:20270621
 SUMMARY:ACML 2027 (est.) · Journal-track submission
 DESCRIPTION:Asian Conference on Machine Learning\nMeeting: 2027-12-01 to 20
  27-12-04 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14
- . Check the organizer's call before relying on it.\nDeadline: June 20\, 2
- 027 23:59 AoE\, when this event ends\nFormat: Paper-based / OpenReview\; 
- Archival option: Yes (est.)\nPrevious edition's page: https://www.acml-co
- nf.org/2026/calls/papers/\nVenue Radar: https://gon-uri.github.io/venue-r
- adar/#acml-2027
+ . Check the organizer's call before relying on it.\nEstimated day only. C
+ heck the organizer's call for the real date and time.\nFormat: Paper-base
+ d / OpenReview\; Archival option: Yes (est.)\nPrevious edition's page: ht
+ tps://www.acml-conf.org/2026/calls/papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#acml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
  inability & Interpretability,Robustness & Safety
 URL:https://www.acml-conf.org/2026/calls/papers/
@@ -1604,16 +1607,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:acml-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270627T105900Z
-DTEND:20270627T115900Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270627
 SUMMARY:ACML 2027 (est.) · Conference-track paper submission
 DESCRIPTION:Asian Conference on Machine Learning\nMeeting: 2027-12-01 to 20
  27-12-04 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14
- . Check the organizer's call before relying on it.\nDeadline: June 26\, 2
- 027 23:59 AoE\, when this event ends\nFormat: Paper-based / OpenReview\; 
- Archival option: Yes (est.)\nPrevious edition's page: https://www.acml-co
- nf.org/2026/calls/papers/\nVenue Radar: https://gon-uri.github.io/venue-r
- adar/#acml-2027
+ . Check the organizer's call before relying on it.\nEstimated day only. C
+ heck the organizer's call for the real date and time.\nFormat: Paper-base
+ d / OpenReview\; Archival option: Yes (est.)\nPrevious edition's page: ht
+ tps://www.acml-conf.org/2026/calls/papers/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#acml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
  inability & Interpretability,Robustness & Safety
 URL:https://www.acml-conf.org/2026/calls/papers/
@@ -1627,10 +1630,10 @@ SUMMARY:AutoML 2027 (est.) · Methods/ABCD track author notification
 DESCRIPTION:International Conference on Automated Machine Learning\nMeeting
  : 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, 
  checked 2026-10-28. Check the organizer's call before relying on it.\nEst
- imated day only\; no cutoff hour stored. Check the organizer's call for t
- he real date and time.\nFormat: Paper-based\; Archival option: Yes (est.)
- \nPrevious edition's page: https://2026.automl.cc/dates/\nVenue Radar: ht
- tps://gon-uri.github.io/venue-radar/#automl-2027
+ imated day only. Check the organizer's call for the real date and time.\n
+ Format: Paper-based\; Archival option: Yes (est.)\nPrevious edition's pag
+ e: https://2026.automl.cc/dates/\nVenue Radar: https://gon-uri.github.io/
+ venue-radar/#automl-2027
 CATEGORIES:Machine Learning,Evolutionary Computation & Optimization,Deep Re
  presentation Learning,Learning Theory & Statistical Foundations
 URL:https://2026.automl.cc/dates/
@@ -1722,11 +1725,10 @@ SUMMARY:IDEAL 2027 (est.) · Paper submission
 DESCRIPTION:International Conference on Intelligent Data Engineering and Au
  tomated Learning\nMeeting: 2027-11-19 to 2027-11-21 (est.)\, To be announ
  ced\nStatus: estimated\, checked 2026-11-14. Check the organizer's call b
- efore relying on it.\nEstimated day only\; no cutoff hour stored. Check t
- he organizer's call for the real date and time.\nFormat: Paper-based\; Ar
- chival option: Yes (est.)\nPrevious edition's page: https://www.ideal2026
- .org/calls/key-dates\nVenue Radar: https://gon-uri.github.io/venue-radar/
- #ideal-2027
+ efore relying on it.\nEstimated day only. Check the organizer's call for 
+ the real date and time.\nFormat: Paper-based\; Archival option: Yes (est.
+ )\nPrevious edition's page: https://www.ideal2026.org/calls/key-dates\nVe
+ nue Radar: https://gon-uri.github.io/venue-radar/#ideal-2027
 CATEGORIES:Machine Learning,Data Mining & Data Science,Deep Representation 
  Learning,Learning Theory & Statistical Foundations
 URL:https://www.ideal2026.org/calls/key-dates
@@ -1759,11 +1761,11 @@ DTEND;VALUE=DATE:20270709
 SUMMARY:COLM 2027 (est.) · Decision notification
 DESCRIPTION:Conference on Language Modeling\nMeeting: 2027-10-06 to 2027-10
  -09 (est.)\, To be announced\nStatus: estimated\, checked 2027-01-02. Che
- ck the organizer's call before relying on it.\nEstimated day only\; no cu
- toff hour stored. Check the organizer's call for the real date and time.\
- nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious edition's pa
- ge: https://colm.cc/Conferences/2026/CallForPapers\nVenue Radar: https://
- gon-uri.github.io/venue-radar/#colm-2027
+ ck the organizer's call before relying on it.\nEstimated day only. Check 
+ the organizer's call for the real date and time.\nFormat: Paper-based\; A
+ rchival option: Yes (est.)\nPrevious edition's page: https://colm.cc/Conf
+ erences/2026/CallForPapers\nVenue Radar: https://gon-uri.github.io/venue-
+ radar/#colm-2027
 CATEGORIES:Natural Language Processing & LLMs,Deep Representation Learning,
  LLM Agents & Tool Use,Information Retrieval & Search
 URL:https://colm.cc/Conferences/2026/CallForPapers
@@ -1849,11 +1851,11 @@ SUMMARY:Discovery Science 2027 (est.) · Main track notification of accepta
 DESCRIPTION:International Conference on Discovery Science\nMeeting: 2027-10
  -05 to 2027-10-09 (est.)\, To be announced\nStatus: estimated\, checked 2
  026-11-14. Check the organizer's call before relying on it.\nEstimated da
- y only\; no cutoff hour stored. Check the organizer's call for the real d
- ate and time.\nFormat: Paper-based / research forum\; Archival option: Ye
- s (est.)\nOfficial source: https://web.archive.org/web/20260413203246/htt
- ps://discovery-science.org/important-dates/\nVenue Radar: https://gon-uri
- .github.io/venue-radar/#discovery-science-2027
+ y only. Check the organizer's call for the real date and time.\nFormat: P
+ aper-based / research forum\; Archival option: Yes (est.)\nOfficial sourc
+ e: https://web.archive.org/web/20260413203246/https://discovery-science.o
+ rg/important-dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#
+ discovery-science-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Learning Theory & St
  atistical Foundations,Time Series & Sequential Data
 URL:https://web.archive.org/web/20260413203246/https://discovery-science.or
@@ -1862,17 +1864,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ais-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270723T105900Z
-DTEND:20270723T115900Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
 SUMMARY:AIS 2027 (formerly LOD) (est.) · Second-batch paper submission dea
  dline
 DESCRIPTION:Artificial Intelligence Symposium (formerly LOD)\nMeeting: 2027
  -09-19 to 2027-09-23\, Castiglione della Pescaia\, Italy\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: July 22\, 2027 23:59 AoE\, when this event ends\nFormat: Pape
- r-based / Springer proceedings\; Archival option: Yes\nPrevious edition's
-  page: https://ais2026.icas.events/deadlines/\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#ais-2027
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Paper-based / Springer proceedings\; Archival option: Yes\nP
+ revious edition's page: https://ais2026.icas.events/deadlines/\nVenue Rad
+ ar: https://gon-uri.github.io/venue-radar/#ais-2027
 CATEGORIES:Machine Learning,Data Mining & Data Science,Learning Theory & St
  atistical Foundations,Time Series & Sequential Data
 URL:https://ais2026.icas.events/deadlines/
@@ -1886,11 +1888,10 @@ SUMMARY:DSAA 2027 (est.) · Paper notification
 DESCRIPTION:IEEE International Conference on Data Science and Advanced Anal
  ytics\nMeeting: 2027-10-06 to 2027-10-09 (est.)\, To be announced\nStatus
  : estimated\, checked 2026-11-14. Check the organizer's call before relyi
- ng on it.\nEstimated day only\; no cutoff hour stored. Check the organize
- r's call for the real date and time.\nFormat: Paper-based / applied track
- s\; Archival option: Yes (est.)\nPrevious edition's page: https://dsaa-20
- 26.vercel.app/key-dates\nVenue Radar: https://gon-uri.github.io/venue-rad
- ar/#dsaa-2027
+ ng on it.\nEstimated day only. Check the organizer's call for the real da
+ te and time.\nFormat: Paper-based / applied tracks\; Archival option: Yes
+  (est.)\nPrevious edition's page: https://dsaa-2026.vercel.app/key-dates\
+ nVenue Radar: https://gon-uri.github.io/venue-radar/#dsaa-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Time Series & Sequen
  tial Data,Human-AI Interaction & Deployment
 URL:https://dsaa-2026.vercel.app/key-dates
@@ -1898,16 +1899,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:log-2027-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270729T105900Z
-DTEND:20270729T115900Z
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270729
 SUMMARY:LoG 2027 (est.) · Abstract registration deadline
 DESCRIPTION:Learning on Graphs Conference\nMeeting: 2027-11-19 to 2027-11-2
  1 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check
-  the organizer's call before relying on it.\nDeadline: July 28\, 2027 23:
- 59 AoE\, when this event ends\nFormat: Paper-based / non-archival extende
- d abstracts\; Archival option: Yes (est.)\nOfficial source: https://logco
- nference.org/cfp/\nVenue Radar: https://gon-uri.github.io/venue-radar/#lo
- g-2027
+  the organizer's call before relying on it.\nEstimated day only. Check th
+ e organizer's call for the real date and time.\nFormat: Paper-based / non
+ -archival extended abstracts\; Archival option: Yes (est.)\nOfficial sour
+ ce: https://logconference.org/cfp/\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#log-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Graphs & Graph Lea
  rning,Learning Theory & Statistical Foundations
 URL:https://logconference.org/cfp/
@@ -1942,16 +1943,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:automl-2027-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270731T105900Z
-DTEND:20270731T115900Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
 SUMMARY:AutoML 2027 (est.) · Camera-ready deadline
 DESCRIPTION:International Conference on Automated Machine Learning\nMeeting
  : 2027-09-28 to 2027-10-01 (est.)\, To be announced\nStatus: estimated\, 
- checked 2026-10-28. Check the organizer's call before relying on it.\nDea
- dline: July 30\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-bas
- ed\; Archival option: Yes (est.)\nPrevious edition's page: https://2026.a
- utoml.cc/dates/\nVenue Radar: https://gon-uri.github.io/venue-radar/#auto
- ml-2027
+ checked 2026-10-28. Check the organizer's call before relying on it.\nEst
+ imated day only. Check the organizer's call for the real date and time.\n
+ Format: Paper-based\; Archival option: Yes (est.)\nPrevious edition's pag
+ e: https://2026.automl.cc/dates/\nVenue Radar: https://gon-uri.github.io/
+ venue-radar/#automl-2027
 CATEGORIES:Machine Learning,Evolutionary Computation & Optimization,Deep Re
  presentation Learning,Learning Theory & Statistical Foundations
 URL:https://2026.automl.cc/dates/
@@ -1959,16 +1960,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:log-2027-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270801T105900Z
-DTEND:20270801T115900Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
 SUMMARY:LoG 2027 (est.) · Paper / extended abstract submission deadline
 DESCRIPTION:Learning on Graphs Conference\nMeeting: 2027-11-19 to 2027-11-2
  1 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check
-  the organizer's call before relying on it.\nDeadline: July 31\, 2027 23:
- 59 AoE\, when this event ends\nFormat: Paper-based / non-archival extende
- d abstracts\; Archival option: Yes (est.)\nOfficial source: https://logco
- nference.org/cfp/\nVenue Radar: https://gon-uri.github.io/venue-radar/#lo
- g-2027
+  the organizer's call before relying on it.\nEstimated day only. Check th
+ e organizer's call for the real date and time.\nFormat: Paper-based / non
+ -archival extended abstracts\; Archival option: Yes (est.)\nOfficial sour
+ ce: https://logconference.org/cfp/\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#log-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Graphs & Graph Lea
  rning,Learning Theory & Statistical Foundations
 URL:https://logconference.org/cfp/
@@ -2047,11 +2048,11 @@ SUMMARY:IDEAL 2027 (est.) · Paper acceptance notification
 DESCRIPTION:International Conference on Intelligent Data Engineering and Au
  tomated Learning\nMeeting: 2027-11-19 to 2027-11-21 (est.)\, To be announ
  ced\nStatus: estimated\, checked 2026-11-14. Check the organizer's call b
- efore relying on it.\nEstimated day only\; no cutoff hour stored. Check t
- he organizer's call for the real date and time.\nFormat: Paper-based\; Ar
- chival option: Yes (est.)\nPrevious edition's page: https://web.archive.o
- rg/web/20260611094448/https://www.ideal2026.org/calls/key-dates\nVenue Ra
- dar: https://gon-uri.github.io/venue-radar/#ideal-2027
+ efore relying on it.\nEstimated day only. Check the organizer's call for 
+ the real date and time.\nFormat: Paper-based\; Archival option: Yes (est.
+ )\nPrevious edition's page: https://web.archive.org/web/20260611094448/ht
+ tps://www.ideal2026.org/calls/key-dates\nVenue Radar: https://gon-uri.git
+ hub.io/venue-radar/#ideal-2027
 CATEGORIES:Machine Learning,Data Mining & Data Science,Deep Representation 
  Learning,Learning Theory & Statistical Foundations
 URL:https://web.archive.org/web/20260611094448/https://www.ideal2026.org/ca
@@ -2065,11 +2066,11 @@ DTEND;VALUE=DATE:20270905
 SUMMARY:CoRL 2027 (est.) · Paper acceptance notification
 DESCRIPTION:Conference on Robot Learning\nMeeting: 2027-11-09 to 2027-11-12
   (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check 
- the organizer's call before relying on it.\nEstimated day only\; no cutof
- f hour stored. Check the organizer's call for the real date and time.\nFo
- rmat: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page:
-  https://2026.corl.org/contributions/call-for-demos\nVenue Radar: https:/
- /gon-uri.github.io/venue-radar/#corl-2027
+ the organizer's call before relying on it.\nEstimated day only. Check the
+  organizer's call for the real date and time.\nFormat: Paper-based\; Arch
+ ival option: Yes (est.)\nPrevious edition's page: https://2026.corl.org/c
+ ontributions/call-for-demos\nVenue Radar: https://gon-uri.github.io/venue
+ -radar/#corl-2027
 CATEGORIES:Machine Learning,Control & Robotics,Reinforcement Learning,Deep 
  Representation Learning
 URL:https://2026.corl.org/contributions/call-for-demos
@@ -2082,11 +2083,11 @@ DTEND;VALUE=DATE:20270913
 SUMMARY:LoG 2027 (est.) · Final decisions released
 DESCRIPTION:Learning on Graphs Conference\nMeeting: 2027-11-19 to 2027-11-2
  1 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14. Check
-  the organizer's call before relying on it.\nEstimated day only\; no cuto
- ff hour stored. Check the organizer's call for the real date and time.\nF
- ormat: Paper-based / non-archival extended abstracts\; Archival option: Y
- es (est.)\nOfficial source: https://logconference.org/cfp/\nVenue Radar: 
- https://gon-uri.github.io/venue-radar/#log-2027
+  the organizer's call before relying on it.\nEstimated day only. Check th
+ e organizer's call for the real date and time.\nFormat: Paper-based / non
+ -archival extended abstracts\; Archival option: Yes (est.)\nOfficial sour
+ ce: https://logconference.org/cfp/\nVenue Radar: https://gon-uri.github.i
+ o/venue-radar/#log-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Graphs & Graph Lea
  rning,Learning Theory & Statistical Foundations
 URL:https://logconference.org/cfp/
@@ -2123,11 +2124,11 @@ DTEND;VALUE=DATE:20270916
 SUMMARY:ACML 2027 (est.) · Conference-track acceptance notification
 DESCRIPTION:Asian Conference on Machine Learning\nMeeting: 2027-12-01 to 20
  27-12-04 (est.)\, To be announced\nStatus: estimated\, checked 2026-11-14
- . Check the organizer's call before relying on it.\nEstimated day only\; 
- no cutoff hour stored. Check the organizer's call for the real date and t
- ime.\nFormat: Paper-based / OpenReview\; Archival option: Yes (est.)\nPre
- vious edition's page: https://www.acml-conf.org/2026/\nVenue Radar: https
- ://gon-uri.github.io/venue-radar/#acml-2027
+ . Check the organizer's call before relying on it.\nEstimated day only. C
+ heck the organizer's call for the real date and time.\nFormat: Paper-base
+ d / OpenReview\; Archival option: Yes (est.)\nPrevious edition's page: ht
+ tps://www.acml-conf.org/2026/\nVenue Radar: https://gon-uri.github.io/ven
+ ue-radar/#acml-2027
 CATEGORIES:Machine Learning,Learning Theory & Statistical Foundations,Expla
  inability & Interpretability,Robustness & Safety
 URL:https://www.acml-conf.org/2026/
@@ -2156,16 +2157,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iclr-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270919T105900Z
-DTEND:20270919T115900Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
 SUMMARY:ICLR 2028 (est.) · Abstract submission deadline
 DESCRIPTION:International Conference on Learning Representations\nMeeting: 
  2028-04-26 to 2028-04-30 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nDeadl
- ine: September 18\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-
- based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's page
- : https://iclr.cc/Conferences/2027/Dates\nVenue Radar: https://gon-uri.gi
- thub.io/venue-radar/#iclr-2028
+ ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / OpenReview\; Archival option: Yes (est.)\nPrevious ed
+ ition's page: https://iclr.cc/Conferences/2027/Dates\nVenue Radar: https:
+ //gon-uri.github.io/venue-radar/#iclr-2028
 CATEGORIES:Deep Representation Learning,Machine Learning,Explainability & I
  nterpretability,Robustness & Safety
 URL:https://iclr.cc/Conferences/2027/Dates
@@ -2179,10 +2180,10 @@ SUMMARY:NeurIPS 2027 (est.) · Paper author notification
 DESCRIPTION:Conference on Neural Information Processing Systems\nMeeting: 2
  027-12-06 to 2027-12-12 (est.)\, Europe (city to be announced)\nStatus: e
  stimated\, checked 2026-11-14. Check the organizer's call before relying 
- on it.\nEstimated day only\; no cutoff hour stored. Check the organizer's
-  call for the real date and time.\nFormat: Paper-based\; Archival option:
-  Yes (est.)\nPrevious edition's page: https://neurips.cc/Conferences/2026
- /Dates\nVenue Radar: https://gon-uri.github.io/venue-radar/#neurips-2027
+ on it.\nEstimated day only. Check the organizer's call for the real date 
+ and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious ed
+ ition's page: https://neurips.cc/Conferences/2026/Dates\nVenue Radar: htt
+ ps://gon-uri.github.io/venue-radar/#neurips-2027
 CATEGORIES:Machine Learning,Deep Representation Learning,Time Series & Sequ
  ential Data,Explainability & Interpretability
 URL:https://neurips.cc/Conferences/2026/Dates
@@ -2190,16 +2191,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:iclr-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270926T105900Z
-DTEND:20270926T115900Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
 SUMMARY:ICLR 2028 (est.) · Paper submission deadline
 DESCRIPTION:International Conference on Learning Representations\nMeeting: 
  2028-04-26 to 2028-04-30 (est.)\, To be announced\nStatus: estimated\, ch
- ecked 2026-11-14. Check the organizer's call before relying on it.\nDeadl
- ine: September 25\, 2027 23:59 AoE\, when this event ends\nFormat: Paper-
- based / OpenReview\; Archival option: Yes (est.)\nPrevious edition's page
- : https://iclr.cc/Conferences/2027/Dates\nVenue Radar: https://gon-uri.gi
- thub.io/venue-radar/#iclr-2028
+ ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / OpenReview\; Archival option: Yes (est.)\nPrevious ed
+ ition's page: https://iclr.cc/Conferences/2027/Dates\nVenue Radar: https:
+ //gon-uri.github.io/venue-radar/#iclr-2028
 CATEGORIES:Deep Representation Learning,Machine Learning,Explainability & I
  nterpretability,Robustness & Safety
 URL:https://iclr.cc/Conferences/2027/Dates
@@ -2227,16 +2228,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:aistats-2028-deadline-abstract@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20270930T105900Z
-DTEND:20270930T115900Z
+DTSTART;VALUE=DATE:20270929
+DTEND;VALUE=DATE:20270930
 SUMMARY:AISTATS 2028 (est.) · Abstract submission deadline
 DESCRIPTION:International Conference on Artificial Intelligence and Statist
  ics\nMeeting: 2028-05-03 to 2028-05-06 (est.)\, To be announced\nStatus: 
  estimated\, checked 2026-11-14. Check the organizer's call before relying
-  on it.\nDeadline: September 29\, 2027 23:59 AoE\, when this event ends\n
- Format: Paper-based\; Archival option: Yes (est.)\nPrevious edition's pag
- e: https://aistats.org/aistats2027/dates.html\nVenue Radar: https://gon-u
- ri.github.io/venue-radar/#aistats-2028
+  on it.\nEstimated day only. Check the organizer's call for the real date
+  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
+ dition's page: https://aistats.org/aistats2027/dates.html\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#aistats-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning,Proba
  bilistic\, Causal & Uncertainty ML,Time Series & Sequential Data
 URL:https://aistats.org/aistats2027/dates.html
@@ -2250,11 +2251,10 @@ SUMMARY:Discovery Science 2027 (est.) · Late-breaking abstract submission
 DESCRIPTION:International Conference on Discovery Science\nMeeting: 2027-10
  -05 to 2027-10-09 (est.)\, To be announced\nStatus: estimated\, checked 2
  026-11-14. Check the organizer's call before relying on it.\nEstimated da
- y only\; no cutoff hour stored. Check the organizer's call for the real d
- ate and time.\nFormat: Paper-based / research forum\; Archival option: Ye
- s (est.)\nOfficial source: https://discovery-science.org/important-dates/
- \nVenue Radar: https://gon-uri.github.io/venue-radar/#discovery-science-2
- 027
+ y only. Check the organizer's call for the real date and time.\nFormat: P
+ aper-based / research forum\; Archival option: Yes (est.)\nOfficial sourc
+ e: https://discovery-science.org/important-dates/\nVenue Radar: https://g
+ on-uri.github.io/venue-radar/#discovery-science-2027
 CATEGORIES:Data Mining & Data Science,Machine Learning,Learning Theory & St
  atistical Foundations,Time Series & Sequential Data
 URL:https://discovery-science.org/important-dates/
@@ -2349,16 +2349,16 @@ END:VEVENT
 BEGIN:VEVENT
 UID:aistats-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20271007T105900Z
-DTEND:20271007T115900Z
+DTSTART;VALUE=DATE:20271006
+DTEND;VALUE=DATE:20271007
 SUMMARY:AISTATS 2028 (est.) · Full paper submission deadline
 DESCRIPTION:International Conference on Artificial Intelligence and Statist
  ics\nMeeting: 2028-05-03 to 2028-05-06 (est.)\, To be announced\nStatus: 
  estimated\, checked 2026-11-14. Check the organizer's call before relying
-  on it.\nDeadline: October 6\, 2027 23:59 AoE\, when this event ends\nFor
- mat: Paper-based\; Archival option: Yes (est.)\nPrevious edition's page: 
- https://aistats.org/aistats2027/dates.html\nVenue Radar: https://gon-uri.
- github.io/venue-radar/#aistats-2028
+  on it.\nEstimated day only. Check the organizer's call for the real date
+  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
+ dition's page: https://aistats.org/aistats2027/dates.html\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#aistats-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning,Proba
  bilistic\, Causal & Uncertainty ML,Time Series & Sequential Data
 URL:https://aistats.org/aistats2027/dates.html
@@ -2366,17 +2366,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:alt-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20271013T105900Z
-DTEND:20271013T115900Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
 SUMMARY:ALT 2028 (est.) · Paper submission deadline
 DESCRIPTION:International Conference on Algorithmic Learning Theory\nMeetin
  g: 2028-03-09 to 2028-03-12 (est.)\, To be announced\nStatus: estimated\,
-  checked 2026-11-14. Check the organizer's call before relying on it.\nDe
- adline: October 12\, 2027 23:59 AoE\, when this event ends\nFormat: Paper
- -based / PMLR proceedings (optional one-page extended abstract instead)\;
-  Archival option: Yes (est.)\nPrevious edition's page: https://algorithmi
- clearningtheory.org/alt2027/call-for-papers/\nVenue Radar: https://gon-ur
- i.github.io/venue-radar/#alt-2028
+  checked 2026-11-14. Check the organizer's call before relying on it.\nEs
+ timated day only. Check the organizer's call for the real date and time.\
+ nFormat: Paper-based / PMLR proceedings (optional one-page extended abstr
+ act instead)\; Archival option: Yes (est.)\nPrevious edition's page: http
+ s://algorithmiclearningtheory.org/alt2027/call-for-papers/\nVenue Radar: 
+ https://gon-uri.github.io/venue-radar/#alt-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://algorithmiclearningtheory.org/alt2027/call-for-papers/
 END:VEVENT
@@ -2484,10 +2484,10 @@ SUMMARY:ICLR 2028 (est.) · Final decisions
 DESCRIPTION:International Conference on Learning Representations\nMeeting: 
  2028-04-26 to 2028-04-30 (est.)\, To be announced\nStatus: estimated\, ch
  ecked 2026-11-14. Check the organizer's call before relying on it.\nEstim
- ated day only\; no cutoff hour stored. Check the organizer's call for the
-  real date and time.\nFormat: Paper-based / OpenReview\; Archival option:
-  Yes (est.)\nPrevious edition's page: https://iclr.cc/Conferences/2027/Da
- tes\nVenue Radar: https://gon-uri.github.io/venue-radar/#iclr-2028
+ ated day only. Check the organizer's call for the real date and time.\nFo
+ rmat: Paper-based / OpenReview\; Archival option: Yes (est.)\nPrevious ed
+ ition's page: https://iclr.cc/Conferences/2027/Dates\nVenue Radar: https:
+ //gon-uri.github.io/venue-radar/#iclr-2028
 CATEGORIES:Deep Representation Learning,Machine Learning,Explainability & I
  nterpretability,Robustness & Safety
 URL:https://iclr.cc/Conferences/2027/Dates
@@ -2501,11 +2501,11 @@ SUMMARY:ALT 2028 (est.) · Author notification
 DESCRIPTION:International Conference on Algorithmic Learning Theory\nMeetin
  g: 2028-03-09 to 2028-03-12 (est.)\, To be announced\nStatus: estimated\,
   checked 2026-11-14. Check the organizer's call before relying on it.\nEs
- timated day only\; no cutoff hour stored. Check the organizer's call for 
- the real date and time.\nFormat: Paper-based / PMLR proceedings (optional
-  one-page extended abstract instead)\; Archival option: Yes (est.)\nPrevi
- ous edition's page: https://algorithmiclearningtheory.org/alt2027/call-fo
- r-papers/\nVenue Radar: https://gon-uri.github.io/venue-radar/#alt-2028
+ timated day only. Check the organizer's call for the real date and time.\
+ nFormat: Paper-based / PMLR proceedings (optional one-page extended abstr
+ act instead)\; Archival option: Yes (est.)\nPrevious edition's page: http
+ s://algorithmiclearningtheory.org/alt2027/call-for-papers/\nVenue Radar: 
+ https://gon-uri.github.io/venue-radar/#alt-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning
 URL:https://algorithmiclearningtheory.org/alt2027/call-for-papers/
 END:VEVENT
@@ -2518,11 +2518,10 @@ SUMMARY:AISTATS 2028 (est.) · Paper decision notification
 DESCRIPTION:International Conference on Artificial Intelligence and Statist
  ics\nMeeting: 2028-05-03 to 2028-05-06 (est.)\, To be announced\nStatus: 
  estimated\, checked 2026-11-14. Check the organizer's call before relying
-  on it.\nEstimated day only\; no cutoff hour stored. Check the organizer'
- s call for the real date and time.\nFormat: Paper-based\; Archival option
- : Yes (est.)\nPrevious edition's page: https://aistats.org/aistats2027/da
- tes.html\nVenue Radar: https://gon-uri.github.io/venue-radar/#aistats-202
- 8
+  on it.\nEstimated day only. Check the organizer's call for the real date
+  and time.\nFormat: Paper-based\; Archival option: Yes (est.)\nPrevious e
+ dition's page: https://aistats.org/aistats2027/dates.html\nVenue Radar: h
+ ttps://gon-uri.github.io/venue-radar/#aistats-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning,Proba
  bilistic\, Causal & Uncertainty ML,Time Series & Sequential Data
 URL:https://aistats.org/aistats2027/dates.html
@@ -2551,17 +2550,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ppsn-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280329T105900Z
-DTEND:20280329T115900Z
+DTSTART;VALUE=DATE:20280328
+DTEND;VALUE=DATE:20280329
 SUMMARY:PPSN 2028 (est.) · Full-paper submission deadline
 DESCRIPTION:International Conference on Parallel Problem Solving from Natur
  e\nMeeting: 2028-08-29 to 2028-09-02 (est.)\, To be announced\nStatus: es
  timated\, checked 2026-10-31. Check the organizer's call before relying o
- n it.\nDeadline: March 28\, 2028 23:59 AoE\, when this event ends\nFormat
- : Paper-based / Springer LNCS proceedings\; all accepted papers presented
-  as posters\; Archival option: Yes (est.)\nPrevious edition's page: https
- ://web.archive.org/web/20260617225021/https://ppsn2026.disi.unitn.it/\nVe
- nue Radar: https://gon-uri.github.io/venue-radar/#ppsn-2028
+ n it.\nEstimated day only. Check the organizer's call for the real date a
+ nd time.\nFormat: Paper-based / Springer LNCS proceedings\; all accepted 
+ papers presented as posters\; Archival option: Yes (est.)\nPrevious editi
+ on's page: https://web.archive.org/web/20260617225021/https://ppsn2026.di
+ si.unitn.it/\nVenue Radar: https://gon-uri.github.io/venue-radar/#ppsn-20
+ 28
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning
 URL:https://web.archive.org/web/20260617225021/https://ppsn2026.disi.unitn.
  it/
@@ -2570,17 +2570,18 @@ BEGIN:VEVENT
 UID:siam-mds-2028-deadline-minisymposium-proposal@scientific-conference-cal
  endar
 DTSTAMP:19700101T000000Z
-DTSTART:20280418T025900Z
-DTEND:20280418T035900Z
+DTSTART;VALUE=DATE:20280417
+DTEND;VALUE=DATE:20280418
 SUMMARY:SIAM MDS 2028 (est.) · Minisymposium and miniposterium proposals
 DESCRIPTION:SIAM Conference on Mathematics of Data Science\nMeeting: 2028-1
  1-13 to 2028-11-17 (est.)\, To be announced\nStatus: estimated\, checked 
- 2026-11-14. Check the organizer's call before relying on it.\nDeadline: A
- pril 17\, 2028 23:59 UTC-4\, when this event ends\nFormat: Abstract-based
-  / non-archival (minisymposia and contributed posters)\; Archival option:
-  No (est.)\nOfficial source: https://web.archive.org/web/20260419233120/h
- ttps://www.siam.org/conferences-events/siam-conferences/mds26/submissions
- /\nVenue Radar: https://gon-uri.github.io/venue-radar/#siam-mds-2028
+ 2026-11-14. Check the organizer's call before relying on it.\nEstimated d
+ ay only. Check the organizer's call for the real date and time.\nFormat: 
+ Abstract-based / non-archival (minisymposia and contributed posters)\; Ar
+ chival option: No (est.)\nOfficial source: https://web.archive.org/web/20
+ 260419233120/https://www.siam.org/conferences-events/siam-conferences/mds
+ 26/submissions/\nVenue Radar: https://gon-uri.github.io/venue-radar/#siam
+ -mds-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning,Data 
  Mining & Data Science
 URL:https://web.archive.org/web/20260419233120/https://www.siam.org/confere
@@ -2625,16 +2626,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:siam-mds-2028-deadline-poster@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280516T025900Z
-DTEND:20280516T035900Z
+DTSTART;VALUE=DATE:20280515
+DTEND;VALUE=DATE:20280516
 SUMMARY:SIAM MDS 2028 (est.) · Contributed poster abstracts
 DESCRIPTION:SIAM Conference on Mathematics of Data Science\nMeeting: 2028-1
  1-13 to 2028-11-17 (est.)\, To be announced\nStatus: estimated\, checked 
- 2026-11-14. Check the organizer's call before relying on it.\nDeadline: M
- ay 15\, 2028 23:59 UTC-4\, when this event ends\nFormat: Abstract-based /
-  non-archival (minisymposia and contributed posters)\; Archival option: N
- o (est.)\nOfficial source: https://meetings.siam.org/start.cfm?CONFCODE=m
- ds26\nVenue Radar: https://gon-uri.github.io/venue-radar/#siam-mds-2028
+ 2026-11-14. Check the organizer's call before relying on it.\nEstimated d
+ ay only. Check the organizer's call for the real date and time.\nFormat: 
+ Abstract-based / non-archival (minisymposia and contributed posters)\; Ar
+ chival option: No (est.)\nOfficial source: https://meetings.siam.org/star
+ t.cfm?CONFCODE=mds26\nVenue Radar: https://gon-uri.github.io/venue-radar/
+ #siam-mds-2028
 CATEGORIES:Learning Theory & Statistical Foundations,Machine Learning,Data 
  Mining & Data Science
 URL:https://meetings.siam.org/start.cfm?CONFCODE=mds26
@@ -2648,28 +2650,28 @@ SUMMARY:PPSN 2028 (est.) · Notification of acceptance
 DESCRIPTION:International Conference on Parallel Problem Solving from Natur
  e\nMeeting: 2028-08-29 to 2028-09-02 (est.)\, To be announced\nStatus: es
  timated\, checked 2026-10-31. Check the organizer's call before relying o
- n it.\nEstimated day only\; no cutoff hour stored. Check the organizer's 
- call for the real date and time.\nFormat: Paper-based / Springer LNCS pro
- ceedings\; all accepted papers presented as posters\; Archival option: Ye
- s (est.)\nPrevious edition's page: https://ppsn2026.disi.unitn.it/\nVenue
-  Radar: https://gon-uri.github.io/venue-radar/#ppsn-2028
+ n it.\nEstimated day only. Check the organizer's call for the real date a
+ nd time.\nFormat: Paper-based / Springer LNCS proceedings\; all accepted 
+ papers presented as posters\; Archival option: Yes (est.)\nPrevious editi
+ on's page: https://ppsn2026.disi.unitn.it/\nVenue Radar: https://gon-uri.
+ github.io/venue-radar/#ppsn-2028
 CATEGORIES:Evolutionary Computation & Optimization,Machine Learning
 URL:https://ppsn2026.disi.unitn.it/
 END:VEVENT
 BEGIN:VEVENT
 UID:s-sspr-2028-deadline-full-paper@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280525T205900Z
-DTEND:20280525T215900Z
+DTSTART;VALUE=DATE:20280525
+DTEND;VALUE=DATE:20280526
 SUMMARY:S+SSPR 2028 (est.) · Paper submission deadline
 DESCRIPTION:Joint IAPR International Workshops on Statistical Techniques in
   Pattern Recognition and Structural and Syntactic Pattern Recognition\nMe
  eting: 2028-08-24 to 2028-08-26 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: May 25\, 2028 23:59 UTC+2\, when this event ends\nFormat: Pap
- er-based / workshop-style conference\; Archival option: Yes (est.)\nPrevi
- ous edition's page: https://ssspr2026.inf.unibe.ch/\nVenue Radar: https:/
- /gon-uri.github.io/venue-radar/#s-sspr-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Paper-based / workshop-style conference\; Archival option: Y
+ es (est.)\nPrevious edition's page: https://ssspr2026.inf.unibe.ch/\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#s-sspr-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Learning 
  Theory & Statistical Foundations
 URL:https://ssspr2026.inf.unibe.ch/
@@ -2684,11 +2686,10 @@ DESCRIPTION:Joint IAPR International Workshops on Statistical Techniques in
   Pattern Recognition and Structural and Syntactic Pattern Recognition\nMe
  eting: 2028-08-24 to 2028-08-26 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nEstimated day only\; no cutoff hour stored. Check the organizer's call 
- for the real date and time.\nFormat: Paper-based / workshop-style confere
- nce\; Archival option: Yes (est.)\nPrevious edition's page: https://ssspr
- 2026.inf.unibe.ch/\nVenue Radar: https://gon-uri.github.io/venue-radar/#s
- -sspr-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Paper-based / workshop-style conference\; Archival option: Y
+ es (est.)\nPrevious edition's page: https://ssspr2026.inf.unibe.ch/\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#s-sspr-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Learning 
  Theory & Statistical Foundations
 URL:https://ssspr2026.inf.unibe.ch/
@@ -2696,17 +2697,17 @@ END:VEVENT
 BEGIN:VEVENT
 UID:s-sspr-2028-deadline-camera-ready@scientific-conference-calendar
 DTSTAMP:19700101T000000Z
-DTSTART:20280715T205900Z
-DTEND:20280715T215900Z
+DTSTART;VALUE=DATE:20280715
+DTEND;VALUE=DATE:20280716
 SUMMARY:S+SSPR 2028 (est.) · Camera-ready deadline
 DESCRIPTION:Joint IAPR International Workshops on Statistical Techniques in
   Pattern Recognition and Structural and Syntactic Pattern Recognition\nMe
  eting: 2028-08-24 to 2028-08-26 (est.)\, To be announced\nStatus: estimat
  ed\, checked 2026-11-14. Check the organizer's call before relying on it.
- \nDeadline: July 15\, 2028 23:59 UTC+2\, when this event ends\nFormat: Pa
- per-based / workshop-style conference\; Archival option: Yes (est.)\nPrev
- ious edition's page: https://ssspr2026.inf.unibe.ch/\nVenue Radar: https:
- //gon-uri.github.io/venue-radar/#s-sspr-2028
+ \nEstimated day only. Check the organizer's call for the real date and ti
+ me.\nFormat: Paper-based / workshop-style conference\; Archival option: Y
+ es (est.)\nPrevious edition's page: https://ssspr2026.inf.unibe.ch/\nVenu
+ e Radar: https://gon-uri.github.io/venue-radar/#s-sspr-2028
 CATEGORIES:Computer Vision & Pattern Recognition,Machine Learning,Learning 
  Theory & Statistical Foundations
 URL:https://ssspr2026.inf.unibe.ch/

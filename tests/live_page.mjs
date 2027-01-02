@@ -25,8 +25,8 @@ async function check([width, height]) {
   assert(await rows.evaluateAll(items => items.every(row => row.querySelector('[data-submission-status]').dataset.kind
     && row.querySelector('.where').textContent.trim() && row.querySelector('.when').textContent.trim())), `Every row has a status, place and dates ${at}`);
   assert(await fits(), `Deadlines fit ${at}`);
-  // Next steps are in time order.
-  const times = await rows.evaluateAll(items => items.map(row => stateByRow.get(row).milestone.time));
+  // Next steps are in time order, a passed estimate at the end of its extra days (ADR-078).
+  const times = await rows.evaluateAll(items => items.map(row => latestTime(stateByRow.get(row).milestone)));
   assert.deepEqual(times, [...times].sort((a, b) => a - b), `Rows are in deadline order ${at}`);
   // The first row opens; searching its name keeps it; clearing restores the list.
   const first = rows.first();

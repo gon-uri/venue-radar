@@ -117,10 +117,16 @@ function withinWindow(time, now, days) {
 
 // A published deadline is over when it passes. Our own estimate of a submission
 // step stays open for up to two weeks more (ADR-078): step.grace is the number
-// of days, set by _grace_days in build_site.py.
+// of days, set by grace_days in validate.py.
 const graceMs = (step) => (step.grace || 0) * DAY_MS;
 function stepIsOver(step, now) {
   return step.time + graceMs(step) <= now;
+}
+// A passed paper estimate ends with its required first step: nobody new can submit it
+// any more. steps: all deadlines of the venue.
+function isPassed(step, steps, now) {
+  return stepIsOver(step, now)
+    || (step.time <= now && steps.some((gate) => gate.gate_for && gate.gate_for === step.type && stepIsOver(gate, now)));
 }
 
 // When a step is due at the latest as far as we know: the end of those days

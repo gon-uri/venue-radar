@@ -33,9 +33,7 @@ function timelineEntry(row, dates, now) {
     ["conference", dates.conference, "Conference starts"],
   ].filter(([, item]) => item).map(([kind, item, name]) => {
     const day = timelineDay(row, item);
-    // Our own paper date has passed: without its required first step nobody can submit any more.
-    const passed = stepIsOver(item, now)
-      || (kind === "submission" && item.time <= now && Boolean(dates.first) && stepIsOver(dates.first, now));
+    const passed = isPassed(item, deadlineData.get(row) || [], now);
     const overdue = !passed && item.time <= now;  // our estimate has passed, not a published date
     const words = passed ? (kind === "submission" ? "Submission closed" : "First required step closed") : name;
     return { kind, time: item.time, passed, estimated: Boolean(item.estimated),

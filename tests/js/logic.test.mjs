@@ -8,8 +8,8 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../../assets/logic.js', import.meta.url), 'utf8');
 const context = vm.createContext({Intl, Date});
-vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
-const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels} = context.api;
+vm.runInContext(`${source}\nthis.api = {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels};`, context);
+const {normalizeSearch, matchesSearch, parseSearch, searchStem, suggestSearch, formatRemaining, countdownText, describeRemaining, submissionTag, submissionFacts, describeInstant, computeSubmissionState, stepIsOver, isPassed, latestTime, routesAfter, nextDecision, withinWindow, WITHIN_DAYS, urgencyLevel, horizonFraction, timelineDates, timelineEditions, monthTicks, spreadLabels} = context.api;
 const TYPES = new Set(['abstract', 'discussion_paper', 'extended_abstract', 'full_paper', 'journal_paper',
   'late_abstract', 'poster', 'regular_paper', 'resource_paper', 'short_paper', 'special_session_paper', 'workshop_paper']);
 
@@ -180,6 +180,12 @@ test('a passed estimate stays open for two weeks, a passed deadline does not (AD
   assert.deepEqual([ahead.action.overdue, latestTime(ahead.milestone)], [false, ahead.action.time]);
   assert(stepIsOver({time: now}, now) && !stepIsOver({time: now, ...guessed}, now));
   assert(stepIsOver({time: now, estimated: true}, now), 'a decision or a meeting gets no extra days');
+  const passedPaper = {type: 'full_paper', time: now, ...guessed};
+  const firstStep = (days) => ({type: 'abstract', gate_for: 'full_paper', time: now - days * day, ...guessed});
+  assert(!isPassed(passedPaper, [firstStep(1), passedPaper], now), 'both are still expected any day');
+  assert(isPassed(passedPaper, [firstStep(15), passedPaper], now), 'without the required first step nobody can submit');
+  assert(!isPassed({...passedPaper, time: now + 1}, [firstStep(15)], now), 'a day ahead has not passed');
+  assert(!isPassed({time: now, grace: 1}, [{type: 'poster', time: 0}], now), 'an unrelated step closes nothing');
   // Close to the meeting the generator allows fewer days.
   assert.equal(latestTime(state(paper(ago(2, {estimated: true, grace: 4}))).action), now + 2 * day);
   assert.equal(state(paper(ago(4, {estimated: true, grace: 4}))).kind, 'closed');

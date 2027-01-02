@@ -10,8 +10,9 @@ function initializeMobileCards() {
     });
     row.dataset.mobileExpanded = 'false';
     button.setAttribute('aria-controls', detailIds.join(' '));
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
       const expanded = row.dataset.mobileExpanded !== 'true';
+      const { top } = button.getBoundingClientRect();
       row.dataset.mobileExpanded = String(expanded);
       // An open card shows the whole schedule, so the inner toggle follows it (ADR-066).
       const schedule = row.querySelector('.deadline-toggle');
@@ -20,6 +21,9 @@ function initializeMobileCards() {
       const label = expanded ? 'Less info' : 'More info';
       button.querySelector('[data-mobile-info-label]').textContent = label;
       button.setAttribute('aria-label', `${label} for ${row.querySelector('a').textContent.trim()}`);
+      // "Less info" stays under the thumb; a card closed from its head (a click passed on
+      // by the row) keeps its head in place by itself (ADR-078).
+      if (!expanded && event.isTrusted) scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
     });
   });
   document.documentElement.classList.add('mobile-cards-ready');

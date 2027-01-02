@@ -15,9 +15,9 @@ remains in [decisions](decisions.md). Detailed local working notes follow the
 | Catalog | 263 edition records across 176 distinct series (including ASLI 2027, the ASRU/SLT successor; ECC, ICASSP and CVPR 2028 added 2026-11-18). The 2026-10-31 related-venue additions brought 44 owner-approved series (60 records: 45 confirmed meetings, 15 estimated); earlier batches include 30 next editions added 2026-10-29, AIiH 2027, SD4H 2026 as TS4H's successor and ECC 2027. Website row counts refer to editions, not unique series. |
 | Topics | Eight unchanged families; 43 controlled leaves; one-to-three central identities per series. |
 | Detailed scopes | All 176 series have a reviewed profile (the last 51 added 2026-11-18); 12 rest on an earlier edition's call and stay queued. |
-| Evidence maps | 83 direct ICORE 2026 ranks, 67 direct CCF 2026 ranks, 49 historical rate/qualitative-band entries. |
+| Evidence maps | 83 direct ICORE 2026 ranks, 67 direct CCF 2026 ranks, 64 historical rate/qualitative-band entries. |
 | Archival option | ADR-047 shipped 2026-11-05: 174 of 176 series have a sourced value (143 Yes, 31 No after CogSci became No on 2026-11-14; Dynamics Days CAC and ICCN not checked yet, neither with an open deadline). Row/card tag, one filter (`archival=1`) and a Format-line value in feeds. Evidence: `project_docs/archival_research/`. |
-| Public feeds | 486 ICS files: four aggregates (including submissions-only), 43 leaf-topic, 263 edition and 176 series feeds. `calendar-all.ics` is 805,010 bytes (81 decision dates added 2026-11-18): since ADR-053 (2026-11-17) the combined and topic feeds leave out editions that ended before the dataset review date (64 of 263 on 2026-11-18), while edition and series feeds keep them. A test keeps every feed below 1 MB. |
+| Public feeds | 494 ICS files: four aggregates (including submissions-only), eight field, 43 leaf-topic, 263 edition and 176 series feeds. `calendar-all.ics` is 789,942 bytes (2027-01-02): since ADR-053 (2026-11-17) the combined and topic feeds leave out editions that ended before the dataset review date (64 of 263 on 2026-11-18), while edition and series feeds keep them. A test keeps every feed below 1 MB. |
 | Review mirror | Retired on 2026-11-17 by the owner (ADR-052): the XLSX workbook and its export/sync scripts are deleted. YAML is the only data store; older entries below that mention the workbook are history. |
 | Licensing | MIT code, CC BY 4.0 original content/artwork, preserved third-party notices. |
 
@@ -52,8 +52,8 @@ additions, not from an older session entry or a filtered website screenshot.
 - The browser suite runs on a frozen catalogue and fails the Build workflow;
   `scripts/release_check.py` runs everything CI runs (ADR-069).
 - An always-visible bar holds search, eight family chips and the archival chip.
-  The remaining filters sit in "More filters", collapsed at every width unless
-  a link uses them (ADR-049). Compact mobile cards put the name and countdown
+  The remaining filters sit in "More filters", collapsed below 1200px unless a
+  link uses them (ADR-049), and always open in the rail from 1200px (ADR-058). Compact mobile cards put the name and countdown
   on one row, with the status, archival tag and next step below, and a 44px
   chevron that expands More info. Expanded rows show the archival track and a
   closed "About this venue" toggle with the sourced scope summary (ADR-050).
@@ -108,8 +108,8 @@ additions, not from an older session entry or a filtered website screenshot.
   dates (`?after=`, ADR-064) and a "Share starred" shortlist link
   (`?list=`, ADR-065), one banner for both. Eight per-family submission
   feeds in `docs/families/` with a "Deadlines in one field" picker
-  (ADR-062). The browser suite also runs in CI as an advisory job
-  (ADR-063). Wording approved by the owner on 2026-11-25.
+  (ADR-062). The browser suite also runs in CI (ADR-063; it fails the build
+  since ADR-069). Wording approved by the owner on 2026-11-25.
 - Moved and newly published submission deadlines are logged and shown on
   `changes/`, in an Atom feed and as "Moved from" on the deadline (ADR-072).
 - Only steps still open (ADR-078, 2027-01-02): search descriptions name a
@@ -188,7 +188,7 @@ ADR-048 (2026-11-14) keeps the weekly issue to doable work: on that date it
 shows 8 advisories instead of 65, 62 scope items instead of 150 and 13
 archival items instead of 36, plus Rollover ready (10) and New this week.
 `release_check.py` warns at 90% of the 1 MB feed limit and above a 500 KB
-gzipped page (raised from 480 KB for the embedded fonts, ADR-057).
+gzipped page (540 KB with the embedded fonts of ADR-057, lowered by ADR-070).
 
 [Adding conferences](adding_conferences.md) covers identity/approval, all owning
 files, taxonomy, dates, publication caveats and verification. [Development](development.md)

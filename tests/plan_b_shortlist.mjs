@@ -37,9 +37,10 @@ export async function checkPlanBAndShortlist(page, url) {
   assert(!rows.includes('eswc-2027') && !rows.includes('uai-2027'));
   // Every listed venue shares a central family with PAKDD (ML & Data Science).
   assert(await page.$$eval('[data-deadline-group]:not([hidden])', items => items.every(row => row.dataset.families.split(' ').includes('ml-ai'))));
-  await banner.locator('[data-focus-clear]').click();
+  await banner.locator('[data-focus-clear]').press('Enter');
   assert(await banner.isHidden());
   assert.deepEqual(await visible(), everything, 'Show all venues restores the list');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-deadlines', 'The focus stays near the list');
   assert.doesNotMatch(page.url(), /after=/);
   // ADR-078: rows show what is left after the decision. ICME's main papers close
   // before ICASSP answers, so its row offers the workshop papers instead.

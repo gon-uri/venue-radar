@@ -56,6 +56,13 @@ export async function checkPassedEstimates(page, url) {
   await day('2027-04-20');
   const line = page.locator('.tl-row').filter({hasText: 'RecSys'});
   assert.match(await line.locator('.visually-hidden').textContent(), /First required step any day now, estimated for Apr 14, 2027/);
+  // The paper is estimated for April 21: "any day" too, until its abstract is over.
+  await day('2027-04-22');
+  assert.equal(await line.locator('.tl-label').first().textContent(), 'any day');
+  await day('2027-04-30');
+  assert.match(await line.locator('.visually-hidden').textContent(), /Submission closed Apr 21, 2027 \(estimated\)/);
+  assert(!(await line.locator('.tl-label').allTextContents()).includes('any day'));
+  await day('2027-04-20');
   await page.evaluate(() => localStorage.removeItem('venue-radar:starred'));
   const folder = base.endsWith('/') ? base : base.replace(/[^/]*$/, '');
   const venueLine = async (series, text) => {
@@ -80,6 +87,26 @@ export async function checkPassedEstimates(page, url) {
   assert.equal(await late.locator('[data-deadline-type="notification"] [data-deadline-passed]').textContent(), 'Passed');
   assert.match(await venueLine('aaltd', '2027-08-31'), /^Conference: .* left$/);
   assert.equal(await venueLine('aaltd', '2027-09-07'), '');
+  // A venue that closes above the reader does not move the rows in view.
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height: 844});
+    await page.goto(base);
+    await day('2027-03-10');
+    const next = page.locator('[data-deadline-group][data-edition="iccp-2027"] ~ [data-deadline-group]:not([hidden])').first();
+    const edition = await next.getAttribute('data-edition');
+    const top = () => page.locator(`[data-deadline-group][data-edition="${edition}"]`).evaluate(item => Math.round(item.getBoundingClientRect().top));
+    await next.evaluate(item => scrollBy({top: item.getBoundingClientRect().top - 120, behavior: 'instant'}));
+    const at = (seconds) => page.evaluate((seconds) => {
+      const {time} = stateByRow.get(document.querySelector('[data-deadline-group][data-edition="iccp-2027"]')).milestone;
+      Date.now = () => time + seconds * 1000;
+      refreshInPlace();
+    }, seconds);
+    await at(-30);
+    const before = await top();
+    await at(30);
+    assert(await published.isHidden());
+    assert(Math.abs(await top() - before) <= 1, `${edition} stays in place at ${width}px when ICCP closes`);
+  }
   await page.goto(base);
   console.log('Passed estimates passed: any day for two weeks, list order, schedule, ranges, agenda, starred timeline and venue page.');
 }

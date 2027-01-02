@@ -164,10 +164,11 @@ function renderLocalTimes() {
 }
 
 // With a Plan B active, a row shows the first step still open after that
-// decision; "Open now" and the time left keep counting from today.
+// decision; "Open now" and the time left keep counting from today. Once the
+// decision is out, what counts is what is open today.
 function submissionState(row, now, plan = focus?.kind === "after" ? focus : null) {
   const details = deadlineData.get(row) || [];
-  return computeSubmissionState(plan ? routesAfter(details, plan.from, planBTypes) : details, row.dataset.conferenceStart,
+  return computeSubmissionState(plan && now < plan.from ? routesAfter(details, plan.from, planBTypes) : details, row.dataset.conferenceStart,
     row.dataset.conferenceEnd, row.dataset.confidence, now, plan ? planBTypes : submissionTypes);
 }
 
@@ -635,11 +636,7 @@ document.querySelectorAll("[data-successor-link]").forEach((link) => {
         clearAndSearch();
       }
     }
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
-    target.classList.add("is-linked");
-    setTimeout(() => target.classList.remove("is-linked"), 2400);
-    target.querySelector("td a")?.focus({ preventScroll: true });
+    showEdition(target);
   });
 });
 
@@ -864,11 +861,16 @@ function followHash() {
   const pastSection = document.querySelector("#past-conferences-section");
   if (pastSection?.contains(target)) pastSection.open = true;
   keepHash = false;
+  showEdition(target);
+}
+
+// Opens the row of a linked edition, brings its name into view and marks it.
+function showEdition(target) {
   // On phones the card opens, and its schedule with it (ADR-066).
   const card = target.querySelector(".mobile-info-toggle");
   if (card && card.offsetParent !== null) {
     if (target.dataset.mobileExpanded !== "true") card.click();
-  } else if (onDeadlines && target.dataset.expanded !== "true") target.querySelector(".deadline-toggle")?.click();
+  } else if (target.dataset.expanded !== "true") target.querySelector(".deadline-toggle")?.click();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Centred, an open card taller than the screen would hide its own name.
   const tall = target.getBoundingClientRect().height > innerHeight * .8;
@@ -933,6 +935,8 @@ document.querySelectorAll("[data-plan-b]").forEach((button) => button.addEventLi
 focusBanner.querySelector("[data-focus-clear]").addEventListener("click", () => {
   focus = null;
   applyFilters();
+  // The button is gone with its banner; the focus goes to the tab above the list.
+  document.querySelector('[data-tab-target][aria-selected="true"]').focus({ preventScroll: true });
 });
 focusBanner.querySelector("[data-focus-star]").addEventListener("click", () => {
   if (focus?.kind !== "list") return;
@@ -995,13 +999,23 @@ applyFilters();
 // Opening the timeline, returning to its tab or resizing gives it a new width.
 new ResizeObserver(() => renderTimeline()).observe(timelineBody);
 followHash();
+// A row above the reader may close meanwhile: the rows in view stay where they are,
+// judged by the middle one, as a single row can also take a new place in the order.
+function refreshInPlace() {
+  const seen = rows.map((row) => [row, row.getBoundingClientRect()])
+    .filter(([, box]) => box.height && box.top >= 0 && box.top < innerHeight);
+  applyFilters();
+  const moves = seen.filter(([row]) => row.offsetParent)
+    .map(([row, box]) => row.getBoundingClientRect().top - box.top).sort((a, b) => a - b);
+  if (moves.length) scrollBy({ top: moves[moves.length >> 1], behavior: "instant" });
+}
 // Re-render on each wall-clock minute, so "43 min" never lags, and as soon as
 // a tab is shown again (background tabs throttle or suspend timers).
 (function tickEachMinute() {
-  setTimeout(() => { try { applyFilters(); } finally { tickEachMinute(); } }, MINUTE_MS - (Date.now() % MINUTE_MS) + 50);
+  setTimeout(() => { try { refreshInPlace(); } finally { tickEachMinute(); } }, MINUTE_MS - (Date.now() % MINUTE_MS) + 50);
 })();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) applyFilters(); });
-window.addEventListener("pageshow", (event) => { if (event.persisted) applyFilters(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshInPlace(); });
+window.addEventListener("pageshow", (event) => { if (event.persisted) refreshInPlace(); });
 const commentObserver = new IntersectionObserver((entries) => {
   if (entries.some((entry) => entry.isIntersecting)) { loadCommunityComments(); commentObserver.disconnect(); }
 }, {rootMargin: "150px"});

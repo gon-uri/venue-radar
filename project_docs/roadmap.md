@@ -165,8 +165,9 @@ below are history, not instructions to reimplement old designs.
   and URL state, evidence lines with a correction form, starred series, a
   status guide, link previews, host-zone day-only cutoffs, conflicting-cutoff
   notes and the client-code split.
-- Later ideas, not approved: dark mode, an extensions field, CITATION.cff and
-  month dividers in long tables. (Deadline-window filters shipped as ADR-051.)
+- Later ideas, not approved: an extensions field, CITATION.cff and month
+  dividers in long tables. (Deadline-window filters shipped as ADR-051, dark
+  mode as ADR-057 and ADR-067, changed dates as ADR-072.)
 
 ### Conference Ranking Column
 
@@ -317,8 +318,7 @@ Owner approved items 1-4 on 2026-11-18.
    milestones.
 4. (Done) Scope profiles for all 176 series.
 5. (Done, ADR-063) Browser smoke suite in CI, as an advisory job.
-6. One release command matching CI (node tests, inline-script and identity
-   checks inside `release_check.py`). Not started.
+6. (Done, ADR-069) One release command matching CI: `release_check.py`.
 7. Deterministic `SEQUENCE`/`LAST-MODIFIED` in ICS events so re-imported
    corrections replace stale dates (unverified in real clients). Not started.
 8. Judges split: a shareable shortlist link (done, ADR-065), or a faster

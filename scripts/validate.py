@@ -66,6 +66,24 @@ def call_is_out(edition: dict[str, Any]) -> bool:
         and deadline.get("confidence", edition.get("confidence")) == "confirmed"
         for deadline in edition.get("deadlines") or []
     )
+ESTIMATE_GRACE_DAYS = 14
+
+
+def grace_days(conference: dict[str, Any], deadline: dict[str, Any]) -> int:
+    """How many days a submission step stays open after our own estimate of it has
+    passed (ADR-078): two weeks, but never into the meeting, nor beyond the
+    published paper date that follows a required first step. Published dates and
+    steps that are not submissions get none."""
+    estimated = lambda item: item.get("confidence", conference["confidence"]) != "confirmed"
+    gated = deadline.get("gate_for")
+    if not estimated(deadline) or not (gated or deadline["type"] in SUBMISSION_TYPES):
+        return 0
+    day = parse_datetime(deadline["datetime"]).date()
+    last = [day + timedelta(days=ESTIMATE_GRACE_DAYS), parse_date(conference["conference_start"]) - timedelta(days=1)]
+    last += [parse_datetime(item["datetime"]).date() for item in conference["deadlines"] if item["type"] == gated and not estimated(item)]
+    return max(0, (min(last) - day).days)
+
+
 ACCEPTANCE_BANDS = (
     (20, "Very low"),
     (30, "Low"),

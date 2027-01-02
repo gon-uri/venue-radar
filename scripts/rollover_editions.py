@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import argparse
 from copy import deepcopy
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -20,6 +20,7 @@ import yaml
 from validate import (
     DATA_PATH,
     SUBMISSION_TYPES,
+    grace_days,
     load_conferences,
     parse_date,
     parse_datetime,
@@ -74,7 +75,8 @@ CADENCE_YEARS = {
 
 
 def _submissions_closed(edition: dict, as_of: date) -> bool:
-    """True when the edition had fresh-submission routes and all have passed."""
+    """True when the edition had fresh-submission routes and all are over, an estimate of
+    ours after its extra days (ADR-078)."""
     routes = [
         deadline for deadline in edition.get("deadlines", [])
         if deadline.get("type") in SUBMISSION_TYPES
@@ -86,7 +88,7 @@ def _submissions_closed(edition: dict, as_of: date) -> bool:
         moment = parse_datetime(deadline["datetime"])
         if moment.tzinfo is None:
             moment = moment.replace(tzinfo=timezone.utc)
-        if moment >= cutoff:
+        if moment + timedelta(days=grace_days(edition, deadline)) >= cutoff:
             return False
     return True
 

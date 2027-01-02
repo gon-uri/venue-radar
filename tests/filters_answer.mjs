@@ -333,7 +333,10 @@ export async function checkFiltersAnswer(page, url) {
   assert.match(await badge(), /\(2 active\)$/);
   await tab.goBack({waitUntil: 'commit'});
   await tab.waitForFunction(() => location.search === '?size=m');
-  await tab.waitForFunction(() => /\(1 active\)$/.test(document.querySelector('.rail-toggle').getAttribute('aria-label')));
+  assert.match(await badge(), /\(1 active\)$/);
+  await tab.goto(`${base}?size=m&icore=A`);
+  assert.match(await badge(), /^Show filters \(2 active\)$/, 'A shared link too');
+  assert(await tab.locator('#rail-count').isVisible());
   await tab.locator('.rail-toggle').click();
   await tab.close();
 

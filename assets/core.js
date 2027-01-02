@@ -607,6 +607,7 @@ function applyFilters() {
   updateResultCount();
   renderAnswers(context);
   updateFilterCount();
+  window.updateRailCount?.();
   updateClearButtons();
   syncChips();
   updateConferenceMap();

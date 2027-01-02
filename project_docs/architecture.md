@@ -158,9 +158,10 @@ identities. Topic slugs and Giscus IDs/mapping are similarly durable.
 - Status, countdown and collapsed milestone share the same next required author
   action. Mandatory gates precede paper deadlines and can close that route.
   Organizer proposals, openings and production dates stay schedule-only.
-  A passed estimate keeps its step open for 14 days as "any day" (`stepIsOver`,
-  `latestTime` in `logic.js`; ADR-078). With a Plan B active, rows show the
-  first paper step still open after the decision (`routesAfter`).
+  A passed estimate of a submission step keeps it open for up to 14 days as "any
+  day" (`_grace_days` in `build_site.py`; `stepIsOver`, `latestTime` in
+  `logic.js`; ADR-078). With a Plan B active, rows show the first paper step
+  still open after the decision (`routesAfter`).
   Exact status/evidence rules are in [data schema](data_schema.md#public-status-contract).
 - Upcoming Deadlines lists open, scheduled, confirmed opening-unverified and
   estimated routes; "Show N closed" adds the rest and "Hide closed" removes

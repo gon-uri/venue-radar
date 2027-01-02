@@ -2044,8 +2044,8 @@ explicit refinements take precedence. Current rules live in
 - Decision:
   1. Search descriptions (`next_steps` in `build_series.py`) name the next
      submission that is not over on the dataset's review date, main papers
-     first, with the list's rule for estimates (point 3: "expected by <date + 14
-     days>"). A required first step leads, in its own words ("Abstract",
+     first, with the list's rule for estimates (point 3: "expected by <last
+     day>"). A required first step leads, in its own words ("Abstract",
      "Paper registration", "Submission form"). It stays named, as "(closed)",
      while the paper date is ahead, because that date is then not open to
      everyone. A smaller track keeps the organizers' name where its stored type
@@ -2055,17 +2055,23 @@ explicit refinements take precedence. Current rules live in
      sentence.
   2. With a Plan B active, a row shows the first paper step still open a day
      after the decision (`routesAfter` in `logic.js`). Countdown and "Open now"
-     still count from today. The set of venues is unchanged. The decision day is
-     the organizers' own day, and the decision is the next one ahead: a second
-     cycle or a final round counts (`DECISION_TYPES`; FORC, IPCAI).
-  3. An estimated submission step stays open for 14 days after its date
-     (`stepIsOver`). The row says "any day" and "Expected by <date + 14 days>";
-     list order, time ranges and the agenda use that date, the opened schedule
-     keeps the estimate. Another track due before that date comes first. Venue
-     pages and the starred timeline follow the same rule. Confirmed dates and
-     estimated meetings get no extra days. In this repository's history
-     75 estimates were replaced by an official date: 18 matched, 37 were earlier
-     and 20 later, 15 of them by at most 14 days.
+     still count from today. The set of venues is unchanged while the decision is
+     ahead; once it has passed, only venues with a paper step open today are
+     listed. A link to one edition ends the Plan B and counts from today. The
+     decision day is the organizers' own day, and the decision is the next one
+     ahead: a second cycle or a final round counts (`DECISION_TYPES`; FORC,
+     IPCAI).
+  3. An estimated submission step stays open for 14 days after its date, but
+     not into the meeting, nor past the published paper date behind a required
+     first step. The generator sets the number of days (`_grace_days` in
+     `build_site.py`), the page applies it (`stepIsOver`). The row says "any day"
+     and "Expected by <last day>"; list order, time ranges and the agenda use
+     that day, the opened schedule keeps the estimate. Another track due before
+     that day comes first. Venue pages and the starred timeline follow the same
+     rule. Confirmed dates, estimated decisions, camera-ready dates and meetings
+     get no extra days. In this repository's history 75 estimates were replaced
+     by an official date: 18 matched, 37 were earlier and 20 later, 15 of them by
+     at most 14 days.
   4. Estimated milestones export all-day events, even when the record keeps an
      hour from the last edition. UIDs are unchanged.
   5. Repairs without a new rule: the agenda groups closed venues by their next

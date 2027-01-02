@@ -571,6 +571,7 @@ def _filter_attributes(
             "open_observed_on": str(deadline["open_observed_on"]) if deadline.get("open_observed_on") else None,
             "estimated": deadline.get("confidence", conference["confidence"]) != "confirmed",
             "approximate_time": deadline.get("time_precision") == "date",
+            **({"grace": grace} if (grace := _grace_days(conference, deadline)) else {}),
         }
         for deadline in conference.get("deadlines", [])
     ]
@@ -648,6 +649,8 @@ def _milestones(conference: dict[str, Any],
         estimated = deadline.get("confidence", conference["confidence"]) != "confirmed"
         milestones.append({
             "previous": previous.get((conference.get("id"), deadline["type"])),
+            "grace": _grace_days(conference, deadline),
+            "gate_for": deadline.get("gate_for"),
             "moved_from": None if estimated else MOVED.get((conference.get("id"), deadline["type"], str(deadline["datetime"])[:10])),
             "type": deadline["type"],
             "label": _milestone_label(deadline["label"], estimated),
@@ -700,6 +703,24 @@ PLAN_B_TYPES = frozenset({"full_paper", "regular_paper", "short_paper", "worksho
 DECISION_TYPES = frozenset({"notification", "second_cycle_notification", "final_notification"})
 
 
+ESTIMATE_GRACE_DAYS = 14
+
+
+def _grace_days(conference: dict[str, Any], deadline: dict[str, Any]) -> int:
+    """How many days a submission step stays open after our own estimate of it has
+    passed (ADR-078): two weeks, but never into the meeting, nor beyond the
+    published paper date that follows a required first step. Published dates and
+    steps that are not submissions get none."""
+    estimated = lambda item: item.get("confidence", conference["confidence"]) != "confirmed"
+    gated = deadline.get("gate_for")
+    if not estimated(deadline) or not (gated or deadline["type"] in SUBMISSION_TYPES):
+        return 0
+    day = parse_datetime(deadline["datetime"]).date()
+    last = [day + timedelta(days=ESTIMATE_GRACE_DAYS), parse_date(conference["conference_start"]) - timedelta(days=1)]
+    last += [parse_datetime(item["datetime"]).date() for item in conference["deadlines"] if item["type"] == gated and not estimated(item)]
+    return max(0, (min(last) - day).days)
+
+
 def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edition: str = "") -> str:
     rows = []
     for index, milestone in enumerate(milestones):
@@ -745,7 +766,7 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
                       f'data-plan-b="{_attr(edition)}">{escape(PLAN_B_BUTTON)}</button></span>')
         rows.append(
             f'<div class="deadline-grid-row" data-deadline-row data-entry-index="{index}" '
-            f'data-deadline-type="{_attr(milestone["type"])}"{row_hidden}>'
+            f'data-deadline-type="{_attr(milestone["type"])}"{_grace_attr(milestone)}{row_hidden}>'
             f"{when}{clock}{estimate}"
             f'<span class="deadline-milestone" data-short="{_attr(_short_label(milestone["label"]))}">'
             f"{escape(milestone['label'])}</span>{basis}{local}"
@@ -754,6 +775,10 @@ def _deadline_grid_rows(milestones: list[dict[str, Any]], grid_id: str = "", edi
         )
     grid_attr = f' id="{_attr(grid_id)}"' if grid_id else ""
     return f'<div class="deadline-grid" data-deadline-grid{grid_attr}>{"".join(rows)}</div>'
+
+
+def _grace_attr(milestone: dict[str, Any]) -> str:
+    return f' data-grace="{milestone["grace"]}"' if milestone.get("grace") else ""
 
 
 def _moved_text(day: str) -> str:

@@ -147,18 +147,18 @@ function withinWindow(time, now, days) {
   return Number.isFinite(time) && time <= now + days * DAY_MS;
 }
 
-// A published deadline is over when it passes; our own estimate two weeks later
-// (ADR-078). Of 75 estimates later replaced by an official date, 20 dates came
-// after the estimate, and 15 of those within two weeks.
-const ESTIMATE_GRACE_MS = 14 * DAY_MS;
+// A published deadline is over when it passes. Our own estimate of a submission
+// step stays open for up to two weeks more (ADR-078): step.grace is the number
+// of days, set by _grace_days in build_site.py.
+const graceMs = (step) => (step.grace || 0) * DAY_MS;
 function stepIsOver(step, now) {
-  return step.time + (step.estimated ? ESTIMATE_GRACE_MS : 0) <= now;
+  return step.time + graceMs(step) <= now;
 }
 
-// When a step is due at the latest as far as we know: the end of those two
-// weeks once the estimated day has passed. The list is sorted by this date.
+// When a step is due at the latest as far as we know: the end of those days
+// once the estimated day has passed. The list is sorted by this date.
 function latestTime(step) {
-  return step ? step.time + (step.overdue ? ESTIMATE_GRACE_MS : 0) : Infinity;
+  return step ? step.time + (step.overdue ? graceMs(step) : 0) : Infinity;
 }
 
 function coarseRemaining(diff) {
@@ -395,28 +395,30 @@ function spreadLabels(centers, widths, total, gap = 6) {
 // its countdown. The page is complete without this. Loaded after logic.js.
 document.querySelectorAll(".schedule").forEach((table) => {
   const now = Date.now();
-  const featured = table.closest(".is-featured");
-  let next = null;
+  const open = [];
   table.querySelectorAll("tr[data-instant]").forEach((row) => {
-    const { instant, until } = row.dataset;
-    // The two extra weeks of an estimate (ADR-078) are for single dates, not for the days of a meeting.
-    const overdue = Date.parse(until) <= now;
-    if (overdue && (instant !== until || stepIsOver({ time: Date.parse(until), estimated: "estimated" in row.dataset }, now))) {
+    const { type, gateFor, instant, until } = row.dataset;
+    const grace = Number(row.dataset.grace);
+    if (stepIsOver({ time: Date.parse(until), grace }, now)) {
       row.classList.add("is-passed");
       row.querySelector(".state").textContent = "Passed";
-    } else if (!next) {
-      next = { row, overdue, start: Date.parse(instant) };
+    } else {
+      open.push({ row, type, gateFor, grace, time: Date.parse(instant), overdue: Date.parse(until) <= now });
     }
   });
+  const featured = table.closest(".is-featured");
+  // As in the list: what is due first at the latest, and a paper after its required first step.
+  const next = open.filter((step) => !open.some((gate) => gate.gateFor === step.type))
+    .sort((a, b) => latestTime(a) - latestTime(b))[0];
   if (!featured || !next) return;
-  const { row, overdue, start } = next;
-  const left = overdue ? "any day now" : start <= now ? "now" : countdownText(start, now, "estimated" in row.dataset, "dayOnly" in row.dataset);
+  const { row, overdue, time } = next;
+  const left = overdue ? "any day now" : time <= now ? "now" : countdownText(time, now, "estimated" in row.dataset, "dayOnly" in row.dataset);
   row.classList.add("is-next");
   row.querySelector(".state").textContent = "Next";
   const line = featured.querySelector(".next");
-  const time = document.createElement("span");
-  time.textContent = left;
-  line.append(`${row.querySelector("th").textContent}: `, time, start <= now ? "" : " left");
+  const node = document.createElement("span");
+  node.textContent = left;
+  line.append(`${row.querySelector("th").textContent}: `, node, time <= now ? "" : " left");
   line.hidden = false;
 });
 

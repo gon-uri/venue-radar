@@ -150,7 +150,7 @@ deadline is confirmed and whether the submission site is open.
 | Confirmed action, explicit future opening | Green `Opens <date>` | Yes |
 | Confirmed action, opening unverified | No tag | Yes |
 | Estimated action or mandatory eligibility | Yellow `Estimated` | Yes |
-| Estimated action, its date passed at most 14 days ago | Yellow `Estimated`; Time left says `any day` (ADR-078) | Yes |
+| Estimated action, its date passed at most 14 days ago, before the meeting | Yellow `Estimated`; Time left says `any day` (ADR-078) | Yes |
 | Only expired/blocked supported routes | No tag; Time left says `Closed` | No |
 | No supported submission deadline recorded | Grey `Deadline unannounced`; no submission countdown | No |
 

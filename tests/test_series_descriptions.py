@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_ics import feed_reference_date, is_past_edition, series_groups
 from build_series import MAIN_PAPER_TYPES, _first_step_name, _route_name, describe
+from build_site import _grace_days
 from validate import load_conferences
 
 
@@ -60,8 +61,18 @@ class SearchDescriptionTests(unittest.TestCase):
         self.assertEqual(dates("2027-01-08", first, guess), "Abstract deadline: expected by January 18, 2027.")
         self.assertEqual(dates("2027-01-19", first, guess, self.poster), "Poster deadline: March 1, 2027.")
         late = step("late_abstract", "2027-07-25", "Late-breaking abstract submission", confidence="estimated")
-        self.assertEqual(dates("2027-07-31", late), "Late-breaking abstract deadline: expected by August 8, 2027.")
+        self.assertEqual(dates("2027-07-30", late), "Late-breaking abstract deadline: expected by July 31, 2027.", "the day before the meeting")
         self.assertEqual(dates("2027-08-01", late), "", "nothing is due once the meeting has begun")
+        # A first step is due before the published date of its paper.
+        self.assertEqual(dates("2027-01-08", first, self.paper), "Abstract deadline: expected by January 11, 2027.")
+        self.assertEqual(dates("2027-01-12", first, self.paper, self.poster), "Poster deadline: March 1, 2027.")
+
+    def test_only_submission_steps_get_extra_days(self):
+        decision = step("notification", "2027-05-01", "Decision", confidence="estimated")
+        camera = step("camera_ready", "2027-06-01", "Camera-ready", confidence="estimated")
+        guess = dict(self.paper, confidence="estimated")
+        conference = edition(2027, guess, decision, camera, self.poster)
+        self.assertEqual([_grace_days(conference, item) for item in conference["deadlines"]], [14, 0, 0, 0])
 
     def test_a_closed_call_gives_way_to_the_next_edition(self):
         later = [edition(2028, step("full_paper", "2027-01-01")), edition(2029, self.gate, self.paper)]

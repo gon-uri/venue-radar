@@ -243,7 +243,7 @@ function renderSummary(group, state, summaryDetail) {
   if (!summaryDetail) return;
   const shown = summaryDetail.querySelector("time").textContent;
   const when = state.action?.overdue
-    ? `Expected by ${longDay.format(Date.parse(`${shown} UTC`) + ESTIMATE_GRACE_MS)}` : shown;
+    ? `Expected by ${longDay.format(Date.parse(`${shown} UTC`) + graceMs(state.action))}` : shown;
   const clock = summaryDetail.querySelector(".deadline-clock")?.textContent || "";
   const mark = summaryDetail.querySelector(".cutoff-note-mark");
   // The Estimated tag already says it for the submission step.
@@ -330,8 +330,7 @@ function renderDeadlineGroups(now) {
     group.querySelector("[data-time-estimate]").hidden =
       !(state.action?.approximate_time && !state.action.estimated);
     details.forEach((detail) => {
-      const passed = stepIsOver({ time: Date.parse(detail.querySelector("time").dateTime),
-        estimated: detail.querySelector(".milestone-estimate") !== null }, now);
+      const passed = stepIsOver({ time: Date.parse(detail.querySelector("time").dateTime), grace: Number(detail.dataset.grace) }, now);
       detail.classList.toggle("is-past", passed);
       // ADR-068: the timeline marks the milestone the row is counting toward.
       detail.classList.toggle("is-next", detail === summaryDetail && !passed && Boolean(state.milestone));
@@ -787,6 +786,7 @@ function writeUrlState() {
 let keepHash = true;
 
 // "#neurips-2026" opens that edition; "#neurips" opens the series' next edition.
+// A link counts from today, also while a Plan B is active.
 function linkedRow(hash) {
   let key;
   try {
@@ -798,21 +798,22 @@ function linkedRow(hash) {
   const direct = document.getElementById(key);
   if (direct?.matches("[data-filter-row]")) return direct;
   const now = Date.now();
+  const stateOf = (row) => submissionState(row, now, null);
   const deadlineRow = document.getElementById(`deadline-${key}`);
   if (deadlineRow) {
-    const state = stateByRow.get(deadlineRow);
-    return state?.milestone && state.kind !== "past" ? deadlineRow : document.getElementById(`conference-${key}`);
+    const state = stateOf(deadlineRow);
+    return state.milestone && state.kind !== "past" ? deadlineRow : document.getElementById(`conference-${key}`);
   }
   const editions = deadlineGroups.filter((row) => row.dataset.seriesSlug === key);
   if (!editions.length) return null;
-  const withAction = editions.filter((row) => stateByRow.get(row)?.action)
-    .sort((a, b) => stateByRow.get(a).action.time - stateByRow.get(b).action.time);
-  if (withAction.length) return withAction[0];
+  const withAction = editions.map((row) => [row, stateOf(row).action]).filter(([, action]) => action)
+    .sort(([, a], [, b]) => a.time - b.time);
+  if (withAction.length) return withAction[0][0];
   const upcoming = editions.filter((row) => Date.parse(`${row.dataset.conferenceEnd}T23:59:59Z`) >= now)
     .sort((a, b) => a.dataset.conferenceStart.localeCompare(b.dataset.conferenceStart));
   const chosen = upcoming[0] || editions.sort((a, b) => b.dataset.conferenceStart.localeCompare(a.dataset.conferenceStart))[0];
-  const state = stateByRow.get(chosen);
-  return state?.milestone && state.kind !== "past" ? chosen : document.getElementById(`conference-${chosen.dataset.edition}`);
+  const state = stateOf(chosen);
+  return state.milestone && state.kind !== "past" ? chosen : document.getElementById(`conference-${chosen.dataset.edition}`);
 }
 
 // Element-id hashes become the edition hash, so the browser's own fragment
@@ -855,7 +856,7 @@ function followHash() {
     starredOnly.checked = false;
     focus = null;
     setWithin(0);
-    if (onDeadlines && !eligibleKinds.includes(stateByRow.get(target)?.kind)) openOnly = false;
+    if (onDeadlines && !eligibleKinds.includes(submissionState(target, Date.now()).kind)) openOnly = false;
     renderStars();
     applyFilters();
   }

@@ -35,6 +35,8 @@ from build_site import (
     _display_conference_dates,
     _display_deadline_datetime,
     _feed_actions,
+    _grace_attr,
+    _grace_days,
     _icore_cell,
     _milestones,
     _moved_text,
@@ -78,7 +80,6 @@ ROUTE_NAMES = {"extended_abstract": "Extended abstract", "late_abstract": "Late-
 # without this word in its label, a track keeps the organizers' own name.
 ROUTE_WORDS = {"short_paper": r"short", "extended_abstract": r"extended abstract", "late_abstract": r"abstract",
                "abstract": r"^(?!.*(?:paper|late-breaking))"}
-ESTIMATE_GRACE = timedelta(days=14)  # ESTIMATE_GRACE_MS in logic.js
 
 
 def _route_name(deadline: dict[str, Any]) -> str:
@@ -109,12 +110,13 @@ def next_steps(conference: dict[str, Any], reference: date) -> list[tuple[str, s
     deadlines = sorted(conference.get("deadlines", []), key=lambda item: parse_datetime(item["datetime"]))
     estimated = lambda item: item.get("confidence", conference["confidence"]) != "confirmed"
     day = lambda item: parse_datetime(item["datetime"]).date()
-    over = lambda item: day(item) + (ESTIMATE_GRACE if estimated(item) else timedelta()) < reference
+    last_day = lambda item: day(item) + timedelta(days=_grace_days(conference, item))
+    over = lambda item: last_day(item) < reference
     first_step = lambda route: next((item for item in deadlines if item.get("gate_for") == route["type"]), None)
 
     def when(item: dict[str, Any]) -> str:
         if estimated(item) and day(item) < reference:
-            return f"expected by {_display_deadline_datetime((day(item) + ESTIMATE_GRACE).isoformat())}"
+            return f"expected by {_display_deadline_datetime(last_day(item).isoformat())}"
         return _display_deadline_datetime(item["datetime"]) + (" (estimated)" if estimated(item) else " (closed)" if over(item) else "")
 
     ahead = [item for item in deadlines if item["type"] in SUBMISSION_TYPES and not item.get("gate_for") and not over(item)]
@@ -199,8 +201,10 @@ def _schedule(conference: dict[str, Any], previous: dict[tuple[str, str], dict[s
         basis = f'<span class="basis">Last edition: <a href="{_attr(last["url"])}">{escape(last["date"])}</a></span>' if last else ""
         if item.get("moved_from"):
             basis += f'<span class="basis">{_moved_text(item["moved_from"])}</span>'
+        gate_for = f' data-gate-for="{_attr(item["gate_for"])}"' if item.get("gate_for") else ""
         rows.append(
-            f'<tr data-instant="{_attr(instant)}" data-until="{_attr(until)}"'
+            f'<tr data-type="{_attr(item["type"])}" data-instant="{_attr(instant)}" data-until="{_attr(until)}"{_grace_attr(item)}'
+            f'{gate_for}'
             f'{" data-estimated" if item["estimated"] else ""}{" data-day-only" if item.get("approximate_time") or meeting else ""}>'
             f'<th scope="row">{escape(label)}</th><td>{escape(shown)}{clock}{estimate}{basis}</td><td class="state"></td></tr>')
     return ('<table class="schedule"><thead class="visually-hidden"><tr><th scope="col">Step</th><th scope="col">Date</th>'

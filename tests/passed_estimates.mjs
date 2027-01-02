@@ -67,7 +67,15 @@ export async function checkPassedEstimates(page, url) {
     return line;
   };
   assert.match(await venueLine('recsys', '2027-04-20'), /: any day now$/);
-  // The two weeks are for submission steps and other single dates, not for a meeting that has ended.
+  // As in the list, a passed estimate gives way to a track that is due sooner.
+  assert.match(await venueLine('mtns', '2028-02-10'), /^Extended abstract submission.*: ~4 days left$/);
+  // Only submission steps get extra days: not a decision, and never into the meeting.
+  assert.match(await venueLine('icdl', '2027-05-25'), /^Late-breaking result.* left$/, 'Its estimated decision was May 21');
+  await day('2027-10-02');
+  const late = page.locator('[data-deadline-group][data-edition="discovery-science-2027"]');
+  assert.equal(await late.locator('[data-next-when]').innerText(), 'Expected by October 4, 2027', 'The day before the meeting');
+  await late.locator('.deadline-toggle').click();
+  assert.equal(await late.locator('[data-deadline-type="notification"] [data-deadline-passed]').textContent(), 'Passed');
   assert.match(await venueLine('aaltd', '2027-08-31'), /^Conference: .* left$/);
   assert.equal(await venueLine('aaltd', '2027-09-07'), '');
   await page.goto(base);

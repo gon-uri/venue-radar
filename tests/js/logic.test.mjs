@@ -155,29 +155,34 @@ for (const [name, details, kind, action] of fixtures) {
 
 test('a passed estimate stays open for two weeks, a passed deadline does not (ADR-078)', () => {
   const day = 24 * 3600e3;
+  const guessed = {estimated: true, grace: 14};
   const ago = (days, extra = {}) => ({time: now - days * day, ...extra});
   const state = (...details) => computeSubmissionState(details, '2027-06-01', '2027-06-03', 'confirmed', now, TYPES);
-  const guess = state(paper(ago(3, {estimated: true})));
+  const guess = state(paper(ago(3, guessed)));
   assert.deepEqual([guess.kind, guess.action.overdue, guess.action.time], ['estimated', true, now - 3 * day]);
   assert.match(guess.description, /^Our estimated date has passed/);
   assert.equal(submissionTag(guess), 'Estimated');
   assert.equal(latestTime(guess.milestone), now + 11 * day, 'the list places it at the end of the two weeks');
-  assert.equal(state(paper(ago(14, {estimated: true}))).kind, 'closed');
+  assert.equal(state(paper(ago(14, guessed))).kind, 'closed');
   assert.equal(state(paper(ago(3))).kind, 'closed', 'a published deadline is over at once');
   // A required first step follows the same rule.
-  const first = state(gate(ago(3, {estimated: true})), paper({estimated: true}));
+  const first = state(gate(ago(3, guessed)), paper(guessed));
   assert.deepEqual([first.kind, first.action.type, first.action.overdue], ['estimated', 'abstract', true]);
-  assert.equal(state(gate(ago(15, {estimated: true})), paper()).kind, 'closed');
-  assert.equal(state(gate(ago(3)), paper({estimated: true})).kind, 'closed');
+  assert.equal(state(gate(ago(15, guessed)), paper()).kind, 'closed');
+  assert.equal(state(gate(ago(3)), paper(guessed)).kind, 'closed');
   // It gives way to another track that is due before those two weeks end.
   const other = (days, extra = {}) => makeDeadline('workshop_paper', new Date(now + days * day).toISOString(), extra);
-  assert.equal(state(paper(ago(3, {estimated: true})), other(3)).action.type, 'workshop_paper');
-  assert.equal(state(paper(ago(3, {estimated: true})), other(3, {estimated: true})).action.type, 'workshop_paper');
-  assert.equal(state(paper(ago(3, {estimated: true})), other(12)).action.type, 'full_paper');
+  assert.equal(state(paper(ago(3, guessed)), other(3)).action.type, 'workshop_paper');
+  assert.equal(state(paper(ago(3, guessed)), other(3, guessed)).action.type, 'workshop_paper');
+  assert.equal(state(paper(ago(3, guessed)), other(12)).action.type, 'full_paper');
   // Ahead of time nothing changes.
-  const ahead = state(paper({estimated: true}));
+  const ahead = state(paper(guessed));
   assert.deepEqual([ahead.action.overdue, latestTime(ahead.milestone)], [false, ahead.action.time]);
-  assert(stepIsOver({time: now}, now) && !stepIsOver({time: now, estimated: true}, now));
+  assert(stepIsOver({time: now}, now) && !stepIsOver({time: now, ...guessed}, now));
+  assert(stepIsOver({time: now, estimated: true}, now), 'a decision or a meeting gets no extra days');
+  // Close to the meeting the generator allows fewer days.
+  assert.equal(latestTime(state(paper(ago(2, {estimated: true, grace: 4}))).action), now + 2 * day);
+  assert.equal(state(paper(ago(4, {estimated: true, grace: 4}))).kind, 'closed');
   assert.equal(latestTime(null), Infinity);
 });
 
@@ -266,7 +271,7 @@ test('timeline: the paper route ahead, then a sent paper, then other submissions
   assert.equal(dates([{type: 'full_paper', time: past}]).submission, null);
   assert.equal(dates([], '2027-07-01', 'estimated').conference.estimated, true);
   // Our own date has just passed, so the paper is still to come (ADR-078).
-  const guess = {type: 'full_paper', time: now - 5 * 24 * 3600e3, estimated: true};
+  const guess = {type: 'full_paper', time: now - 5 * 24 * 3600e3, estimated: true, grace: 14};
   assert.equal(dates([guess, {type: 'notification', time: at(4, 1)}, poster]).submission, guess);
   assert.equal(type(dates([{...guess, time: now - 15 * 24 * 3600e3}, poster]).submission), 'poster');
   assert.equal(dates([], '2026-12-24'), null, 'a meeting that has started is left out');
@@ -280,7 +285,7 @@ test('timeline: one line per edition to submit to or waiting for (ADR-074)', () 
   assert.equal(ids([edition('b', null, 500), edition('a', null, 200)]), 'a', 'no submission at all: the next meeting');
   assert.equal(ids([{id: 'x', dates: null}]), '');
   const overdue = edition('o', 50, 300);
-  overdue.dates.submission.estimated = true;
+  Object.assign(overdue.dates.submission, {estimated: true, grace: 14});
   assert.equal(ids([overdue, edition('b', 400, 500)]), 'o', 'an estimate that has just passed is still the next one');
 });
 

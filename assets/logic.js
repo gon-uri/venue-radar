@@ -115,18 +115,18 @@ function withinWindow(time, now, days) {
   return Number.isFinite(time) && time <= now + days * DAY_MS;
 }
 
-// A published deadline is over when it passes; our own estimate two weeks later
-// (ADR-078). Of 75 estimates later replaced by an official date, 20 dates came
-// after the estimate, and 15 of those within two weeks.
-const ESTIMATE_GRACE_MS = 14 * DAY_MS;
+// A published deadline is over when it passes. Our own estimate of a submission
+// step stays open for up to two weeks more (ADR-078): step.grace is the number
+// of days, set by _grace_days in build_site.py.
+const graceMs = (step) => (step.grace || 0) * DAY_MS;
 function stepIsOver(step, now) {
-  return step.time + (step.estimated ? ESTIMATE_GRACE_MS : 0) <= now;
+  return step.time + graceMs(step) <= now;
 }
 
-// When a step is due at the latest as far as we know: the end of those two
-// weeks once the estimated day has passed. The list is sorted by this date.
+// When a step is due at the latest as far as we know: the end of those days
+// once the estimated day has passed. The list is sorted by this date.
 function latestTime(step) {
-  return step ? step.time + (step.overdue ? ESTIMATE_GRACE_MS : 0) : Infinity;
+  return step ? step.time + (step.overdue ? graceMs(step) : 0) : Infinity;
 }
 
 function coarseRemaining(diff) {

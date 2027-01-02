@@ -57,6 +57,13 @@ export async function checkPlanBAndShortlist(page, url) {
   assert.equal(await early(), 0, 'No row in a Plan B is dated before the decision');
   await banner.locator('[data-focus-clear]').click();
   assert.equal(await step(), usual, 'Leaving the Plan B restores the usual step');
+  // A link to an open venue outside the Plan B leaves it, without listing closed venues.
+  await follow('pakdd-2027');
+  await page.evaluate(() => { location.hash = '#icml-2027'; });
+  await page.waitForFunction(() => focus === null);
+  assert(await page.locator('[data-deadline-group][data-edition="icml-2027"]').isVisible());
+  assert.deepEqual(await visible(), everything);
+  assert.doesNotMatch(page.url(), /all=1/);
   // The banner names the day the schedule shows, not the UTC day.
   await follow('kdd-2027');
   assert.match(await banner.locator('[data-focus-text]').innerText(), /its decision on May 16, 2027 \(estimated\)\./);

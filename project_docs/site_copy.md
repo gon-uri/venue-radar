@@ -240,7 +240,8 @@ Approved by the owner on 2026-11-25.
     abstract deadline", "Workshop paper deadline", "Industry track paper
     deadline" and so on.
   - "(estimated)" follows each estimated date; for two weeks after it has passed
-    the text is "Submission deadline: expected by <our date plus two weeks>."
+    the text is "Submission deadline: expected by <our date plus two weeks>.",
+    or at the latest the day before the meeting.
   - When this edition's call has closed: "<AAAI 2028> abstract deadline: <date>
     (estimated). Full paper: <date> (estimated)." Nothing left: no deadline
     sentence.
@@ -260,9 +261,10 @@ Approved by the owner on 2026-11-25.
 ## Passed Estimates (ADR-078, 2027-01-02)
 
 - Time left: "any day"; screen readers: "Any day now, estimated".
-- Next deadline: "Expected by <Month D, YYYY>" (our estimate plus two weeks) with
-  the tag "Estimated". Its tip: "Our estimated date has passed, but the
-  organizers had not published one when we last checked."
+- Next deadline: "Expected by <Month D, YYYY>" (our estimate plus two weeks, at
+  the latest the day before the meeting) with the tag "Estimated". Its tip: "Our
+  estimated date has passed, but the organizers had not published one when we
+  last checked."
 - Venue page: "<Step>: any day now". Starred timeline: "any day" and "<Submission
   due> any day now, estimated for <Mon D, YYYY>".
 - Estimated calendar events: "Estimated day only. Check the organizer's call for

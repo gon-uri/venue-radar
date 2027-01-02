@@ -48,19 +48,21 @@ function topicFilterContext() {
       family: parent.dataset.familyToggle,
       leaves: children.filter((child) => child.checked).map((child) => child.value),
       whole: parent.checked,
+      wide: wideField,
     })).filter((entry) => entry.leaves.length),
     all: document.querySelector('#topic-match').value === 'all',
   };
 }
 
 // Whole families match central identities; partial selections match the
-// curated topic union (ADR-030). `cache` holds the row's parsed sets.
+// curated topic union (ADR-030), and so does a whole family once the reader
+// asks for the wider set (ADR-081). `cache` holds the row's parsed sets.
 function venueTopicMatch(row, context = topicFilterContext(), cache = null) {
   if (!context.entries.length) return true;
   const topics = cache ? cache.topics : new Set(row.dataset.topics.split(' '));
   const centralFamilies = cache ? cache.families : new Set((row.dataset.families || '').split(' '));
-  const matches = context.entries.map(({family, leaves, whole}) => (
-    whole ? centralFamilies.has(family) : leaves.some((topic) => topics.has(topic))
+  const matches = context.entries.map(({family, leaves, whole, wide}) => (
+    (whole && centralFamilies.has(family)) || ((!whole || wide) && leaves.some((topic) => topics.has(topic)))
   ));
   return context.all ? matches.every(Boolean) : matches.some(Boolean);
 }
@@ -361,28 +363,26 @@ document.addEventListener('keydown', (event) => {
     button.setAttribute('aria-expanded', String(!collapsed));
     button.title = collapsed ? 'Show filters' : 'Hide filters';
     button.querySelector('.rail-toggle-label').textContent = collapsed ? 'Show filters' : 'Hide filters';
+    window.updateRailCount();
     if (remember) try { localStorage.setItem('venue-radar:rail', collapsed ? 'collapsed' : 'open'); } catch (error) { /* not remembered */ }
   };
-  let saved = null;
-  try { saved = localStorage.getItem('venue-radar:rail'); } catch (error) { /* default: open */ }
-  setCollapsed(saved === 'collapsed', false);
-  button.addEventListener('click', () => setCollapsed(!document.body.classList.contains('rail-collapsed'), true));
   const active = () => {
     const families = [...document.querySelectorAll('[data-family-toggle]:checked')].map((input) => input.dataset.familyToggle);
     const topics = [...document.querySelectorAll('[data-topic-family]:checked')].filter((input) => !families.includes(input.dataset.topicFamily));
     const others = document.querySelectorAll('[data-filter-group]:not([data-filter-group="topics"]):checked').length;
     return (document.querySelector('#search').value.trim() ? 1 : 0) + families.length + topics.length + others;
   };
-  const update = () => {
+  // core.js calls this after every change of the filters, also by a link or Back.
+  window.updateRailCount = () => {
     const n = active();
     count.hidden = n === 0;
     count.textContent = String(n);
     button.setAttribute('aria-label', `${button.title}${n ? ` (${n} active)` : ''}`);
   };
-  const controls = document.querySelector('.controls');
-  ['input', 'change', 'click'].forEach((type) => controls.addEventListener(type, () => setTimeout(update, 0)));
-  addEventListener('popstate', update);
-  update();
+  let saved = null;
+  try { saved = localStorage.getItem('venue-radar:rail'); } catch (error) { /* default: open */ }
+  setCollapsed(saved === 'collapsed', false);
+  button.addEventListener('click', () => setCollapsed(!document.body.classList.contains('rail-collapsed'), true));
 })();
 
 // ADR-059: on phones, More filters opens as a full-screen sheet. Filters still
@@ -478,13 +478,18 @@ document.addEventListener('keydown', (event) => {
     const params = new URLSearchParams(location.search);
     if (view === 'agenda') params.set('view', 'agenda'); else params.delete('view');
     const text = params.toString().replace(/%2C/g, ',');
-    try { history.replaceState(history.state, '', `${location.pathname}${text ? `?${text}` : ''}${location.hash}`); } catch (error) { /* file:// */ }
+    const next = `${location.pathname}${text ? `?${text}` : ''}${location.hash}`;
+    if (remember) setAddress(next);
+    else try { history.replaceState(history.state, '', next); } catch (error) { /* file:// */ }
     if (remember) try { localStorage.setItem('venue-radar:view', view); } catch (error) { /* not remembered */ }
     window.renderAgenda();
+    if (remember) showLongReasons();
   };
   let start = new URLSearchParams(location.search).get('view');
   if (!start) try { start = localStorage.getItem('venue-radar:view'); } catch (error) { /* table */ }
   setView(start === 'agenda' ? 'agenda' : 'table', false);
+  // Back to an entry with the other layout (ADR-081).
+  window.restoreView = () => setView(new URLSearchParams(location.search).get('view') === 'agenda' ? 'agenda' : 'table', false);
   buttons.forEach((button) => button.addEventListener('click', () => setView(button.dataset.view, true)));
 })();
 

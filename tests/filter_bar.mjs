@@ -22,9 +22,12 @@ export async function checkFilterBar(page, url) {
   await page.goto(base);
   await freeze();
   assert(!(await details.evaluate(element => element.open)));
-  assert.deepEqual(await page.locator('.chip').allTextContents(),
+  // Each field with the number of its venues (ADR-081).
+  const chipTexts = await page.locator('.chip').allTextContents();
+  assert.deepEqual(chipTexts.map(text => text.replace(/ \d+ venues?$/, '')),
     ['ML & Data', 'NLP & Agents', 'Vision', 'RL & Control', 'Complex Systems', 'Healthcare', 'Neuroscience',
       'Responsible AI', 'Archival option']);
+  assert(chipTexts.every(text => / [1-9]\d* venues?$/.test(text)), chipTexts.join(', '));
   assert(await page.locator('.chip').evaluateAll(chips => chips.every(c => c.getBoundingClientRect().right <= innerWidth)),
     'The chips fit inside the window at 1180px');
 

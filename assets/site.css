@@ -25,7 +25,7 @@ h1 { font-family: var(--font-brand); font-size: 1.75rem; font-weight: 600; font-
 .filter-details > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .filter-content { padding-top: 14px; }
 .search-control { min-width: 0; margin: 0; }
-.filter-grid { grid-template-columns: minmax(260px, 360px) 64px 98px 98px 122px minmax(200px, 340px); gap: 24px; justify-content: start; align-items: start; }
+.filter-grid { justify-content: start; align-items: start; }
 .filter-group legend a { text-underline-offset: 3px; }
 .filter-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 7px; }
 .tab-toolbar { align-items: center; justify-content: flex-start; gap: 18px; }
@@ -101,7 +101,7 @@ footer { font-size: .75rem; line-height: 1.65; padding-top: 18px; }
 .author-links { display: flex; flex-wrap: wrap; gap: 8px 15px; margin-top: 5px; }
 [hidden] { display: none !important; }
 @media (max-width: 1200px) {
-  .filter-grid { grid-template-columns: 64px 98px 98px 122px minmax(180px, 340px); gap: 18px; }
+  .filter-grid { grid-template-columns: 86px 122px 122px 140px minmax(180px, 340px); gap: 18px; }
   .topic-filter { grid-column: 1 / -1; max-width: 360px; }
 }
 @media (min-width: 761px) and (max-width: 900px) {
@@ -119,7 +119,7 @@ footer { font-size: .75rem; line-height: 1.65; padding-top: 18px; }
   h1 { font-size: 1.375rem; }
   .brand-mark { width: 32px; height: 32px; }
   .calendar-action { justify-self: end; flex-direction: column; align-items: flex-end; margin-top: 0; }
-  .filter-grid { grid-template-columns: 64px minmax(90px, 1fr) minmax(90px, 1fr); gap: 18px 14px; margin-top: 0; }
+  .filter-grid { grid-template-columns: 86px minmax(90px, 1fr) minmax(90px, 1fr); gap: 18px 10px; margin-top: 0; }
   .topic-filter { grid-column: 1 / -1; max-width: none; }
   .filter-grid > fieldset:last-of-type, .search-control { grid-column: 1 / -1; }
   .filter-grid fieldset:last-of-type .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -506,7 +506,6 @@ td[data-label="Conference"] > a:hover, td[data-label="Conference"] > a:focus-vis
   .controls .topic-tree { max-height: none; overflow: visible; box-sizing: border-box; min-width: 0; }
   .controls .topic-family summary label span { white-space: normal; }
   .controls .qb-search input { font-size: .875rem; }
-  .controls .filter-grid > fieldset:not(.topic-filter) .check-list { display: flex; flex-wrap: wrap; gap: 6px 14px; }
   .controls .archival-filter { flex-direction: column; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
   .controls .filter-actions { padding-top: 12px; }
   .controls .clear-filters { align-self: flex-start; min-height: 32px; }
@@ -1042,7 +1041,7 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   #panel-deadlines:not(.agenda-view) .topic-tags { display: flex; flex-wrap: wrap; column-gap: 6px; line-height: 1.5; }
   #panel-deadlines:not(.agenda-view) .topic-tags .tag { flex: 0 1 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #panel-deadlines:not(.agenda-view) .topic-tags .tag:first-child { flex-basis: 100%; }
-  #panel-deadlines:not(.agenda-view) .topic-tags[data-more] .tag:nth-child(2) { max-width: calc(100% - 6px - .95rem); }
+  #panel-deadlines:not(.agenda-view) .topic-tags[data-more] .tag:nth-child(2) { max-width: calc(100% - 6px - 1rem); }
   #panel-deadlines:not(.agenda-view) .topic-tags .tag::after { content: none; }
   #panel-deadlines:not(.agenda-view) .topic-tags[data-more] .tag:nth-child(n+3) { position: absolute; width: 1px; height: 1px; clip: rect(0 0 0 0); }
   #panel-deadlines:not(.agenda-view) .topic-tags[data-more]::after { content: attr(data-more); color: var(--muted); font-size: .75rem; white-space: nowrap; }
@@ -1128,6 +1127,81 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
   .tl-foot .link-button { min-height: 36px; }
 }
 
+/* ADR-081: until the page's script has run, only what was open on the review date
+   shows, already in order. */
+@media (scripting: enabled) {
+  #deadlines-body:not([data-live]) > .starts-closed { display: none; }
+  #deadlines-body:not([data-live]) .time-left { visibility: hidden; }
+  /* Room for what the script adds, so the page does not jump: the number of a chip, ... */
+  .chip[data-chip-family]:not(:has(.chip-n))::after, .chip[data-chip-archival]:not(:has(.chip-n))::after { content: "00"; margin-left: calc(2px + .33em); font: 400 .6875rem/1 var(--font-mono); visibility: hidden; }
+  .chip[data-chip-archival]:not(:has(.chip-n))::after { content: "000"; }
+}
+/* ... the button under the filters, which open with the script, ... */
+@media (scripting: enabled) and (min-width: 1200px) { .controls:has(.filter-details:not([open])) .clear-filters { visibility: hidden; } }
+/* ... and the closed cards. */
+@media (scripting: enabled) and (max-width: 760px) { #deadlines-body:not([data-live]) > tr > td:not([data-label="Conference"], [data-label="Next milestone"]) { display: none; } }
+
+/* ADR-081: what the filters find. A number beside every option, the reason a row is
+   listed, and one line about the other venues of a field. */
+/* position: the hidden word "venues" stays inside a row of chips that scrolls. */
+.facet-n, .chip-n { position: relative; color: var(--muted); font: 400 .6875rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.check-option { align-items: baseline; }
+.check-option input { align-self: center; }
+/* Room for three digits, so no name breaks differently when its number changes. */
+.topic-family .facet-n { min-width: 3ch; margin-left: auto; text-align: right; }
+.topic-family .check-list .facet-n { margin-right: 24px; }  /* under the numbers of the fields */
+.topic-family summary label span:first-of-type { text-wrap: balance; }
+.check-option.is-zero, .chip.is-zero[aria-pressed="false"] { color: var(--muted); }
+@media (min-width: 1200px) {
+  /* The narrow column needs the room for the names: these numbers stand under the arrows. */
+  .topic-family .check-list .facet-n { margin-right: 4px; }
+  .topic-family .check-list .check-option { font-size: .8125rem; }
+  .controls .filter-grid > fieldset:not(.topic-filter) .check-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.125rem, 1fr)); gap: 6px 8px; }
+  .controls .filter-grid > fieldset:last-of-type .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls .filter-grid > fieldset:not(.topic-filter) .check-option { white-space: nowrap; }
+  .controls .filter-grid { align-items: stretch; }
+}
+/* Small phones and large letters: two groups beside each other instead of three, so the
+   numbers fit. */
+@media (max-width: 23.1em) {
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-grid > fieldset:last-of-type { grid-column: auto; }
+  .filter-grid fieldset:last-of-type .check-list { grid-template-columns: minmax(0, 1fr); }
+}
+.filter-content .check-list { background: none; }
+.chip-n { margin-left: 2px; }
+.chip[aria-pressed="true"] .chip-n, .chip[aria-pressed="mixed"] .chip-n { color: inherit; }
+/* Upright tablets: the chips keep to two lines with their numbers. */
+@media (min-width: 800px) and (max-width: 869px) {
+  .chip { padding: 4px 7px; }
+  .qb-chips { gap: 5px; }
+  .qb-search { flex-basis: 180px; }
+}
+.field-note { margin: 0 0 10px; color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.field-note .link-button { font-size: inherit; }
+.topic-tags .tag.is-match { color: var(--accent-dark); font-weight: 600; }
+.topic-tags .tag.is-word { color: var(--muted); }
+::highlight(found) { background-color: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--text); }
+/* A name cut before the searched word takes both lines. */
+@media (min-width: 761px) {
+  #panel-deadlines:not(.agenda-view) .topic-tags.is-long { display: block; font-size: .75rem; }
+  #panel-deadlines:not(.agenda-view) .topic-tags.is-long .tag { white-space: normal; }
+  #panel-deadlines:not(.agenda-view) .topic-tags.is-long:not(.is-both) .tag:nth-child(2) { position: absolute; width: 1px; height: 1px; clip: rect(0 0 0 0); }
+  #panel-deadlines:not(.agenda-view) .topic-tags.is-long.is-both .tag:first-child { display: block; }
+  #panel-deadlines:not(.agenda-view) .topic-tags.is-long::after { margin-left: 6px; }
+  #panel-deadlines:not(.agenda-view) .topic-tags.is-long.is-both::after { content: none; }
+}
+/* A closed phone card shows the reasons alone, above its ranks. */
+@media (max-width: 760px) {
+  .mobile-cards-ready tr[data-mobile-expanded="false"] > td.has-reason { order: 1; display: block; width: 100%; min-height: 0; margin-top: -4px; padding: 0 12px 10px; border: 0; }
+  .mobile-cards-ready tr[data-mobile-expanded="false"] > td.has-reason::before { content: none; }
+  .mobile-cards-ready tr[data-mobile-expanded="false"] > td.has-reason .tag:not(.is-reason) { display: none; }
+  .mobile-cards-ready tr[data-mobile-expanded="false"]:has(> .has-reason) > :is(.has-reason ~ td, td.mobile-glance) { order: 2; }
+}
+@media (forced-colors: active) {
+  ::highlight(found) { background-color: Highlight; color: HighlightText; }
+}
+
 /* ADR-076: small finishes. The count always ends at the right edge: the space
    kept for a hidden "Show N closed" moves to its left. */
 #show-hidden[hidden] { order: -1; }
@@ -1137,7 +1211,6 @@ td[data-label="Calendar"] .series-page-link { display: block; width: fit-content
 /* Nothing to clear yet. */
 .clear-filters:disabled, .sheet-clear:disabled { color: var(--muted); font-weight: 400; text-decoration: none; cursor: default; }
 @media (max-width: 760px) {
-  .filter-content .check-list { background: none; }
   .sheet-clear { flex: none; min-height: 48px; padding: 0 8px; border: 0; background: none; color: var(--accent-dark); font: inherit; font-size: .875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .sheet-clear:focus-visible, .sheet-apply:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 }

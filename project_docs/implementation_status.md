@@ -97,6 +97,12 @@ additions, not from an older session entry or a filtered website screenshot.
   An opened row shows its schedule across the full width with the time between two
   steps, and offers the edition's calendar file. Phone cards get the new texts and
   marks; their layout is a later step of the January review.
+- Filters that answer (ADR-081, 2027-01-02): a number beside every option follows the
+  other filters; a whole field offers the venues that only have one of its topics;
+  each listed row shows the topic, region, field or words that brought it there, on
+  phones too; an empty time range names the next venue; Back undoes one choice at a
+  time. The list stands in its final order in the file, so it no longer moves while
+  the page loads, except that a venue for registered papers only joins it then.
 - Header actions are Share on X, Star the repo and a Subscribe to calendar menu
   (Google/Apple/copy-link/download for submissions, all events, conference
   dates, any topic or series), with its caption below. Neither social action

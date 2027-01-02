@@ -266,6 +266,28 @@ Approved by the owner on 2026-11-25.
 - Estimated calendar events: "Estimated day only. Check the organizer's call for
   the real date and time." (was "Estimated day only; no cutoff hour stored. ...").
 
+## Filters That Answer (ADR-081, 2027-01-02)
+
+Listed for the owner in the pull request:
+
+- Beside every option: the number alone; screen readers add "venues".
+- Above the list, with a whole field chosen: "7 venues centred on Responsible &
+  Trustworthy AI. 63 more take papers in one of its topics. Show them too", then "All
+  70 venues that take papers in a topic of Responsible & Trustworthy AI. Only the 7
+  centred on it". Several fields: "the chosen fields", "their topics", "on them". One
+  or none: "1 more takes papers in one of its topics. Show it too"; "No venue centred
+  on Healthcare & Biometrics. 3 take papers in one of its topics. Show them"; "1 venue
+  that takes papers in a topic of ... Hide it again" (several: "Hide them again").
+- Added to a row's topics: a further topic's name (tip "<Topic>: one of this venue's
+  further topics"), "in Europe", the venue's field (tip "<Field>: the field this venue
+  is centred on"), or its own words: "mentions “robotics”" (tip "“robotics”: in this
+  venue's full name, format, scope or schedule").
+- In the opened row: "Topics: Machine learning, Learning theory; also Reinforcement
+  learning".
+- Empty list: "No conferences match these filters. The nearest is Interspeech 2027, due
+  Tue, Feb 9." or ", around May 13." with the button "Show Interspeech 2027"; and "Show 5
+  with one of its topics" when the wider field would find some.
+
 ## Calmer Rows (ADR-080, 2027-01-02)
 
 Listed for the owner in the pull request:

@@ -25,6 +25,7 @@ import {checkMapLoading} from './map_loading.mjs';
 import {checkMovedEditions} from './moved_editions.mjs';
 import {checkStarredTimeline} from './starred_timeline.mjs';
 import {checkMarksEverywhere, checkOneState, checkOpenedRow, checkPaperNotes, checkPhoneRows, checkRowDates, checkRowFit, checkRowLines} from './calmer_rows.mjs';
+import {checkFiltersAnswer} from './filters_answer.mjs';
 import {clearFilters, onlyOpen, openMap, showClosed, tokenColor} from './ui.mjs';
 
 // Painted bounds avoid mistaking font line-box centering for optical alignment.
@@ -88,7 +89,7 @@ async function lane(...checks) {
 
 try {
   const lanes = Promise.all([
-    lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue),
+    lane(checkVenueFeatures, checkMoreFeatures, checkArchivalOption, checkFilterBar, checkAboutVenue, checkFiltersAnswer),
     lane(checkHorizon, checkProvenance, checkFilterRail, checkPhase3, checkMovedEditions, checkStarredTimeline, checkPassedEstimates),
     lane(checkMapLoading, checkCityIndex, checkPlanBAndShortlist, checkReviewFixes, checkRowTimeline, checkSearch),
     lane(checkRowDates, checkMarksEverywhere, checkPaperNotes, checkOpenedRow, checkPhoneRows, checkRowFit, checkRowLines, checkOneState),
@@ -238,7 +239,7 @@ try {
   assert.notEqual(await page.locator('#tab-deadlines').evaluate(tab => getComputedStyle(tab).backgroundColor), await page.locator('#tab-conferences').evaluate(tab => getComputedStyle(tab).backgroundColor));
   assert((await page.locator('.topic-filter').boundingBox()).width <= 360);
   assert.equal(await page.locator('.topic-filter > legend').innerText(), 'Topics & Subtopics');
-  assert.deepEqual(await page.locator('.topic-family summary label span').allTextContents(), [
+  assert.deepEqual(await page.locator('.topic-family summary label > span:not(.facet-n)').allTextContents(), [
     'ML & Data Science', 'NLP, Agents & Retrieval', 'Vision & Multimedia',
     'RL, Robotics & Control', 'Complex Systems, Time Series & Signals',
     'Healthcare & Biometrics', 'Neuroscience & Neurotechnology',
@@ -408,7 +409,9 @@ try {
   await page.locator('#search').fill('graph kernels');
   const logConference = page.locator('#upcoming-conferences-body [data-edition="log-2026"]');
   assert(await logConference.isVisible(), 'Search must include the sourced scope summary');
-  assert.equal(await logConference.locator('[data-label="Topics"] .tag').count(), 4);
+  // Its four topics, the one that answers first; then the word found in its description only (ADR-081).
+  assert.equal(await logConference.locator('[data-label="Topics"] .tag[data-topic]').count(), 4);
+  assert.deepEqual((await logConference.locator('[data-label="Topics"] .tag').allInnerTexts()).filter(Boolean).slice(0, 2), ['Graphs & graph learning', 'mentions “kernels”']);
   // Plurals match singulars (ADR-069): LoG, plus kernel methods at ESANN and S+SSPR.
   assert.equal(await page.locator('.city-marker').count(), 3, 'Scope search must also filter the map');
   await page.locator('#tab-deadlines').click();
@@ -429,8 +432,9 @@ try {
   await probabilityInput.check();
   const automlDeadline = page.locator('[data-deadline-group][data-edition="automl-2027"]');
   assert(await automlDeadline.isVisible(), 'Additional curated tags must participate in topic filtering');
-  assert.equal(await automlDeadline.locator('[data-label="Topics"] .tag').count(), 4);
-  assert(!(await automlDeadline.locator('[data-label="Topics"]').innerText()).includes('Probabilistic'));
+  // The chosen topic is not one of the four shown, so it is added in front (ADR-081).
+  assert.deepEqual([await automlDeadline.locator('[data-label="Topics"] .tag').count(), await automlDeadline.locator('[data-label="Topics"] .tag').first().getAttribute('data-topic')],
+    [5, 'probabilistic-causal-uncertainty-ml']);
   await openMap(page);
   assert(await page.locator('#upcoming-conferences-body [data-edition="automl-2027"]').isVisible());
   await clearFilters(page);
@@ -637,13 +641,13 @@ try {
       assert(await page.locator('#clear-filters').isVisible());
       await filterSummary.click();
       assert(await page.locator('#clear-filters').isVisible());
-      assert(await page.locator('.topic-family summary label span').evaluateAll(labels => labels.every(label => {
+      // On the smallest phones the longest name takes two lines; it never runs into its number.
+      assert(await page.locator('.topic-family summary label > span:not(.facet-n)').evaluateAll((labels, lines) => labels.every(label => {
         const range = document.createRange();
         range.selectNodeContents(label);
         const rects = [...range.getClientRects()];
-        const family = label.closest('summary').getBoundingClientRect();
-        return rects.length === 1 && rects[0].right <= family.right - 8;
-      })), `Topic family labels must fit on one line at ${width}px`);
+        return rects.length <= lines && rects.every(rect => rect.right <= label.nextElementSibling.getBoundingClientRect().left);
+      }), width <= 360 ? 2 : 1), `Topic family labels fit beside their number at ${width}px`);
       const headingBox = await filterSummary.boundingBox();
       const clearBox = await page.locator('#clear-filters').boundingBox();
       assert(Math.abs(headingBox.y + headingBox.height / 2 - clearBox.y - clearBox.height / 2) < 1, `Disclosure and Clear filters must align at ${width}px`);
